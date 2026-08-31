@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LolosCAT - Flashcards</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-container": "#e0e3e5",
+                        "on-secondary-container": "#626567",
+                        "on-surface-variant": "#45464d",
+                        "secondary-fixed": "#e0e3e5",
+                        "tertiary": "#000000",
+                        "surface-tint": "#565e74",
+                        "on-tertiary-fixed-variant": "#594410",
+                        "status-success": "#166534",
+                        "tertiary-fixed-dim": "#e2c383",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-fixed-variant": "#444749",
+                        "outline": "#76777d",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9ff",
+                        "status-danger": "#991B1B",
+                        "on-secondary": "#ffffff",
+                        "primary": "#000000",
+                        "primary-container": "#131b2e",
+                        "status-warning": "#B45309",
+                        "secondary": "#5c5f61",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#251a00",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#7c839b",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-container": "#251a00",
+                        "on-tertiary-container": "#9b8047",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary": "#ffffff",
+                        "exam-uncertain": "#D97706",
+                        "surface-bright": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "on-secondary-fixed": "#191c1e",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "surface-border": "#E2E8F0",
+                        "tertiary-fixed": "#ffdf9d",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#213145",
+                        "surface-dim": "#cbdbf5",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "max-width-content": "1200px",
+                        "sidebar-width": "260px",
+                        "container-padding": "24px",
+                        "gutter": "16px",
+                        "unit": "4px"
+                    },
+                    fontFamily: {
+                        "body-md": ["DM Sans"],
+                        "body-sm": ["DM Sans"],
+                        "headline-sm": ["IBM Plex Sans"],
+                        "data-mono": ["JetBrains Mono"],
+                        "label-caps": ["DM Sans"],
+                        "body-lg": ["DM Sans"],
+                        "headline-md": ["IBM Plex Sans"],
+                        "display-lg": ["IBM Plex Sans"],
+                        "timer-lg": ["JetBrains Mono"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "timer-lg": ["32px", { "lineHeight": "32px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width border-r border-surface-border bg-surface-container-lowest z-20 flex flex-col py-container-padding hidden md:flex">
+<div class="px-container-padding mb-8">
+<h1 class="font-display-lg text-display-lg font-bold text-on-surface">LolosCAT</h1>
+<p class="font-body-sm text-body-sm text-secondary mt-1">Archivist Prep</p>
+</div>
+<nav class="flex-1 px-container-padding space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-body-md text-body-md">Latihan Soal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_late">assignment_late</span>
+<span class="font-body-md text-body-md">Mistake Bank</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-surface-container-high text-on-surface font-semibold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="style" data-weight="fill" style="font-variation-settings: 'FILL' 1;">style</span>
+<span class="font-body-md text-body-md">Flashcards</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-body-md text-body-md">Simulasi CAT</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-body-md text-body-md">Riwayat Ujian</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-body-md text-body-md">Bank Soal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span class="font-body-md text-body-md">Import JSON</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="photo_filter">photo_filter</span>
+<span class="font-body-md text-body-md">Image Stitcher</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-body-md text-body-md">AI Tutor</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 ml-0 md:ml-sidebar-width flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-container-padding border-b border-surface-border bg-surface z-10 sticky top-0">
+<div class="flex items-center gap-4">
+<span class="text-on-surface-variant font-headline-sm text-headline-sm">Flashcards</span>
+</div>
+<div class="flex items-center gap-4">
+<nav class="hidden sm:flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-transform duration-150 scale-95 font-body-sm text-body-sm" href="#">Target SKD 550</a>
+</nav>
+<div class="flex items-center gap-3">
+<button class="text-on-surface-variant hover:text-primary transition-transform duration-150 scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-transform duration-150 scale-95">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<img alt="Archivist Candidate" class="w-8 h-8 rounded-full border border-surface-border object-cover" data-alt="A small, professional avatar portrait of an archivist candidate studying in a bright, modern library setting. High quality, clear, bright lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeeVoR_ikFpH6HS5bPcPkpMoCXpQEOkcdY5BOWWcZlIbniDLnp---wlWBTZ6D4JZoI8yXND1-TFPcWmLVjIe712E0hypLVVmZGRp38GB-E7HHdr2Dnbv0jQbFLFzlWQpIq7C82SipIl8V6qwiDPI4l3jdbrYswjWy57hNknqOUpE3oIciYGQktj23vNgdhs7HJIH9uUGbxgSHmnkX_efX5QQLwSSu-8VdU_6MjCx-_aRFaX9FUbXUNzw"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-container-padding">
+<div class="max-w-[max-width-content] mx-auto">
+<!-- Progress Summary -->
+<section class="mb-8 p-6 bg-surface-container-lowest border border-surface-border rounded-lg">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-4">SKB Archivist Spaced Repetition Summary</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div>
+<p class="font-label-caps text-label-caps text-secondary mb-1">TOTAL CARDS MASTERED</p>
+<p class="font-display-lg text-display-lg text-primary">842 <span class="font-body-sm text-body-sm text-secondary">/ 1200</span></p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-secondary mb-1">DUE FOR REVIEW TODAY</p>
+<p class="font-display-lg text-display-lg text-status-warning">45</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-secondary mb-1">CURRENT STREAK</p>
+<p class="font-display-lg text-display-lg text-status-success">12 <span class="font-body-sm text-body-sm text-secondary">Days</span></p>
+</div>
+</div>
+</section>
+<!-- Decks Grid -->
+<section>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-6">Study Decks</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Deck 1 -->
+<article class="bg-surface-container-lowest border border-surface-border rounded-lg p-6 flex flex-col h-full hover:bg-surface transition-colors duration-200">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">UU 43/2009</h3>
+<p class="font-body-sm text-body-sm text-secondary">Ketentuan Umum &amp; Asas Kearsipan</p>
+</div>
+<span class="material-symbols-outlined text-secondary" data-icon="gavel">gavel</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-2">
+<span class="font-body-sm text-body-sm text-secondary">Mastery</span>
+<span class="font-data-mono text-data-mono text-primary">85%</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full overflow-hidden mb-4">
+<div class="h-full bg-primary rounded-full" style="width: 85%;"></div>
+</div>
+<div class="flex gap-4 mb-6">
+<div>
+<p class="font-label-caps text-label-caps text-secondary">TOTAL</p>
+<p class="font-data-mono text-data-mono text-on-surface">150</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-status-warning">DUE TODAY</p>
+<p class="font-data-mono text-data-mono text-status-warning font-bold">12</p>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 px-4 rounded font-body-sm text-body-sm font-semibold hover:bg-primary-container focus:outline-none focus:ring-1 focus:ring-primary focus:ring-offset-2 transition-colors">
+                                STUDY NOW
+                            </button>
+</article>
+<!-- Deck 2 -->
+<article class="bg-surface-container-lowest border border-surface-border rounded-lg p-6 flex flex-col h-full hover:bg-surface transition-colors duration-200">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Norma ANRI</h3>
+<p class="font-body-sm text-body-sm text-secondary">Standar Operasional Prosedur</p>
+</div>
+<span class="material-symbols-outlined text-secondary" data-icon="rule">rule</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-2">
+<span class="font-body-sm text-body-sm text-secondary">Mastery</span>
+<span class="font-data-mono text-data-mono text-primary">60%</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full overflow-hidden mb-4">
+<div class="h-full bg-primary rounded-full" style="width: 60%;"></div>
+</div>
+<div class="flex gap-4 mb-6">
+<div>
+<p class="font-label-caps text-label-caps text-secondary">TOTAL</p>
+<p class="font-data-mono text-data-mono text-on-surface">220</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-status-warning">DUE TODAY</p>
+<p class="font-data-mono text-data-mono text-status-warning font-bold">28</p>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 px-4 rounded font-body-sm text-body-sm font-semibold hover:bg-primary-container focus:outline-none focus:ring-1 focus:ring-primary focus:ring-offset-2 transition-colors">
+                                STUDY NOW
+                            </button>
+</article>
+<!-- Deck 3 -->
+<article class="bg-surface-container-lowest border border-surface-border rounded-lg p-6 flex flex-col h-full hover:bg-surface transition-colors duration-200">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Tata Naskah Dinas</h3>
+<p class="font-body-sm text-body-sm text-secondary">Klasifikasi &amp; Keamanan</p>
+</div>
+<span class="material-symbols-outlined text-secondary" data-icon="draft">draft</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-2">
+<span class="font-body-sm text-body-sm text-secondary">Mastery</span>
+<span class="font-data-mono text-data-mono text-primary">95%</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full overflow-hidden mb-4">
+<div class="h-full bg-primary rounded-full" style="width: 95%;"></div>
+</div>
+<div class="flex gap-4 mb-6">
+<div>
+<p class="font-label-caps text-label-caps text-secondary">TOTAL</p>
+<p class="font-data-mono text-data-mono text-on-surface">80</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-status-warning">DUE TODAY</p>
+<p class="font-data-mono text-data-mono text-status-warning font-bold">5</p>
+</div>
+</div>
+</div>
+<button class="w-full bg-surface-container-lowest text-primary border border-surface-border py-3 px-4 rounded font-body-sm text-body-sm font-semibold hover:bg-surface-container focus:outline-none focus:ring-1 focus:ring-primary focus:ring-offset-2 transition-colors">
+                                REVIEW ONLY
+                            </button>
+</article>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

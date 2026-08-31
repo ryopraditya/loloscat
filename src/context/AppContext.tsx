@@ -1,0 +1,338 @@
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { 
+  QuestionPackage, 
+  ExamResult, 
+  MistakeItem, 
+  FlashcardDeck, 
+  Question,
+  UserRole
+} from '../types';
+import { 
+  getQuestionPackages, 
+  getExamResults, 
+  getMistakeBank, 
+  getFlashcardDecks,
+  saveExamResult,
+  recordMistakes,
+  resolveMistakeItem,
+  updateFlashcardRating,
+  saveQuestionPackageWithQuestions,
+  getUserRole,
+  setUserRole as setStoredUserRole,
+  updateQuestionPackage as updateQuestionPackageInDb,
+  deleteQuestionPackage as deleteQuestionPackageInDb,
+  updateQuestion as updateQuestionInDb,
+  deleteQuestion as deleteQuestionInDb,
+  createQuestion as createQuestionInDb,
+  clearLeaderboardAndExamResults,
+  deleteExamResult as deleteExamResultInDb,
+  deleteLeaderboardEntry as deleteLeaderboardEntryInDb,
+  clearDuelStats,
+} from '../lib/insforge';
+import { calculateExamScore } from '../lib/scoring';
+import { calculateSM2, FlashcardRating } from '../lib/spacedRepetition';
+
+import { useAuth } from './AuthContext';
+
+interface AppContextType {
+  packages: QuestionPackage[];
+  results: ExamResult[];
+  mistakes: MistakeItem[];
+  decks: FlashcardDeck[];
+  isLoading: boolean;
+  activePackage: QuestionPackage | null;
+  userRole: UserRole;
+  setUserRole: (role: UserRole) => void;
+  setActivePackage: (pkg: QuestionPackage | null) => void;
+  refreshData: () => Promise<void>;
+  submitExam: (
+    pkg: QuestionPackage,
+    userAnswers: Record<string, string>,
+    uncertainAnswers: Record<string, boolean>,
+    timeSpentSeconds: number
+  ) => Promise<ExamResult>;
+  resolveMistake: (mistakeId: string) => Promise<void>;
+  rateFlashcard: (deckId: string, cardId: string, rating: FlashcardRating) => Promise<void>;
+  importPackage: (
+    pkg: Omit<QuestionPackage, 'id'>, 
+    questions: Omit<Question, 'id' | 'package_id'>[]
+  ) => Promise<QuestionPackage>;
+  updatePackage: (packageId: string, updates: Partial<QuestionPackage>) => Promise<void>;
+  deletePackage: (packageId: string) => Promise<void>;
+  updateQuestion: (questionId: string, updates: Partial<Question>) => Promise<void>;
+  deleteQuestion: (questionId: string) => Promise<void>;
+  createQuestion: (packageId: string, q: Omit<Question, 'id' | 'package_id'>) => Promise<Question>;
+  clearAllResultsAndLeaderboard: () => Promise<void>;
+  deleteResult: (resultId: string) => Promise<void>;
+  deleteLeaderboardItem: (entryId: string) => Promise<void>;
+  clearDuelHistory: () => Promise<void>;
+}
+
+const AppContext = createContext<AppContextType | undefined>(undefined);
+
+export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { user } = useAuth();
+  const [packages, setPackages] = useState<QuestionPackage[]>([]);
+  const [results, setResults] = useState<ExamResult[]>([]);
+  const [mistakes, setMistakes] = useState<MistakeItem[]>([]);
+  const [decks, setDecks] = useState<FlashcardDeck[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [activePackage, setActivePackage] = useState<QuestionPackage | null>(null);
+  const [userRole, setUserRoleState] = useState<UserRole>(user?.role || getUserRole());
+
+  useEffect(() => {
+    if (user?.role) {
+      setUserRoleState(user.role);
+    } else {
+      setUserRoleState(getUserRole());
+    }
+  }, [user]);
+
+  const setUserRole = useCallback((role: UserRole) => {
+    setUserRoleState(role);
+    setStoredUserRole(role);
+  }, []);
+
+  const refreshData = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      const [pkgs, res, mst, dks] = await Promise.all([
+        getQuestionPackages(),
+        getExamResults(),
+        getMistakeBank(),
+        getFlashcardDecks(),
+      ]);
+      setPackages(pkgs);
+      setResults(res);
+      setMistakes(mst);
+      setDecks(dks);
+
+      setActivePackage((prev) => {
+        if (prev) {
+          const found = pkgs.find((p) => p.id === prev.id || p.title === prev.title);
+          if (found && found.questions && found.questions.length > 0) {
+            return found;
+          }
+          return prev;
+        }
+        return pkgs.find((p) => p.questions && p.questions.length > 0) || pkgs[0] || null;
+      });
+    } catch (err) {
+      console.error('Error refreshing app data:', err);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshData();
+  }, [refreshData]);
+
+  const submitExam = useCallback(async (
+    pkg: QuestionPackage,
+    userAnswers: Record<string, string>,
+    uncertainAnswers: Record<string, boolean>,
+    timeSpentSeconds: number
+  ): Promise<ExamResult> => {
+    const scoreResult = calculateExamScore({
+      pkg,
+      userAnswers,
+      uncertainAnswers,
+      timeSpentSeconds,
+    });
+
+    const result = await saveExamResult({
+      package_id: pkg.id,
+      package_title: pkg.title,
+      category: pkg.category,
+      total_score: scoreResult.totalScore,
+      score_twk: scoreResult.scoreTwk,
+      score_tiu: scoreResult.scoreTiu,
+      score_tkp: scoreResult.scoreTkp,
+      is_passed: scoreResult.isPassed,
+      correct_count: scoreResult.correctCount,
+      wrong_count: scoreResult.wrongCount,
+      total_questions: scoreResult.totalQuestions,
+      time_spent_seconds: timeSpentSeconds,
+      user_answers: userAnswers,
+      uncertain_answers: uncertainAnswers,
+      completed_at: new Date().toISOString(),
+      breakdown: {
+        twk_correct: scoreResult.twkCorrect,
+        twk_total: scoreResult.twkTotal,
+        tiu_correct: scoreResult.tiuCorrect,
+        tiu_total: scoreResult.tiuTotal,
+        tkp_total: scoreResult.tkpTotal,
+        weak_subtopics: scoreResult.weakSubtopics,
+      },
+    });
+
+    if (scoreResult.wrongQuestions.length > 0) {
+      await recordMistakes(scoreResult.wrongQuestions);
+    }
+
+    await refreshData();
+    return result;
+  }, [refreshData]);
+
+  const resolveMistake = useCallback(async (mistakeId: string) => {
+    // Optimistic update
+    setMistakes((prev) =>
+      prev.map((m) =>
+        m.id === mistakeId
+          ? { ...m, is_resolved: true, resolved_at: new Date().toISOString() }
+          : m
+      )
+    );
+    await resolveMistakeItem(mistakeId);
+  }, []);
+
+  const rateFlashcard = useCallback(async (
+    deckId: string,
+    cardId: string,
+    rating: FlashcardRating
+  ) => {
+    // Optimistic update using pure SM-2 calculation
+    setDecks((prevDecks) => {
+      return prevDecks.map((deck) => {
+        if (deck.id !== deckId || !deck.cards) return deck;
+        const targetCard = deck.cards.find((c) => c.id === cardId);
+        if (!targetCard) return deck;
+
+        const { updatedCard, updatedDeckMasteryPercentage } = calculateSM2(
+          targetCard,
+          rating,
+          deck.cards
+        );
+
+        return {
+          ...deck,
+          mastery_percentage: updatedDeckMasteryPercentage,
+          cards: deck.cards.map((c) => (c.id === cardId ? updatedCard : c)),
+        };
+      });
+    });
+
+    await updateFlashcardRating(deckId, cardId, rating);
+  }, []);
+
+  const importPackage = useCallback(async (
+    pkg: Omit<QuestionPackage, 'id'>,
+    questions: Omit<Question, 'id' | 'package_id'>[]
+  ) => {
+    const created = await saveQuestionPackageWithQuestions(pkg, questions);
+    setActivePackage(created);
+    await refreshData();
+    return created;
+  }, [refreshData]);
+
+  const updatePackage = useCallback(async (packageId: string, updates: Partial<QuestionPackage>) => {
+    await updateQuestionPackageInDb(packageId, updates);
+    await refreshData();
+  }, [refreshData]);
+
+  const deletePackage = useCallback(async (packageId: string) => {
+    await deleteQuestionPackageInDb(packageId);
+    setActivePackage((prev) => (prev?.id === packageId ? null : prev));
+    await refreshData();
+  }, [refreshData]);
+
+  const updateQuestion = useCallback(async (questionId: string, updates: Partial<Question>) => {
+    await updateQuestionInDb(questionId, updates);
+    await refreshData();
+  }, [refreshData]);
+
+  const deleteQuestion = useCallback(async (questionId: string) => {
+    await deleteQuestionInDb(questionId);
+    await refreshData();
+  }, [refreshData]);
+
+  const createQuestion = useCallback(async (packageId: string, q: Omit<Question, 'id' | 'package_id'>) => {
+    const created = await createQuestionInDb(packageId, q);
+    await refreshData();
+    return created;
+  }, [refreshData]);
+
+  const clearAllResultsAndLeaderboard = useCallback(async () => {
+    await clearLeaderboardAndExamResults();
+    await refreshData();
+  }, [refreshData]);
+
+  const deleteResult = useCallback(async (resultId: string) => {
+    await deleteExamResultInDb(resultId);
+    await refreshData();
+  }, [refreshData]);
+
+  const deleteLeaderboardItem = useCallback(async (entryId: string) => {
+    await deleteLeaderboardEntryInDb(entryId);
+    await refreshData();
+  }, [refreshData]);
+
+  const clearDuelHistory = useCallback(async () => {
+    await clearDuelStats();
+  }, []);
+
+  const contextValue = useMemo<AppContextType>(() => ({
+    packages,
+    results,
+    mistakes,
+    decks,
+    isLoading,
+    activePackage,
+    userRole,
+    setUserRole,
+    setActivePackage,
+    refreshData,
+    submitExam,
+    resolveMistake,
+    rateFlashcard,
+    importPackage,
+    updatePackage,
+    deletePackage,
+    updateQuestion,
+    deleteQuestion,
+    createQuestion,
+    clearAllResultsAndLeaderboard,
+    deleteResult,
+    deleteLeaderboardItem,
+    clearDuelHistory,
+  }), [
+    packages,
+    results,
+    mistakes,
+    decks,
+    isLoading,
+    activePackage,
+    userRole,
+    setUserRole,
+    setActivePackage,
+    refreshData,
+    submitExam,
+    resolveMistake,
+    rateFlashcard,
+    importPackage,
+    updatePackage,
+    deletePackage,
+    updateQuestion,
+    deleteQuestion,
+    createQuestion,
+    clearAllResultsAndLeaderboard,
+    deleteResult,
+    deleteLeaderboardItem,
+    clearDuelHistory,
+  ]);
+
+  return (
+    <AppContext.Provider value={contextValue}>
+      {children}
+    </AppContext.Provider>
+  );
+};
+
+export const useApp = () => {
+  const context = useContext(AppContext);
+  if (!context) {
+    throw new Error('useApp must be used within an AppProvider');
+  }
+  return context;
+};

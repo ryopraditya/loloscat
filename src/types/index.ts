@@ -1,0 +1,247 @@
+// TypeScript definitions for LolosCAT
+
+export type ExamCategory = 'SKD' | 'SKB_ARSIPARIS' | 'DRILL' | 'CUSTOM' | 'TRYOUT' | 'TWK' | 'TIU' | 'TKP';
+export type QuestionCategory = 'TWK' | 'TIU' | 'TKP' | 'SKB';
+
+export interface QuestionOption {
+  key: string; // 'A', 'B', 'C', 'D', 'E'
+  text: string;
+  score?: number; // 1-5 for TKP, or 5/0 for TWK/TIU
+}
+
+export interface Question {
+  id: string;
+  package_id?: string;
+  question_number?: number;
+  category: QuestionCategory;
+  subtopic?: string;
+  text: string;
+  image_url?: string | null;
+  options: QuestionOption[];
+  correct_answer: string; // 'A', 'B', 'C', 'D', 'E'
+  discussion_text?: string;
+  discussion_image_url?: string | null;
+  tags?: string[];
+  created_at?: string;
+}
+
+export interface SubtopicStat {
+  name: string;
+  category: QuestionCategory | string;
+  accuracy: number;
+}
+
+export interface QuestionPackage {
+  id: string;
+  user_id?: string;
+  title: string;
+  category: ExamCategory;
+  description?: string;
+  total_questions: number;
+  time_limit_minutes: number; // default 110
+  passing_grade_twk?: number; // default 65
+  passing_grade_tiu?: number; // default 80
+  passing_grade_tkp?: number; // default 166
+  is_public?: boolean;
+  created_at?: string;
+  questions?: Question[];
+}
+
+export interface ExamResult {
+  id: string;
+  user_id?: string;
+  package_id?: string;
+  package_title?: string;
+  category: ExamCategory;
+  total_score: number;
+  score_twk: number;
+  score_tiu: number;
+  score_tkp: number;
+  is_passed: boolean;
+  breakdown: {
+    twk_correct?: number;
+    twk_total?: number;
+    tiu_correct?: number;
+    tiu_total?: number;
+    tkp_total?: number;
+    weak_subtopics: SubtopicStat[];
+    subtopic_performance?: Record<string, { category?: string; total: number; wrong: number }>;
+  };
+  user_answers?: Record<string, string>; // { [question_id]: selected_option }
+  uncertain_answers?: Record<string, boolean>; // { [question_id]: true }
+  time_spent_seconds: number;
+  total_questions?: number;
+  correct_count?: number;
+  wrong_count?: number;
+  completed_at: string;
+}
+
+export interface MistakeItem {
+  id: string;
+  user_id?: string;
+  question_id: string;
+  wrong_count: number;
+  last_user_answer?: string;
+  is_resolved: boolean;
+  last_attempt_at?: string;
+  created_at?: string;
+  resolved_at?: string | null;
+  notes?: string;
+  question?: Question;
+}
+
+export interface FlashcardDeck {
+  id: string;
+  user_id?: string;
+  title: string;
+  category?: string;
+  description: string;
+  regulation_ref?: string;
+  total_cards: number;
+  mastery_percentage: number;
+  created_at?: string;
+  cards?: Flashcard[];
+}
+
+export interface Flashcard {
+  id: string;
+  deck_id: string;
+  front_text: string;
+  back_text: string;
+  explanation?: string;
+  category?: string;
+  mastery_level: number; // 0 (new) to 5 (mastered)
+  interval_days: number;
+  ease_factor: number;
+  repetitions: number;
+  last_reviewed_at?: string | null;
+  next_review_at: string;
+  created_at?: string;
+}
+
+export type UserRole = 'PESERTA' | 'ADMIN';
+
+export interface UserProfile {
+  id: string;
+  email: string;
+  name?: string;
+  role?: UserRole;
+  target_score?: number;
+  created_at?: string;
+}
+
+export interface InsforgeConfig {
+  baseUrl: string;
+  anonKey: string;
+  bucketName: string;
+  isConnected: boolean;
+}
+
+export interface AIConfig {
+  provider: 'gemini' | 'groq';
+  geminiApiKey: string;
+  groqApiKey: string;
+  model?: string;
+  geminiModel: string;
+  groqModel: string;
+}
+
+// -------------------------------------------------------------
+// LEADERBOARD & RANKING
+// -------------------------------------------------------------
+export interface LeaderboardEntry {
+  id: string;
+  user_id?: string;
+  user_name: string;
+  user_avatar?: string;
+  user_role?: UserRole;
+  package_id?: string;
+  package_title: string;
+  category: ExamCategory;
+  score_twk: number;
+  score_tiu: number;
+  score_tkp: number;
+  total_score: number;
+  is_passed: boolean;
+  time_spent_seconds: number;
+  completed_at: string;
+  rank?: number;
+}
+
+// -------------------------------------------------------------
+// MULTIPLAYER DUEL QUIZ ARENA
+// -------------------------------------------------------------
+export type DuelPowerUpType = 
+  | 'SHIELD' 
+  | 'DOUBLE_SCORE' 
+  | 'FIFTY_FIFTY' 
+  | 'TIME_FREEZE' 
+  | 'ICE_DEBUFF' 
+  | 'AI_CLUE'
+  | 'CLUE'
+  | 'ELIMINATE_5050'
+  | 'DOUBLE_POINTS'
+  | 'FREEZE';
+
+export interface DuelPowerUp {
+  id: DuelPowerUpType;
+  type?: DuelPowerUpType;
+  name: string;
+  icon: string;
+  description: string;
+  cooldown?: number; // in rounds
+  usesLeft?: number;
+  isUsed?: boolean;
+}
+
+export interface DuelPlayerAnswer {
+  selected?: string;
+  selectedKey?: string;
+  isCorrect: boolean;
+  timeTaken?: number;
+  timeMs?: number;
+  points?: number;
+  scoreGained?: number;
+}
+
+export interface DuelPlayer {
+  id: string;
+  name: string;
+  avatar: string;
+  isBot: boolean;
+  difficulty?: 'EASY' | 'MEDIUM' | 'HARD';
+  score: number;
+  streak: number;
+  maxStreak: number;
+  shieldActive: boolean;
+  isFrozen: boolean;
+  doubleScoreActive: boolean;
+  powerUps: DuelPowerUp[];
+  answers: Record<number, DuelPlayerAnswer>;
+  mmr?: number;
+  isHost?: boolean;
+  isReady?: boolean;
+}
+
+export interface DuelRound {
+  roundNumber: number;
+  question: Question;
+  eliminatedOptions?: string[];
+  clue?: string;
+}
+
+export interface DuelState {
+  id: string;
+  mode: 'BOT' | 'ROOM';
+  roomCode?: string;
+  packageTitle: string;
+  category: ExamCategory | 'MIX';
+  totalRounds: number;
+  currentRoundIndex: number;
+  timePerRound: number;
+  player1: DuelPlayer;
+  player2: DuelPlayer;
+  rounds: DuelRound[];
+  status: 'LOBBY' | 'IN_GAME' | 'ROUND_SUMMARY' | 'MATCH_OVER' | 'FINISHED';
+  winner?: 'player1' | 'player2' | 'draw' | null;
+}

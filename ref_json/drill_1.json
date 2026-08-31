@@ -1,0 +1,368 @@
+{
+  "package_title": "Paket Drilling SKB Arsiparis Ahli Pertama & SKD Campuran - Sang Tutor",
+  "category": "SKB",
+  "description": "20 Soal komprehensif (SKB Arsiparis, TWK, TIU, TKP) siap import ke database LolosCAT.",
+  "time_limit_minutes": 30,
+  "questions": [
+    {
+      "question_number": 1,
+      "category": "SKB",
+      "subtopic": "UU No. 43 Tahun 2009 - Konsep Dasar",
+      "text": "Arsip yang digunakan secara langsung dalam kegiatan pencipta arsip dan disimpan selama jangka waktu tertentu disebut sebagai...",
+      "options": [
+        {"key": "A", "text": "Arsip Statis", "score": 0},
+        {"key": "B", "text": "Arsip Dinamis", "score": 5},
+        {"key": "C", "text": "Arsip Vital", "score": 0},
+        {"key": "D", "text": "Arsip Terjaga", "score": 0},
+        {"key": "E", "text": "Arsip Inaktif", "score": 0}
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Berdasarkan Pasal 1 angka 3 UU No. 43 Tahun 2009, arsip dinamis adalah arsip yang digunakan secara langsung dalam kegiatan pencipta arsip dan disimpan selama jangka waktu tertentu. Arsip dinamis meliputi arsip aktif, inaktif, dan vital.",
+      "tags": ["UU 43/2009", "Arsip Dinamis", "Konsep Dasar"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 2,
+      "category": "SKB",
+      "subtopic": "Penyusutan Arsip",
+      "text": "Kegiatan pengurangan jumlah arsip melalui pemindahan arsip inaktif, pemusnahan arsip yang tidak bernilai guna, dan penyerahan arsip statis ke lembaga kearsipan dinamakan...",
+      "options": [
+        {"key": "A", "text": "Pengelolaan Arsip", "score": 0},
+        {"key": "B", "text": "Pemberkasan Arsip", "score": 0},
+        {"key": "C", "text": "Penyusutan Arsip", "score": 5},
+        {"key": "D", "text": "Pemeliharaan Arsip", "score": 0},
+        {"key": "E", "text": "Akuisisi Arsip", "score": 0}
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Sesuai Pasal 1 angka 23 UU No. 43 Tahun 2009, penyusutan arsip adalah kegiatan pengurangan jumlah arsip dengan cara pemindahan arsip inaktif dari unit pengolah ke unit kearsipan, pemusnahan arsip yang tidak memiliki nilai guna, dan penyerahan arsip statis ke lembaga kearsipan.",
+      "tags": ["Penyusutan Arsip", "Retensi", "UU 43/2009"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 3,
+      "category": "SKB",
+      "subtopic": "Jadwal Retensi Arsip (JRA)",
+      "text": "Daftar yang berisi sekurang-kurangnya jangka waktu penyimpanan atau retensi, jenis arsip, dan pedoman perlakuan akhir arsip disebut...",
+      "options": [
+        {"key": "A", "text": "Klasifikasi Arsip", "score": 0},
+        {"key": "B", "text": "Sistem Klasifikasi Keamanan dan Akses Arsip Dinamis (SKKAD)", "score": 0},
+        {"key": "C", "text": "Tata Naskah Dinas", "score": 0},
+        {"key": "D", "text": "Jadwal Retensi Arsip (JRA)", "score": 5},
+        {"key": "E", "text": "Daftar Pertelaan Arsip (DPA)", "score": 0}
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Pasal 1 angka 22 UU No. 43 Tahun 2009 menyatakan bahwa Jadwal Retensi Arsip (JRA) adalah daftar yang memuat sekurang-kurangnya jangka waktu penyimpanan atau retensi, jenis arsip, dan keterangan yang berisi rekomendasi penetapan suatu jenis arsip dimusnahkan, dinilai kembali, atau dipermanenkan.",
+      "tags": ["JRA", "Instrumen Kearsipan", "Regulasi"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 4,
+      "category": "SKB",
+      "subtopic": "Pengelolaan Arsip Vital",
+      "text": "Arsip yang keberadaannya merupakan persyaratan dasar bagi kelangsungan operasional pencipta arsip, tidak dapat diperbarui, dan tidak tergantikan apabila rusak atau hilang adalah...",
+      "options": [
+        {"key": "A", "text": "Arsip Terjaga", "score": 0},
+        {"key": "B", "text": "Arsip Vital", "score": 5},
+        {"key": "C", "text": "Arsip Inaktif", "score": 0},
+        {"key": "D", "text": "Arsip Rahasia", "score": 0},
+        {"key": "E", "text": "Arsip Statis", "score": 0}
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Menurut Pasal 1 angka 6 UU No. 43/2009, arsip vital adalah arsip yang keberadaannya merupakan persyaratan dasar bagi kelangsungan operasional pencipta arsip, tidak dapat diperbarui, dan tidak tergantikan apabila rusak atau hilang (contoh: sertifikat tanah instansi, akta pendirian).",
+      "tags": ["Arsip Vital", "Jenis Arsip"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 5,
+      "category": "SKB",
+      "subtopic": "Instrumen Kearsipan Dinamis",
+      "text": "Berikut ini yang BUKAN merupakan 4 (empat) pilar instrumen pengelolaan arsip dinamis menurut peraturan perundang-undangan kearsipan adalah...",
+      "options": [
+        {"key": "A", "text": "Tata Naskah Dinas", "score": 0},
+        {"key": "B", "text": "Klasifikasi Arsip", "score": 0},
+        {"key": "C", "text": "Jadwal Retensi Arsip (JRA)", "score": 0},
+        {"key": "D", "text": "Sistem Klasifikasi Keamanan dan Akses Arsip Dinamis (SKKAD)", "score": 0},
+        {"key": "E", "text": "Guide Arsip Statis", "score": 5}
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Empat pilar instrumen pengelolaan arsip dinamis meliputi: (1) Tata Naskah Dinas, (2) Klasifikasi Arsip, (3) Jadwal Retensi Arsip (JRA), dan (4) Sistem Klasifikasi Keamanan dan Akses Arsip Dinamis (SKKAD). 'Guide Arsip Statis' merupakan sarana temu balik untuk arsip statis.",
+      "tags": ["Instrumen Pengelolaan", "Arsip Dinamis", "ANRI"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 6,
+      "category": "SKB",
+      "subtopic": "Pemusnahan Arsip",
+      "text": "Pemusnahan arsip di lingkungan instansi pemerintah pusat yang memiliki retensi di bawah 10 tahun wajib memperoleh persetujuan tertulis dari...",
+      "options": [
+        {"key": "A", "text": "Presiden", "score": 0},
+        {"key": "B", "text": "Kepala Arsip Nasional Republik Indonesia (ANRI)", "score": 0},
+        {"key": "C", "text": "Pimpinan Lembaga/Pencipta Arsip yang bersangkutan", "score": 5},
+        {"key": "D", "text": "Menteri Keuangan", "score": 0},
+        {"key": "E", "text": "Kepala Unit Kearsipan", "score": 0}
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Berdasarkan PP No. 28 Tahun 2012, pemusnahan arsip yang memiliki retensi sekurang-kurangnya 10 tahun membutuhkan persetujuan Kepala ANRI, sedangkan arsip dengan retensi di bawah 10 tahun dimusnahkan setelah mendapat persetujuan pimpinan pencipta arsip yang bersangkutan.",
+      "tags": ["Pemusnahan Arsip", "Prosedur Pemusnahan", "PP 28/2012"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 7,
+      "category": "SKB",
+      "subtopic": "Sarana Temu Kembali Arsip Statis",
+      "text": "Sarana bantu penemuan kembali arsip statis yang memuat uraian informasi secara garis besar mengenai seluruh khazanah arsip yang tersimpan di lembaga kearsipan disebut...",
+      "options": [
+        {"key": "A", "text": "Daftar Arsip Statis", "score": 0},
+        {"key": "B", "text": "Inventaris Arsip", "score": 0},
+        {"key": "C", "text": "Guide Arsip", "score": 5},
+        {"key": "D", "text": "Indeks Arsip", "score": 0},
+        {"key": "E", "text": "Buku Register Naskah", "score": 0}
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Guide Arsip adalah sarana bantu penemuan kembali arsip statis tingkat umum yang memuat ikhtisar informasi mengenai khazanah arsip statis di lembaga kearsipan. Jenjang sarana temu balik arsip statis dari umum ke rinci: Guide Arsip -> Daftar Arsip Statis -> Inventaris Arsip.",
+      "tags": ["Finding Aids", "Arsip Statis", "Guide Arsip"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 8,
+      "category": "SKB",
+      "subtopic": "Preservasi Arsip",
+      "text": "Tindakan perlakuan kimiawi untuk mencegah, membasmi jamur, dan membunuh serangga/hama perusak pada media fisik kertas arsip disebut...",
+      "options": [
+        {"key": "A", "text": "Enkapsulasi", "score": 0},
+        {"key": "B", "text": "Laminasi", "score": 0},
+        {"key": "C", "text": "Deasidifikasi", "score": 0},
+        {"key": "D", "text": "Fumigasi", "score": 5},
+        {"key": "E", "text": "Digitalisasi", "score": 0}
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Fumigasi adalah tindakan pengasapan menggunakan bahan kimia tertentu untuk mensterilkan atau membasmi serangga, jamur, dan mikroorganisme perusak arsip. Enkapsulasi adalah teknik pelapisan fisik dengan film poliester, sedangkan deasidifikasi adalah proses netralisasi tingkat keasaman kertas.",
+      "tags": ["Preservasi Fisik", "Fumigasi", "Konservasi"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 9,
+      "category": "SKB",
+      "subtopic": "Tugas & Jabatan Fungsional Arsiparis",
+      "text": "Menurut Permenpan RB yang mengatur Jabatan Fungsional Arsiparis, kegiatan pengelolaan arsip dinamis pada unit pengolah menjadi tanggung jawab utama dari unit...",
+      "options": [
+        {"key": "A", "text": "Unit Kearsipan II", "score": 0},
+        {"key": "B", "text": "Unit Pengolah", "score": 5},
+        {"key": "C", "text": "Unit Layanan Publik", "score": 0},
+        {"key": "D", "text": "Lembaga Kearsipan Daerah", "score": 0},
+        {"key": "E", "text": "Arsip Nasional RI", "score": 0}
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Unit Pengolah bertanggung jawab atas pengelolaan arsip aktif di lingkungannya masing-masing, sedangkan Unit Kearsipan (UK II / UK I) bertanggung jawab mengelola arsip inaktif dan pembinaan kearsipan instansi.",
+      "tags": ["JF Arsiparis", "Unit Pengolah", "Kelembagaan"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 10,
+      "category": "SKB",
+      "subtopic": "Alih Media & Sistem Informasi",
+      "text": "Aplikasi umum bidang kearsipan dinamis terintegrasi yang ditetapkan oleh pemerintah Republik Indonesia untuk mendukung Sistem Pemerintahan Berbasis Elektronik (SPBE) adalah...",
+      "options": [
+        {"key": "A", "text": "SIKS-NG", "score": 0},
+        {"key": "B", "text": "SRIKANDI", "score": 5},
+        {"key": "C", "text": "SIPD", "score": 0},
+        {"key": "D", "text": "SIMPATIKA", "score": 0},
+        {"key": "E", "text": "SIASN", "score": 0}
+      ],
+      "correct_answer": "B",
+      "discussion_text": "SRIKANDI (Sistem Informasi Kearsipan Dinamis Terintegrasi) adalah aplikasi umum instansi pemerintah pusat dan daerah yang diluncurkan bersama oleh ANRI, KemenPANRB, Kemkominfo, dan BSSN.",
+      "tags": ["SRIKANDI", "SPBE", "Kearsipan Digital"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 11,
+      "category": "TWK",
+      "subtopic": "Pancasila & Pengamalan",
+      "text": "Sikap seorang aparatur sipil negara yang selalu mendahulukan musyawarah untuk mencapai mufakat dalam setiap pengambilan keputusan kelompok kerja mencerminkan pengamalan Pancasila sila ke...",
+      "options": [
+        {"key": "A", "text": "Sila ke-1", "score": 0},
+        {"key": "B", "text": "Sila ke-2", "score": 0},
+        {"key": "C", "text": "Sila ke-3", "score": 0},
+        {"key": "D", "text": "Sila ke-4", "score": 5},
+        {"key": "E", "text": "Sila ke-5", "score": 0}
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Prinsip mengutamakan musyawarah untuk mufakat serta menghargai pendapat bersama merupakan butir pengamalan Sila ke-4 Pancasila (Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan).",
+      "tags": ["Pancasila", "Sila 4", "TWK"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 12,
+      "category": "TWK",
+      "subtopic": "UUD 1945 & Sistem Ketatanegaraan",
+      "text": "Menurut Pasal 14 ayat (1) UUD NRI Tahun 1945 setelah amandemen, Presiden memberikan grasi dan rehabilitasi dengan memperhatikan pertimbangan dari...",
+      "options": [
+        {"key": "A", "text": "Dewan Perwakilan Rakyat (DPR)", "score": 0},
+        {"key": "B", "text": "Mahkamah Konstitusi (MK)", "score": 0},
+        {"key": "C", "text": "Mahkamah Agung (MA)", "score": 5},
+        {"key": "D", "text": "Komisi Yudisial (KY)", "score": 0},
+        {"key": "E", "text": "Kejaksaan Agung", "score": 0}
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Pasal 14 UUD 1945: Ayat (1) Presiden memberi grasi dan rehabilitasi dengan memperhatikan pertimbangan Mahkamah Agung (MA). Ayat (2) Presiden memberi amnesti dan abolisi dengan memperhatikan pertimbangan DPR.",
+      "tags": ["UUD 1945", "Pasal 14", "Wewenang Presiden"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 13,
+      "category": "TWK",
+      "subtopic": "Bhinneka Tunggal Ika & Sejarah",
+      "text": "Semboyan 'Bhinneka Tunggal Ika' pertama kali dipetik dari karya sastra Kakawin Sutasoma yang ditulis pada masa Kerajaan Majapahit oleh...",
+      "options": [
+        {"key": "A", "text": "Mpu Sedah", "score": 0},
+        {"key": "B", "text": "Mpu Tantular", "score": 5},
+        {"key": "C", "text": "Mpu Prapanca", "score": 0},
+        {"key": "D", "text": "Mpu Panuluh", "score": 0},
+        {"key": "E", "text": "Mpu Gandring", "score": 0}
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Frasa 'Bhinneka Tunggal Ika tan hana dharma mangrwa' berasal dari kitab Kakawin Sutasoma karangan Mpu Tantular pada masa pemerintahan Raja Hayam Wuruk di Kerajaan Majapahit abad ke-14.",
+      "tags": ["Bhinneka Tunggal Ika", "Mpu Tantular", "Sejarah Nasional"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 14,
+      "category": "TIU",
+      "subtopic": "Deret Huruf & Logika Simbol",
+      "text": "Tentukan huruf berikutnya dari pola deret huruf berikut:\n\nB, D, G, K, P, ...",
+      "options": [
+        {"key": "A", "text": "T", "score": 0},
+        {"key": "B", "text": "U", "score": 0},
+        {"key": "C", "text": "V", "score": 5},
+        {"key": "D", "text": "W", "score": 0},
+        {"key": "E", "text": "X", "score": 0}
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Konversi huruf ke angka posisi alfabet: B(2), D(4), G(7), K(11), P(16).\nPola selisih: +2, +3, +4, +5, +6.\n16 + 6 = 22. Huruf ke-22 dalam alfabet adalah V.",
+      "tags": ["Deret Huruf", "Numerik", "Pola Alfabet"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 15,
+      "category": "TIU",
+      "subtopic": "Aritmetika Sosial & Aljabar",
+      "text": "Sebuah tim penataan arsip terdiri dari 6 orang arsiparis dan dapat menyelesaikan pengolahan 1.200 berkas arsip dalam waktu 8 hari. Jika ditargetkan selesai dalam 4 hari dengan jumlah berkas yang sama, berapa tambahan arsiparis yang dibutuhkan dengan kecepatan kerja yang sama?",
+      "options": [
+        {"key": "A", "text": "4 orang", "score": 0},
+        {"key": "B", "text": "6 orang", "score": 5},
+        {"key": "C", "text": "8 orang", "score": 0},
+        {"key": "D", "text": "12 orang", "score": 0},
+        {"key": "E", "text": "14 orang", "score": 0}
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Gunakan konsep perbandingan berbalik nilai:\nOrang1 × Hari1 = Orang2 × Hari2\n6 × 8 = X × 4\n48 = 4X => X = 12 orang total.\nTambahan arsiparis yang dibutuhkan = 12 - 6 = 6 orang.",
+      "tags": ["Aritmetika", "Perbandingan Berbalik Nilai", "TIU"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 16,
+      "category": "TIU",
+      "subtopic": "Silogisme & Penarikan Kesimpulan",
+      "text": "Semua arsiparis ahli memahami jadwal retensi arsip.\nSebagian pegawai di ruangan A bukan arsiparis ahli.\n\nKesimpulan yang paling tepat adalah...",
+      "options": [
+        {"key": "A", "text": "Semua pegawai di ruangan A memahami jadwal retensi arsip", "score": 0},
+        {"key": "B", "text": "Semua pegawai di ruangan A bukan arsiparis ahli", "score": 0},
+        {"key": "C", "text": "Sebagian pegawai di ruangan A memahami jadwal retensi arsip", "score": 5},
+        {"key": "D", "text": "Tidak ada pegawai di ruangan A yang memahami jadwal retensi arsip", "score": 0},
+        {"key": "E", "text": "Sebagian pegawai di ruangan A tidak mematuhi peraturan kearsipan", "score": 0}
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Premis 1: Semua arsiparis ahli (A) -> memahami JRA (B).\nPremis 2: Sebagian pegawai ruangan A (C) adalah arsiparis ahli (A).\nKesimpulan: Sebagian pegawai di ruangan A memahami jadwal retensi arsip.",
+      "tags": ["Silogisme", "Logika Penarikan Kesimpulan"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 17,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi & Adaptabilitas",
+      "text": "Instansi Anda baru saja memberlakukan sistem kearsipan elektronik (aplikasi SRIKANDI) secara penuh dan menonaktifkan sistem buku agenda manual. Beberapa pegawai senior mengeluh kesulitan dan meminta Anda menginput data mereka secara manual. Tindakan Anda adalah...",
+      "options": [
+        {"key": "A", "text": "Mengabaikan keluhan mereka karena sudah ada instruksi resmi pimpinan.", "score": 2},
+        {"key": "B", "text": "Membantu menginputkan seluruh berkas mereka setiap hari agar target instansi tidak terhambat.", "score": 3},
+        {"key": "C", "text": "Membuatkan panduan ringkas visual serta meluangkan waktu untuk mendampingi mereka berlatih mengoperasikan sistem hingga terbiasa mandiri.", "score": 5},
+        {"key": "D", "text": "Menyarankan pimpinan untuk kembali ke sistem manual khusus pegawai senior.", "score": 1},
+        {"key": "E", "text": "Melaporkan rekan senior tersebut kepada atasan atas ketidakmampuan beradaptasi.", "score": 4}
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Opsi C berbobot skor 5: Menunjukkan integritas adaptasi teknologi, empati sosial budaya, kemampuan mentoring tim kerja, dan mendorong kemandirian digital organisasi jangka panjang.",
+      "tags": ["Adaptasi Teknologi", "TKP", "Pelayanan Kerja"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 18,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja & Komunikasi",
+      "text": "Terjadi perbedaan pendapat yang cukup sengit antara Unit Kearsipan dan Unit Keuangan mengenai penentuan jangka simpan (retensi) berkas bukti transaksi anggaran sebelum dimusnahkan. Selaku arsiparis penilai, sikap Anda adalah...",
+      "options": [
+        {"key": "A", "text": "Membiarkan kedua pihak berdebat sampai salah satu pihak mengalah sendiri.", "score": 1},
+        {"key": "B", "text": "Memfasilitasi forum diskusi bersama dengan merujuk pada pedoman JRA Keuangan dan peraturan BPK/Kemenkeu sebagai acuan objektif penetapan retensi.", "score": 5},
+        {"key": "C", "text": "Mengikuti sepenuhnya kemauan Unit Keuangan karena mereka yang memiliki dokumen.", "score": 2},
+        {"key": "D", "text": "Memaksakan kehendak Unit Kearsipan tanpa mempertimbangkan kebutuhan audit keuangan.", "score": 3},
+        {"key": "E", "text": "Menyerahkan seluruh keputusan kepada atasan tanpa memberikan telaah regulasi.", "score": 4}
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Opsi B berbobot skor 5: Menunjukkan kompetensi problem solving berbasis regulasi, kepemimpinan kolaboratif, serta kemampuan mediasi profesional tanpa ego sektoral.",
+      "tags": ["Jejaring Kerja", "Komunikasi Profesional", "TKP"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 19,
+      "category": "TKP",
+      "subtopic": "Profesionalisme & Anti Gratifikasi",
+      "text": "Seorang pihak ketiga yang sedang mengurus pencarian arsip warkah tanah lama di depo arsip memberikan amplop berisi uang transport sebagai tanda terima kasih karena berkasnya berhasil ditemukan cepat. Sikap Anda adalah...",
+      "options": [
+        {"key": "A", "text": "Menerimanya karena menganggap itu bentuk apresiasi sukarela dan tidak meminta.", "score": 1},
+        {"key": "B", "text": "Menolak secara sopan dan tegas dengan menjelaskan bahwa penemuan berkas adalah kewajiban standar layanan yang bebas biaya tambahan.", "score": 5},
+        {"key": "C", "text": "Menerima amplop tersebut lalu mendonasikannya ke kas masjid kantor.", "score": 2},
+        {"key": "D", "text": "Menolak di depan umum namun meminta ditransfer langsung secara pribadi.", "score": 1},
+        {"key": "E", "text": "Menolak dan memarahi pihak ketiga tersebut karena dianggap menghina integritas.", "score": 3}
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Opsi B berbobot skor 5: Integritas tinggi dan anti-gratifikasi, menolak dengan santun tanpa arogansi, serta memberikan edukasi standar integritas pelayanan publik.",
+      "tags": ["Integritas", "Anti Gratifikasi", "Profesionalisme"],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 20,
+      "category": "SKB",
+      "subtopic": "Peralatan & Sarana Prasarana Kearsipan",
+      "text": "Tempat penyimpanan arsip inaktif berupa boks yang diletakkan pada rak terbuka (open roll o'pack/shelving) umumnya dirancang dengan ketahanan standar. Boks arsip standar ANRI terbuat dari bahan...",
+      "options": [
+        {"key": "A", "text": "Plastik PVC transparan", "score": 0},
+        {"key": "B", "text": "Karton gelombang (corrugated board) bebas asam (acid free)", "score": 5},
+        {"key": "C", "text": "Besi baja berlapis seng", "score": 0},
+        {"key": "D", "text": "Kayu jati vernis", "score": 0},
+        {"key": "E", "text": "Kertas laminasi minyak", "score": 0}
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Sesuai Standar Sarana Prasarana Penyimpanan Arsip Inaktif ANRI, boks arsip dibuat dari bahan karton gelombang (corrugated board) yang kuat, bersirkulasi udara baik, dan bebas asam (acid-free) untuk menjaga arsip kertas dari pembusukan/asam.",
+      "tags": ["Sarana Kearsipan", "Boks Arsip", "Standar ANRI"],
+      "image_url": null,
+      "discussion_image_url": null
+    }
+  ]
+}

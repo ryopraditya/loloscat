@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LolosCAT - Import JSON</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#e0e3e5",
+                      "on-secondary-container": "#626567",
+                      "on-surface-variant": "#45464d",
+                      "secondary-fixed": "#e0e3e5",
+                      "tertiary": "#000000",
+                      "surface-tint": "#565e74",
+                      "on-tertiary-fixed-variant": "#594410",
+                      "status-success": "#166534",
+                      "tertiary-fixed-dim": "#e2c383",
+                      "primary-fixed": "#dae2fd",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-secondary-fixed-variant": "#444749",
+                      "outline": "#76777d",
+                      "surface-container-low": "#eff4ff",
+                      "on-error-container": "#93000a",
+                      "background": "#f8f9ff",
+                      "status-danger": "#991B1B",
+                      "on-secondary": "#ffffff",
+                      "primary": "#000000",
+                      "primary-container": "#131b2e",
+                      "status-warning": "#B45309",
+                      "secondary": "#5c5f61",
+                      "surface-container-high": "#dce9ff",
+                      "on-tertiary-fixed": "#251a00",
+                      "surface-variant": "#d3e4fe",
+                      "on-primary-container": "#7c839b",
+                      "error-container": "#ffdad6",
+                      "inverse-primary": "#bec6e0",
+                      "tertiary-container": "#251a00",
+                      "on-tertiary-container": "#9b8047",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "on-primary": "#ffffff",
+                      "exam-uncertain": "#D97706",
+                      "surface-bright": "#f8f9ff",
+                      "surface": "#f8f9ff",
+                      "on-secondary-fixed": "#191c1e",
+                      "outline-variant": "#c6c6cd",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#0b1c30",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#e5eeff",
+                      "surface-border": "#E2E8F0",
+                      "tertiary-fixed": "#ffdf9d",
+                      "secondary-fixed-dim": "#c4c7c9",
+                      "error": "#ba1a1a",
+                      "inverse-surface": "#213145",
+                      "surface-dim": "#cbdbf5",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed": "#131b2e",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-background": "#0b1c30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "max-width-content": "1200px",
+                      "sidebar-width": "260px",
+                      "container-padding": "24px",
+                      "gutter": "16px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "DM Sans"
+                      ],
+                      "body-sm": [
+                              "DM Sans"
+                      ],
+                      "headline-sm": [
+                              "IBM Plex Sans"
+                      ],
+                      "data-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "label-caps": [
+                              "DM Sans"
+                      ],
+                      "body-lg": [
+                              "DM Sans"
+                      ],
+                      "headline-md": [
+                              "IBM Plex Sans"
+                      ],
+                      "display-lg": [
+                              "IBM Plex Sans"
+                      ],
+                      "timer-lg": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "48px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "timer-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-primary-container text-primary dark:text-inverse-primary font-body-md text-body-md fixed left-0 top-0 h-screen w-sidebar-width border-r border-surface-border dark:border-outline-variant flat no shadows transition-colors duration-200 flex flex-col h-full py-container-padding z-50">
+<div class="px-container-padding mb-8">
+<h1 class="font-display-lg text-display-lg font-bold text-on-surface dark:text-on-primary-fixed">LolosCAT</h1>
+<p class="font-body-sm text-body-sm text-secondary mt-1">Archivist Prep</p>
+</div>
+<div class="flex-1 overflow-y-auto px-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Latihan Soal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_late">assignment_late</span>
+<span>Mistake Bank</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span>Flashcards</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span>Simulasi CAT</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>Riwayat Ujian</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Bank Soal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-surface-container-high dark:bg-secondary-container text-on-surface dark:text-on-secondary-container font-semibold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file" data-weight="fill" style="font-variation-settings: 'FILL' 1;">upload_file</span>
+<span>Import JSON</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="photo_filter">photo_filter</span>
+<span>Image Stitcher</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span>AI Tutor</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200 mt-auto border-t border-surface-border pt-4" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width flex-1 flex flex-col min-h-screen">
+<!-- Header -->
+<header class="bg-surface border-b border-surface-border px-container-padding h-16 flex items-center justify-between sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Import JSON</h2>
+<span class="px-3 py-1 bg-surface-container-low text-primary rounded-full font-label-caps text-label-caps border border-surface-border">SKB Arsiparis Ahli Pertama</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-container-padding bg-background">
+<div class="max-w-5xl mx-auto space-y-6">
+<!-- Workflow Indicator -->
+<div class="flex items-center gap-2 font-label-caps text-label-caps text-secondary mb-8">
+<span>UPLOAD</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary font-bold">VALIDATE &amp; PREVIEW</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span>IMPORT</span>
+</div>
+<!-- Validation Dashboard -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Col: Status -->
+<div class="col-span-4 space-y-6">
+<!-- File Info Card -->
+<div class="bg-surface-container-lowest border border-surface-border rounded-lg p-6">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 bg-surface-container rounded flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">description</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 truncate" title="arsiparis_skb_batch4_final.json">arsiparis_skb_batch4_final.json</h3>
+<p class="font-body-sm text-body-sm text-secondary">245 KB • Modified 2 hours ago</p>
+</div>
+</div>
+</div>
+<!-- Validation Summary -->
+<div class="bg-surface-container-lowest border border-surface-border rounded-lg p-6">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Validation Summary</h3>
+<ul class="space-y-4">
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-status-success">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Questions Detected</span>
+</div>
+<span class="font-data-mono text-data-mono font-bold">110</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-status-success">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Schema Valid</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">OK</span>
+</li>
+<li class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-status-success">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Answer Keys</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">100% Valid</span>
+</li>
+</ul>
+<div class="mt-6 pt-6 border-t border-surface-border">
+<div class="bg-surface-container p-4 rounded border border-status-warning/20 flex gap-3">
+<span class="material-symbols-outlined text-status-warning mt-0.5">warning</span>
+<div>
+<p class="font-body-sm text-body-sm font-semibold text-on-surface mb-1">2 images missing</p>
+<p class="font-body-sm text-body-sm text-secondary">Questions 42 and 87 reference images not found in the stitcher pool. They will import as text-only.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="bg-surface-container-lowest border border-surface-border rounded-lg p-6">
+<p class="font-body-sm text-body-sm text-secondary mb-4">Ready to import 110 questions into SKB Arsiparis Ahli Pertama.</p>
+<button class="w-full bg-primary text-on-primary font-body-md text-body-md py-3 px-4 rounded focus:outline-none focus:ring-1 focus:ring-primary focus:ring-offset-2 transition-colors hover:bg-primary/90 font-semibold">
+                                IMPORT TO BANK SOAL
+                            </button>
+<button class="w-full mt-3 bg-transparent text-primary font-body-md text-body-md py-3 px-4 rounded border border-surface-border hover:bg-surface-container-low transition-colors">
+                                CANCEL
+                            </button>
+</div>
+</div>
+<!-- Right Col: Preview -->
+<div class="col-span-8">
+<div class="bg-surface-container-lowest border border-surface-border rounded-lg flex flex-col h-[calc(100vh-12rem)]">
+<div class="p-4 border-b border-surface-border flex justify-between items-center bg-surface">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Data Preview (Sample)</h3>
+<span class="font-body-sm text-body-sm text-secondary">Showing 3 of 110</span>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-6 bg-background">
+<!-- Preview Item 1 -->
+<div class="bg-surface-container-lowest border border-surface-border rounded p-5">
+<div class="flex justify-between items-start mb-3">
+<span class="font-data-mono text-data-mono text-secondary">ID: Q-AR-001</span>
+<span class="px-2 py-1 bg-surface-container rounded text-xs font-data-mono text-primary border border-surface-border">Materi: Penilaian Arsip</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-4 leading-relaxed">
+                                        Dalam tahapan penyusutan arsip, proses penilaian arsip (appraisal) dilakukan untuk menentukan nilai guna arsip. Berdasarkan pedoman ANRI, nilai guna primer arsip meliputi...
+                                    </p>
+<div class="space-y-2">
+<div class="flex items-start gap-3 p-2 rounded border border-surface-border">
+<span class="font-data-mono text-data-mono text-secondary mt-0.5">A.</span>
+<span class="font-body-sm text-body-sm text-on-surface">Nilai guna kebangsaan, pembuktian, dan informasi</span>
+</div>
+<div class="flex items-start gap-3 p-2 rounded border border-primary bg-primary-fixed/20 relative">
+<span class="absolute right-2 top-2 material-symbols-outlined text-primary text-sm">check_circle</span>
+<span class="font-data-mono text-data-mono text-primary font-bold mt-0.5">B.</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Nilai guna administrasi, hukum, keuangan, dan ilmiah/teknologi</span>
+</div>
+<div class="flex items-start gap-3 p-2 rounded border border-surface-border">
+<span class="font-data-mono text-data-mono text-secondary mt-0.5">C.</span>
+<span class="font-body-sm text-body-sm text-on-surface">Nilai guna intrinsik, ekstrinsik, dan statis</span>
+</div>
+<div class="flex items-start gap-3 p-2 rounded border border-surface-border">
+<span class="font-data-mono text-data-mono text-secondary mt-0.5">D.</span>
+<span class="font-body-sm text-body-sm text-on-surface">Nilai guna operasional, fisikal, dan manajerial</span>
+</div>
+</div>
+</div>
+<!-- Preview Item 2 -->
+<div class="bg-surface-container-lowest border border-surface-border rounded p-5">
+<div class="flex justify-between items-start mb-3">
+<span class="font-data-mono text-data-mono text-secondary">ID: Q-AR-042</span>
+<span class="flex gap-2">
+<span class="px-2 py-1 bg-surface-container rounded text-xs font-data-mono text-status-warning border border-status-warning/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">image_not_supported</span>
+                                                img_042.png missing
+                                            </span>
+<span class="px-2 py-1 bg-surface-container rounded text-xs font-data-mono text-primary border border-surface-border">Materi: Tata Naskah</span>
+</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-4 leading-relaxed">
+                                        Perhatikan format surat dinas berikut. Bagian yang ditunjukkan oleh nomor 3 pada struktur surat tersebut adalah...
+                                    </p>
+<div class="space-y-2 opacity-80">
+<div class="flex items-start gap-3 p-2 rounded border border-primary bg-primary-fixed/20 relative">
+<span class="absolute right-2 top-2 material-symbols-outlined text-primary text-sm">check_circle</span>
+<span class="font-data-mono text-data-mono text-primary font-bold mt-0.5">A.</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Konsideran</span>
+</div>
+<div class="flex items-start gap-3 p-2 rounded border border-surface-border">
+<span class="font-data-mono text-data-mono text-secondary mt-0.5">B.</span>
+<span class="font-body-sm text-body-sm text-on-surface">Diktum</span>
+</div>
+</div>
+</div>
+<!-- Preview Item 3 -->
+<div class="bg-surface-container-lowest border border-surface-border rounded p-5">
+<div class="flex justify-between items-start mb-3">
+<span class="font-data-mono text-data-mono text-secondary">ID: Q-AR-003</span>
+<span class="px-2 py-1 bg-surface-container rounded text-xs font-data-mono text-primary border border-surface-border">Materi: Preservasi</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mb-4 leading-relaxed">
+                                        Suhu dan kelembaban nisbi udara (RH) yang ideal untuk ruang penyimpanan arsip tekstual sesuai standar adalah...
+                                    </p>
+<div class="space-y-2">
+<div class="flex items-start gap-3 p-2 rounded border border-surface-border">
+<span class="font-data-mono text-data-mono text-secondary mt-0.5">A.</span>
+<span class="font-body-sm text-body-sm text-on-surface">Suhu 25-28°C, Kelembaban 60-70%</span>
+</div>
+<div class="flex items-start gap-3 p-2 rounded border border-primary bg-primary-fixed/20 relative">
+<span class="absolute right-2 top-2 material-symbols-outlined text-primary text-sm">check_circle</span>
+<span class="font-data-mono text-data-mono text-primary font-bold mt-0.5">B.</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Suhu 20-22°C, Kelembaban 50-60%</span>
+</div>
+<div class="flex items-start gap-3 p-2 rounded border border-surface-border">
+<span class="font-data-mono text-data-mono text-secondary mt-0.5">C.</span>
+<span class="font-body-sm text-body-sm text-on-surface">Suhu 18-20°C, Kelembaban 40-50%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

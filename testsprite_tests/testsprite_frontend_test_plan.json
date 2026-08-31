@@ -1,0 +1,1331 @@
+[
+  {
+    "id": "TC001",
+    "title": "Take a CAT simulation and submit it",
+    "description": "Verify a user can answer questions, mark items for review, navigate the exam grid, and submit a completed CAT simulation to receive results.",
+    "category": "CAT Simulation Exam",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /simulasi-cat"
+      },
+      {
+        "type": "action",
+        "description": "Answer a question"
+      },
+      {
+        "type": "action",
+        "description": "Mark a question for review"
+      },
+      {
+        "type": "action",
+        "description": "Open the question grid"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to another question"
+      },
+      {
+        "type": "action",
+        "description": "Submit the exam"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the exam result summary is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the passing grade verdict is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Ask the AI tutor a study question and read the answer",
+    "description": "Verify a user can send a prompt in AI Tutor and read a formatted markdown response.",
+    "category": "AI Tutor Workspace",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ai-tutor"
+      },
+      {
+        "type": "action",
+        "description": "Select a quick prompt template"
+      },
+      {
+        "type": "action",
+        "description": "Type a study question into the chat input"
+      },
+      {
+        "type": "action",
+        "description": "Send the message"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a response is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the response is rendered with formatted markdown"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Complete a CAT simulation and see the result verdict",
+    "description": "Verifies that a user can answer questions in the CAT simulator, submit the exam, and receive an instant score verdict.",
+    "category": "CAT Simulation Exam",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /simulasi-cat"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the question counter is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the remaining time is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Select an answer for the current question"
+      },
+      {
+        "type": "action",
+        "description": "Submit the exam"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the exam result summary is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a passing grade verdict or failing grade verdict is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Configure settings and save the backup preferences",
+    "description": "Verifies that a user can update settings and save them so the backup and AI configuration is retained in the app.",
+    "category": "Settings and Backup",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /settings"
+      },
+      {
+        "type": "action",
+        "description": "Update the settings fields"
+      },
+      {
+        "type": "action",
+        "description": "Save the settings"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success confirmation is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated settings remain displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Save AI and backend settings",
+    "description": "Verify a user can update the backend and AI configuration and save it successfully.",
+    "category": "Settings, AI Configuration, and Backup",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /settings"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the backend URL field with a valid URL"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the backend key field with a valid key"
+      },
+      {
+        "type": "action",
+        "description": "Select an AI provider"
+      },
+      {
+        "type": "action",
+        "description": "Select an AI model"
+      },
+      {
+        "type": "action",
+        "description": "Save the settings"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the configuration is saved successfully"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated settings remain visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Export a JSON backup from settings",
+    "description": "Verify a user can export their study data as a JSON backup from the settings page.",
+    "category": "Settings, AI Configuration, and Backup",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /settings"
+      },
+      {
+        "type": "action",
+        "description": "Export the backup file"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a backup export confirmation is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the backup export action completes successfully"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Restore study data from a JSON backup",
+    "description": "Verify a user can restore study data from a previously created JSON backup and see the restored state reflected in the app.",
+    "category": "Settings, AI Configuration, and Backup",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /settings"
+      },
+      {
+        "type": "action",
+        "description": "Upload a valid JSON backup file"
+      },
+      {
+        "type": "action",
+        "description": "Restore the backup"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a restore confirmation is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify restored study data is reflected on the page"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Send a question to AI Tutor and read the response",
+    "description": "Verifies that a user can ask AI Tutor for help and see a usable markdown response in the chat area.",
+    "category": "AI Tutor",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ai-tutor"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a study question in the message field"
+      },
+      {
+        "type": "action",
+        "description": "Send the message"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the assistant response is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the response renders formatted markdown content"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Record mistakes into the mistake bank after CAT submission",
+    "description": "Verify missed CAT answers are recorded and appear in the mistake bank after finishing an exam.",
+    "category": "CAT Simulation Exam",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /simulasi-cat"
+      },
+      {
+        "type": "action",
+        "description": "Answer a question incorrectly"
+      },
+      {
+        "type": "action",
+        "description": "Submit the exam"
+      },
+      {
+        "type": "action",
+        "description": "Open the mistake bank"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the missed question is listed in the mistake bank"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify repeat tracking is visible for the recorded mistake"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Use an AI tutor regulation template for explanation",
+    "description": "Verify a user can choose a regulation-focused prompt template, ask a question, and receive a structured explanation with examples.",
+    "category": "AI Tutor Workspace",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ai-tutor"
+      },
+      {
+        "type": "action",
+        "description": "Choose a regulation explanation template"
+      },
+      {
+        "type": "action",
+        "description": "Enter a study question about a regulation"
+      },
+      {
+        "type": "action",
+        "description": "Send the prompt"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an explanatory AI response is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify examples or breakdown content is included in the response"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Mark a CAT question as uncertain during review",
+    "description": "Verifies that a user can flag a question as uncertain while taking the CAT simulation and continue the exam with that flag preserved.",
+    "category": "CAT Simulation Exam",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /simulasi-cat"
+      },
+      {
+        "type": "action",
+        "description": "Select an answer for the current question"
+      },
+      {
+        "type": "action",
+        "description": "Mark the current question as uncertain"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the uncertain marker is displayed for the question"
+      },
+      {
+        "type": "action",
+        "description": "Move to the next question"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the exam continues to the next question"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Study flashcards and rate retention",
+    "description": "Verify a user can flip flashcards and submit SM-2 retention ratings that advance the study session.",
+    "category": "Spaced Repetition Flashcards",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /flashcards"
+      },
+      {
+        "type": "action",
+        "description": "Open a flashcard deck"
+      },
+      {
+        "type": "action",
+        "description": "Flip the current card"
+      },
+      {
+        "type": "action",
+        "description": "Rate the card as difficult"
+      },
+      {
+        "type": "action",
+        "description": "Rate the next card as moderate"
+      },
+      {
+        "type": "action",
+        "description": "Rate the next card as easy"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify study progress advances through the deck"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify updated scheduling feedback is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Resolve a mistake after a correct remedial retry",
+    "description": "Verifies that a user can start a remedial drill from the mistake bank, answer correctly, and have the item marked resolved.",
+    "category": "Mistake Bank and Remedial Drill",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /mistake-bank"
+      },
+      {
+        "type": "action",
+        "description": "Open a missed question's explanation"
+      },
+      {
+        "type": "action",
+        "description": "Start a remedial drill for the question"
+      },
+      {
+        "type": "action",
+        "description": "Answer the drill question correctly"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the question is marked as resolved"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the item is no longer shown as an active mistake"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC014",
+    "title": "Continue into a CAT simulation from the dashboard",
+    "description": "Verify a user can start a CAT simulation from the dashboard and reach the exam experience from the main study entry point.",
+    "category": "Dashboard Overview",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Continue learning"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the CAT simulation exam is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the exam question navigation is available"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC015",
+    "title": "Study a flashcard deck and rate cards",
+    "description": "Verifies that a user can open a deck, flip cards, and rate retention so the study session can progress.",
+    "category": "Spaced Repetition Flashcards",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /flashcards"
+      },
+      {
+        "type": "action",
+        "description": "Open a flashcard deck"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the flashcard study screen is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Flip the current flashcard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the answer side of the card is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Rate the card as difficult"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the session advances to the next card"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC016",
+    "title": "Open a flashcard deck and start studying",
+    "description": "This verifies that a user can open a deck from the flashcards overview and reach an active study session.",
+    "category": "Spaced Repetition Flashcards",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /flashcards"
+      },
+      {
+        "type": "action",
+        "description": "Open a deck to start studying"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an active flashcard study session is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the current card content is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC017",
+    "title": "Review a missed CAT question and resolve it through remedial drill",
+    "description": "Verify a user can open a mistaken question, study the explanation, retry it, and mark it resolved in remedial practice.",
+    "category": "Mistake Bank and Remedial Drill",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /mistake-bank"
+      },
+      {
+        "type": "action",
+        "description": "Open a missed question"
+      },
+      {
+        "type": "action",
+        "description": "Open the explanation view"
+      },
+      {
+        "type": "action",
+        "description": "Start remedial practice"
+      },
+      {
+        "type": "action",
+        "description": "Retry the question"
+      },
+      {
+        "type": "action",
+        "description": "Mark the item as resolved"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the question is removed from active mistakes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the resolved status is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC018",
+    "title": "Open a mistake explanation and study the pembahasan",
+    "description": "Verifies that a user can open a missed question's explanation from the mistake bank and read the available pembahasan content.",
+    "category": "Mistake Bank and Remedial Drill",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /mistake-bank"
+      },
+      {
+        "type": "action",
+        "description": "Open a missed question's explanation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the explanation content is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the pembahasan section is available"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC019",
+    "title": "Review dashboard progress and continue studying",
+    "description": "Verifies that a candidate can review their progress, see weak-topic guidance, and continue learning from the dashboard.",
+    "category": "Dashboard Overview",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the current study progress summary is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify weak-topic guidance is displayed"
+      },
+      {
+        "type": "action",
+        "description": "Click the continue learning action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user is taken into a study flow"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC020",
+    "title": "Reveal a flashcard answer and explanation",
+    "description": "This verifies that a studying user can flip a card to see the answer and supporting explanation.",
+    "category": "Spaced Repetition Flashcards",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /flashcards"
+      },
+      {
+        "type": "action",
+        "description": "Open a deck to start studying"
+      },
+      {
+        "type": "action",
+        "description": "Reveal the answer to the current card"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the answer is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the explanation is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC021",
+    "title": "Review dashboard progress and weak topics",
+    "description": "Verify a user can see their progress summary, target status, and weak-topic guidance on the dashboard.",
+    "category": "Dashboard Overview",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the study progress summary is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify weak-topic guidance is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC022",
+    "title": "Review and filter mistake bank entries",
+    "description": "Verifies that a user can filter the mistake bank and review repeated mistakes with their frequency information.",
+    "category": "Mistake Bank and Remedial Drill",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /mistake-bank"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify mistake entries are displayed"
+      },
+      {
+        "type": "action",
+        "description": "Filter mistakes by category"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the list updates to the selected category"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify mistake frequency information is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC023",
+    "title": "Rate flashcard memory retention",
+    "description": "This verifies that a user can rate a studied card and the session advances with scheduling updated.",
+    "category": "Spaced Repetition Flashcards",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /flashcards"
+      },
+      {
+        "type": "action",
+        "description": "Open a deck to start studying"
+      },
+      {
+        "type": "action",
+        "description": "Reveal the answer to the current card"
+      },
+      {
+        "type": "action",
+        "description": "Choose a retention rating"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the next card or updated study state is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify scheduling information is updated"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC024",
+    "title": "Open the flashcard deck list",
+    "description": "Verifies that a self-study user can open the flashcard overview and see available regulation decks to study.",
+    "category": "Spaced Repetition Flashcards",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /flashcards"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify available flashcard decks are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify mastery information is displayed for the decks"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC025",
+    "title": "Filter mistakes by category and review the filtered set",
+    "description": "Verify a user can narrow the mistake bank to a specific topic and see only matching questions.",
+    "category": "Mistake Bank and Remedial Drill",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /mistake-bank"
+      },
+      {
+        "type": "action",
+        "description": "Select a mistake filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the filtered mistake list is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the remaining items match the selected topic"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC026",
+    "title": "Navigate CAT questions with the question grid",
+    "description": "Verifies that a user can jump between CAT questions using the question grid and then return to nearby questions with sequential navigation.",
+    "category": "CAT Simulation Exam",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /simulasi-cat"
+      },
+      {
+        "type": "action",
+        "description": "Open the question grid"
+      },
+      {
+        "type": "action",
+        "description": "Jump to a different question using the grid"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected question changes"
+      },
+      {
+        "type": "action",
+        "description": "Go to the previous question"
+      },
+      {
+        "type": "action",
+        "description": "Go to the next question"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the exam remains in progress"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC027",
+    "title": "Use an AI Tutor quick prompt template",
+    "description": "Verifies that a user can start from a quick prompt template and receive a relevant assistant answer in the tutor workspace.",
+    "category": "AI Tutor",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /ai-tutor"
+      },
+      {
+        "type": "action",
+        "description": "Select a quick prompt template"
+      },
+      {
+        "type": "action",
+        "description": "Send the generated prompt"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the chat contains the generated prompt"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an assistant reply is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC028",
+    "title": "Open a flashcard deck from the overview",
+    "description": "Verify a user can browse the flashcard overview and enter a specific deck for study.",
+    "category": "Spaced Repetition Flashcards",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /flashcards"
+      },
+      {
+        "type": "action",
+        "description": "Open a flashcard deck"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the flashcard study screen is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected deck is ready for study"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC029",
+    "title": "Continue a flashcard deck from the study route",
+    "description": "This verifies that a user can open a specific study deck route directly and begin reviewing cards.",
+    "category": "Spaced Repetition Flashcards",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /flashcards/study/:deckId"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a flashcard study session is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the current card content is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC030",
+    "title": "Review missed CAT questions in the mistake bank",
+    "description": "Verifies that questions missed in CAT are recorded and can be reviewed later from the mistake bank.",
+    "category": "CAT Simulation Exam",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /simulasi-cat"
+      },
+      {
+        "type": "action",
+        "description": "Answer the current question incorrectly"
+      },
+      {
+        "type": "action",
+        "description": "Submit the exam"
+      },
+      {
+        "type": "action",
+        "description": "Open the mistake bank from the exam result area"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the missed question is listed in the mistake bank"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify mistake review details are available"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC031",
+    "title": "Complete a flashcard session until the deck ends",
+    "description": "This verifies that a user can continue rating cards through a deck and reach the end-of-deck state when no more cards remain.",
+    "category": "Spaced Repetition Flashcards",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /flashcards"
+      },
+      {
+        "type": "action",
+        "description": "Open a deck to start studying"
+      },
+      {
+        "type": "action",
+        "description": "Reveal the answer to the current card"
+      },
+      {
+        "type": "action",
+        "description": "Choose a retention rating"
+      },
+      {
+        "type": "action",
+        "description": "Repeat studying and rating cards until the deck is finished"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the end-of-deck state is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC032",
+    "title": "Review the flashcards overview for available decks",
+    "description": "This verifies that a learner can open the flashcards hub and see available study decks and mastery information.",
+    "category": "Spaced Repetition Flashcards",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /flashcards"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify available study decks are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify mastery or progress information is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC033",
+    "title": "Import questions from a valid JSON file",
+    "description": "Verify a content maintainer can upload a valid question package and complete a bulk import successfully.",
+    "category": "Question JSON Import",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /import"
+      },
+      {
+        "type": "action",
+        "description": "Upload a valid question JSON file"
+      },
+      {
+        "type": "action",
+        "description": "Start the import"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the import succeeds"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the imported question count is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC034",
+    "title": "Validate a correctly formatted question package before import",
+    "description": "This verifies that a maintainer can upload a valid JSON package and see it accepted as ready for submission.",
+    "category": "Question JSON Import",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /import"
+      },
+      {
+        "type": "action",
+        "description": "Upload a valid JSON question file"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the uploaded package is recognized as valid"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the package is ready for submission"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC035",
+    "title": "Import question package by dropping a file",
+    "description": "This verifies that a maintainer can use drag-and-drop to load a JSON package into the import workflow.",
+    "category": "Question JSON Import",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /import"
+      },
+      {
+        "type": "action",
+        "description": "Drop a valid JSON question file into the import area"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dropped package is loaded"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the package validation results are displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC036",
+    "title": "View exam history and passing status",
+    "description": "Verify a user can review past exam attempts, inspect score breakdowns, and see passing status in history.",
+    "category": "Exam History Review",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /riwayat-ujian"
+      },
+      {
+        "type": "action",
+        "description": "Open a past exam attempt"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the score breakdown is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the passing status is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC037",
+    "title": "Review exam history and passing status",
+    "description": "Verifies that a user can open exam history and inspect score breakdowns and passing status for previous attempts.",
+    "category": "Exam History Review",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /riwayat-ujian"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify exam history entries are displayed"
+      },
+      {
+        "type": "action",
+        "description": "Open a history entry"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the score breakdown is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the passing status is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC038",
+    "title": "Download the import template and see the import instructions",
+    "description": "This verifies that a content maintainer can access the JSON template and the import workflow guidance from the import page.",
+    "category": "Question JSON Import",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /import"
+      },
+      {
+        "type": "action",
+        "description": "Download the JSON template"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the template download is available"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the import guidance or template instructions are displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC039",
+    "title": "Show validation feedback for an invalid import file",
+    "description": "This verifies that a maintainer sees validation errors when a JSON file does not match the required schema.",
+    "category": "Question JSON Import",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /import"
+      },
+      {
+        "type": "action",
+        "description": "Upload an invalid JSON question file"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify validation errors are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the package is not ready for submission"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC040",
+    "title": "Validate an invalid question import file",
+    "description": "Verify the importer rejects an invalid JSON package and shows a validation problem before insertion.",
+    "category": "Question JSON Import",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /import"
+      },
+      {
+        "type": "action",
+        "description": "Upload an invalid question JSON file"
+      },
+      {
+        "type": "action",
+        "description": "Start the import"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a validation error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the import is not completed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC041",
+    "title": "Compare multiple exam attempts by timestamp",
+    "description": "Verify a user can inspect exam history entries and distinguish newer attempts from older ones by their timestamps.",
+    "category": "Exam History Review",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /riwayat-ujian"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify multiple exam attempts are listed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify attempt timestamps are displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC042",
+    "title": "Finish a flashcard session and see the end state",
+    "description": "Verifies that a user can reach the end of a flashcard session and see the completion state when no cards remain.",
+    "category": "Spaced Repetition Flashcards",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /flashcards"
+      },
+      {
+        "type": "action",
+        "description": "Open a flashcard deck"
+      },
+      {
+        "type": "action",
+        "description": "Continue rating cards until the deck is exhausted"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the end-of-deck state is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user can return to the deck list"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC043",
+    "title": "Reach the end of a flashcard deck",
+    "description": "Verify a user can finish a deck and see the end-of-session state when no cards remain.",
+    "category": "Spaced Repetition Flashcards",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /flashcards"
+      },
+      {
+        "type": "action",
+        "description": "Open a flashcard deck"
+      },
+      {
+        "type": "action",
+        "description": "Complete the available cards in the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the end-of-deck state is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no more study cards remain"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC044",
+    "title": "Preview a stitched study image after alignment changes",
+    "description": "This verifies that a user can load two page images into the stitcher, adjust alignment, and see a combined preview.",
+    "category": "Image Stitcher",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /stitcher"
+      },
+      {
+        "type": "action",
+        "description": "Load two page images"
+      },
+      {
+        "type": "action",
+        "description": "Adjust the vertical alignment"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a stitched image preview is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the overlap area is reflected in the preview"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC045",
+    "title": "Produce a final stitched page from two images",
+    "description": "This verifies that a user can generate the combined output after fine-tuning the overlap and alignment.",
+    "category": "Image Stitcher",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /stitcher"
+      },
+      {
+        "type": "action",
+        "description": "Load two page images"
+      },
+      {
+        "type": "action",
+        "description": "Fine-tune the overlap crop"
+      },
+      {
+        "type": "action",
+        "description": "Generate the combined page image"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the stitched output is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the final combined page is ready to save"
+      }
+    ],
+    "priority": "Low"
+  }
+]

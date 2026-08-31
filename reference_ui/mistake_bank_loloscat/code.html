@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LolosCAT - Mistake Bank</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary-container": "#e0e3e5",
+                        "on-secondary-container": "#626567",
+                        "on-surface-variant": "#45464d",
+                        "secondary-fixed": "#e0e3e5",
+                        "tertiary": "#000000",
+                        "surface-tint": "#565e74",
+                        "on-tertiary-fixed-variant": "#594410",
+                        "status-success": "#166534",
+                        "tertiary-fixed-dim": "#e2c383",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-fixed-variant": "#444749",
+                        "outline": "#76777d",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9ff",
+                        "status-danger": "#991B1B",
+                        "on-secondary": "#ffffff",
+                        "primary": "#000000",
+                        "primary-container": "#131b2e",
+                        "status-warning": "#B45309",
+                        "secondary": "#5c5f61",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#251a00",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#7c839b",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-container": "#251a00",
+                        "on-tertiary-container": "#9b8047",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary": "#ffffff",
+                        "exam-uncertain": "#D97706",
+                        "surface-bright": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "on-secondary-fixed": "#191c1e",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "surface-border": "#E2E8F0",
+                        "tertiary-fixed": "#ffdf9d",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#213145",
+                        "surface-dim": "#cbdbf5",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    spacing: {
+                        "max-width-content": "1200px",
+                        "sidebar-width": "260px",
+                        "container-padding": "24px",
+                        "gutter": "16px",
+                        "unit": "4px"
+                    },
+                    fontFamily: {
+                        "body-md": ["DM Sans"],
+                        "body-sm": ["DM Sans"],
+                        "headline-sm": ["IBM Plex Sans"],
+                        "data-mono": ["JetBrains Mono"],
+                        "label-caps": ["DM Sans"],
+                        "body-lg": ["DM Sans"],
+                        "headline-md": ["IBM Plex Sans"],
+                        "display-lg": ["IBM Plex Sans"],
+                        "timer-lg": ["JetBrains Mono"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+                        "data-mono": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+                        "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "700" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "display-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "timer-lg": ["32px", { lineHeight: "32px", letterSpacing: "0.05em", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base typography enforcement */
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: theme('colors.surface');
+            color: theme('colors.on-surface');
+        }
+        
+        /* Utilitarian Elegance: Force 1px borders on typical container elements */
+        .card-util {
+            background-color: theme('colors.surface-container-lowest');
+            border: 1px solid theme('colors.surface-border');
+            border-radius: theme('borderRadius.DEFAULT');
+        }
+        
+        /* Table styles for high info density */
+        .table-util th {
+            font-family: 'IBM Plex Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: theme('colors.on-surface');
+            border-bottom: 2px solid theme('colors.surface-border');
+            padding: 12px 16px;
+            text-align: left;
+        }
+        .table-util td {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            border-bottom: 1px solid theme('colors.surface-border');
+            padding: 16px;
+            color: theme('colors.on-surface-variant');
+        }
+        .table-util tr:hover {
+            background-color: theme('colors.surface-container');
+        }
+    </style>
+</head>
+<body class="bg-surface antialiased">
+<!-- SideNavBar (from JSON) -->
+<nav class="bg-surface-container-lowest dark:bg-primary-container fixed left-0 top-0 h-screen w-sidebar-width border-r border-surface-border dark:border-outline-variant flex flex-col h-full py-container-padding z-20">
+<!-- Brand Header -->
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center font-display-lg text-[24px] font-bold">L</div>
+<div>
+<h1 class="font-display-lg text-[20px] leading-tight font-bold text-on-surface dark:text-on-primary-fixed">LolosCAT</h1>
+<p class="font-body-sm text-body-sm text-secondary">Archivist Prep</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-body-sm text-body-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span class="font-body-sm text-body-sm font-medium">Latihan Soal</span>
+</a>
+<!-- Active Tab: Mistake Bank -->
+<a class="flex items-center gap-3 px-3 py-2 rounded bg-surface-container-high dark:bg-secondary-container text-on-surface dark:text-on-secondary-container font-semibold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment_late</span>
+<span class="font-body-sm text-body-sm">Mistake Bank</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">style</span>
+<span class="font-body-sm text-body-sm font-medium">Flashcards</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+<span class="font-body-sm text-body-sm font-medium">Simulasi CAT</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="font-body-sm text-body-sm font-medium">Riwayat Ujian</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-body-sm text-body-sm font-medium">Bank Soal</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+<span class="font-body-sm text-body-sm font-medium">Import JSON</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_filter</span>
+<span class="font-body-sm text-body-sm font-medium">Image Stitcher</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+<span class="font-body-sm text-body-sm font-medium">AI Tutor</span>
+</a>
+</div>
+<div class="mt-auto px-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-body-sm text-body-sm font-medium">Settings</span>
+</a>
+</div>
+</nav>
+<!-- TopAppBar (from JSON) -->
+<header class="bg-surface dark:bg-background border-b border-surface-border dark:border-outline-variant flex justify-between items-center h-16 ml-sidebar-width px-container-padding fixed top-0 right-0 left-0 z-10">
+<!-- Left Area: Breadcrumb or Context -->
+<div class="flex items-center">
+<span class="font-headline-sm text-headline-sm text-on-surface mr-4">Mistake Bank</span>
+<div class="h-4 w-px bg-surface-border mx-4"></div>
+<nav class="flex gap-4">
+<a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary pb-[19px] pt-5 text-sm uppercase tracking-wide" href="#">Target SKD 550</a>
+</nav>
+</div>
+<!-- Right Area: Actions -->
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="pl-10 pr-4 py-1.5 border border-surface-border rounded text-body-sm font-body-sm focus:outline-none focus:border-primary w-64 bg-surface-container-lowest" placeholder="Cari soal..." type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-transform duration-150 scale-95 hover:scale-100 flex items-center justify-center w-8 h-8">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-transform duration-150 scale-95 hover:scale-100 flex items-center justify-center w-8 h-8">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-surface-border ml-2 cursor-pointer">
+<img alt="Archivist Candidate" class="w-full h-full object-cover" data-alt="A professional headshot of an adult learner in studying context, subtle lighting, clean white background, confident expression, high quality corporate modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeY01oKMfuCV_4yk0kEGfQGpYeVjjmwEtIBXb4gaxLZHchACi6gP1dO6u_JfY1iegr0bIzjeKLKbHpV8WUOb-kRCeWmH7zoYm3QRYwLbmsBqF9ov16rbc4ywdkG6ux48tbFAXHqHvTozF2YTqABJyMPPI9RdFVj0ymz-lWJTIYPq_zxvLrI5pFAOoOyuvkVXkUidkf_opbRAKY0Lwrr5pWwcKb3uqFO0AGGsIftlRE3mpzAgl1uvVllA"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width pt-24 px-container-padding pb-12 min-h-screen">
+<div class="max-w-[1200px] mx-auto">
+<!-- Page Header -->
+<div class="mb-8 flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-[32px] leading-tight font-bold text-on-surface mb-2">Mistake Bank</h2>
+<p class="font-body-md text-body-md text-secondary">Review and master the questions you've missed. Prioritize by frequency to improve your SKD score efficiently.</p>
+</div>
+</div>
+<!-- Top Dashboard Grid (12 cols) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+<!-- Summary Card (4 cols) -->
+<div class="card-util p-6 lg:col-span-4 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-status-danger">error</span>
+<span class="font-label-caps text-label-caps text-secondary uppercase">Unresolved Mistakes</span>
+</div>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="font-display-lg text-[48px] font-bold text-primary leading-none">42</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">soal belum dikuasai</span>
+</div>
+</div>
+<div class="space-y-3">
+<button class="w-full bg-primary-container text-on-primary py-3 px-4 rounded font-label-caps text-label-caps hover:bg-primary transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                            MULAI REMEDIAL
+                        </button>
+<button class="w-full border border-surface-border text-primary py-3 px-4 rounded font-label-caps text-label-caps hover:bg-surface-container transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">fact_check</span>
+                            REVIEW ALL
+                        </button>
+</div>
+</div>
+<!-- Frequent Topics (8 cols) -->
+<div class="card-util p-6 lg:col-span-8">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-4">Topik Paling Sering Salah</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Topic 1 -->
+<div class="border border-surface-border rounded p-4 bg-surface-container-low relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-1 h-full bg-status-danger opacity-80"></div>
+<h4 class="font-headline-sm text-[16px] text-on-surface mb-1 truncate">TWK - UUD 1945</h4>
+<div class="flex items-center justify-between mt-3">
+<span class="font-data-mono text-data-mono text-status-danger">15 errors</span>
+<button class="text-primary text-[12px] font-bold uppercase tracking-wider hover:underline flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    Drill
+                                    <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Topic 2 -->
+<div class="border border-surface-border rounded p-4 bg-surface-container-low relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-1 h-full bg-status-warning opacity-80"></div>
+<h4 class="font-headline-sm text-[16px] text-on-surface mb-1 truncate">TIU - Silogisme</h4>
+<div class="flex items-center justify-between mt-3">
+<span class="font-data-mono text-data-mono text-status-warning">12 errors</span>
+<button class="text-primary text-[12px] font-bold uppercase tracking-wider hover:underline flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    Drill
+                                    <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Topic 3 -->
+<div class="border border-surface-border rounded p-4 bg-surface-container-low relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-1 h-full bg-surface-tint opacity-80"></div>
+<h4 class="font-headline-sm text-[16px] text-on-surface mb-1 truncate">TKP - Integritas</h4>
+<div class="flex items-center justify-between mt-3">
+<span class="font-data-mono text-data-mono text-surface-tint">8 errors</span>
+<button class="text-primary text-[12px] font-bold uppercase tracking-wider hover:underline flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    Drill
+                                    <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-6 flex justify-end">
+<a class="text-sm font-medium text-primary hover:underline flex items-center gap-1" href="#">
+                            Lihat Analisis Lengkap
+                            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Mistake List Table -->
+<div class="card-util overflow-hidden">
+<div class="p-4 border-b border-surface-border flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Riwayat Kesalahan</h3>
+<div class="flex gap-2">
+<select class="border border-surface-border rounded px-3 py-1.5 text-body-sm font-body-sm bg-surface-container-lowest focus:outline-none focus:border-primary">
+<option>Semua Topik</option>
+<option>TWK (Tes Wawasan Kebangsaan)</option>
+<option>TIU (Tes Intelegensia Umum)</option>
+<option>TKP (Tes Karakteristik Pribadi)</option>
+</select>
+<select class="border border-surface-border rounded px-3 py-1.5 text-body-sm font-body-sm bg-surface-container-lowest focus:outline-none focus:border-primary">
+<option>Status: Unresolved</option>
+<option>Status: Resolved</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="table-util w-full text-left border-collapse">
+<thead>
+<tr>
+<th class="w-1/4">Topik</th>
+<th class="w-2/5">Cuplikan Soal</th>
+<th class="w-32 text-center">Wrong Count</th>
+<th class="w-32">Last Attempt</th>
+<th class="w-24">Status</th>
+<th class="w-24 text-right">Aksi</th>
+</tr>
+</thead>
+<tbody>
+<!-- Row 1 -->
+<tr>
+<td>
+<div class="font-medium text-on-surface">TWK - UUD 1945</div>
+<div class="text-[12px] text-secondary mt-0.5">Amandemen</div>
+</td>
+<td>
+<div class="truncate max-w-[300px] text-on-surface-variant font-body-sm" title="Berdasarkan Pasal 1 ayat (3) UUD 1945 amandemen ketiga, Negara Indonesia adalah negara hukum. Konsekuensi logis dari...">
+                                        Berdasarkan Pasal 1 ayat (3) UUD 1945 amandemen ketiga, Negara Indonesia adalah negara hukum. Konsekuensi logis dari...
+                                    </div>
+</td>
+<td class="text-center">
+<span class="font-data-mono text-data-mono bg-error-container text-on-error-container px-2 py-1 rounded inline-block min-w-[32px]">3</span>
+</td>
+<td class="text-sm text-secondary">2 hari lalu</td>
+<td>
+<span class="inline-flex items-center gap-1 text-[12px] font-medium text-status-warning bg-surface-container px-2 py-1 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+                                        Unresolved
+                                    </span>
+</td>
+<td class="text-right">
+<button class="text-primary hover:text-primary-container font-medium text-sm transition-colors">Review</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr>
+<td>
+<div class="font-medium text-on-surface">TIU - Silogisme</div>
+<div class="text-[12px] text-secondary mt-0.5">Penarikan Kesimpulan</div>
+</td>
+<td>
+<div class="truncate max-w-[300px] text-on-surface-variant font-body-sm" title="Semua peserta CPNS yang lulus passing grade berhak mengikuti SKB. Sebagian peserta CPNS formasi Arsiparis...">
+                                        Semua peserta CPNS yang lulus passing grade berhak mengikuti SKB. Sebagian peserta CPNS formasi Arsiparis...
+                                    </div>
+</td>
+<td class="text-center">
+<span class="font-data-mono text-data-mono bg-error-container text-on-error-container px-2 py-1 rounded inline-block min-w-[32px]">2</span>
+</td>
+<td class="text-sm text-secondary">5 hari lalu</td>
+<td>
+<span class="inline-flex items-center gap-1 text-[12px] font-medium text-status-warning bg-surface-container px-2 py-1 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+                                        Unresolved
+                                    </span>
+</td>
+<td class="text-right">
+<button class="text-primary hover:text-primary-container font-medium text-sm transition-colors">Review</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr>
+<td>
+<div class="font-medium text-on-surface">TKP - Pelayanan Publik</div>
+<div class="text-[12px] text-secondary mt-0.5">Sikap Profesional</div>
+</td>
+<td>
+<div class="truncate max-w-[300px] text-on-surface-variant font-body-sm" title="Saat Anda sedang melayani seorang warga yang mengurus dokumen kependudukan, tiba-tiba atasan Anda memanggil...">
+                                        Saat Anda sedang melayani seorang warga yang mengurus dokumen kependudukan, tiba-tiba atasan Anda memanggil...
+                                    </div>
+</td>
+<td class="text-center">
+<span class="font-data-mono text-data-mono bg-surface-container-high text-on-surface px-2 py-1 rounded inline-block min-w-[32px]">1</span>
+</td>
+<td class="text-sm text-secondary">1 minggu lalu</td>
+<td>
+<span class="inline-flex items-center gap-1 text-[12px] font-medium text-status-success bg-surface-container px-2 py-1 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                                        Resolved
+                                    </span>
+</td>
+<td class="text-right">
+<button class="text-secondary hover:text-primary font-medium text-sm transition-colors">Lihat</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr>
+<td>
+<div class="font-medium text-on-surface">TWK - Sejarah</div>
+<div class="text-[12px] text-secondary mt-0.5">Masa Pendudukan Jepang</div>
+</td>
+<td>
+<div class="truncate max-w-[300px] text-on-surface-variant font-body-sm" title="Organisasi pergerakan yang dibentuk pada masa pendudukan Jepang yang bertujuan untuk memusatkan segala potensi masyarakat Indonesia dalam rangka membantu perang Jepang adalah...">
+                                        Organisasi pergerakan yang dibentuk pada masa pendudukan Jepang yang bertujuan untuk...
+                                    </div>
+</td>
+<td class="text-center">
+<span class="font-data-mono text-data-mono bg-error-container text-on-error-container px-2 py-1 rounded inline-block min-w-[32px]">4</span>
+</td>
+<td class="text-sm text-secondary">Kemarin</td>
+<td>
+<span class="inline-flex items-center gap-1 text-[12px] font-medium text-status-warning bg-surface-container px-2 py-1 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+                                        Unresolved
+                                    </span>
+</td>
+<td class="text-right">
+<button class="text-primary hover:text-primary-container font-medium text-sm transition-colors">Review</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-surface-border flex items-center justify-between bg-surface-container-lowest">
+<span class="text-sm text-secondary">Menampilkan 1-4 dari 42 soal</span>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-surface-border text-secondary hover:bg-surface-container disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-on-primary text-sm font-medium">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-surface-border text-secondary hover:bg-surface-container text-sm font-medium">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-surface-border text-secondary hover:bg-surface-container text-sm font-medium">3</button>
+<span class="px-1 text-secondary">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-surface-border text-secondary hover:bg-surface-container">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

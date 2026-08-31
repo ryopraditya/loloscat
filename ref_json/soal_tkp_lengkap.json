@@ -1,0 +1,3789 @@
+{
+  "package_title": "Paket Latihan Soal SKD CPNS - Tes Karakteristik Pribadi (TKP)",
+  "category": "SKD",
+  "description": "Kumpulan soal lengkap Tes Karakteristik Pribadi (TKP) meliputi sub bab Profesionalisme, Pelayanan Publik, Jejaring Kerja, TIK, Sosial Budaya, dan Anti Radikalisme bersumber dari buku The Master SKD CPNS dan Kedinasan.",
+  "time_limit_minutes": 100,
+  "total_questions": 90,
+  "questions": [
+    {
+      "question_number": 1,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Sebagai sosok yang disegani dan dapat diandalkan, Hasan terpilih sebagai ketua karang taruna di desanya. Setelah resmi menjabat, ia bertugas membuat susunan pengurus baru dalam waktu sebulan. Tindakan Hasan adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "meminta arahan dari ketua sebelumnya, kemudian mendiskusikan dengan anggota secara terbuka",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "menyusun kepengurusan bersama dengan teman-teman dekatnya karena sudah saling terbiasa bersama-sama",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "membebaskan kepada siapa pun yang berminat menjadi pengurus untuk bergabung pada periode kepengurusan tahun ini",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "memberikan kesempatan secara terbuka, kemudian melalui aklamasi memilih pengurus lainnya sesuai dengan kemampuan masing-masing",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "memberikan kesempatan yang sama bagi setiap anggota yang hendak mencalonkan diri, kemudian pemilihan dilakukan secara musyawarah mufakat",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Hasan terpilih menjadi seorang pemimpin. Setelah resmi menjabat, Hasan bertugas membuat susunan pengurus baru. Hasan memilih anggotanya sesuai dengan kapasitas dan kemampuan masing-masing secara objektif, bukan karena hubungan kedekatan pribadi.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Kepemimpinan"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 2,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Anik adalah karyawan yang bertugas melayani keperluan masyarakat di kantor kelurahan. Suatu hari, anak bungsunya sakit dan harus segera dibawa ke rumah sakit. Pada saat yang bersamaan, masih ada tugas penting yang harus ia selesaikan pada hari tersebut. Apa yang sebaiknya Anik lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengerjakan satu per satu tugas yang harus diselesaikan pada hari itu sebisanya, sekalipun hati tidak tenang.",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Memilah tugas kantor yang dapat ia bawa pulang dan menyelesaikannya di rumah.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Memilah pekerjaan yang harus ia selesaikan pada hari itu dan yang dapat diteruskan keesokan hari, lalu menuntaskannya.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Meminta pertolongan keluarga dekat untuk mengawasi anak dan meminta bantuan kolega untuk bersama-sama menyelesaikan pekerjaan.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengerjakan tugas secepat mungkin agar dapat segera pulang dan mengantar anak ke rumah sakit.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Anik diperhadapkan dua masalah penting: tugas kantor dan anak sakit. Tuntaskan pekerjaan di kantor sesegera dan seoptimal mungkin, lalu meminta izin pulang untuk menyelesaikan urusan darurat keluarga.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Manajemen Waktu"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 3,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Salma sebagai ketua kelompok sedang memimpin jalannya pertemuan untuk membahas tugas dari dosen yang harus dikumpulkan satu minggu dari sekarang. Salah satu anggota kelompok tidak hadir pada saat itu, yang dilakukan Salma adalah....",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengerjakan tugas dengan apa adanya sesuai kemampuan setiap anggota kelompok",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Mengerjakan tugas sesuai dengan suasana hati anggota kelompok",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Tetap melakukan diskusi kelompok dan pengerjaan tugas tanpa menunggu anggota yang tidak hadir",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Mengonfirmasi alasan ketidakhadiran anggota kelompok",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Membagi tugas setiap anggota kelompok dengan tetap secara aktif menghubungi teman yang tidak hadir",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Sebagai ketua kelompok, segera tuntaskan pekerjaan dengan membaginya secara proporsional ke seluruh anggota dan tetap aktif berkoordinasi dengan anggota yang tidak hadir.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Kerja Tim"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 4,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Bobi adalah karyawan tetap di bagian humas. Pada hari Sabtu dan Minggu ia bekerja sebagai jurnalis. Suatu saat ia mendapatkan tugas untuk menulis tiga berita dengan batas waktu saat hari kerja. Apa yang perlu dilakukan oleh Bobi?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menulis berita sampai selesai meski mengorbankan waktu kerjanya sebagai karyawan",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menulis berita yang disukai saja supaya dapat mencapai target maksimal",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Merencanakan tema berita dan mencari bahan dengan tetap mengelola waktu",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menulis topik berita yang ringan, tetapi tetap menarik agar lebih mudah dikerjakan",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Fokus menyelesaikan tugas berita tepat waktu dengan mencari ide dari media sosial",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Bobi harus mampu merencanakan dan mengelola waktunya dengan baik agar tugas sampingan dapat diselesaikan tanpa mengorbankan tanggung jawab pekerjaan utamanya sebagai karyawan humas.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Integritas Kerja"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 5,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Yudi bekerja sebagai staf customer service pada perusahaan di bidang jasa yang mengutamakan kepuasan pelanggan. Dalam beberapa bulan terakhir ditemukan keluhan dari para pelanggan terkait dengan waktu pelayanan yang menjadi lambat. Apa yang sebaiknya dilakukan Yudi?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berupaya untuk menjawab satu persatu keluhan pelanggan yang datang dengan penuh kesabaran",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Tetap melanjutkan pelayanan seperti biasanya karena menyadari bahwa tidak semua pelanggan bisa dipuaskan",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Memperbaiki layanan jasa untuk pelanggan yang mengeluh agar tidak sampai tersiar di media sosial",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Membuat survei kepuasan pelanggan dan datanya dapat digunakan untuk meningkatkan kualitas layanan secara konsisten",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Secara berkala, minimal sebulan sekali melakukan evaluasi kinerja karyawan untuk mengoptimalkan kepuasan pelanggan",
+          "score": 2
+        }
+      ],
+      "correct_answer": "A",
+      "discussion_text": "Sebagai staf frontliner/CS (bukan pimpinan), peran langsung Yudi adalah memberikan pelayanan prima dengan merespons setiap keluhan pelanggan secara sabar, ramah, dan penuh tanggung jawab.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Customer Service"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 6,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Seminggu lagi akan ada kunjungan dari wali kota. Fatima sebagai anggota OSIS diminta untuk membantu guru menyiapkan beberapa acara sambutan, padahal Fatima juga sedang menyiapkan acara hari Kartini. Tindakan Fatima adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "berdiskusi pada guru sehingga bisa berimprovisasi jika ada perubahan di lapangan",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "membantu guru menyiapkan acara sambutan sesuai dengan kemampuannya",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "membagi tugas dengan anggota lain dan menyiapkan rencana alternatif untuk kedua agenda yang ada",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "membuat rencana kegiatan saat tamu datang dan menyiapkan kunjungan ke beberapa tempat yang ada di lingkungan sekolah",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "membuat daftar keperluan yang harus disiapkan saat acara penyambutan dan kegiatan peringatan hari Kartini",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Fatima membagi tugas secara efektif bersama anggota lain serta menyusun rencana alternatif agar kedua agenda organisasi dapat berjalan sukses dan tuntas.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Delegasi Tugas"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 7,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Sejak kepala kantor berganti, Amrizal sering habis waktunya hanya untuk memeriksa barang keluar-masuk. Sementara itu, ia merasa tidak terlalu ahli di bidang tersebut. Amrizal sebaiknya...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Belajar dari pengalaman sekaligus mencari referensi daring mengenai cara efektif memantau pergerakan barang",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Mempelajari prosedur standar keluar-masuk barang dengan lebih baik demi peningkatan kualitas kerja.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Tetap mengerjakan sesuai penugasan kantor sekalipun tidak dapat menjamin kualitas hasilnya",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menerima hal tersebut sebagai tugasnya dan mencoba selalu tuntas melakukan apa yang diperintahkan",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Memprioritaskan penyelesaian pemeriksaan barang untuk barang-barang tertentu yang berharga tinggi",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Sebagai pegawai profesional, Amrizal berinisiatif mempelajari standar operasional prosedur (SOP) keluar-masuk barang agar dapat meningkatkan kompetensi dan kualitas hasil kerjanya.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Pengembangan Diri"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 8,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Maya sudah mengajukan surat cuti untuk minggu depan, tetapi Kepala Sekolah mengingatkan bahwa ada beberapa tugas yang harus diselesaikan bulan ini. Apa yang harus saya lakukan jika saya sebagai Maya?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sambil mengambil cuti, saya mengerjakan tugas tersebut.",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Saya petakan tugas-tugas yang harus diselesaikan sebelum dan sesudah cuti.",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Saya susun strategi penyelesaian sehingga semua tugas bisa selesai.",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Saya kerjakan tugas setelah cuti selesai.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Saya tetap cuti karena sudah menjadi hak saya.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Maya menyusun strategi manajemen kerja yang efektif sehingga seluruh tanggung jawab tugas dapat dituntaskan sebelum masa cuti dimulai tanpa menunda kewajiban.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Tanggung Jawab"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 9,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Mia ditugasi membuat rencana 17 Agustus di lingkungan RT dan acara tersebut harus berbeda dari tahun-tahun sebelumnya. Apa yang seharusnya dilakukan Mia?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengerjakan dan memutuskan sendiri rencana acara tersebut agar dapat berjalan dengan baik.",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Mengidentifikasi kebutuhan yang akan diperlukan dalam acara tersebut.",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Mempelajari acara tahun sebelumnya dan membuat ulang rencana tahun ini.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menggunakan bentuk kegiatan tahun sebelumnya dengan mengubah beberapa hal.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Membuat tim yang terdiri atas anak-anak muda dan mendorong setiap orang memberikan ide.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Mia membentuk tim kerja kepemudaan dan mendorong *brainstorming* ide-ide baru yang inovatif dan segar agar acara 17 Agustus lebih bervariasi dan meriah.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Kreativitas & Inovasi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 10,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Ratna merupakan kapten tim futsal putri yang dimiliki karang taruna yang sore ini akan mengikuti turnamen tingkat kota. Namun, adik Ratna meminta untuk diantarkan ke dokter karena sakit perut, padahal Ratna harus segera berangkat ke lokasi pertandingan. Apakah yang dilakukan Ratna?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meninggalkan adiknya untuk berangkat mengikuti turnamen.",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Mengantar adiknya ke rumah sakit tanpa memberi tahu teman satu timnya.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Mencari kerabat yang bersedia mengantarkan adiknya supaya dia bisa berkonsentrasi pada pertandingan.",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menelpon manajer tim dan menceritakan kondisinya untuk mencari solusi alternatif.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Pergi ke rumah sakit dengan tergesa-gesa kemudian langsung ke arena pertandingan.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Ratna mencari solusi taktis dengan meminta bantuan kerabat untuk mengantar adik ke dokter sehingga kedua urusan penting teratasi dan ia tetap dapat memimpin tim futsal secara profesional.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Problem Solving"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 11,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Haris mendapat surat peringatan karena sering terlambat datang ke kantor. Untuk memperbaiki kedisiplinan Haris, atasan memberikan tugas tambahan yang harus diselesaikan setiap harinya. Tindakan Haris selanjutnya adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengerjakan tugas tambahan dulu agar tidak terkena surat peringatan lagi",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Membuat daftar kerja harian dan tambahan serta menyelesaikan sesuai prioritas",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mengabaikan tugas tambahan, tetapi tetap mengerjakan tugas sehari-hari",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Mengerjakan pekerjaan tambahan pada saat waktu luang",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menyadari kesalahan, melakukan tugas tambahan, dan mengoptimalkan jam kerja",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Haris menunjukkan kedewasaan dan profesionalisme dengan mengakui kesalahan, menerima sanksi tugas tambahan secara bertanggung jawab, dan mengoptimalkan jam kerja kantor.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Kedisiplinan"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 12,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Purnomo merupakan kepala bagian produksi. Setiap hari pesanan makanan meningkat, tetapi belum ditunjang dengan tenaga kerja dan cara kerja bagian produksi yang memadai. Akibatnya produksi sering terlambat memenuhi pesanan. Apa yang perlu dilakukan Purnomo?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tetap bekerja seperti biasanya dengan target jumlah yang sama",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menambah jam kerja dan manambah SDM harian",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mengubah cara kerja yang tidak efisien dan mengantinya dengan yang baru",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Mengajak staf produksi untuk memberikan masukan guna mempercepat produksi",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Mengamati cara kerja bagian produksi yang kurang efektif",
+          "score": 2
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Sebagai kepala bagian produksi, Purnomo harus mengambil langkah strategis dengan mengevaluasi dan merombak alur kerja yang tidak efisien menjadi metode kerja baru yang lebih produktif.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Efisiensi Kerja"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 13,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Direksi meminta Randy untuk memimpin langsung tim pembuka pasar di komunitas elite. Sementara itu, Randy sedang sibuk menyelesaikan rencana detail kegiatan promosi produk baru untuk kalangan menengah ke atas. Apa yang sebaiknya Randy lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminta staf khusus untuk menyelesaikan rencana promosi, sementara ia fokus merekrut anggota tim pembuka pasar",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menyelenggarakan pelatihan intensif untuk membangun kapasitas kerja tim secara khusus sebelum mulai bekerja di lapangan",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Melatih tim agar paham dan mampu mencapai target kerja sesuai dengan proposal yang ia buat",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Membangun komunikasi yang dapat memberikan evaluasi capaian nyata setiap anggota tim yang di bawah tanggung jawabnya",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menjadwalkan evaluasi berkala capaian kerja tim berdasarkan kemampuan dan jadwal kerja",
+          "score": 1
+        }
+      ],
+      "correct_answer": "A",
+      "discussion_text": "Randy sigap merespons instruksi direksi dengan mendelegasikan penyelesaian rencana promosi kepada staf khusus yang kompeten agar ia dapat fokus memimpin tim baru.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Delegasi & Prioritas"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 14,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Hari ini anda ditugasi untuk menggantikan atasan menghadiri seminar. Sementara itu, pada saat yang sama ada surat penawaran yang harus dikirimkan kepada klien. Apa yang anda lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengikuti seminar sambil membuat surat penawaran untuk klien",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Membuat surat penawaran untuk klien apa adanya karena waktu mendesak",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Berkoordinasi dengan tim agar menyusun surat penawaran dan menghadiri seminar",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Membuat surat penawaran secara teliti dan menyerahkannya kepada klien secepatnya",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Mengelola waktu dengan baik untuk menyelesaikan laporan dan mengikuti seminar",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Melaksanakan mandat atasan untuk menghadiri seminar sembari berkoordinasi solid dengan tim kerja untuk menyelesaikan dan mengirim surat penawaran klien.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Koordinasi Tim"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 15,
+      "category": "TKP",
+      "subtopic": "Profesionalisme",
+      "text": "Eli, kepala program studi sedang membuat rencana strategis lima tahunan prodi yang dipimpinannya. Rencana strategis tersebut harus segera dikumpulkan ke fakultas 2 minggu lagi, sedangkan tugas manajemen Eli yang lain juga menumpuk. Apa yang akan Eli lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memetakan rencana jangka pendek sampai dengan jangka panjang dengan baik tentang rencana kegiatan.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Merencanakan untuk membuat prioritas pengerjaan tugas sesuai dengan kondisi yang ada di lapangan.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Melakukan kolaborasi dengan tim agar mendapatkan pertimbangan yang banyak tentang isi rencana",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Mengerjakan sesuai dengan kebutuhan program studi berdasarkan pada rencana yang lalu",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Melakukan perencanaan terhadap kegiatan yang akan dilakukan oleh Eli dengan dibantu oleh tim",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Eli melakukan kolaborasi aktif dengan tim dosen/staf untuk menyusun rencana strategis agar mendapatkan masukan komprehensif dan selesai tepat waktu.",
+      "tags": [
+        "TKP",
+        "Profesionalisme",
+        "Kolaborasi Manajemen"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 16,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Saat Dedi sedang membantu pelanggan yang sedang kebingungan di hadapan mesin pencetakan nomor antrean, seorang bapak menanyakan arah toilet yang letaknya berada di area belakang kantor pelayanan kepadanya. Apa yang perlu dilakukan oleh Dedi ?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminta bapak itu untuk mencari sendiri toilet di area belakang kantor",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Meminta maaf kepada bapak tersebut karena tidak bisa memenuhi permintaannya",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menyelesaiakan pemberian nomor antrean, lalu mengantar bapak tersebut ke lokasi toilet",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Meminta agar bapak tersebut mendatangi petugas pemberi informasi di bagian lobi kantor",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Meminta rekannya untuk menunjukkan arah toilet ke bapak tersebut",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Dedi menunjukkan orientasi pelayanan prima dengan menuntaskan bantuan pemberian nomor antrean terlebih dahulu, lalu mengantarkan warga yang membutuhkan arah toilet.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Orientasi Pelayanan"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 17,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Ada seorang pasien di klinik tempat Ratri melakukan praktik. Pada saat diperiksa, pasien mengatakan bahwa ia sebenarnya langganan dokter Edi, kolega Ratri. Karena dokter Edi keluar kota, sementara ia berobat kepada Ratri. Padahal mereka telah bersepakat tidak akan saling mengambill alih langganan. Tindakan Ratri kepada pasien sebaiknya...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memberikan saran tindak lanjut, meskipun pasien meneruskan pengobatan ke tempat lain",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menghubungi Dokter Edi dan menginformasikan bahwa ada langganannya yang harus ditangani",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Memprioritaskan pasien yang sudah menjadi langganannya",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Memberikan penanganan seperlunya karena telah membuat kesepakatan",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengingat dampak yang ditimbulkan, penangan diberikan dengan hati-hati dan sejelas-jelasnya",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Ratri bertindak profesional dan menjaga etika kolegialitas dengan mengabari serta berkoordinasi dengan Dokter Edi terkait penanganan pasien darurat tersebut.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Etika Profesi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 18,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Caca bekerja sebagai petugas kebersihan ruangan suatu hotel. Seorang tamu menegurnya karena handuk yang digunakan saat mandi berbau tidak enak padahal sudah dicuci oleh binatu. Apa yang sebaiknya dilakukan Caca?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Segera melaporkan keluhan tersebut kepada atasan agar mengecek kembali kebersihan handuk",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Meminta maaf atas ketidaknyamanan yang dialami dan akan segera menindaklanjuti",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Mendengarkan tegurannya dengan seksama sambil tersenyum",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menawarkan untuk mengganti dengan handuk baru dan wangi",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mendengarkan tegurannya lalu mendiamkannya karena merasa bukan tanggung jawabnya",
+          "score": 1
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Caca menunjukkan empati dan sikap tanggap pelayanan dengan meminta maaf dengan tulus atas ketidaknyamanan tamu serta langsung menindaklanjuti keluhan.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Penanganan Keluhan"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 19,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Tiana diharuskan mengikuti lomba yang akan diadakan fakultas, tetapi Tiana tidak bisa memenuhi permintaan tersebut karena bertepatan dengan rapat tahunan mahasiswa. Apa yang sebaiknya Tiana lakukan ?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memindahakan waktu rapat setelah perlombaan selesai",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Mengatakan akan mengikuti lomba ilmiah jika rapat sudah selesai",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Menjelaskan dengan baik bahwa waktu lomba bersamaan dengan rapat",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mengikuti lomba ilmiah demi kepentingan kampus terlebih dahulu baru mengikuti rapat tahunan",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Menegaskan bahwa tidak bisa mengikuti lomba karena bertepatan dengan rapat tahunan",
+          "score": 1
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Tiana mendahulukan tugas representasi institusi kampus dalam lomba ilmiah, kemudian menyusul menghadiri agenda rapat tahunan mahasiswa.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Prioritas Tugas"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 20,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Tetangga Bagas mengetahui bahwa ia bekerja di perusahaan listrik, sehingga mereka selalu memprotesnya saat listrik padam. Padahal tugas Bagas tidak berhubungan langsung dengan listrik, bahkan listrik rumah Bagas juga sebenarnya ikut padam. Bagaimana sebaiknya Bagas menanggapi tetangganya ?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengatakan bahwa pekerjaannya tidak ada hubungannya dengan padamnya listrik",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Menhubungi bagian pelayanan pelanggan agar segera menindaklanjuti kondisi tersebut",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Meminta menunggu karena pasti ada teknisi yang akan memperbaikai kondisi tersebut",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Mencari tahu penyebabnya, sehingga dapat membantu perusahaan untuk mencegah kejadian serupa",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Meminta maaf atas kondisi tersebut dan menampung protes tetangga untuk disampaikan ke perusahaan",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Bagas menjaga citra positif institusi tempatnya bekerja dengan berempati, meminta maaf atas ketidaknyamanan warga, serta menampung aspirasi keluhan untuk diteruskan ke unit teknis.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Komunikasi Publik"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 21,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Sebagai ketua acara kemahasiswaan, seorang dosen memberikan teguran keras kepada Riana karena hiburan di acara tersebut dianggap kurang sesuai dengan nilai budaya Indonesia. Teguran tersebut diberikan di depan umum sehingga banyak orang yang melihat. Apa yang perlu dilakukan Riana?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyakinkan dosen bahwa ia dapat mempertangungjawabkan dan memperbaiki acara tersebut",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Meminta maaf dan menjanjikan akan mencatat masukan tersebut sebagai evaluasi",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Diam dan menerima teguran yang diberikan kepadanya",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menyangkal teguran dosen karena dipermalukan di depan banyak orang",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Meminta agar bisa membicarkan hal tersebut ditempat lain yang lebih tenang",
+          "score": 1
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Riana bersikap dewasa dan rendah hati dengan menyampaikan permohonan maaf serta menjadikan teguran dosen sebagai catatan evaluasi penting bagi perbaikan ke depan.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Pengendalian Diri"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 22,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Setelah seorang penyewa kostum meninggalkan tempat, Anggi yang pada saat itu bertugas baru tahu bahwa baju yang dikembalikan dalam keadaan rusak. Persewaan tersebut punya aturan bahwa petugas yang lengah harus mengganti kerugiannya. Padahal Anggi sedang kesulitan keuangan. Apa tindakan yang sebaiknya dilakukan Anggi?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menuntut penyewa untuk bertanggungjawab dan membayar biaya perbaikan kerusakan",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menjelaskan kepada penyewa bahwa Anggi harus menanggung kerugian dengan uang pribadinya",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menjelaskan kronologi peristiwa kepada atasan dan memohon pemakluman",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menawarkan kemungkinan alternatif solusi kepada penyewa agar kerugian yang ia tanggung tidak terlalu besar",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Meminta maaf atas kekurang jeliannnya dalam mengecek baju yang dikembalikan dan berharap penyewa mengerti",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Anggi bersikap transparan dan bertanggung jawab dengan menjelaskan kronologi secara jujur kepada atasan untuk mencari kebijakan penyelesaian terbaik.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Integritas & Akuntabilitas"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 23,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Ketika Arya sedang terburu-buru menyelesaikan laporan. Seorang rekannya meminta tolong untuk diantar ke dokter karena sakit lambung sehingga tidak bisa berjalan. Apa yang sebaiknya dilakukan Arya?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Minta maaf karena sedang sibuk sehingga tidak bisa mengantar ke dokter",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mencarikan orang yang bisa membantu mengantarkan rekannya ke dokter terdekat",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Meminta kepada atasan untuk menunda pengumpulan tugas karena ada situasi mendesak dengan kerja",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Meminta rekannya untuk menunggu sebentar dengan suara keras",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mencari cara tercepat untuk bisa segera mengantarkan rekan tersebut ke dokter sambil menghubungi rumah sakit",
+          "score": 4
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Arya cepat tanggap dengan mencarikan bantuan orang/rekan lain untuk mengantar korban sakit ke dokter sehingga keselamatan rekan terjamin dan laporan kantor tetap tuntas tepat waktu.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Problem Solving"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 24,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Sebagai pembimbing tesis, Tina mengingatkan Heru untuk menggunakan sumber acuan yang kredibel. Heru tidak menanggapi masukan Tina karena sudah malas dan ingin cepat sidang. Apa yang sebaiknya Tina lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memikirkan alasan dibalik ketidakbersediaan Heru untuk melakukan mencari sumber acuan",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Tidak peduli dengan tanggapan Heru karena sebagai dosen sudah mengingatkan",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Memberi jawaban yang tepat, lalu menanyakan pemahaman Heru",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Menanggapi secara serius tanggapan Heru dan mencari cara untuk mengubah pikiran Heru",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Mendengarkan dan memikirkan tanggapan Heru",
+          "score": 2
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Sebagai dosen pembimbing berintegritas, Tina mengambil langkah persuasif dan mendalam untuk membimbing serta mengubah pola pikir mahasiswa agar mutu akademik tesis tetap berkualitas.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Bimbingan & Dedikasi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 25,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Cahaya sedang berada di ruangan dosen dan bersiap untuk mengajar, lalu masuklah orang tua mahasiswa ingin bertemu dengan ketua program studi untuk membicarakan kemajuan anaknya selama studi, tetapi ketua prodi sedang tidak ada di ruangan. Apa yang sebaiknya Cahaya lakukan ?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mempersilahkan orang tua siswa tersebut untuk duduk",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Mengatakan pada orang tua tersebut tidak tahu keberadaan ketua prodi",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menanyakan kepada pegawai keberadaan ketua prodi lalu menginfokan kepada orang tua",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Mengarahkan orang tua mahasiswa untuk bertanya kepada pegawai",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menanyakan keperluan orang tua tersebut sambil menghubungi ketua prodi",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Cahaya memberikan pelayanan yang ramah dan solutif dengan menanyakan keperluan tamu sembari berinisiatif menghubungi ketua prodi.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Hospitality"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 26,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Ridwan seorang petugas maskapai penerbangan di pintu keberangkatan, melihat bapak tua bersama anak muda yang nampak bingung dan hendak bertanya kepadanya. Namun, saat itu sudah waktunya Ridwan memeriksa dokumen penumpang yang akan masuk ke pesawat. Apa yang sebaiknya Ridwan lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminta anak muda tersebut untuk bertanya kepada petugas informasi",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Meminta teman untuk mengulang informasi dengan keras agar mereka dengar",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menanyakan kebutuhan mereka sambil memeriksa dokumen penumpang",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menawarkan bantuan untuk mengatasi masalah mereka",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Membantu memenuhi kebutuhannya sampai mereka nyaman",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Ridwan sigap dan berkemampuan multitasking dalam melayani: tetap fokus menjalankan SOP pengecekan boarding dokumen penumpang sembari menyapa dan menanyakan kebutuhan calon penumpang yang kebingungan.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Multitasking"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 27,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Kartika bertugas memberi stempel pada setumpuk dokumen. Saat menyerahkan dokumen kepada pimpinan, ternyata ada satu halaman yang belum distempel sedangkan dokumen harus segera dikirim. Apa yang dilakukan Kartika?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyisipkan dokumen yang belum distempel di tengah tumpukan",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Memperbaiki sambil memeriksa kelengkapan dokumen",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mengambil stempel dan segera melengkapi yang kurang",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Merasa khawatir karena hal ini bisa menimbulkan masalah",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menyampaikan kekhawatiran pada pimpinan dengan sopan",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Kartika segera mengambil tindakan konkret dan cepat dengan mengambil cap stempel untuk menyempurnakan dokumen tanpa membuang waktu.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Ketelitian Kerja"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 28,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Atasan Rusmi secara mendadak memintanya untuk lembur. Rusmi sudah berjanji kepada anaknya untuk pulang cepat. Saat lembur akan dimulai, atasan tiba-tiba harus rapat dan meminta Rusmi menunggunya untuk membahas pekerjaan yang harus diselesaikan. Apa yang sebaiknya dilakukan Rusmi?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ia meminta atasan menjelaskan secara singkat tentang tugas tersebut lalu segera mengerjakannya.",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Ia menjelaskan dengan sopan bahwa ia tidak bisa menunggu terlalu lama karena sudah berjanji kepada anaknya",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Ia menjelaskan bahwa tidak bisa menunggu lama karena harus segera pulang",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Ia mencari-cari alasan lebih kuat untuk bisa segera pulang tanpa menunggu atasan lebih lama lagi",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Ia menawarkan untuk mengerjakan tugas yang diminta terlebih dahulu sambil menunggu atasan",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Rusmi mengambil inisiatif proaktif dengan mencicil tugas yang bisa diselesaikan mandiri terlebih dahulu, sehingga pekerjaan lembur lebih cepat selesai dan ia bisa segera pulang menemui anak.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Inisiatif Kerja"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 29,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Haris mendapat pesan melalui telepon genggam berisi cacian terhadap instansi tempat Haris bekerja karena dianggap terlalu komersial dan memiliki pelayanan yang buruk. Padahal Haris sedang mengerjakan tugasnya di bagian keuangan dan harus segera melaporkan tugas itu. Apa yang sebaiknya dilakukan Haris?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Membalas pesan tersebut dengan keras karena tidak sopan dan mengganggu konsentrasi kerjanya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menghapus pesan tersebut karena membuat kesal dan segera fokus pada tugas utama",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menyampaikan keluhan kepada bagian terkait dengan tidak menunjukan pesan kasar tersebut",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Membalas pesan tersebut untuk berterima kasih karena sudah menghubunginya",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Membalas pesan dengan sopan dan mengajak pengirim untuk berdiskusi langsung dengan bagian pengaduan",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Haris merespons pesan secara etis dan profesional dengan tetap sopan, lalu mengarahkan pihak pengirim ke unit layanan pengaduan resmi instansi.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Penanganan Komplain"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 30,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "text": "Tina bekerja di gerai makanan. Hari ini Tina berencana segera pulang ke rumah sebelum hujan semakin deras. Ketika Tina sedang bersiap-siap menutup gerai, seorang pelanggan datang dan duduk di tempat yang disediakan. Apa yang dilakukan Tina?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Melayani pelanggan dengan ramah karena bagaimanapun pelanggan adalah raja",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Melayani pelanggan dengan kurang bersemangat karena ia tidak bisa segara pulang",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Melayani dengan sopan dan menawarkan menu makanan yang masih tersedia",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Mendekati pelanggan ketika ia memanggil Tina untuk memesan makanan",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Melayani dengan ramah dan segera memberikan daftar menu sebelum diminta",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Tina tetap menyambut pelanggan dengan sopan dan ramah serta menginformasikan menu makanan yang masih tersedia menjelang tutup gerai.",
+      "tags": [
+        "TKP",
+        "Pelayanan Publik",
+        "Layanan Prima"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 31,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Sinta memiliki keahlian menata dan mendekorasi ruang untuk kegiatan pesta. Teman-temannya yang menjadi panitia PENSI di sekolah kesulitan mendekorasi ruangan. Mereka ingin menyewa ahli dekor, tetapi biayanya tidak cukup. Sinta sendiri tidak tergabung dalam kepanitiaan. Apa yang sebaiknya dilakukan Sinta?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminjamkan buku tentang teknik dekorasi agar dipelajari sendiri oleh panitia.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Membantu panitia mendekorasi ruangan sampai ruangan siap digunakan.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Membantu mendekorasi ruangan karena guru pasti akan bangga dengan dirinya.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Membantu panitia untuk mendekorasi ruangan karena diperintahkan oleh guru.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mengajak teman-teman lain untuk membantu mendekorasi ruangan.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Sinta dengan tulus dan sukarela memberikan kontribusi keahliannya untuk membantu kepanitiaan sekolah hingga dekorasi tuntas.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Kerja Sama Tim"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 32,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Dea membaca informasi lomba menulis di surat kabar. Sahabatnya yang benama Lintang juga memilik hobi menulis. Akan tetapi, jika sahabatnya mengirimkan naskah tulisan, hal itu akan memperkecil kesempatannya untuk menang karena sahabatnya lebih baik dalam hal menulis. Dea sebaiknya...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hanya akan memberikan informasi ketika sahabatnya menanyakannya",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Mengajak Lintang untuk mengirimkan naskah dan bertukar tulisan untuk mengevaluasi kelemahan dalam penulisan",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Memberikan informasi mengenai lomba agar sahabatnya juga dapat mengikutinya",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Menyimpan informasi tersebut agar ia memiliki peluang menang lebih tinggi",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Meminta Lintang untuk mencari informasi yang lebih lengkap mengenai lomba di surat kabar yang ia tunjukkan",
+          "score": 3
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Dea mengedepankan semangat persahabatan dan kolaborasi suportif dengan mengajak sahabatnya bertukar tulisan guna saling mengevaluasi dan berkembang bersama.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Kolaborasi Positif"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 33,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Andi mendapatkan tugas untuk menjadi ketua dalam acara panggung gembira di kampungnya. Dia membutuhkan berbagai perlengkapan dengan biaya yang besar. Sementara itu, dana yang dimiliki tidak mencukupi. Oleh karena itu, sebaiknya Andi...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berusaha secara mandiri menyelesaikan tugas sebaik mungkin dan tidak perlu meminta pertimbangan warga lainnya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Melaksanakan tugas dengan membelanjakan dana seadanya tanpa banyak bertanya",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Merencanakan pertemuan dengan warga jika tidak menemukan solusi mengenai pendanaan acara",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Membangun dialog dengan warga secara intensif untuk mendapatkan cara menambah dana",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Menceritakan permasalahan kekurangan dana kepada warga agar warga mengerti kesulitannya",
+          "score": 3
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Andi membangun komunikasi dan kemitraan intensif dengan warga untuk bermusyawarah mencari alternatif penggalangan dana.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Kemitraan Komunitas"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 34,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Pada saat pemilihan, Pak Sabar terpilih menjadi ketua RT. Pak Sabar ingin menolak karena dia sangat sibuk dengan pekerjaan di kantornya, tetapi warga tetap menghendaki Pak Sabar menjadi ketua RT. Menghadapi situasi tersebut, Pak Sabar sebaiknya...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berpikir bahwa para tetangga telah memaksakan kehendak kepada Pak Sabar unntuk menjadi ketua RT",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Menunjukkan sikap yang tidak bersahabat kepada para tetangga yang telah memilihnya menjadi ketua RT",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Memberikan alasan kesibukan dalam pekerjaan untuk membatalkan putusan warga memilihnya menjadi ketua RT",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Meyakiknkan diri untuk menjalankan dengan sebaik-baiknya hasil putusan pemilihan ketua RT yang telah disepakati warga",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menerima proses demokrasi yang ada dan aktif meyakinkan warga bahwa mereka bisa mencapai tujuan bersama",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Pak Sabar menghargai kepercayaan warga secara demokratis dan memotivasi seluruh warga untuk bersama-sama bergotong royong mencapai kemajuan lingkungan.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Kepemimpinan Sosial"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 35,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Rian bercita-cita menjadi musisi profesional. Orang tua Rian mendukung anaknya dengan membelikan alat musik dan menyediakan studio untuk latihan. Walaupun demikian, Rian tetap merasa kesulitan mengembangkan bakat karena selama ini ia berlatih musik sendirian. Sebaiknya Rian...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Terbuka pada ajakan orang lain jika ada yang mengajaknya berlatih bersama",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Menawari teman dan tetangganya untuk berlatih musik di studio yang ia miliki",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mengundang teman-temannya untuk berlatih bersama dengan imbalan tertentu",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mencari alternatif cara yang bisa dilakukan untuk mengembangkan kemampuannya bermain musik",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Membentuk grup band yang secara rutin berlatih untuk mengembangkan bakat bermusik yang dimiliki.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Rian berinisiatif membangun jejaring relasi dengan membentuk grup musik bersama rekan-rekannya agar kemampuan bermusiknya terasah secara kolektif.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Pengembangan Relasi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 36,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Perayaan ulang tahun sekolah Edo direncanakan meriah dengan mengundang artis ibu kota. Namun, keterbatasan dana menjadi hambatan yang tidak bisa dihindari. Sebagai ketua panitia perayaan ulang tahun sekolah, Edo sebaiknya...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menjalankan tugasnya dengan mencari tambahan dana semaksimal mungkin walaupun tidak dibantu oleh para anggotanya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Aktif membangun kerja sama dengan pihak-pihak yang selama ini belum pernah dilibatkan dalam penggalangan dana",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Menerima tawaran bantuan bila ada pihak yang menawarkan bantuan untuk pelaksanaan perayaan ulang tahun sekolah",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menggerakkan semua panitia dalam menggalang dana dari para donator, baik donator yang lama maupun yang baru",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Aktif menghubungi donator-donatur yang sebelumnya berperan serta dalam setiap kegiatan sekolah diadakan",
+          "score": 3
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Edo menggerakkan seluruh anggota panitia untuk memperluas jangkauan kerja sama sponsorship kepada donatur lama maupun mitra baru secara terorganisir.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Penggalangan Dana"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 37,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Sekolah Farhan akan mengadakan acara perkemahan di lokasi yang telah diputuskan dalam rapat guru. Farhan merasa tidak nyaman dengan lokasi tersebut. Untuk menghadapi hal itu, sebaiknya Farhan berpikir bahwa...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyetujui lokasi hasil keputusan rapat mungkin akan lebih baik baginya.",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Acara kemah bisa dilaksanakan untuk kebersamaan walaupun kurang nyaman dengan lokasi yang telah ditetapkan.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Perkemahan bisa dilaksanakan jika diadakan rapat dengar pendapat antara guru dan murid tentang penentuan lokasi",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Dia tidak perlu berpartisipasi dalam kegiatan perkemahan karena memang tidak wajib.",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Keikutsertaan semua pihak menjadi faktor utama untuk membangun kebersamaan.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Farhan memandang pentingnya komunikasi dua arah dan ruang musyawarah yang partisipatif antara pihak sekolah dan siswa demi kesuksesan bersama.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Komunikasi Dialogis"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 38,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Antik mengikuti kompetisi hibah penulisan buku. Salah satu syarat yang harus dipenuhi adalah menyediakan dua reviewer eksternal. Antik merasa kesulitan mendapatkan reviewer karena salah satu kawan yang telah dihubungi menyatakan tidak sanggup. Langkah yang sebaiknya Antik lakukan adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menghubungi rekan yang lain yang mungkin bisa membantu setelah ada surat teguran dari penyandang dana hibah",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Mengundurkan diri dari kompetisi hibah penulisan buku daripada kesulitan saat mengerjakan",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Bercerita pada kawan lain tentang kesulitannya tanpa mengharapkan bantuan untuk mendapatkan reviewer",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menghubungi rekan dan meminta kesediaanya menjadi reviewer",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Ketika mendekati tenggat (deadline), ia akan meminta rekannya untuk membantu mencari reviewer",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Antik tidak menyerah dan proaktif memanfaatkan relasi profesionalnya untuk segera menghubungi kolega lain yang kompeten sebagai reviewer.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Relasi Profesional"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 39,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Hannan yang sudah berpengalaman bekerja selama 4 tahun di bagian keuangan baru saja diterima kerja di perusahaan properti. Meskipun perusahaannya cukup bagus, Hannan melihat banyak kelemahan di manajemen keuangannya. Dengan pengalaman kerjanya tindakan Hannan adalah....",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berbagi pengalaman agar berguna bagi perbaikan manajemen keuangan",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Mau berbagi keuangan jika memang permasalahnnya cukup genting saja",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menyampaikan pengalamannya dalam pemecahan masalah keuangan jika diminta oleh atasan",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Secara aktif menawarkan diri berbagi pengalaman agar sistem dan kerja sama di keuangan lebih solid",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Tidak sok tahu dengan masalah yang ada, cukup melaksanakan tugas yang diberikan",
+          "score": 1
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Hannan proaktif berkontribusi positif dengan membagikan keahliannya agar terbangun sistem kerja sama tim keuangan yang lebih solid dan akuntabel.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Kontribusi Tim"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 40,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Sekolah inklusi X menjajaki kerjasama dengan Fakultas Psikologi X untuk pelatihan guru inklusi. Sekolah memilih fakultas tersebut karena reputasinya. Namun fakultas psikologi perlu keseriusan sekolah yang mau mengikuti program pelatihan. Sikap pengelola inklusi fakultas adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memandang bahwa kerja sama dengan sekolah inklusi memungkinkan untuk dilakukan jika ada kesepakatan bidang kerjasamanya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menganggap bahwa kerja sama tersebut akan memberikan dampak negatif jika sekolah inklusi tidak serius menjalankannya",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Memandang kerja sama dengan sekolah inklusi sebagai faktor utama untuk para dosen di fakultas tersebut menerapkan dan mengembangkan ilmu inklusi di sekolah",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Memandang kerja sama dengan sekolah inklusi merupakan hal yang penting mengingat sebagai pengabdian masyarakat dari fakultas",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Memandang bahwa jika ada keseungguhan dari sekolah inklusi, fakultas dapat membina kerjasama yang sinergis",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Melihat kerja sama kelembagaan sebagai peluang strategis yang saling menguntungkan (simbiosis mutualisme) untuk hilirisasi dan penerapan keilmuan dosen di lapangan.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Sinergi Kelembagaan"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 41,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Fakultas Peternakan mengembangkan usaha penjualan produk olahan ternak. Kardiman, selaku direktur dalam unit usaha ini, ingin melibatkan mahasiswa dalam program ini. Pengumuman telah dibuat, tetapi tidak ada mahasiswa yang mendaftar diri. Apa langkah yang seharusnya diambil Kardiman?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengubah strategi perekrutan dan berkoordinasi dengan Ketua unit mahasiswa agar terlibat dalam kegiatan ini",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mempromosikan program di setiap kegiatan mahasiswa",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Mewajibkan mahasiswa membeli produk yang ada",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menunggu secara pasif kehadiran mahasiswa untuk mendaftarkan diri",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Mengubah strategi agar mahasiswa tertarik terlibat dalam kegiatan ini",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "discussion_text": "Kardiman mengevaluasi pendekatan dengan menggandeng pimpinan organisasi kemahasiswaan untuk menjalin kemitraan rekrutmen yang efektif.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Koordinasi Pemangku Kepentingan"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 42,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Garin adalah seorang yang gemar mengumpulkan informasi terkait pekerjaan. Tidak ada prosedur yang tidak diketahuinya. Dia mengetahui banyak informasi penting yang bisa memudahkan pekerjaan banyak orang. Bagaimana sebaiknya sikap Garin?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memberikan informasi kepada rekannya untuk membantu permasalahan-permasalahan mereka hingga teratasi",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Aktif membantu orang-orang dengan informasi yang dimiliki untuk membangun jejaring kerja sama yang luas",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menyimpan informasi itu untuk dirinya sendiri agar hanya dirinya yang dapat melakukan banyak hal",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Memberikan informasi yang sekiranya dibutuhkan oleh rekan-rekannya tetapi seperlunya saja",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Tidak berkeberatan untuk memberikan informasi kepada rekannya, tetapi sebaiknya hanya bila diminta",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Garin memanfaatkan pengetahuan dan wawasannya secara aktif untuk membantu sesama sekaligus memperluas jaringan relasi kolaboratif.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Knowledge Sharing"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 43,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Wati baru saja mutasi naik jabatan setelah lama menduduki posisi supervisor. Saat ini ada beberapa supervisor baru di tempat kerjanya. Salah satu dari supervisor baru tersebut adalah teman lama yang dikenal sering membuat masalah dalam pekerjaan. Apa yang Wati lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memberikan arahan pada supervisor baru karena merupakan kewajibannya",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Membagi pengalaman jika supervisor baru mengubah sikapnya menjadi lebih baik",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menghindari memberikan arahan tugas pada supervisor baru dengan alasan bukan tugasnya",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Memberikan contoh bagaimana mengarahkan supervisor baru agar perusahaan lebih maju",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Membantu supervisor baru secara sukarela agar dapat bertugas dengan baik",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Wati bersikap suportif dan profesional tanpa prasangka dengan sukarela mendampingi dan membina para supervisor baru demi kemajuan perusahaan.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Mentorship"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 44,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Sebagai manajer pemasaran, Merry dipromosikan menjadi wakil direktur karena menunjukan loyalitas dan kemampuan. Namun, ada manajer lain yang keberatan karena merasa lebih berpengalaman dan berprestasi daripada Merry. Karena itu dia merasa lebih berhak dipromosikan. Jika anda sebagai Merry, yang anda lakukan adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menerima promosi yang ada dan menunjukan berbagai kelemahan manajer yang mengajukan keberatan",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Melihat keberatan manajer lain sebagai bentuk iri hati yang tidak produktif bagi perusahaan",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mengerjakan perintah dari pimpinan dalam segala situasi dan kondisi demi kemajuan karier saya",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Tetap patuh menjalankan amanah yang diberikan dan menyerahkan keberatan yang ada kepada pihak yang berwewenang",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menerima promosi yang ada sebagai jalan untuk mengembangkan kerja sama yang sinergis dengan semua manajer",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Merry merangkul seluruh manajer dan menjadikannya momentum kepemimpinan untuk membangun ekosistem kerja sama yang sinergis dan harmonis.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Sinergi Kepemimpinan"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 45,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "text": "Burhan adalah penyuplai daging ayam kampung untuk beberapa restoran. Burhan kesulitan memenuhi meningkatnya jumlah permintaan daging ayam kampung karena sulitnya mencari pekerja yang terampil. Apa yang sebaiknya dilakukan Burhan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Turun langsung ke tempat usahanya untuk mengerjakan berbagai pekerjaan yang tidak lagi sanggup dikerjakan oleh para pekerjannya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Aktif membangun hubungan dengan siapa saja untuk mencari peluang-peluang kerja sama yang meringankan beban usahanya",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Menerima bila ada tawaran kerja sama yang dapat membantunya meringankan permasalahan supply-demand dalam usahanya",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mencari peluang-peluang kerja sama yang dapat membantu meringankan permasalahan usahanya ke pihak-pihak yang telah dikenal",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Aktif membangun hubungan dengan siapa saja sekaligus memperkuat hubungan yang telah ada untuk menemukan berbagai peluang kerja sama",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Burhan memperluas kemitraan baru sekaligus memperkokoh jaringan peternak/mitra kerja yang telah ada guna mengatasi kendala rantai pasok usaha.",
+      "tags": [
+        "TKP",
+        "Jejaring Kerja",
+        "Kemitraan Usaha"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 46,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Derry menyadari bahwa ia mudah lupa. Ia seringkali melewatkan jadwal kegiatan rapat organisasi. Ia disarankan untuk menggunakan aplikasi pengingat di telepon genggamnya. Sikap Derry adalah....",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mulai mencoba menggunakan aplikasi pengingat ketika ia merasa kegiatannya sedang sangat padat.",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Menggunakan aplikasi pengingat untuk membantunya mengatur waktu dalam mengikuti kegiatan orginasasi.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menggali pemanfaatan aplikasi pengingat untuk membantu mengatur kegiatan seluruh tim di organisasinya.",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Merasa lebih nyaman untuk mulai merapikan catatan kegiatan hariannya di buku agenda mingguan.",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Menggunakan fitur-fitur pada aplikasi pengingat agar ia dapat merinci setiap kegiatannya dengan lebih baik.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Derry langsung mengadopsi dan memanfaatkan aplikasi pengingat digital pada ponselnya untuk membenahi manajemen waktu dan agenda kerjanya.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Pemanfaatan Aplikasi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 47,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Siska adalah seorang ibu rumah tangga. Dalam kesehariannya, banyak keperluan rumah tangga yang menuntut ia bertransaksi di bank. Petugas bank menyarankan Siska menggunakan aplikasi perbankan berbasis daring. Namun, Siska tidak terbiasa. Sikap Siska ialah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mempelajari penggunaan aplikasi perbankan berbasis daring untuk memudahkannya dalam bertransaksi kebutuhan sehari-hari",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menunda memasang aplikasi perbankan berbasis daring di ponselnya sampai ia yakin ia bisa menggunakannya",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Mencari tahu tentang berbagai aplikasi perbankan berbasis daring yang bisa ia manfaatkan untuk memenuhi kebutuhan sehari-hari",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Mencoba cari tahu tentang manfaat menggunakan aplikasi perbankan berbasis daring atas saran suaminya",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mencoba memasang aplikasi perbankan berbasis daring diponselnya sesuai dengan saran petugas bank yang sedang berpameran di mal",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "discussion_text": "Siska terbuka dan proaktif belajar menggunakan aplikasi mobile banking daring guna mempermudah efisiensi transaksi keuangannya.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Literasi Digital"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 48,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Di sekolah Friska mulai diajarkan cara membuat video blog untuk mata pelajaran seni drama. Video blog itu untuk menyebarluaskan kreasi para siswa. Friska terkendala karena belum memiliki kamera yang memadai untuk membuat video blog. Sikap Friska yaitu...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meyakini bahwa dengan video blog akan memudahkan dirinya untuk mempromosikan hasil kreasinya.",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Merasa bahwa membuat video blog mengharuskannya mengeluarkan banyak biaya untuk membeli kamera.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menyetujui bahwa melalui video blog akan meningkatkan motivasi dan ide rekan-rekan di kelas untuk berkreasi.",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Merasa antusias karena reputasi sekolah dalam hal seni drama akan semakin meningkat karena publikasi daring.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Menganggap media publikasi hasil kreasi siswa masih dapat dilakukan dengan pemberitaan di media cetak.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Friska bersikap positif terhadap integrasi teknologi media baru dalam pembelajaran karena mampu memacu ide dan daya kreasi bersama.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Adaptasi Teknologi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 49,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Seorang guru mengenalkan program berbasis daring pembelajaran jarak jauh yang pertemuan belajar-mengajarnya tidak harus selalu di kelas. Penggunaan program ini memerlukan ketelitian agar tugas yang dikirimkan tidak tertukar. Randi sebagai ketua kelas sebaiknya...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminta kepada guru tersebut untuk diajari lebih lanjut mengenai program yang dapat diterapkan untuk semua mata pelajaran",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Bertanya kepada satu guru mengenai cara penggunaan program agar bisa dimanfaatkan untuk menyelesaikan tugas kelompoknya.",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mempelajari program tersebut setelah teman-teman yang lain sudah memahaminya dan apabila dirasa memerlukan program tersebut.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Membaca tutorial penggunaan program tersebut agar dapat memudahkan penyelesaian tugas-tugas sekolahnya",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Mempelajari program tersebut hanya pada beberapa mata pelajaran yang memang memerlukan kecanggihan teknologi.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Randi memiliki inisiatif belajar mandiri dengan membaca tutorial dan panduan sistem e-learning agar terampil menggunakannya tanpa kesalahan.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Belajar Mandiri"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 50,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Untuk mendapat menarik investor, Gaby sebagai sekretaris pimpinan perusahaan diminta untuk membuat presentasi program terbaru. Namun program tersebut memiliki lebih banyak fitur dan berbeda dengan program presentasi sebelumnya. Sikap Gaby ialah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mempelajari program presentasi tersebut agar dapat membantu rekan-rekan kerja membuat presentasi kepada investor",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Meminta staff TI membuatkan presentasi dengan program presentasi tersebut menggunakan materi yang ada",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menguasai program presentasi tersebut agar dapat menggunakannya pada kegiatan yang lain di tempat pimpinan melakukan presentasi",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Mencari tahu cara menggunakan program presentasi terbaru agar dapat menyelesaikan tugas sesuai dengan yang diminta",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Untuk saat ini tetap menggunakan program presentasi yang sudah dikuasainya untuk menampilkan materi presentasi yang diminta",
+          "score": 1
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Gaby cepat tanggap mencari tahu dan mempelajari fitur aplikasi presentasi terbaru agar materi yang dihasilkan memikat calon investor.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Penguasaan Perangkat Lunak"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 51,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Perusahaan tempat Rodi bekerja adalah wilayah rawan gempa. Bulan ini baru saja terjadi gempa sehingga pimpinan menugasi Rodi untuk mencari teknologi deteksi dini gempa. Disisi lain, Rodi masih memiliki banyak tugas yang belum diselesaikannya. Sikap Rodi adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mencari informasi tentang teknologi deteksi dini dengan mengacu pada berbagai perusahaan yang sudah menerapkannya",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Mulai mencari informasi-informasi tentang teknologi deteksi dini yang menarik minatnya di internet",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Mulai mencari informasi tentang teknologi deteksi dini karena menurut rekan-rekannya teknologi tersebut diperlukan perusahaan",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Mulai mencari informasi tentang teknologi deteksi dini agar kinerjanya dapat dinilai baik oleh pimpinan perusahaan",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mulai mencari cara untuk mengantisipasi gempa tanpa perlu memasang teknologi deteksi dini di perusahaannya",
+          "score": 1
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Rodi memanfaatkan internet untuk mengeksplorasi inovasi teknologi peringatan dini gempa bumi guna memenuhi kebutuhan keselamatan perusahaannya.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Riset Teknologi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 52,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Seorang kepala bagian mengistruksikan agar setiap unit kerja di perusahaan memiliki perangkat lunak masing-masing untuk meningkatkan kinerja. Sebagai kepala bagian administrasi. Rihana sebaliknya....",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mempelajari perangkat lunak yang digunakan perusahaan sebagi upaya untuk menyamakan kualitas pekerja",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Menggunakan perangkat lunak tersebut untuk menyelesaikan tugasnya agar agar lebih cepat dan akurat",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mempelajari cara kerja perangkat lunak di unit kerjanya agar dapat meningkatkan hasil kinerja semua anggota tim",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Berusaha mempelajari dan menggunakan perangkat lunak tersebut walaupun memerlukan waktu yang lebih lama",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Masih tetap menggunakan cara manual dalam menyelesaikan tugas kerjanya sehari-hari",
+          "score": 1
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Rihana mendalami alur kerja sistem perangkat lunak unitnya agar dapat membimbing anggotanya meningkatkan efisiensi dan akurasi administrasi tim.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Optimalisasi Sistem"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 53,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Beni sebagai kepala analisis transaksi keuangan merasa kesulitan untuk memantau penggalangan dana yang dilakukan beberapa yayasan melalui akun virtual. Ia juga kesulitan mengidentifikasi tindakan pencucian uang melalui penggalangan dana. Beni sebaiknya....",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menugasi beberapa staf untuk mendatangi yayasan yang dimaksud untuk diminta keterangan menggenai penggalangan dana tersebut",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mengandalkan progam berbasi daring yang ia miliki untuk melacak aliran dana ke berbagai akun virtual yayasan",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Mencari informasi mengenai program atau metode yang dapat digunakan dengan akurat untuk melacak aliran dana tersebut",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Bekerja sama dengan Bank Pusat untuk memantau aliran dana di akun virtual yang dimiliki oleh yayasan",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mengistruksikan beberapa staf teknologi informasi untuk mengembangkan metode pelacakan dana di akun virtual",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Beni melakukan riset dan benchmarking mengenai perangkat lunak/metode analitik mutakhir untuk melacak transaksi virtual secara akurat.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Analisis Finansial Digital"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 54,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Bonar baru pulang dari proyek dan harus melakukan pendaftaran susulan untuk autentifikasi sidik jari. Pendaftaran sidik jari harus dilakukan di gedung pusat yang berjarak jauh. Meskipun autentifikasi sidik jari diaktifkan, kehadiran tertulis tetap dilakukan. Sikap Bonar adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memanfaatkan pencatatan kehadiran tertulis sampai atasan langsung memerintahkan secara personal untuk mendaftarkan diri",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Memanfaatkan pencatatan kehadiran tertulis selama autentifikasi penggunanan sidik jari belum mendesak untuk digunakan di divisinya",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Memanfaatkan pencatatan kehadiran tertulis yang sudah ada agar waktu kerjanya tidak terbuang hanya untuk pendaftaran sidik jari",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Memanfaatkan pencatatan kehadiran tertulis dan segera mengurus pendaftaran diri untuk memudahkan pencatatan bagi perusahaan",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Memanfaatkan pencatatan kehadiran tertulis sambil merencanakan waktu luang yang bisa disediakan untuk mendaftarkan diri",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Bonar tertib terhadap sistem digital perusahaan dengan segera mengurus registrasi biometrik sidik jari sembari menggunakan presensi sementara.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Kepatuhan Sistem Digital"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 55,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Sebagai staf keuangan Andi sudah terbiasa membuat laporan keuangan secara manual. Minggu lalu kepala bagian keuangan meminta Andi untuk membuat laporan keuangan dengan menggunakan aplikasi akuntansi yang belum pernah ia operasikan sebelumnya. Sikap Andi adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminta arahan penggunaan aplikasi kepada rekan kinerja yang sudah pernah mengoperasikannya",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Merasa bahwa aplikasi tersebut dapat membantu ketika ia membaut laporan yang kompleks saja",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menambah pengetahuan ke depannya terkait aplikasi-aplikasi yang dapat mendukung pembuatan laporan keuangannya",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Meminta rekan kerja yang sudah terbiasa mengoperasikan aplikasi tersebut untuk membuat laporan kerjanya",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mencari tahu alternatif aplikasi yang digunakan oleh rekan lain dalam membuat laporan keuangan",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "discussion_text": "Andi mengambil langkah taktis cepat dengan meminta bimbingan dan tutorial dari rekan kerja yang sudah menguasai software akuntansi tersebut.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Adaptasi Sistem Akuntansi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 56,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Supaya dapat mengikuti perkembangan TI terkini, kantor menetapkan bahwa beberapa pekerjaan dilakukan menggunakan aplikasi terbaru. Sebagai pegawai di kantor tersebut, apa yang Rio lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Melakukan pekerjaan dengan cara lama karena merasa tidak memiliki kendala apa pun",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Karena sudah ditetapkan kantor, Rio berupaya mempelajari hal-hal dasar dari aplikasi terbaru itu",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mencoba program aplikasi lain yang mendukung pekerjaan sesuai dengan saran rekan lain yang sudah berpengalaman",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Memperbarui perangkat digital agar semakin berpengalaman dalam mengoperasikan aplikasi terbaru",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Mengeksplorasi pengembangan aplikasi terbaru dan aplikasi lain yang akan mendukung performa kerja",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Rio secara antusias mengeksplorasi fitur-fitur aplikasi terbaru serta software penunjang lainnya guna mendongkrak performa kerja.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Eksplorasi Teknologi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 57,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Bonita menjadi bendahara untuk mengelola dana yang harus disalurkan ke daerah-daerah di seluruh Indonesia yang membutuhkan bantuan. Bonita harus cermat dan efisien dalam melaksanakan tugasnya. Bagaimana Bonita harus bertindak?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menggunakan aplikasi terkini untuk menyelesaikan pekerjaan di semua lini",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menggunakan aplikasi yang telah modern untuk membantu pekerjaan ketika berada dalam sebuah tim",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Mencoba mempelajari aplikasi pencatatan keuangan yang lebih modern",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mengeksplorasi beberapa perangkat yang sudah populer di kalangan bendahara",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mencukupkan diri untuk mencatat setiap anggaran keluar masuk dengan cara seperti biasanya",
+          "score": 1
+        }
+      ],
+      "correct_answer": "A",
+      "discussion_text": "Bonita memanfaatkan ekosistem aplikasi keuangan digital terkini di semua lini pengelolaan dana agar penyaluran bantuan terdata akurat, transparan, dan cepat.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Digitalisasi Tata Kelola"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 58,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Fitri diterima sebagai pegawai pemerintah. Fitri sangat bersemangat dan mulai merekam aktivitasnya. Suatu hari secara tidak sengaja dokumen rahasia terekam dan terunggah di akun media sosialnya. Fitri mendapatkan teguran atas hal ini. Apa sebaiknya yang Fitri lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tidak perlu dibesar-besarkan karena hal seperti itu kadang terjadi dan orang lain pun tidak berkepentingan atas unggahan tersebut",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Memilah dalam menggunakan media sosial karena dapat menjadi ancaman bagi Fitri maupun institusi tempat Fitri bekerja",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Berhenti merekam dan mengunggah aktivitas pekerjaan di media sosial karena ternyata merugikan diri sendiri",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menjadikan pengalamannya itu sebagai pelajaran bagi rekan kerja untuk tidak sembarang merekam di tempat kerja",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Lebih berhati-hati mengunggah informasi dan mengajak institusi untuk membuat kebijakan mengenai unggah kegiatan di kantor",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Fitri berlapang dada menerima konsekuensi dan menjadikan peristiwa kelalaian tersebut sebagai pembelajaran penting bersama agar menjaga etika dan kerahasiaan data kantor di media sosial.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Keamanan Informasi & Medsos"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 59,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Divisi personalia mendapatkan hak khusus untuk mengakses seluruh data karyawan tanpa terkecuali. Hal itu menyebabkan perlambatan akses pada sistem untuk divisi lain pada saat sedang bekerja. Bagaimana sikap Dini sebagai kepala divisi personalia?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengingatkan para staf personalia untuk bekerja dengan batas waktu tertentu agar divisi lain tetap bisa bekerja dengan optimal",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Memberikan saran kepada pimpinan untuk membuatkan sistem baru yang tidak menghambat kinerja divisi lain",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Menggunakan akses khusus tersebut untuk mencari informasi sebanyak-banyaknya mengenai data diri karyawan",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menghentikan penggunaan perangkat tersebut pada siang hari karena sistem di komputer pribadi menjadi sangat lambat",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menghentikan pemakaian akses perangkat tersebut jika terdapat indikasi melambatnya kinerja divisi personalia",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "discussion_text": "Dini mengatur jadwal dan pembatasan durasi penggunaan bandwith sistem bagi staf personalia agar operasional sistem divisi lain tidak terhambat.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Manajemen Sumber Daya TI"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 60,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi dan Komunikasi",
+      "text": "Tim anda mendapatkan fasilitas kata kunci dari kantor untuk mengakses dokumen kantor yang diperlukan. Anda memegang seluruh daftar kunci tersebut. Rekan anda berniat meminjam salah satu kata kunci. Apa yang akan anda lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Merasa perlu mengganti kata kunci agar tidak ada data rekan yang bocor",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Merasa aman membagi salah satu kata kunci kepada rekan tersebut",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Memberikan kata kunci milik rekan yang lain agar data diri sendiri aman",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menyampaikan kepada rekan kerja bahwa kata kunci tersebut bersifat rahasia",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Menyiapkan enskripsi tambahan untuk mencegah kebocoran daftar kata kunci",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Tegas menegakkan SOP keamanan siber dengan menjaga kerahasiaan kata kunci (password/credentials) dan menolak peminjaman tanpa otorisasi.",
+      "tags": [
+        "TKP",
+        "TIK",
+        "Keamanan Siber & Password"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 61,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "Fahrul berasal dari suku tertinggal yang saat ini kuliah di kota besar. Ia ikut himpunan mahasiswa yang anggotanya beragam latar belakang. Ia sering salah memahami instruksi sehingga kinerjanya rendah. Apa yang seharusnya dilakukan Fadli sebagai ketua?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mendiskusikan dengan anggota lain mengenai cara membantu fahrul agar cepat memahami instruksi.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mengumpulkan informasi mengenai budaya Fahrul agar tidak lagi terjadi kesalahan memahami instruksi",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Menuntut fahrul untuk berkinerja seperti anggota lain agar tujuan organisasi tercapai",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Bertanya kepada salah satu teman yang mengenal Fahrul mengenai budaya Fahrul di daerah",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Meminta Fahrul menceritakan budayanya agar menemukan cara tepat untuk menyampaikan instruksi",
+          "score": 2
+        }
+      ],
+      "correct_answer": "A",
+      "discussion_text": "Fadli memimpin forum musyawarah pengurus untuk mendiskusikan metode pendampingan yang tepat dan bersahabat agar Fahrul dapat beradaptasi dan memahami instruksi dengan baik.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Empati & Inklusivitas"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 62,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "Di kantor tampak ada dominasi karyawan yang berasal dari satu suku tertentu. Salah satu dari rekan kerja memiliki sifat buruk. Ia merupakan salah satu bagian dari suku tersebut. Bagaimana sikap anda?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memahami bahwa sifat buruk seorang karyawan bersifat pribadi yang tidak dipengaruhi oleh faktor suku",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Mengingatkan rekan kerja lain untuk bersikap objektif dan menghormati siapa pun dari suku apa pun",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menilai bahwa sifat buruk itu hanya dimiliki karyawan itu saja, tidak pada semua karyawan dari suku tersebut",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menjauhi semua karyawan yang berasal dari suku tersebut karena sifat buruk itu hasil dari internalisasi budaya suku",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Mencari informasi kekhasan nilai positif dari suku tersebut dan memahami mengapa terjadi dominasi karyawan dari suku tersebut",
+          "score": 4
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Mengingatkan seluruh rekan kerja untuk selalu bersikap objektif, tidak menggeneralisasi stereotipe negatif, dan saling menghormati keberagaman suku bangsa.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Anti Stereotip"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 63,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "Saat anda melakukan kegiatan kuliah lapangan di desa selama dua bulan, beberapa warga mengeluhkan mengenai kebiasaan anda dan teman-teman yang sering rapat dan berbincang dengan rekan lokasi sampai larut malam. Apa yang seharusnya anda lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengingatkan teman anda dan tidak berbincang hingga larut malam",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Apabila sedang berkumpul dengan teman dibatasi tidak sampai larut malam",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Berusaha untuk membiasakan diri dengan membatasi jam berkumpul",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menanyakan apa yang membuat perilaku mereka dikeluhkan oleh warga",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Tetap melakukannya karena keluhan warga merupakan hal yang wajar dan biasa",
+          "score": 1
+        }
+      ],
+      "correct_answer": "A",
+      "discussion_text": "Menghormati norma dan kearifan lokal masyarakat setempat dengan mengingatkan teman-teman agar mematuhi jam istirahat dan tidak berkumpul hingga larut malam.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Penghormatan Norma Lokal"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 64,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "Teguh ditolak oleh Amin dan Leo ketika ditunjuk sebagai ketua kelompok penelitian karena ia berasal dari daerah. Budi tidak ingin mengecewakan Amin dan Leo, tetapi juga ingin menghargai kemampuan Teguh walaupun merupakan orang daerah. Apa yang sebaiknya dilakukan oleh Budi?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menerima Teguh jika yang lain setuju atas penunjukan Teguh sebagai ketua kelompok penelitian",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Mengusulkan agar Teguh diberikan kesempatan untuk menjadi ketua kelompok penelitian",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Menyetujui pandangan Amin tentang Teguh sebagai orang daerah",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Meminta Amin mengenali kemampuan Teguh sebelumnya",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mengajak semua teman-teman kelompok untuk menghargai Teguh sebagai orang daerah",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Budi mempromosikan nilai toleransi dan kesetaraan dengan mengajak seluruh rekan kelompok mengikis diskriminasi kedaerahan serta menghargai kompetensi individu.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Anti Diskriminasi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 65,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "Ali adalah karyawan yang tingkat kehadirannya rendah pada bulan tertentu sehingga mengganggu kinerjanya. Sebagai pimpinan Ali, Aldo mendapatkan informasi bahwa Ali sering izin karena merayakan ritual keagamaanya yang banyak. Apa yang harus dilakukan Aldo ?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tidak memberikan izin kepada Ali untuk melakukan ritual keagaamannya karena menganggu kinerjanya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mencari informasi mengenai ritual-ritual keagaaman sesuai dengan agama yang dianut oleh Ali",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menggali informasi dari Ali mengenai ritual-ritual keagaaman yang harus dilakukannya",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menjelaskan tentang aturan kerja dan berdiskusi dengan Ali tentang cara untuk menyesuaikan diri antara bekerja dan beribadah",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Berusaha berdiskusi dengan Ali dan karyawan lain tentang aturan kehadiran yang disesuaikan dengan kebutuhan beribadah",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Aldo mengedepankan pendekatan dialogis dan solutif dengan menjelaskan SOP instansi sembari mencari titik temu penyesuaian jadwal ibadah dan kinerja.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Toleransi Beragama"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 66,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "Angga berada dalam satu kelas dengan Billy yang berasal dari Amerika. Ia merasa terganggu karena Billy sering memakai kaus dan celana pendek di kelas. Namun, Angga sadar bahwa ia adalah pendamping mahasiswa asing yang bertugas mengenalkan Billy kepada teman-temannya. Apa yang seharusnya dilakukan Angga?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Duduk berdekatan dengan Billy ketika terpaksa",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Menjauhi Billy dan tidak mau berteman dengannya",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menemani Billy dan perlahan mengajarinya tentang budaya setempat",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Bertegur sapa sewajarnya tanpa basa basi",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Memberi tahu Billy bahwa caranya berpakaian tidak sesuai dengan norma setempat.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Sebagai mentor/pendamping, Angga menjalankan perannya dengan mendampingi Billy secara bersahabat dan mengedukasinya secara bertahap tentang tata krama dan etika berbusana di kampus.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Akulturasi & Edukasi Budaya"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 67,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "Afif sering bercanda dengan orang lain termasuk rekan kerja yang senior. Sikap Afif membuat beberapa rekan yang lebih senior menganggapnya tidak sopan sehingga mengganggu komunikasi kerja dengan rekan senior. Yang dapat dilakukan Dimas sebagai rekan kerja Afif adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tidak mengambil tindakan apapun karena hal tersebut merupakan urusan pribadi Afif",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Meminta sahabat dekat Afif memberitahunya agar lebih berhati-hati saat berkomunikasi",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menjelaskan pada rekan kerja yang lain bahwa Afif memang orang yang ramah dan riang",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Memberitahu Afif dan rekan kerja yang lain agar saling memahami dan menerima satu dengan yang lain",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Memberi pengertian pada rekan kerja yang lain agar mau mengerti bahwa Afif tidak berniat menyinggung mereka",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Dimas menjembatani perbedaan generasi (*cross-generational*) dengan memberi masukan konstruktif ke Afif sekaligus membangun pemahaman saling menghargai antarrekan.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Harmonisasi Hubungan Kerja"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 68,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "Fuad memimpin proyek pembangunan double track kereta api yang melintasi desa Tempuran. Tiga bulan proyek mangkrak dan diprotes warga karena proyek ini melintasi masjid keramat asal-usul Desa Tempuran. Hal yang dapat dilakuan Fuad adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Segera melanjutkan proyek karena sudah terlambat dari jadwal yang direncanakan",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mengajak anak buahnya dan warga desa untuk bermusyawarah",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Memerintahkan anak buahnya untuk menghormati mesjid keramat itu",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Memerintahkan anak buahnya untuk menghentikan sementara proyek",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Bertanya kepada warga tentang alasan protes warga tersebut",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Fuad mengutamakan musyawarah mufakat bersama tokoh masyarakat dan warga desa untuk mencari solusi rekayasa jalur atau relokasi yang menghormati nilai historis-religius warga.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Penyelesaian Konflik Komunitas"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 69,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "Bona adalah anak disabilitas di sebuah perguruan tinggi. Dosen menunjuknya menjadi ketua kelompok dalam proyek mata kuliah. Rudi adalah anggota kelompok Bona. Teman-teman tidak nyaman dan meragukan kemampuan Bona dan ingin menggantinya. Jika saya menjadi Rudi, yang saya lakukan ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bersedia untuk bekerja sama dalam tugas kelompok serta mempelajari cara Bona bekerja dan memimpin kelompok",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Menyakinkan kepada teman-teman bahwa Bona bisa menjadi ketua Tim dan mengajak untuk mengikuti arahan Bona",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Setuju dengan anggota kelompok bahwa sebaiknnya mengganti Bona karena memiliki keterbatasan",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menerima keputusan dosen untuk menjadikan Bona sebagi ketua kelompok karena semua bisa menjadi ketua",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menyampaikan kepada Bona bahwa dia mendukungnya menjadi ketua kelompok",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Rudi secara suportif meyakinkan teman-teman sekelas dan mendorong kerja sama yang solid tanpa memandang rendah penyandang disabilitas.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Dukungan Disabilitas & Kesetaraan"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 70,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "Junianto dipromosikan menjadi manager pemasaran, ia meminta masukan kepada semua karyawan untuk meningkatkan kerja sama. Kondisi sekarang sebagian anak buahnya memiliki kesamaan budaya dengan dirinya. Hal ini kadang menjadi kecemburuan karyawan dengan latar belakang yang berbeda, Junianto sebaiknya....",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lebih mendekatkan diri pada kelompok yang mau memunculkan ide yang relevan dengan dirinya",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Mengabaikan usulan kelompok yang berlatar belakang berbeda dengannya",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menerima usulan dan bekerja sama dengan siapa saja untuk mencapai kemajuan perusahaan",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Hanya memprioritaskan usulan dari kelompok yang memiliki kesamaan dengannya",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Berusaha menghargai perbedaan yang ada selama usulannya positif bagi perkembangan perusahaan",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Junianto bersikap netral, adil, dan merangkul seluruh aspirasi karyawan dari beragam latar belakang tanpa membeda-bedakan kesamaan suku/budaya.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Keadilan Kepemimpinan"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 71,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "Untuk mengurangi biaya operasional yang tinggi. Andre mencari tenaga kerja setempat untuk menjaga stand pameran produk perusahaan. Namun Andre tidak memiliki banyak teman di daerah tersebut sehingga kesulitan mencari tenaga kerja yang tepat. Hal yang harus dilakukan Andre adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mencari masyarakat setempat hanya pada keadaan terpaksa",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Membuat pengumuan untuk mendapatkan orang yang cocok bekerja dengannya",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Membuat pengumuan lewat sosial media dan menerima siapapun bersedia membantu",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Meminta bantuan teman untuk mencarikan dan memberi peluang bagi semua yang mau membantu",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Mengusulkan penambahan anggaran karena sulit bekerja sama dengan orang di luar perusahaan",
+          "score": 1
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Andre memanfaatkan jaringan relasinya untuk membuka kesempatan kerja yang adil bagi pemuda/warga lokal di daerah pameran.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Pemberdayaan Tenaga Lokal"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 72,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "Anda memiliki sebuah toko Batik yang terus mengalami peningkatan pemesanan sehingga Anda berencana mencari perajin baru yang produknya dapat Anda jual. Setelah mencari, Anda menemukan sebuah UKM Batik yang 80% perajinnya merupakan penyandang disabilitas. Yang akan Anda lakukan adalah ...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Melihat terlebih dahulu kualitas produk yang dihasilkan sebelum memutuskan",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Mencoba sekali untuk menjual produk mereka di toko untuk mengecek respon konsumen",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Mengajak pengusaha lain untuk mengambil produk dari UKM tersebut karena kualitasnya tetap terjamin",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Mencari perajin lain yang bukan penyandang disabilitas karena tuntutan pesanan yang tinggi",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Menjual produk tanpa ada rasa ragu karena kualitas terjamin",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Mendukung kemandirian UMKM perajin disabilitas dengan bermitra dan memasarkan karyanya secara percaya diri dan bermartabat.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Inklusi Sosial Ekonomi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 73,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "Markus melihat seorang teman baru di kontrakan serta jarang bergaul. Ia menggunakan pakaian tradisional, banyak teman kontrakan yang merasa aneh dengan pakaian tersebut. Hal yang akan dilakukan oleh Markus adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menebak dalam pikiran dari mana asal teman tersebut",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Bertanya keteman yang lain, darimana asal teman tersebut",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Mewajibkan Markus berpakaian sesuai tradisi kota ini",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Mendatangi teman tersebut serta menanyakan latar belakangnya",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengajak ke kamar serta membicarakan berbagai hal tentang pengalamannya",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Markus menunjukkan keramahan dan kehangatan sosial dengan menyambut penghuni baru, mengajaknya berdialog, dan mendengarkan pengalaman budayanya.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Keramahan & Adaptasi Sosial"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 74,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "PT. Andalan kantor cabang Bali tidak memberlakukan jam beribadah khusus di hari Jumat. Minggu lalu Ahmad staf pindahan, meminta waktu shalat Jumat. Beberapa staf protes karena pada jam sibuk melayani konsumen. Made sebagai kepala cabang....",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mendiamkan saja protes tersebut, menganggapnya tidak penting",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mengajak diskusi semua karyawan untuk memberi toleransi perihal ibadah",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mengatakan pada karyawan lain bahwa perusahaan akan memberi toleransi untuk ibadah",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Meminta manager operasionalnya memberi tahu ke karyawan lain yang protes",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menjelaskan kepada karyawan lain tentang kondisi dan kebutuhan Ahmad",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Made sebagai pimpinan menegaskan kebijakan toleransi hak beribadah bagi seluruh pegawai sembari mengatur sistem pembagian giliran tugas layanan.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Toleransi & Kebijakan Beragama"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 75,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "text": "\"Ah masa begitu saja lama sekali, tanpa bilang permisi\", celetuk Mona sambil memalingkan muka ketika Rifda sedang memberikan presentasi proyek baru di depan tim kerja. Rifda yang mudah gugup semakin berkeringat ketika pembicaraannya dipotong. Arman sebagai ketua TIM sebaiknya....",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengajak Mona untuk memahami kekurangan Rifda",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Membiarkan karena Mona hanya bermaksud memotivasi Rifda",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menenangkan Rifda dan bertanya apakah dia baik-baik saja",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Meminta Mona untuk tidak menyela presentasi Rifda",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Mengingatkan Mona untuk terbiasa dengan situasi seperti ini",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Sebagai ketua tim, Arman bertindak tegas dan adil dengan menegur interupsi yang tidak sopan agar jalannya presentasi tetap kondusif dan saling menghargai.",
+      "tags": [
+        "TKP",
+        "Sosial Budaya",
+        "Etika Diskusi Tim"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 76,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Anwar dan Sanusi adalah dua warga masyarakat yang tinggal di desa yang letaknya berdampingan. Kedua orang tersebut menjadi provokator setiap terjadinya tawuran antardesa yang berbeda tersebut. Tawuran antardesa tersebut menimbulkan kerugian, baik harta maupun nyawa. Andaikan anda tinggal di salah satu desa tersebut, apa yang anda lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya merasa menyelesaikan masalah tawuran antarwarga harus dimulai dari keinginan warga",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya berpikir mediasi perlu dilakukan dalam masalah ini",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Meminta ketua lingkungan untuk melibatkan unsur masyarakat untuk menjaga keamanan dan stabilitas lingkungan",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Tidak bosan mengingatkan Anwar dan Sanusi mengenai pentingnya perdamaian antarwarga",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Aktif membantu perangkat lingkungan untuk menyosialisasikan cara-cara penyelesaian persoalan tawuran antarwarga kepada semua pihak.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Berperan aktif bersama aparatur lingkungan dan tokoh masyarakat dalam mengedukasi serta menyosialisasikan langkah resolusi konflik damai guna mencegah tawuran antardesa.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Resolusi Konflik"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 77,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Andi adalah ketua OSIS. Pada tahun ajaran ini sekolah mendapat giliran sebagai tuan rumah kegiatan pertukaran pelajar. Banyak perilaku yang berbeda dari murid-murid tersebut. Beberapa di antaranya dirasakan mengganggu dirinya dan juga teman-temannya. Hal yang Andi lakukan adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tidak perlu memperdulikan karakter murid-murid tersebut karena pertukaran pelajar hanya sementara",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mengajak bicara salah satu murid tersebut untuk sekedar dapat memahami karakter murid-murid tersebut",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menghubungi guru sekolah untuk mendapatkan kejelasan mengenai karakter murid-murid tersebut",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Bersama teman-teman melakukan pendekatan agar didapat pemahaman yang utuh mengenai mereka",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Membangun dialog dengan beberapa dari mereka agar dapat memahami karakter yang ada",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Andi bersama jajaran OSIS berinisiatif melakukan pendekatan ramah dan inklusif kepada siswa pertukaran agar terjalin rasa saling memahami dan toleransi antardaerah.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Toleransi Keberagaman"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 78,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Luki adalah warga baru di lingkungan anda. Ia sering bertengkar dengan warga sekitar yang dianggapnya tidak satu kepercayaannya dengannya. Luki adalah teman masa kecil anda. Sebagai teman, yang anda lakukan adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mendukung pendirian Luki bahwa hal itu adalah kebebasan setiap orang dalam bergaul",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Membiarkan sikap Luki tersebut asal ia berjanji tidak bertengkar dengan warga lainnya",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mencari hal terkait sikap Luki sebagai bahan untuk mencari solusi permasalahan",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Meminta bantuan dari pihak keluarga dan orang dekat Luki agar Luki berhenti memusuhi warga lain",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengajak Luki untuk berdialog dengan melibatkan warga di lingkungan tempat tinggalnya agar mereka hidup harmonis.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Mengambil pendekatan dialogis dan mediasi persuasif antara Luki dan tetangga sekitar guna menanamkan pentingnya toleransi antarumat beragama.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Kerukunan Beragama"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 79,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Bombom adalah salah satu pemimpin ormas keagamaan di kampus, tetapi pemikirannya cenderung radikal sehingga membuat organisasinya dicap ekstrim. Sebelumnya organisasi tersebut sangat terkenal dengan kesantunan dan cinta damai sehingga sebagian anggota memikirkan cara untuk menyelamatkan organisasi ini. Sebagai anggota, apa yang anda lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengajak beberapa teman yang berkomitmen melakukan tindakan penyelamatan organisasi dan penyusunan program",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Menyusun strategi untuk membuat berbagai kegiatan organisasi yang mempertahankan nilai-nilai cinta damai.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Memiliki keinginan untuk mempertahankan kegiatan organisasi yang selalu menjunjung tinggi kehidupan yang cinta damai.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Memahami adanya ketidakseimbangan dalam organisasi, tetapi belum memiliki program yang sesuai.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Belum merasakan akibat langsung yang negative dilakukan oleh Bombom sehingga bersikap netral saja.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Menginisiasi program-program strategis internal bernafaskan nilai moderasi, toleransi, dan cinta damai guna mengimbangi serta meluruskan narasi radikal.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Moderasi Beragama"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 80,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Karena diusung oleh beberapa partai koalisinya, Pak Ruslan berhasil terpilih menjadi kepala daerah di kotanya. Ia memiliki visi mewujudkan kota yang menjunjung kota yang cinta damai. Namun, sebagian masyarakat meragukan kemampuannya untuk memimpin warga yang sangat heterogen. Apa yang harus dilakukan Pak Ruslan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meyakinkan bahwa perdamaian akan tercipta jika masyarakat mayoritas yang memilihnya dapat tetap solid mendukung.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Memahami pentingnya perwujudan nilai cinta damai dalam masyarakat di kotanya.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Memilih keinginan untuk membuat kebijakan yang mengutamakan nilai-nilai cinta damai dalam kehidupan bermasyarakat.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Melakukan Tindakan untuk mewujudkan kota yang masyarakatnya menjunjung tinggi suasana cinta damai.",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Menyusun program kota yang cinta damai dan mempersentasekan di hadapan aparat pemda untuk mendapat umpan balik.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Pak Ruslan membuktikan kepemimpinannya melalui tindakan nyata dan kebijakan inklusif yang merajut kerukunan lintas etnis, suku, dan agama di kotanya.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Kepemimpinan Inklusif"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 81,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Desti seorang warga baru yang tinggal di suatu lingkungan masyarakat. Disana terdapat kelompok tertentu yang sering mengadakan pesta yang menggunakan musik dengan suara keras. Apa yang sebaiknya dilakukan Desti sebagai seorang warga baru?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berdiam diri seakan-akan tidak terjadi apa-apa.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Bertanya kepada ketua RT setempat terkait situasi tersebut.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Berdiskusi dengan tetangga lain mengenai situasi di lingkungan tersebut",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Menjelaskan kepada kelompok tersebut untuk bisa mengormati warga di sekitarnya.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Memberikan pengertian bahwa tindakan kelompok tersebut dapat mengganggu kenyamanan warga",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Sebagai warga baru, Desti mengedepankan etika struktural bertetangga dengan berkoordinasi dan meminta arahan kepada Ketua RT sebagai pengurus wilayah setempat.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Tertib Lingkungan"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 82,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Suroso merupakan seorang tokoh pemuda di daerahnya. Saat ini Suroso diangkat menjadi ketua paguyuban dengan cakupan wilayah lebih luas dan memiliki kebiasaan-kebiasaan yang berbeda. Apa yang harus dilakukan oleh Suroso?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memberikan contoh bahwa kebiasaan baru dan kebiasaan lama dapat berjalan harmonis.",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Mengedepankan kebiasaan lama karena budaya lama lebih baik.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menerima kebiasaan baru tanpa harus menghilangkan kebiasaan lama.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Mengembangkan kebiasaan lama agar dapat berjalan dengan kebiasaan baru.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menganjurkan dan mengajak masyarakat agar dapat menyinergikan kebiasaan-kebiasaan tersebut secara harmonis.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Suroso merangkul keberagaman tradisi warga dengan mengajak seluruh lapisan menyinergikan tradisi lama dan kearifan baru secara rukun dan damai.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Harmonisasi Paguyuban"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 83,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Ada kebijakan baru tentang penghapusan uang lembur yang menimbulkan keresahan di kalangan pegawai. Rekan-rekan sekantor mengajak anda untuk bergabung dalam aksi damai untuk memprotes kebijakan tersebut. Anda selama ini dikenal sebagai pegawai yang patuh aturan dan jarang memprotes suatu kebijakan. Bagaimana sikap anda?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya akan ikut kegiatan tersebut untuk menjaga kekompakan.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Saya akan pelajari terlebih dahulu akibat apa yang ditimbulkan jika saya ikut",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Saya akan dukung mereka untuk melakukannya, tetapi sebisa mungkin saya tidak ikut aksi damai",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Saya akan mengingatkan kepada peserta aksi untuk berhati-hati dan tidak berperilaku anarkis",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Saya akan berdiskusi dengan para penggerak aksi dan memersuasi mereka untuk membuka forum dengar pendapat saja.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Mengarahkan penyampaian aspirasi secara konstitusional dan elegan melalui forum dengar pendapat/audiensi resmi dengan pimpinan tanpa aksi demonstrasi.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Aspirasi Konstruktif"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 84,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Mira baru saja membaca berita di koran mengenai berkurangnya pasokan bahan baku di kantornya karena aksi demo yang terjadi sebulan belakangan ini. Ia memiliki tanggung jawab untuk menyelesaikan pesanan yang waktunya tinggal seminggu. Ia sebenarnya ragu dengan kebenaran berita tersebut. Apa yang dapat dilakukan Mira?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mencari informasi apa yang akurat serta berusaha menenangkan masyarakat melalui media social yang dimiliki.",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Menyiapkan diri atas kemungkinan terburuk yang terjadi dengan memberi tahu kepada pemesan.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Mencari sumber berita lain untuk melakukan pengecekan kebenaran.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Memikirkan ulang apakah informasi tersebut relevan atau tidak.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Meyakini kebenaran berita tersebut dan membatalkan semua pesanan yang masuk.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Mira bersikap profesional dengan mengantisipasi risiko rantai pasok secara transparan dan menginformasikan status pesanan kepada pelanggan secara jujur.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Manajemen Risiko"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 85,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Seorang anggota organisasi keagamaan yang anda ketuai mengisi ceramah yang disiarkan secara langsung. Dalam ceramahnya ia menyisipkan humor yang kemudian menjadi viral karena dianggap melecehkan suatu agama tertentu. Rekan anda dihujat, bahkan diancam dipolisikan. Bagaimana sikap anda?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memikirkan bagaimana caranya agar polemik ini bisa diselesaikan secara damai dan rekan saya tetap dapat mengklarifikasi maksud ucapannya kepada khalayak",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Meminta panitia acara untuk menghapus jejak digital rekaman langsung tersebut dari internet agar kegaduhan dapat segera mereda",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mendorong rekan saya untuk meminta maaf dan mengklarifikasi maksud perkataannya melalui media sosial agar dapat dilihat oleh banyak orang",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Mencoba sejumlah cara untuk mengendalikan situasi seperti meminta panitia menghapus unggahan media sosialnya",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Memfasilitasi rekan saya untuk melakukan klarifikasi dan meminta maaf, apabila perlu bertemu langsung dengan pihak-pihak yang dirugikan.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "discussion_text": "Sebagai ketua organisasi, memfasilitasi tabayyun, klarifikasi resmi, serta pertemuan permintaan maaf secara langsung dan terbuka demi memulihkan perdamaian dan kerukunan umat beragama.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Tabayyun & Rekonsiliasi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 86,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Anda mendapatkan informasi bahwa akan ada kelangkaan bahan kebutuhan pokok sampai beberapa minggu ke depan. Ketika mendengar berita tersebut, apa yang akan anda lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tetap tenang karena yakin bahwa pemerintah akan mengantisipasi hal ini",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menyebarluaskan informasi tersebut lewat media sosial yang anda miliki",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Langsung memborong bahan kebutuhan yang akan langka tersebut",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Membuat status di media sosial untuk membantu mencegah kepanikan massal",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Intensif mengikuti prediksi para ahli di laman-laman resmi milik pemerintah atau media massa.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "discussion_text": "Menunjukkan ketenangan publik (*panic buying prevention*), tidak mudah terhasut rumor krisis, serta menaruh kepercayaan pada langkah antisipasi pemerintah.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Ketahanan Sosial"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 87,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Zarin adalah seorang direktur di sebuah perusahaan ternama. Suatu hari tanpa sengaja, ia mengetahui ada pegawainya yang meninggalkan pabriknya pada jam kerja. Apa yang seharusnya dilakukan oleh Zarin?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memecat langsung karyawan tersebut karena secara jelas tidak disiplin dalam bekerja",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Sangat paham apa yang akan dilakukan karena dirinya adalah lulusan terbaik di universitanya",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Meyakinkan semua pegawai bahwa perusahaan akan berperilaku bijak dan adil sesuai dengan aturan yang berlaku",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Berpikir keras untuk dapat menyelesaikan persoalan ini dengan sebijak dan seadil mungkin sesuai dengan aturan",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Memikirkan cara yang ampuh agar dapat menyelesaikan persoalan ini dengan bijak dan adil sesuai dengan aturan yang berlaku",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Zarin menegakkan wibawa hukum ketenagakerjaan perusahaan secara adil, proporsional, dan transparan sesuai tata tertib yang berlaku tanpa tindakan sepihak.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Keadilan Regulasi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 88,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Doni adalah warga baru di lingkungan tempat tinggalnya. Ia mendapati bahwa lingkungan tempat tinggalnya sangat majemuk. Apa yang akan dilakukan Doni atas situasi tersebut?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Melakukan aktivitas seperti biasa dengan tidak memedulikan lingkungannya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mengenal dan bergaul dengan warga dari berbagai latar belakang",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Melakukan diskusi dengan tetangga lain mengenai situasi di lingkungan tersebut",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Berupaya menerima setiap perbedaan yang ada di lingkungan tempat tinggalnya",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Belajar memahami setiap perbedaan yang ada di sekitar tempat tinggalnya.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "discussion_text": "Doni aktif berbaur dan membuka forum silaturahmi dengan warga sekitar guna mengenal dinamika serta merawat kerukunan di tengah keberagaman.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Integrasi Warga"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 89,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Salah seorang tetangga anda terpapar penyakit yang dinyatakan sebagai pandemi. Ketua RT mengumumkan hal tersebut dan meminta pendapat warga mengenai tindakan pencegahan yang harus dilakukan. Apa yang akan anda lakukan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Diam saja, lebih baik tetap menjaga kesehatan diri dan keluarga",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Bertanya kondisi pasien pada ketua RT tanpa memberikan bantuam yang dibutuhkan",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mengusulkan tindak lanjut penanganan yang tepat bagi pasien",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Diam saja dan menerima apa pun keputusan warga dan ketua RT",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Bertanya kepada ketua RT tentang kondisi pasien melalui aplikasi obrolan (chat)",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "discussion_text": "Menghindari kepanikan dan stigmatisasi massal serta menghormati kesepakatan satgas penanganan warga dan instruksi ketua RT.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Kepatuhan Protokol Bersama"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    },
+    {
+      "question_number": 90,
+      "category": "TKP",
+      "subtopic": "Anti Radikalisme",
+      "text": "Ketika menghadiri kegiatan keagamaan, tanpa disengaja Meri mendengar pembicaraan oknum yang ingin menghentikan kegiatan keagamaan tersebut di luar gedung karena dianggap berbeda dan tidak baik. Apa yang sebaiknya dilakukan Meri?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meri tetap menjalankan upacara keagamaan selama oknum tersebut tidak mengganggu jalannya upacara keagamaan",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Meri menghampiri dan mencoba untuk mendengarkan alasan penghentian tersebut",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Memberi penjelasan bahwa upacara keagamaan tersebut merupakan kegiatan yang tidak dapat disalahkan",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Meri mengajak dan memberi penjelasan bahwa kegiatan keagamaan tersebut tidak melanggar aturan",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Meri menerima anggapan dan tindakan tanpa menyalahkan oknum tersebut",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "discussion_text": "Mengedepankan komunikasi yang tenang, tidak terprovokasi, dan mendengarkan duduk perkara secara kepala dingin untuk mencegah eskalasi konflik intoleransi.",
+      "tags": [
+        "TKP",
+        "Anti Radikalisme",
+        "Pencegahan Intoleransi"
+      ],
+      "image_url": null,
+      "discussion_image_url": null
+    }
+  ]
+}

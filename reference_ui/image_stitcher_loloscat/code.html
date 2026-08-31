@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LolosCAT - Image Stitcher</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#e0e3e5",
+                        "on-secondary-container": "#626567",
+                        "on-surface-variant": "#45464d",
+                        "secondary-fixed": "#e0e3e5",
+                        "tertiary": "#000000",
+                        "surface-tint": "#565e74",
+                        "on-tertiary-fixed-variant": "#594410",
+                        "status-success": "#166534",
+                        "tertiary-fixed-dim": "#e2c383",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-fixed-variant": "#444749",
+                        "outline": "#76777d",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9ff",
+                        "status-danger": "#991B1B",
+                        "on-secondary": "#ffffff",
+                        "primary": "#000000",
+                        "primary-container": "#131b2e",
+                        "status-warning": "#B45309",
+                        "secondary": "#5c5f61",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#251a00",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#7c839b",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-container": "#251a00",
+                        "on-tertiary-container": "#9b8047",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary": "#ffffff",
+                        "exam-uncertain": "#D97706",
+                        "surface-bright": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "on-secondary-fixed": "#191c1e",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "surface-border": "#E2E8F0",
+                        "tertiary-fixed": "#ffdf9d",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#213145",
+                        "surface-dim": "#cbdbf5",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width-content": "1200px",
+                        "sidebar-width": "260px",
+                        "container-padding": "24px",
+                        "gutter": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["DM Sans"],
+                        "body-sm": ["DM Sans"],
+                        "headline-sm": ["IBM Plex Sans"],
+                        "data-mono": ["JetBrains Mono"],
+                        "label-caps": ["DM Sans"],
+                        "body-lg": ["DM Sans"],
+                        "headline-md": ["IBM Plex Sans"],
+                        "display-lg": ["IBM Plex Sans"],
+                        "timer-lg": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "timer-lg": ["32px", { "lineHeight": "32px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar from JSON -->
+<nav class="fixed left-0 top-0 h-screen w-sidebar-width border-r border-surface-border dark:border-outline-variant flat no shadows bg-surface-container-lowest dark:bg-primary-container flex flex-col h-full py-container-padding z-50">
+<div class="px-gutter mb-8">
+<div class="flex items-center gap-3">
+<img alt="User Profile Avatar" class="w-10 h-10 rounded-full object-cover border border-surface-border" data-alt="A clean, minimalist logo icon for LolosCAT, featuring a stylized academic crest or a subtle cat silhouette integrated into a professional book or shield motif. Deep navy blue and stark white colors, highly corporate and serious." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz79g72kYf3n5OUU_mhV1ylNyF50pkbOd0H5DfrssFg0jwWVC75qxbhmNUxIg0lk_9AQ1PZUdRCSUgVLG515_584KpNwMjdZMot6N7F3lilY3xhD_sco26hfTzEyQqqh8X3YNLCbZxNwhOxqwVjxT5VsJvmJ8-1FXIKAfSI497lsaS-FuWdX_qSeV2v9bVuu99oYvXRKoxCrbE4KZTxiHbPI_4B7Gx1MaalO4JlIc1M3oZoYLEo9HACQ"/>
+<div>
+<h1 class="font-display-lg text-display-lg font-bold text-on-surface dark:text-on-primary-fixed text-[24px] leading-tight">LolosCAT</h1>
+<p class="font-body-sm text-body-sm text-secondary">Archivist Prep</p>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-unit">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-body-md text-body-md">Latihan Soal</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">assignment_late</span>
+<span class="font-body-md text-body-md">Mistake Bank</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">style</span>
+<span class="font-body-md text-body-md">Flashcards</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">timer</span>
+<span class="font-body-md text-body-md">Simulasi CAT</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md text-body-md">Riwayat Ujian</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-body-md text-body-md">Bank Soal</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span class="font-body-md text-body-md">Import JSON</span>
+</a>
+</li>
+<li>
+<!-- ACTIVE STATE -->
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-container-high dark:bg-secondary-container text-on-surface dark:text-on-secondary-container font-semibold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">photo_filter</span>
+<span class="font-body-md text-body-md">Image Stitcher</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-body-md text-body-md">AI Tutor</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="px-gutter mt-auto pt-4 border-t border-surface-border">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary dark:text-on-secondary-fixed-variant hover:bg-surface-container dark:hover:bg-surface-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-[260px] p-container-padding min-h-screen">
+<header class="mb-8 flex justify-between items-end">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Image Stitcher Utility</h2>
+<p class="font-body-sm text-body-sm text-secondary">Combine split screenshots into a single seamless image for the question bank.</p>
+</div>
+<div class="flex items-center gap-2 text-status-success font-body-sm text-body-sm bg-surface-container-low px-3 py-1.5 rounded-full border border-surface-border">
+<span class="material-symbols-outlined text-[18px]">cloud_done</span>
+<span>Auto-saves to Bank Soal</span>
+</div>
+</header>
+<div class="grid grid-cols-12 gap-6 h-[calc(100vh-160px)]">
+<!-- LEFT COLUMN: Upload Slots (4 cols) -->
+<div class="col-span-4 flex flex-col gap-4 h-full">
+<!-- SOURCE A -->
+<div class="flex-1 bg-surface-container-lowest border-2 border-dashed border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center relative hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="text-center">
+<span class="material-symbols-outlined text-[48px] text-secondary mb-2 group-hover:text-primary transition-colors">upload_file</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Source A (Upper)</h3>
+<p class="font-body-sm text-body-sm text-secondary">Drag &amp; drop or click to upload</p>
+</div>
+<!-- Simulated uploaded state overlay (hidden by default, shown for design purposes here) -->
+<div class="absolute inset-0 bg-surface-container-lowest rounded-xl border-2 border-primary flex flex-col">
+<div class="bg-surface-container border-b border-surface-border p-2 flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface">SOURCE A</span>
+<button class="text-secondary hover:text-error"><span class="material-symbols-outlined text-[16px]">close</span></button>
+</div>
+<div class="flex-1 relative overflow-hidden p-2">
+<img alt="Source A" class="w-full h-full object-contain object-top" data-alt="A screenshot of the upper half of a complex reading comprehension question from an Indonesian civil service exam. The text is dense, professional, and black on a white background. It includes a small table with demographic data." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtTQIhgfJH1DI6uG7N9EGgKO710S2MJYL1ybKsQvZhISxuVr8sRVujw7VQvH7GWU065fGsQKlxFtvToYYS9IbNI6MVoHucsKDyNIe1jxvp0Hd3aJdvD_js34TZA5GP-29YXeQHOBw9PD0H0PDimGNG0UQjDmFjiW6qbfjzmPd7lyPfmFe6lJ0LeBAkXBuSktLWvtqugI--pa7Zk2pFyHzZWg0lWpUbfSVPEceM5HgdKlCtW1dSBZN8tA"/>
+</div>
+</div>
+</div>
+<!-- Divider -->
+<div class="flex items-center justify-center -my-2 z-10">
+<div class="bg-surface border border-surface-border rounded-full p-2 text-secondary shadow-sm">
+<span class="material-symbols-outlined">add</span>
+</div>
+</div>
+<!-- SOURCE B -->
+<div class="flex-1 bg-surface-container-lowest border-2 border-dashed border-outline-variant rounded-xl p-4 flex flex-col items-center justify-center hover:bg-surface-container-low transition-colors group cursor-pointer relative">
+<div class="text-center">
+<span class="material-symbols-outlined text-[48px] text-secondary mb-2 group-hover:text-primary transition-colors">upload_file</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Source B (Lower)</h3>
+<p class="font-body-sm text-body-sm text-secondary">Drag &amp; drop or click to upload</p>
+</div>
+<!-- Simulated uploaded state overlay -->
+<div class="absolute inset-0 bg-surface-container-lowest rounded-xl border-2 border-primary flex flex-col">
+<div class="bg-surface-container border-b border-surface-border p-2 flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface">SOURCE B</span>
+<button class="text-secondary hover:text-error"><span class="material-symbols-outlined text-[16px]">close</span></button>
+</div>
+<div class="flex-1 relative overflow-hidden p-2">
+<img alt="Source B" class="w-full h-full object-contain object-top" data-alt="A screenshot of the lower half of a complex reading comprehension question, showing multiple choice options A through E. The text is formal Indonesian, black on a white background, typical of a standardized test." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSZ0JbCNT8-NhourU0i68r2hea3f-0yiBivi09-7lDsMcDW2v-C5wzjL7cn3pmz_tex6qxv1OsM8nFFxoykvR5MzuialkJHR16wgH2tBtgo93cGbYWVXWnVuNddDhm5vI5cPH533srXQegC8aVr6-Oh9KVci8S8LGGF7LJcXen7abNzySGM__TNIO5JhjR48zoMqsNUyuZ5Xd72XdJB8L8UpL6jJS88coyDNN_Ji4ssIfN66d6y1ZZiw"/>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Live Preview & Controls (8 cols) -->
+<div class="col-span-8 bg-surface-container-lowest border border-surface-border rounded-xl flex flex-col overflow-hidden shadow-sm">
+<!-- Preview Header -->
+<div class="bg-surface-container-low border-b border-surface-border px-6 py-4 flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">visibility</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Live Preview</h3>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 border border-surface-border rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">crop</span> Crop
+                        </button>
+<button class="px-3 py-1.5 border border-surface-border rounded-lg font-body-sm text-body-sm text-on-surface hover:bg-surface-container flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">vertical_align_center</span> Align
+                        </button>
+</div>
+</div>
+<!-- Canvas Area -->
+<div class="flex-1 bg-surface-dim relative overflow-hidden p-8 flex items-center justify-center">
+<!-- Checkerboard background for transparency context -->
+<div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 20px 20px;"></div>
+<!-- The Stitched Image Wrapper -->
+<div class="relative bg-white shadow-sm border border-surface-border w-full max-w-[600px] h-full max-h-[800px] overflow-y-auto z-10 flex flex-col">
+<!-- Source A Rendered -->
+<div class="relative w-full">
+<img alt="Stitched Part A" class="w-full object-contain border-b border-dashed border-status-warning opacity-90" data-alt="The upper half of an exam question stitched together in a preview pane. It shows clear, crisp black text on a white background, indicating a reading passage about economics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_fsvjps3odym4GPKZp5jxdH62QK0XUErZix9rVo9_ffscs5LdV-6Ui4pB-FRSUHfaBoRvekKf_eOoKKGzosNeki51biR7QI9J46gjvC8qpTTy2tkfb4Os_iHyLWhS2kDsODH2yt-68DnDRI1Sco6jyA3wxvLgUCA4DdIvR_IeHxqyce5PsIl30tKKsnlFeEmzokKgXOjJvtZ_uOYHzuLykDA6YYptf65bke3ksc8kaNlaBusD38xF6A"/>
+<!-- Overlap visual indicator -->
+<div class="absolute bottom-0 left-0 w-full h-8 bg-status-warning/10 border-t border-status-warning border-dashed"></div>
+</div>
+<!-- Source B Rendered -->
+<div class="relative w-full -mt-4"> <!-- -mt-4 simulates overlap adjustment -->
+<img alt="Stitched Part B" class="w-full object-contain opacity-90" data-alt="The lower half of an exam question stitched together, aligning perfectly with the top half. It shows multiple choice options with neat, professional typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBis7IaIGQnMbEPc-I60Xt9Kez6JVWTKFTov1ghRC4BaIL1e8dmcrgWIv4shvg-fCe9ObxmDR6O4kvAWBkZkF68KcXI8IEEc7RntgODEiIAdgbade83wpjCg4l8rc8oZkq__Gkx8VaFM43BtbNasOSxcmSANuRNt085sdde0TO4ZGaeqPCKgsrGJzfQriifU7INsRaBvSXEBmeFvZdX12KP5lAMWU3llD6Nnroh4Rgcje-t4Mxu9ugnZQ"/>
+</div>
+</div>
+</div>
+<!-- Control Footer -->
+<div class="bg-surface-container-low border-t border-surface-border px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-4 w-1/2">
+<label class="font-body-sm text-body-sm text-secondary whitespace-nowrap">Overlap Correction</label>
+<input class="w-full h-1 bg-surface-border rounded-lg appearance-none cursor-pointer accent-primary" max="50" min="-50" type="range" value="-16"/>
+<span class="font-data-mono text-data-mono text-secondary w-12">-16px</span>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-headline-sm text-headline-sm hover:bg-surface-tint transition-colors flex items-center gap-2 focus:ring-1 focus:ring-primary focus:ring-offset-2">
+<span class="material-symbols-outlined">save</span>
+                        SAVE STITCHED IMAGE
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Academic Light: Clean · Paper · Academic · Bright */
+    --color-surface: #F8F9FA;
+    --color-surface-dim: #E9ECEF;
+    --color-surface-bright: #FFFFFF;
+    --color-surface-container-lowest: #FFFFFF;
+    --color-surface-container-low: #F1F3F5;
+    --color-surface-container: #E9ECEF;
+    --color-surface-container-high: #DEE2E6;
+    --color-surface-container-highest: #CED4DA;
+    --color-on-surface: #111827;
+    --color-on-surface-variant: #374151;
+    --color-secondary: #6B7280;
+    --color-muted-text: #9CA3AF;
+    --color-surface-border: #E5E7EB;
+    --color-primary: #0F172A;
+    --color-on-primary: #FFFFFF;
+    --color-accent: #0D9488;
+    --color-accent-strong: #0F766E;
+    --color-accent-surface: #F0FDFA;
+    --color-surface-tint: #475569;
+
+    --color-state-neutral: #6B7280;
+    --color-state-neutral-bg: #F3F4F6;
+    --color-state-in-progress: #0D9488;
+    --color-state-in-progress-bg: #CCFBF1;
+    --color-state-mastered: #059669;
+    --color-state-mastered-bg: #D1FAE5;
+    --color-state-review: #D97706;
+    --color-state-review-bg: #FEF3C7;
+    --color-state-mistake: #DC2626;
+    --color-state-mistake-bg: #FEE2E2;
+  }
+
+  .dark {
+    /* Study Dark: Focus · Calm · Late-Night Study (Soft Charcoal, not terminal black) */
+    --color-surface: #0F1115;
+    --color-surface-dim: #0A0C0E;
+    --color-surface-bright: #171A20;
+    --color-surface-container-lowest: #171A20;
+    --color-surface-container-low: #14171D;
+    --color-surface-container: #1D2128;
+    --color-surface-container-high: #242932;
+    --color-surface-container-highest: #2D343F;
+    --color-on-surface: #F2F4F7;
+    --color-on-surface-variant: #D0D5DD;
+    --color-secondary: #A8AFBA;
+    --color-muted-text: #737B87;
+    --color-surface-border: #2A3038;
+    --color-primary: #5DD6C0;
+    --color-on-primary: #0F1115;
+    --color-accent: #5DD6C0;
+    --color-accent-strong: #21B8A5;
+    --color-accent-surface: rgba(93, 214, 192, 0.12);
+    --color-surface-tint: #21B8A5;
+
+    /* Semantic Learning States */
+    --color-state-neutral: #737B87;
+    --color-state-neutral-bg: rgba(115, 123, 135, 0.18);
+    --color-state-in-progress: #5DD6C0;
+    --color-state-in-progress-bg: rgba(93, 214, 192, 0.15);
+    --color-state-mastered: #34D399;
+    --color-state-mastered-bg: rgba(52, 211, 153, 0.15);
+    --color-state-review: #FBBF24;
+    --color-state-review-bg: rgba(251, 191, 36, 0.15);
+    --color-state-mistake: #F87171;
+    --color-state-mistake-bg: rgba(248, 113, 113, 0.15);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: var(--color-on-surface);
+  }
+}
+
+/* Study Card Styling */
+.card-util {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-surface-border);
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Table styles for high info density */
+.table-util th {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  border-bottom: 2px solid var(--color-surface-border);
+  padding: 12px 16px;
+  text-align: left;
+  background-color: var(--color-surface-container-low);
+}
+
+.table-util td {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  border-bottom: 1px solid var(--color-surface-border);
+  padding: 16px;
+  color: var(--color-on-surface-variant);
+}
+
+.table-util tr:hover {
+  background-color: var(--color-surface-container);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary);
+}
+
+/* Material Symbols alignment helper */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}

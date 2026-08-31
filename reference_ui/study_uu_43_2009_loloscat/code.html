@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LolosCAT - Flashcards</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#e0e3e5",
+                      "on-secondary-container": "#626567",
+                      "on-surface-variant": "#45464d",
+                      "secondary-fixed": "#e0e3e5",
+                      "tertiary": "#000000",
+                      "surface-tint": "#565e74",
+                      "on-tertiary-fixed-variant": "#594410",
+                      "status-success": "#166534",
+                      "tertiary-fixed-dim": "#e2c383",
+                      "primary-fixed": "#dae2fd",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-secondary-fixed-variant": "#444749",
+                      "outline": "#76777d",
+                      "surface-container-low": "#eff4ff",
+                      "on-error-container": "#93000a",
+                      "background": "#f8f9ff",
+                      "status-danger": "#991B1B",
+                      "on-secondary": "#ffffff",
+                      "primary": "#000000",
+                      "primary-container": "#131b2e",
+                      "status-warning": "#B45309",
+                      "secondary": "#5c5f61",
+                      "surface-container-high": "#dce9ff",
+                      "on-tertiary-fixed": "#251a00",
+                      "surface-variant": "#d3e4fe",
+                      "on-primary-container": "#7c839b",
+                      "error-container": "#ffdad6",
+                      "inverse-primary": "#bec6e0",
+                      "tertiary-container": "#251a00",
+                      "on-tertiary-container": "#9b8047",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "on-primary": "#ffffff",
+                      "exam-uncertain": "#D97706",
+                      "surface-bright": "#f8f9ff",
+                      "surface": "#f8f9ff",
+                      "on-secondary-fixed": "#191c1e",
+                      "outline-variant": "#c6c6cd",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#0b1c30",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#e5eeff",
+                      "surface-border": "#E2E8F0",
+                      "tertiary-fixed": "#ffdf9d",
+                      "secondary-fixed-dim": "#c4c7c9",
+                      "error": "#ba1a1a",
+                      "inverse-surface": "#213145",
+                      "surface-dim": "#cbdbf5",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed": "#131b2e",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-background": "#0b1c30"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "max-width-content": "1200px",
+                      "sidebar-width": "260px",
+                      "container-padding": "24px",
+                      "gutter": "16px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "body-md": ["DM Sans"],
+                      "body-sm": ["DM Sans"],
+                      "headline-sm": ["IBM Plex Sans"],
+                      "data-mono": ["JetBrains Mono"],
+                      "label-caps": ["DM Sans"],
+                      "body-lg": ["DM Sans"],
+                      "headline-md": ["IBM Plex Sans"],
+                      "display-lg": ["IBM Plex Sans"],
+                      "timer-lg": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                      "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                      "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                      "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                      "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                      "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                      "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                      "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                      "timer-lg": ["32px", { "lineHeight": "32px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .flip-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .is-flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md flex min-h-screen">
+<!-- SideNavBar Component -->
+<nav class="fixed left-0 top-0 h-screen w-sidebar-width border-r border-surface-border bg-surface-container-lowest flex flex-col py-container-padding transition-colors duration-200 z-50">
+<!-- Brand Header -->
+<div class="px-container-padding mb-8">
+<h1 class="font-display-lg text-display-lg font-bold text-on-surface">LolosCAT</h1>
+<p class="font-body-sm text-body-sm text-secondary mt-1">Archivist Prep</p>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto px-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-body-sm text-body-sm">Latihan Soal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_late">assignment_late</span>
+<span class="font-body-sm text-body-sm">Mistake Bank</span>
+</a>
+<!-- Active Tab: Flashcards -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-surface-container-high text-on-surface font-semibold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+<span class="font-body-sm text-body-sm">Flashcards</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-body-sm text-body-sm">Simulasi CAT</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-body-sm text-body-sm">Riwayat Ujian</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-body-sm text-body-sm">Bank Soal</span>
+</a>
+</div>
+<div class="px-4 mt-auto border-t border-surface-border pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-[260px] flex flex-col min-h-screen bg-surface-bright relative">
+<!-- Header / Progress Area -->
+<header class="h-16 flex items-center justify-between px-container-padding border-b border-surface-border bg-surface-container-lowest shrink-0">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded border border-surface-border text-secondary hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Manajemen Kearsipan Dasar</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="font-data-mono text-data-mono text-secondary">24</span>
+<span class="font-body-sm text-body-sm text-secondary">of 50 cards</span>
+</div>
+<!-- Simple flat progress bar -->
+<div class="w-32 h-2 bg-surface-border rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 48%;"></div>
+</div>
+</div>
+</header>
+<!-- Flashcard Area -->
+<div class="flex-1 flex flex-col items-center justify-center p-container-padding relative perspective-1000">
+<!-- Focus Mode Indicator (Subtle) -->
+<div class="absolute top-8 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-surface-container border border-surface-border flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-[16px]" data-icon="psychology">psychology</span>
+<span class="font-label-caps text-label-caps uppercase">Active Learning Session</span>
+</div>
+<!-- The Card -->
+<div class="w-full max-w-[800px] h-[500px] relative group cursor-pointer" id="flashcard">
+<div class="flip-card-inner w-full h-full relative">
+<!-- FRONT OF CARD -->
+<div class="flip-card-front absolute w-full h-full bg-surface-container-lowest border border-surface-border rounded-xl flex flex-col items-center justify-center p-12 shadow-sm z-10">
+<div class="mb-auto"></div>
+<div class="max-w-2xl text-center space-y-6">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-snug">
+                                Apa yang dimaksud dengan arsip dinamis menurut Undang-Undang Nomor 43 Tahun 2009?
+                            </h3>
+</div>
+<div class="mt-auto pt-12 flex flex-col items-center gap-4 w-full">
+<span class="font-body-sm text-body-sm text-secondary">Tap card to reveal</span>
+<button class="px-8 py-3 bg-primary text-on-primary font-body-sm text-body-sm rounded focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors hover:bg-inverse-surface w-full max-w-sm" id="btnReveal">
+                                TAMPILKAN JAWABAN
+                            </button>
+</div>
+</div>
+<!-- BACK OF CARD -->
+<div class="flip-card-back absolute w-full h-full bg-surface-container-lowest border border-surface-border rounded-xl flex flex-col p-12 shadow-sm">
+<!-- Question Reference (Muted) -->
+<div class="border-b border-surface-border pb-6 mb-6">
+<p class="font-body-sm text-body-sm text-secondary italic text-center">
+                                "Apa yang dimaksud dengan arsip dinamis menurut Undang-Undang Nomor 43 Tahun 2009?"
+                            </p>
+</div>
+<!-- Answer Content -->
+<div class="flex-1 flex items-center justify-center overflow-y-auto">
+<div class="max-w-2xl text-center">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                                    Arsip dinamis adalah arsip yang digunakan secara langsung dalam kegiatan pencipta arsip dan disimpan selama jangka waktu tertentu.
+                                </p>
+</div>
+</div>
+<!-- Action Area: Rating Buttons -->
+<div class="pt-8 border-t border-surface-border mt-auto">
+<p class="font-label-caps text-label-caps text-center text-secondary mb-4 uppercase">Seberapa sulit pertanyaan ini?</p>
+<div class="grid grid-cols-3 gap-4">
+<button class="py-3 border border-status-danger text-status-danger font-body-sm text-body-sm rounded hover:bg-error-container transition-colors flex flex-col items-center gap-1">
+<span class="font-bold">SULIT</span>
+<span class="font-label-caps text-label-caps opacity-80 text-[10px]">Review &lt; 1m</span>
+</button>
+<button class="py-3 border border-exam-uncertain text-exam-uncertain font-body-sm text-body-sm rounded hover:bg-tertiary-fixed transition-colors flex flex-col items-center gap-1">
+<span class="font-bold">CUKUP</span>
+<span class="font-label-caps text-label-caps opacity-80 text-[10px]">Review 10m</span>
+</button>
+<button class="py-3 border border-status-success text-status-success font-body-sm text-body-sm rounded hover:bg-surface-container transition-colors flex flex-col items-center gap-1">
+<span class="font-bold">MUDAH</span>
+<span class="font-label-caps text-label-caps opacity-80 text-[10px]">Review 1d</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Keyboard shortcuts hint -->
+<div class="absolute bottom-8 text-center w-full flex justify-center gap-6">
+<div class="flex items-center gap-2">
+<kbd class="px-2 py-1 rounded bg-surface-container border border-surface-border font-data-mono text-data-mono text-xs text-secondary">Space</kbd>
+<span class="font-body-sm text-body-sm text-secondary text-xs">Reveal</span>
+</div>
+<div class="flex items-center gap-2">
+<kbd class="px-2 py-1 rounded bg-surface-container border border-surface-border font-data-mono text-data-mono text-xs text-secondary">1</kbd>
+<kbd class="px-2 py-1 rounded bg-surface-container border border-surface-border font-data-mono text-data-mono text-xs text-secondary">2</kbd>
+<kbd class="px-2 py-1 rounded bg-surface-container border border-surface-border font-data-mono text-data-mono text-xs text-secondary">3</kbd>
+<span class="font-body-sm text-body-sm text-secondary text-xs">Rate</span>
+</div>
+</div>
+</div>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const card = document.getElementById('flashcard');
+            const revealBtn = document.getElementById('btnReveal');
+
+            const toggleCard = (e) => {
+                // Don't toggle if clicking rating buttons (though they are on the back, good practice)
+                if(e.target.tagName === 'BUTTON' && e.target !== revealBtn) return;
+                card.classList.toggle('is-flipped');
+            };
+
+            card.addEventListener('click', toggleCard);
+            
+            // Spacebar to flip
+            document.addEventListener('keydown', (e) => {
+                if(e.code === 'Space') {
+                    e.preventDefault();
+                    card.classList.toggle('is-flipped');
+                }
+            });
+        });
+    </script>
+</body></html>

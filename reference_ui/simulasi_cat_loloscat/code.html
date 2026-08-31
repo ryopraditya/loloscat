@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Simulasi CAT BKN - LolosCAT</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#251a00",
+                        "on-tertiary-container": "#9b8047",
+                        "surface-container-high": "#dce9ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed-variant": "#594410",
+                        "on-surface-variant": "#45464d",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#444749",
+                        "surface-border": "#E2E8F0",
+                        "on-primary-container": "#7c839b",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "exam-uncertain": "#D97706",
+                        "tertiary": "#000000",
+                        "tertiary-fixed-dim": "#e2c383",
+                        "surface": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#cbdbf5",
+                        "primary-container": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "primary": "#000000",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-fixed": "#191c1e",
+                        "surface-tint": "#565e74",
+                        "on-background": "#0b1c30",
+                        "secondary-fixed": "#e0e3e5",
+                        "secondary": "#5c5f61",
+                        "inverse-surface": "#213145",
+                        "on-secondary-container": "#626567",
+                        "primary-fixed": "#dae2fd",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-fixed": "#ffdf9d",
+                        "outline": "#76777d",
+                        "outline-variant": "#c6c6cd",
+                        "background": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "surface-container-highest": "#d3e4fe",
+                        "status-danger": "#991B1B",
+                        "status-success": "#166534",
+                        "surface-container-low": "#eff4ff",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary-container": "#251a00",
+                        "status-warning": "#B45309",
+                        "inverse-primary": "#bec6e0",
+                        "secondary-container": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "max-width-content": "1200px",
+                        "gutter": "16px",
+                        "unit": "4px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["IBM Plex Sans", "sans-serif"],
+                        "body-sm": ["DM Sans", "sans-serif"],
+                        "data-mono": ["JetBrains Mono", "monospace"],
+                        "headline-md": ["IBM Plex Sans", "sans-serif"],
+                        "headline-sm": ["IBM Plex Sans", "sans-serif"],
+                        "label-caps": ["DM Sans", "sans-serif"],
+                        "timer-lg": ["JetBrains Mono", "monospace"],
+                        "body-md": ["DM Sans", "sans-serif"],
+                        "body-lg": ["DM Sans", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "timer-lg": ["32px", {"lineHeight": "32px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface font-body-md text-on-surface flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-sidebar-width border-r border-surface-border bg-surface-container-lowest flex flex-col py-container-padding z-10 hidden xl:flex">
+<div class="px-container-padding mb-8">
+<h1 class="font-display-lg text-display-lg font-bold text-on-surface">LolosCAT</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Archivist Prep</p>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<ul class="space-y-1 px-4">
+<li><a class="flex items-center px-4 py-3 rounded text-secondary hover:bg-surface-container transition-colors duration-200" href="#"><span class="material-symbols-outlined mr-3">dashboard</span><span class="font-body-md text-body-md">Dashboard</span></a></li>
+<li><a class="flex items-center px-4 py-3 rounded text-secondary hover:bg-surface-container transition-colors duration-200" href="#"><span class="material-symbols-outlined mr-3">menu_book</span><span class="font-body-md text-body-md">Latihan Soal</span></a></li>
+<li><a class="flex items-center px-4 py-3 rounded text-secondary hover:bg-surface-container transition-colors duration-200" href="#"><span class="material-symbols-outlined mr-3">assignment_late</span><span class="font-body-md text-body-md">Mistake Bank</span></a></li>
+<li><a class="flex items-center px-4 py-3 rounded text-secondary hover:bg-surface-container transition-colors duration-200" href="#"><span class="material-symbols-outlined mr-3">style</span><span class="font-body-md text-body-md">Flashcards</span></a></li>
+<li><a class="flex items-center px-4 py-3 rounded bg-surface-container-high text-on-surface font-semibold transition-colors duration-200" href="#"><span class="material-symbols-outlined mr-3">timer</span><span class="font-body-md text-body-md">Simulasi CAT</span></a></li>
+<li><a class="flex items-center px-4 py-3 rounded text-secondary hover:bg-surface-container transition-colors duration-200" href="#"><span class="material-symbols-outlined mr-3">history</span><span class="font-body-md text-body-md">Riwayat Ujian</span></a></li>
+<li><a class="flex items-center px-4 py-3 rounded text-secondary hover:bg-surface-container transition-colors duration-200" href="#"><span class="material-symbols-outlined mr-3">inventory_2</span><span class="font-body-md text-body-md">Bank Soal</span></a></li>
+</ul>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 xl:ml-sidebar-width flex flex-col h-full bg-surface">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center h-16 px-container-padding border-b border-surface-border bg-surface shrink-0">
+<div class="flex items-center gap-6">
+<button class="xl:hidden text-on-surface"><span class="material-symbols-outlined">menu</span></button>
+<div class="hidden md:flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-headline-sm text-headline-sm" href="#">Target SKD 550</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold bg-surface-container-low px-4 py-1 border border-surface-border rounded">Simulasi SKD CPNS 2024 - Paket 1</span>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">help_outline</span></button>
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-surface-border" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAScZcErf4oCJ1KCJ3Pjud5_upXr1NPX_18hmQfkH91BLWqo3nuZKC3Yo9VEugxZOlibAYbLanXuyzpjkfNQ1tn-QcLNkSuZTbdWtHk3hTKenC_ymxYTjCdD7nofQdRC0HPhhcxXX14rmQsvNZE8aDlgHRxuMJL3Bm1zYFRxn-vJ85XCtqeSY4N3FYKGh74ZEdU4WsvapIHRLM1pMVeq1-JfAbgY29-zGz6ch46bDwuvm8HEzxCLSabeQ"/>
+</div>
+</header>
+<!-- Exam Workspace -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Question Zone (Left/Center) -->
+<div class="flex-1 flex flex-col overflow-y-auto p-container-padding border-r border-surface-border">
+<div class="mb-6 flex justify-between items-end border-b border-surface-border pb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">Soal No. 45</h2>
+<span class="font-label-caps text-label-caps text-secondary bg-surface-container-low px-2 py-1 rounded border border-surface-border uppercase tracking-wider">Tes Wawasan Kebangsaan (TWK)</span>
+</div>
+<div class="prose max-w-none font-body-lg text-body-lg text-on-surface mb-8">
+<p class="mb-4">Perhatikan pernyataan berikut mengenai kedudukan Pancasila sebagai sumber dari segala sumber hukum negara:</p>
+<ol class="list-decimal pl-6 mb-4 space-y-2">
+<li>Semua peraturan perundang-undangan harus bersumber dan tidak boleh bertentangan dengan Pancasila.</li>
+<li>Pancasila menjadi dasar yuridis formal yang langsung mengikat tanpa perlu dijabarkan dalam undang-undang.</li>
+<li>Nilai-nilai Pancasila dijabarkan dalam UUD NRI Tahun 1945, Ketetapan MPR, dan undang-undang lainnya.</li>
+<li>Pancasila hanya berfungsi sebagai pedoman moral bagi penyelenggara negara, bukan pedoman hukum tertulis.</li>
+</ol>
+<p>Berdasarkan pernyataan di atas, manakah yang paling tepat mencerminkan implementasi kedudukan Pancasila menurut UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan?</p>
+</div>
+<!-- Answer Options -->
+<div class="space-y-3 mt-auto flex-1">
+<label class="flex items-start p-4 border border-surface-border rounded bg-surface-container-lowest cursor-pointer hover:bg-surface-container-low transition-colors group">
+<input class="mt-1 text-primary focus:ring-primary border-outline-variant h-5 w-5" name="answer" type="radio"/>
+<div class="ml-4 flex-1">
+<span class="font-body-md text-body-md text-on-surface block"><span class="font-bold mr-2">A.</span> 1 dan 2</span>
+</div>
+</label>
+<label class="flex items-start p-4 border border-primary rounded bg-surface-container-low cursor-pointer transition-colors group">
+<input checked="" class="mt-1 text-primary focus:ring-primary border-primary h-5 w-5" name="answer" type="radio"/>
+<div class="ml-4 flex-1">
+<span class="font-body-md text-body-md text-on-surface block"><span class="font-bold mr-2">B.</span> 1 dan 3</span>
+</div>
+</label>
+<label class="flex items-start p-4 border border-surface-border rounded bg-surface-container-lowest cursor-pointer hover:bg-surface-container-low transition-colors group">
+<input class="mt-1 text-primary focus:ring-primary border-outline-variant h-5 w-5" name="answer" type="radio"/>
+<div class="ml-4 flex-1">
+<span class="font-body-md text-body-md text-on-surface block"><span class="font-bold mr-2">C.</span> 2 dan 4</span>
+</div>
+</label>
+<label class="flex items-start p-4 border border-surface-border rounded bg-surface-container-lowest cursor-pointer hover:bg-surface-container-low transition-colors group">
+<input class="mt-1 text-primary focus:ring-primary border-outline-variant h-5 w-5" name="answer" type="radio"/>
+<div class="ml-4 flex-1">
+<span class="font-body-md text-body-md text-on-surface block"><span class="font-bold mr-2">D.</span> 3 dan 4</span>
+</div>
+</label>
+<label class="flex items-start p-4 border border-surface-border rounded bg-surface-container-lowest cursor-pointer hover:bg-surface-container-low transition-colors group">
+<input class="mt-1 text-primary focus:ring-primary border-outline-variant h-5 w-5" name="answer" type="radio"/>
+<div class="ml-4 flex-1">
+<span class="font-body-md text-body-md text-on-surface block"><span class="font-bold mr-2">E.</span> 1, 3, dan 4</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Control Zone (Right) -->
+<div class="w-80 bg-surface flex flex-col shrink-0">
+<!-- Timer -->
+<div class="p-6 border-b border-surface-border bg-surface-container-lowest flex flex-col items-center justify-center">
+<span class="font-label-caps text-label-caps text-secondary mb-2 uppercase tracking-widest">Sisa Waktu</span>
+<div class="font-timer-lg text-timer-lg text-on-surface font-bold tracking-wider">
+                        01:14:32
+                    </div>
+</div>
+<!-- Navigator Legend -->
+<div class="p-4 border-b border-surface-border bg-surface-container-low flex justify-center gap-4 font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5"><div class="w-3 h-3 bg-primary border border-primary rounded-sm"></div> <span class="text-secondary">Dijawab</span></div>
+<div class="flex items-center gap-1.5"><div class="w-3 h-3 bg-surface-container-lowest border border-outline-variant rounded-sm"></div> <span class="text-secondary">Belum</span></div>
+<div class="flex items-center gap-1.5"><div class="w-3 h-3 bg-exam-uncertain border border-exam-uncertain rounded-sm"></div> <span class="text-secondary">Ragu</span></div>
+</div>
+<!-- Number Grid -->
+<div class="p-4 flex-1 overflow-y-auto bg-surface-container-lowest">
+<div class="grid grid-cols-5 gap-2">
+<!-- TWK Section -->
+<div class="col-span-5 font-label-caps text-label-caps text-on-surface-variant mt-2 mb-1">TWK (1-30)</div>
+<button class="w-10 h-10 flex items-center justify-center font-data-mono text-data-mono bg-primary text-on-primary rounded-sm border border-primary">1</button>
+<button class="w-10 h-10 flex items-center justify-center font-data-mono text-data-mono bg-primary text-on-primary rounded-sm border border-primary">2</button>
+<button class="w-10 h-10 flex items-center justify-center font-data-mono text-data-mono bg-exam-uncertain text-white rounded-sm border border-exam-uncertain">3</button>
+<button class="w-10 h-10 flex items-center justify-center font-data-mono text-data-mono bg-primary text-on-primary rounded-sm border border-primary">4</button>
+<button class="w-10 h-10 flex items-center justify-center font-data-mono text-data-mono bg-primary text-on-primary rounded-sm border border-primary">5</button>
+<!-- ... skipping some for brevity ... -->
+<button class="w-10 h-10 flex items-center justify-center font-data-mono text-data-mono bg-surface-container-lowest text-on-surface rounded-sm border border-outline-variant">30</button>
+<!-- TIU Section -->
+<div class="col-span-5 font-label-caps text-label-caps text-on-surface-variant mt-4 mb-1">TIU (31-65)</div>
+<button class="w-10 h-10 flex items-center justify-center font-data-mono text-data-mono bg-surface-container-lowest text-on-surface rounded-sm border border-outline-variant">31</button>
+<!-- Active Question -->
+<button class="w-10 h-10 flex items-center justify-center font-data-mono text-data-mono bg-primary text-on-primary rounded-sm border-2 border-primary shadow-[inset_0_0_8px_rgba(255,255,255,0.4)]">45</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<footer class="h-20 bg-surface-container-lowest border-t border-surface-border px-container-padding flex items-center justify-between shrink-0">
+<div class="flex gap-4">
+<button class="px-6 py-2 border border-surface-border bg-surface-container-lowest text-primary font-body-md text-body-md font-bold rounded hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+                    Sebelumnya
+                </button>
+</div>
+<div class="flex gap-4 items-center">
+<label class="flex items-center gap-2 px-6 py-2 border border-exam-uncertain bg-yellow-50 text-exam-uncertain font-body-md text-body-md font-bold rounded cursor-pointer hover:bg-yellow-100 transition-colors">
+<input class="text-exam-uncertain focus:ring-exam-uncertain border-exam-uncertain h-4 w-4 rounded-sm" type="checkbox"/>
+                    Ragu-ragu
+                </label>
+<button class="px-6 py-2 bg-primary text-on-primary font-body-md text-body-md font-bold rounded hover:bg-surface-tint transition-colors flex items-center gap-2 focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                    Selanjutnya
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div>
+<button class="px-6 py-2 bg-status-danger text-white font-body-md text-body-md font-bold rounded hover:bg-red-800 transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-status-danger border border-status-danger">
+                    Selesai Ujian
+                </button>
+</div>
+</footer>
+</main>
+</body></html>

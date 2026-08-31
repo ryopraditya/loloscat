@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Tutor - LolosCAT</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#e0e3e5",
+                        "on-secondary-container": "#626567",
+                        "on-surface-variant": "#45464d",
+                        "secondary-fixed": "#e0e3e5",
+                        "tertiary": "#000000",
+                        "surface-tint": "#565e74",
+                        "on-tertiary-fixed-variant": "#594410",
+                        "status-success": "#166534",
+                        "tertiary-fixed-dim": "#e2c383",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary-fixed-variant": "#444749",
+                        "outline": "#76777d",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9ff",
+                        "status-danger": "#991B1B",
+                        "on-secondary": "#ffffff",
+                        "primary": "#000000",
+                        "primary-container": "#131b2e",
+                        "status-warning": "#B45309",
+                        "secondary": "#5c5f61",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#251a00",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#7c839b",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#bec6e0",
+                        "tertiary-container": "#251a00",
+                        "on-tertiary-container": "#9b8047",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-primary": "#ffffff",
+                        "exam-uncertain": "#D97706",
+                        "surface-bright": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "on-secondary-fixed": "#191c1e",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "surface-border": "#E2E8F0",
+                        "tertiary-fixed": "#ffdf9d",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#213145",
+                        "surface-dim": "#cbdbf5",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "max-width-content": "1200px",
+                        "sidebar-width": "260px",
+                        "container-padding": "24px",
+                        "gutter": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["DM Sans"],
+                        "body-sm": ["DM Sans"],
+                        "headline-sm": ["IBM Plex Sans"],
+                        "data-mono": ["JetBrains Mono"],
+                        "label-caps": ["DM Sans"],
+                        "body-lg": ["DM Sans"],
+                        "headline-md": ["IBM Plex Sans"],
+                        "display-lg": ["IBM Plex Sans"],
+                        "timer-lg": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "timer-lg": ["32px", { "lineHeight": "32px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar (Injected & Restyled) -->
+<nav class="bg-surface-container-lowest border-r border-surface-border fixed left-0 top-0 h-screen w-[260px] flex flex-col py-container-padding z-20">
+<!-- Brand Header -->
+<div class="px-container-padding mb-8">
+<h1 class="font-display-lg text-display-lg font-bold text-on-surface tracking-tight">LolosCAT</h1>
+<p class="font-body-sm text-body-sm text-secondary mt-1">Archivist Prep</p>
+</div>
+<!-- Navigation Links -->
+<ul class="flex-1 overflow-y-auto px-gutter space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">menu_book</span>
+<span class="font-body-md">Latihan Soal</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">assignment_late</span>
+<span class="font-body-md">Mistake Bank</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">style</span>
+<span class="font-body-md">Flashcards</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">timer</span>
+<span class="font-body-md">Simulasi CAT</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">history</span>
+<span class="font-body-md">Riwayat Ujian</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+<span class="font-body-md">Bank Soal</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">upload_file</span>
+<span class="font-body-md">Import JSON</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl">photo_filter</span>
+<span class="font-body-md">Image Stitcher</span>
+</a>
+</li>
+<!-- Active Tab: AI Tutor -->
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-surface-container-high text-on-surface font-semibold transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-xl icon-fill">psychology</span>
+<span class="font-body-md">AI Tutor</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:bg-surface-container transition-colors duration-200 mt-4 border-t border-surface-border pt-4" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</li>
+</ul>
+<!-- User Profile Area Minimal -->
+<div class="px-container-padding mt-auto pt-4 border-t border-surface-border flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center border border-surface-border">
+<span class="material-symbols-outlined text-secondary text-sm">person</span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm font-semibold">User</p>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-[260px] flex-1 flex flex-col h-screen overflow-hidden bg-background">
+<!-- Header -->
+<header class="h-16 border-b border-surface-border bg-surface flex items-center justify-between px-container-padding shrink-0">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">AI Tutor</h2>
+<p class="font-body-sm text-body-sm text-secondary">Asisten Belajar Akademik</p>
+</div>
+<button class="flex items-center gap-2 text-secondary hover:text-primary transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+                AI Settings
+            </button>
+</header>
+<!-- Tutor Workspace -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Column: Context & Controls (4 columns in a 12 col grid equivalent) -->
+<div class="w-1/3 min-w-[320px] max-w-[400px] border-r border-surface-border bg-surface-container-lowest p-container-padding flex flex-col overflow-y-auto">
+<!-- Active Context Block -->
+<div class="mb-6">
+<h3 class="font-label-caps text-label-caps text-secondary uppercase mb-2">Konteks Saat Ini</h3>
+<div class="border border-surface-border rounded-lg p-4 bg-surface relative">
+<span class="absolute top-2 right-2 material-symbols-outlined text-secondary text-[16px] cursor-pointer hover:text-primary">edit</span>
+<div class="flex items-start gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-[18px]">menu_book</span>
+<p class="font-body-sm text-body-sm font-medium">Materi: Tata Naskah Dinas</p>
+</div>
+<p class="font-body-sm text-body-sm text-secondary line-clamp-3">
+                            Fokus pada perbedaan antara Surat Edaran dan Surat Instruksi berdasarkan Peraturan Arsip Nasional RI Nomor 5 Tahun 2021.
+                        </p>
+</div>
+</div>
+<!-- Quick Actions (Interaction Modes) -->
+<div class="mb-6 flex-1">
+<h3 class="font-label-caps text-label-caps text-secondary uppercase mb-2">Mode Interaksi</h3>
+<div class="grid grid-cols-1 gap-2">
+<button class="flex items-center justify-between p-3 border border-surface-border rounded bg-surface hover:bg-surface-container transition-colors text-left group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary text-[20px]">lightbulb</span>
+<span class="font-body-sm text-body-sm font-medium">Jelaskan Konsep Ini</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[16px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</button>
+<button class="flex items-center justify-between p-3 border border-surface-border rounded bg-surface hover:bg-surface-container transition-colors text-left group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary text-[20px]">compare_arrows</span>
+<span class="font-body-sm text-body-sm font-medium">Beri Analogi Sederhana</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[16px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</button>
+<button class="flex items-center justify-between p-3 border border-surface-border rounded bg-surface hover:bg-surface-container transition-colors text-left group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary text-[20px]">gavel</span>
+<span class="font-body-sm text-body-sm font-medium">Bedah Pasal Regulasi</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[16px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</button>
+<button class="flex items-center justify-between p-3 border border-surface-border rounded bg-surface hover:bg-surface-container transition-colors text-left group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary text-[20px]">military_tech</span>
+<span class="font-body-sm text-body-sm font-medium">Analogi Nilai 5 (TKP)</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[16px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Custom Prompt Input -->
+<div class="mt-auto pt-4 border-t border-surface-border">
+<label class="font-label-caps text-label-caps text-secondary uppercase mb-2 block">Pertanyaan Spesifik</label>
+<textarea class="w-full border border-surface-border rounded bg-surface focus:border-primary focus:ring-1 focus:ring-primary text-body-sm p-3 resize-none h-24 mb-3" placeholder="Ketik pertanyaan terkait materi..."></textarea>
+<button class="w-full bg-primary-container text-on-primary font-body-sm font-medium py-2 px-4 rounded hover:bg-primary transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                        Tanyakan
+                    </button>
+</div>
+</div>
+<!-- Right Column: Explanation Area (8 columns in a 12 col grid equivalent) -->
+<div class="flex-1 flex flex-col bg-background">
+<!-- Response Canvas -->
+<div class="flex-1 overflow-y-auto p-8 max-w-4xl mx-auto w-full">
+<!-- AI Response Entry (Example) -->
+<div class="mb-8">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px] icon-fill">psychology</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Bedah Regulasi: Surat Edaran vs Instruksi</h4>
+</div>
+<div class="prose prose-sm max-w-none text-on-surface font-body-md pl-11">
+<p class="mb-4">Berdasarkan <strong>Peraturan ANRI No. 5 Tahun 2021</strong> tentang Pedoman Tata Naskah Dinas, terdapat perbedaan esensial antara Surat Edaran dan Surat Instruksi terkait sifat mengikat dan sasarannya:</p>
+<table class="w-full border-collapse border border-surface-border mb-4 text-sm">
+<thead>
+<tr class="bg-surface-container text-left">
+<th class="border border-surface-border p-2 font-medium">Aspek</th>
+<th class="border border-surface-border p-2 font-medium">Surat Edaran</th>
+<th class="border border-surface-border p-2 font-medium">Surat Instruksi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="border border-surface-border p-2 font-medium bg-surface-container-low">Sifat Mengikat</td>
+<td class="border border-surface-border p-2 bg-surface-container-lowest">Pemberitahuan/penjelasan terkait pelaksanaan peraturan (tidak memuat norma baru).</td>
+<td class="border border-surface-border p-2 bg-surface-container-lowest">Perintah pelaksanaan tugas yang wajib dilaksanakan.</td>
+</tr>
+<tr>
+<td class="border border-surface-border p-2 font-medium bg-surface-container-low">Sasaran</td>
+<td class="border border-surface-border p-2 bg-surface-container-lowest">Umum/luas di lingkungan instansi.</td>
+<td class="border border-surface-border p-2 bg-surface-container-lowest">Spesifik kepada pejabat/unit kerja tertentu.</td>
+</tr>
+</tbody>
+</table>
+<div class="bg-surface-container-low border-l-2 border-primary p-3 mb-4 text-sm">
+<strong>Poin Kunci CAT:</strong> Jika soal menanyakan naskah dinas untuk "memberikan penjelasan teknis pelaksanaan suatu permen", jawabannya adalah <strong>Surat Edaran</strong>.
+                            </div>
+</div>
+<!-- Action Bar for Response -->
+<div class="pl-11 mt-4 flex gap-2">
+<button class="px-3 py-1 text-xs border border-surface-border rounded text-secondary hover:text-primary hover:border-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+                                 Salin
+                             </button>
+<button class="px-3 py-1 text-xs border border-surface-border rounded text-secondary hover:text-primary hover:border-primary transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bookmark_add</span>
+                                 Simpan ke Catatan
+                             </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
