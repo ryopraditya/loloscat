@@ -49,7 +49,7 @@ export async function getQuestionPackages(): Promise<QuestionPackage[]> {
       console.warn('Insforge DB getQuestionPackages error, using local fallback', err);
     }
   }
-  return getLocal<QuestionPackage[]>(STORAGE_KEYS.PACKAGES, []);
+  return getLocal<QuestionPackage[]>(STORAGE_KEYS.PACKAGES, INITIAL_PACKAGES);
 }
 
 export async function getPackageWithQuestions(packageId: string): Promise<QuestionPackage | null> {
@@ -79,7 +79,7 @@ export async function getPackageWithQuestions(packageId: string): Promise<Questi
   }
 
   // Local fallback
-  const packages = getLocal<QuestionPackage[]>(STORAGE_KEYS.PACKAGES, []);
+  const packages = getLocal<QuestionPackage[]>(STORAGE_KEYS.PACKAGES, INITIAL_PACKAGES);
   const found = packages.find((p) => p.id === packageId);
   return found || null;
 }

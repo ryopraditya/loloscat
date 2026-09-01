@@ -197,11 +197,14 @@ export async function checkActiveSession(): Promise<UserProfile | null> {
 
 export async function authSignOut() {
   const client = getClient();
-  if (client) {
+  if (client && client.auth) {
     try {
-      await client.auth.signOut();
+      await Promise.race([
+        client.auth.signOut(),
+        new Promise((resolve) => setTimeout(resolve, 800)),
+      ]);
     } catch (e) {
-      // ignore
+      // ignore network errors on signOut
     }
   }
   safeRemoveItem(STORAGE_KEYS.USER);

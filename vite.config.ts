@@ -24,6 +24,7 @@ export default defineConfig({
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
           insforge: ['@insforge/sdk'],
+          katex: ['katex'],
           icons: ['lucide-react'],
         },
       },

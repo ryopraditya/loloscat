@@ -37,10 +37,28 @@ export function saveInsforgeConfig(config: Partial<InsforgeConfig>): InsforgeCon
   return updated;
 }
 
+// Helper to check if running in automated test environment
+export function isTestEnvironment(): boolean {
+  const proc = typeof globalThis !== 'undefined' ? (globalThis as any).process : undefined;
+  if (proc && proc.env) {
+    if (proc.env.NODE_ENV === 'test' || proc.env.VITEST || proc.env.TEST_MODE) {
+      return !proc.env.TEST_LIVE_BACKEND;
+    }
+  }
+  if (typeof import.meta !== 'undefined' && (import.meta as any).env?.MODE === 'test') {
+    return !(import.meta as any).env?.VITE_TEST_LIVE_BACKEND;
+  }
+  return false;
+}
+
 // Global Insforge client instance
 let insforgeClient: any = null;
 
 export function createInsforgeInstance(config: InsforgeConfig) {
+  if (isTestEnvironment()) {
+    // In automated unit/integration test suites, run isolated from live remote network
+    return null;
+  }
   if (!config.baseUrl || !config.baseUrl.startsWith('http')) {
     return null;
   }

@@ -73,6 +73,9 @@ export interface MatchStartPayload {
   guestPlayer: DuelRoomPlayer | DuelPlayer;
 }
 
+// In-process memory event bus for reliable same-environment / test-suite messaging
+const inProcessBuses = new Map<string, Set<(msg: DuelRealtimeMessage) => void>>();
+
 export class DuelRealtimeManager {
   private roomCode: string | null = null;
   private channelName: string | null = null;
@@ -81,6 +84,7 @@ export class DuelRealtimeManager {
   private onConnectionStateChangeCallbacks: Array<(state: 'connected' | 'connecting' | 'disconnected') => void> = [];
   private processedMessageIds = new Set<string>();
   private broadcastChannel: BroadcastChannel | null = null;
+  private inProcessListener: ((msg: DuelRealtimeMessage) => void) | null = null;
   private isSubscribed = false;
   private connectionState: 'connected' | 'connecting' | 'disconnected' = 'disconnected';
 
@@ -119,6 +123,18 @@ export class DuelRealtimeManager {
     this.isHost = isHost;
     this.channelName = `duel:${this.roomCode}`;
     this.setConnectionState('connecting');
+
+    // 0. Register in-process memory bus for same-process/test isolation
+    if (!inProcessBuses.has(this.roomCode)) {
+      inProcessBuses.set(this.roomCode, new Set());
+    }
+    const bus = inProcessBuses.get(this.roomCode)!;
+    this.inProcessListener = (msg: DuelRealtimeMessage) => {
+      if (msg.senderId !== this.localPlayerId) {
+        this.handleIncomingMessage(msg);
+      }
+    };
+    bus.add(this.inProcessListener);
 
     // 1. Setup local tab BroadcastChannel for instantaneous multi-tab sync
     try {
@@ -340,6 +356,16 @@ export class DuelRealtimeManager {
 
     this.processedMessageIds.add(message.id);
 
+    // 0. Dispatch to in-process bus
+    const bus = inProcessBuses.get(this.roomCode);
+    if (bus) {
+      for (const listener of bus) {
+        try {
+          listener(message);
+        } catch {}
+      }
+    }
+
     // 1. Broadcast locally across tabs
     if (this.broadcastChannel) {
       try {
@@ -452,6 +478,17 @@ export class DuelRealtimeManager {
           client.realtime.unsubscribe(this.channelName);
         } catch {}
       }
+    }
+
+    if (this.roomCode && this.inProcessListener) {
+      const bus = inProcessBuses.get(this.roomCode);
+      if (bus) {
+        bus.delete(this.inProcessListener);
+        if (bus.size === 0) {
+          inProcessBuses.delete(this.roomCode);
+        }
+      }
+      this.inProcessListener = null;
     }
 
     if (this.broadcastChannel) {
