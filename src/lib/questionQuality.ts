@@ -235,6 +235,56 @@ export function auditQuestionPackageQuality(
     }
   }
 
+  // 5. Suspicious Answer Pattern Detection (e.g. 4+ consecutive identical answers or severe distribution skew)
+  if (questions.length >= 4) {
+    let consecutiveCount = 1;
+    for (let i = 1; i < questions.length; i++) {
+      const prevKey = questions[i - 1]?.correct_answer;
+      const currKey = questions[i]?.correct_answer;
+      if (prevKey && currKey && prevKey === currKey && questions[i].category !== 'TKP') {
+        consecutiveCount++;
+        if (consecutiveCount >= 4) {
+          issues.push({
+            type: 'WARNING',
+            code: 'SUSPICIOUS_CONSECUTIVE_KEYS',
+            message: `Pola jawaban mencurigakan: ${consecutiveCount} butir soal berturut-turut memiliki kunci jawaban '${currKey}' (Soal #${(questions[i - consecutiveCount + 1].question_number || i - consecutiveCount + 2)} s.d. #${(questions[i].question_number || i + 1)}). Periksa kembali hasil digitasi.`,
+            questionIndex: i,
+            questionNumber: questions[i].question_number || i + 1,
+          });
+          warningCount++;
+        }
+      } else {
+        consecutiveCount = 1;
+      }
+    }
+
+    // Check extreme distribution skew
+    if (questions.length >= 15) {
+      const keyCounts: Record<string, number> = {};
+      let totalNonTkp = 0;
+      questions.forEach((q) => {
+        if (q.category !== 'TKP' && q.correct_answer) {
+          keyCounts[q.correct_answer] = (keyCounts[q.correct_answer] || 0) + 1;
+          totalNonTkp++;
+        }
+      });
+
+      if (totalNonTkp >= 15) {
+        Object.entries(keyCounts).forEach(([k, count]) => {
+          const ratio = count / totalNonTkp;
+          if (ratio >= 0.5) {
+            issues.push({
+              type: 'WARNING',
+              code: 'SKEWED_ANSWER_DISTRIBUTION',
+              message: `Distribusi kunci jawaban sangat timpang: Opsi '${k}' mendominasi ${Math.round(ratio * 100)}% (${count}/${totalNonTkp}) dari seluruh soal.`,
+            });
+            warningCount++;
+          }
+        });
+      }
+    }
+  }
+
   return {
     isValid: errorCount === 0,
     totalQuestions: questions.length,

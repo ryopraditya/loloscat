@@ -29,6 +29,9 @@ export interface SubtopicStat {
   name: string;
   category: QuestionCategory | string;
   accuracy: number;
+  total?: number;
+  correct?: number;
+  wrong?: number;
 }
 
 export interface QuestionPackage {
@@ -52,7 +55,7 @@ export interface ExamResult {
   user_id?: string;
   package_id?: string;
   package_title?: string;
-  category: ExamCategory;
+  category?: ExamCategory;
   total_score: number;
   score_twk: number;
   score_tiu: number;
@@ -64,6 +67,10 @@ export interface ExamResult {
     tiu_correct?: number;
     tiu_total?: number;
     tkp_total?: number;
+    total_twk_questions?: number;
+    total_tiu_questions?: number;
+    total_tkp_questions?: number;
+    tkp_high_score?: number;
     weak_subtopics: SubtopicStat[];
     subtopic_performance?: Record<string, { category?: string; total: number; wrong: number }>;
   };
@@ -73,7 +80,8 @@ export interface ExamResult {
   total_questions?: number;
   correct_count?: number;
   wrong_count?: number;
-  completed_at: string;
+  completed_at?: string;
+  created_at?: string;
 }
 
 export type MistakeReason = 
@@ -104,9 +112,10 @@ export interface FlashcardDeck {
   user_id?: string;
   title: string;
   category?: string;
-  description: string;
+  description?: string;
   regulation_ref?: string;
-  total_cards: number;
+  total_cards?: number;
+  card_count?: number;
   mastery_percentage: number;
   created_at?: string;
   cards?: Flashcard[];

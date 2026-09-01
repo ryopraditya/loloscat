@@ -224,8 +224,10 @@ export function calculatePersonalStudyIntelligence(
     r.breakdown.weak_subtopics?.forEach((st) => {
       const key = `${st.category}:${st.name}`;
       const existing = subtopicMap.get(key) || { category: st.category as any, failed: 0, total: 0 };
-      existing.failed += (st.total - st.correct);
-      existing.total += st.total;
+      const failedCount = (st.total !== undefined && st.correct !== undefined) ? (st.total - st.correct) : (st.wrong || 1);
+      const totalCount = st.total || (failedCount + (st.correct || 0)) || 1;
+      existing.failed += failedCount;
+      existing.total += totalCount;
       subtopicMap.set(key, existing);
     });
   });

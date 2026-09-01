@@ -78,4 +78,16 @@ describe('Question Quality & Duplicate Detection Engine', () => {
     expect(report.issues.some((i) => i.code === 'EMPTY_TEXT')).toBe(true);
     expect(report.issues.some((i) => i.code === 'INVALID_CORRECT_KEY')).toBe(true);
   });
+
+  it('detects suspicious consecutive answer patterns', () => {
+    const consecutiveQuestions: Question[] = [
+      { id: '1', category: 'TWK', text: 'Soal 1', options: [{ key: 'A', text: 'Opt' }, { key: 'B', text: 'Opt' }], correct_answer: 'A' },
+      { id: '2', category: 'TWK', text: 'Soal 2', options: [{ key: 'A', text: 'Opt' }, { key: 'B', text: 'Opt' }], correct_answer: 'A' },
+      { id: '3', category: 'TWK', text: 'Soal 3', options: [{ key: 'A', text: 'Opt' }, { key: 'B', text: 'Opt' }], correct_answer: 'A' },
+      { id: '4', category: 'TWK', text: 'Soal 4', options: [{ key: 'A', text: 'Opt' }, { key: 'B', text: 'Opt' }], correct_answer: 'A' },
+    ];
+    const report = auditQuestionPackageQuality(consecutiveQuestions);
+    expect(report.issues.some((i) => i.code === 'SUSPICIOUS_CONSECUTIVE_KEYS')).toBe(true);
+  });
 });
+
