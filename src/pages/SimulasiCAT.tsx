@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { Question, ExamResult } from '../types';
+import { MarkdownRenderer } from '../components/MarkdownRenderer';
 
 export const SimulasiCAT: React.FC = () => {
   const { packages, activePackage, submitExam } = useApp();
@@ -33,6 +34,7 @@ export const SimulasiCAT: React.FC = () => {
   const [paletteFilter, setPaletteFilter] = useState<'ALL' | 'UNANSWERED' | 'UNCERTAIN' | 'BOOKMARKED'>('ALL');
   const [timeLeft, setTimeLeft] = useState<number>((currentPkg?.time_limit_minutes || 110) * 60);
   const [isFinished, setIsFinished] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [showMobileNavigator, setShowMobileNavigator] = useState(false);
   const [examResult, setExamResult] = useState<ExamResult | null>(null);
@@ -51,6 +53,7 @@ export const SimulasiCAT: React.FC = () => {
       setBookmarkedQuestions({});
       setPaletteFilter('ALL');
       setIsFinished(false);
+      setIsSubmitting(false);
       setExamResult(null);
       setTimeLeft((currentPkg.time_limit_minutes || 110) * 60);
     }
@@ -105,6 +108,8 @@ export const SimulasiCAT: React.FC = () => {
   };
 
   const handleFinishExam = useCallback(async () => {
+    if (isSubmitting) return;
+    setIsSubmitting(true);
     setShowConfirmModal(false);
     setShowMobileNavigator(false);
     setIsFinished(true);
@@ -113,9 +118,13 @@ export const SimulasiCAT: React.FC = () => {
       ...currentPkg,
       questions: activeQuestionsList,
     };
-    const result = await submitExam(pkgToSubmit, userAnswers, uncertainAnswers, timeSpent);
-    setExamResult(result);
-  }, [currentPkg, activeQuestionsList, submitExam, userAnswers, uncertainAnswers, timeLeft]);
+    try {
+      const result = await submitExam(pkgToSubmit, userAnswers, uncertainAnswers, timeSpent);
+      setExamResult(result);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }, [currentPkg, activeQuestionsList, submitExam, userAnswers, uncertainAnswers, timeLeft, isSubmitting]);
 
   // Timer countdown
   useEffect(() => {
@@ -147,6 +156,78 @@ export const SimulasiCAT: React.FC = () => {
       [currentQuestion.id]: key,
     }));
   };
+
+  const toggleUncertain = () => {
+    if (!currentQuestion) return;
+    setUncertainAnswers((prev) => ({
+      ...prev,
+      [currentQuestion.id]: !prev[currentQuestion.id],
+    }));
+  };
+
+  const toggleBookmark = () => {
+    if (!currentQuestion) return;
+    setBookmarkedQuestions((prev) => ({
+      ...prev,
+      [currentQuestion.id]: !prev[currentQuestion.id],
+    }));
+  };
+
+  // Keyboard navigation shortcuts
+  useEffect(() => {
+    if (!isStarted || isFinished || showConfirmModal) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Don't trigger if user is focused inside input/textarea
+      const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
+      if (['input', 'textarea', 'select'].includes(tag)) return;
+
+      const key = e.key.toUpperCase();
+      // Select option A, B, C, D, E
+      if (['A', 'B', 'C', 'D', 'E'].includes(key) && currentQuestion) {
+        const optionExists = currentQuestion.options.some((o) => o.key.toUpperCase() === key);
+        if (optionExists) {
+          e.preventDefault();
+          handleSelectOption(key);
+        }
+      }
+      // Numeric 1-5 keys
+      if (['1', '2', '3', '4', '5'].includes(key) && currentQuestion) {
+        const idx = parseInt(key, 10) - 1;
+        if (currentQuestion.options[idx]) {
+          e.preventDefault();
+          handleSelectOption(currentQuestion.options[idx].key);
+        }
+      }
+      // Next: ArrowRight or N
+      if (e.key === 'ArrowRight' || key === 'N') {
+        e.preventDefault();
+        if (currentIndex < activeQuestionsList.length - 1) {
+          setCurrentIndex((prev) => prev + 1);
+        }
+      }
+      // Prev: ArrowLeft or P
+      if (e.key === 'ArrowLeft' || key === 'P') {
+        e.preventDefault();
+        if (currentIndex > 0) {
+          setCurrentIndex((prev) => prev - 1);
+        }
+      }
+      // R: Toggle Ragu-ragu
+      if (key === 'R') {
+        e.preventDefault();
+        toggleUncertain();
+      }
+      // S or B: Toggle Bookmark
+      if (key === 'S' || key === 'B') {
+        e.preventDefault();
+        toggleBookmark();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isStarted, isFinished, showConfirmModal, currentQuestion, currentIndex, activeQuestionsList.length]);
 
   const toggleUncertain = () => {
     if (!currentQuestion) return;
@@ -371,8 +452,8 @@ export const SimulasiCAT: React.FC = () => {
           )}
 
           {/* Question Text */}
-          <div className="prose max-w-none font-body-lg text-base md:text-lg text-on-surface mb-4 leading-relaxed whitespace-pre-line">
-            {currentQuestion.text}
+          <div className="prose max-w-none font-body-lg text-base md:text-lg text-on-surface mb-4 leading-relaxed">
+            <MarkdownRenderer content={currentQuestion.text} />
           </div>
 
           {/* Answer Options A - E */}
@@ -398,7 +479,8 @@ export const SimulasiCAT: React.FC = () => {
                   />
                   <div className="ml-3 flex-1">
                     <span className="font-body-md text-sm md:text-base text-on-surface block">
-                      <span className="font-bold mr-2">{opt.key}.</span> {opt.text}
+                      <span className="font-bold mr-2 font-data-mono">[{opt.key}]</span>
+                      <span className="inline-block"><MarkdownRenderer content={opt.text} /></span>
                     </span>
                   </div>
                 </label>
@@ -618,7 +700,11 @@ export const SimulasiCAT: React.FC = () => {
           </button>
         </div>
 
-        <div>
+        <div className="flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-1.5 text-[11px] text-secondary font-data-mono bg-surface-container-low px-3 py-1.5 rounded-lg border border-surface-border select-none">
+            <span>⌨️ [A-E/1-5] Opsi · [←/→] Navigasi · [R] Ragu · [S] Sulit</span>
+          </div>
+
           <button
             onClick={() => setShowConfirmModal(true)}
             className="px-3 md:px-6 py-2 bg-status-danger text-white font-body-md text-xs md:text-sm font-bold rounded-xl hover:bg-red-800 transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-status-danger border border-status-danger cursor-pointer shadow-sm"
@@ -631,9 +717,9 @@ export const SimulasiCAT: React.FC = () => {
       {/* CONFIRMATION SUBMISSION MODAL */}
       {showConfirmModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="bg-surface-container-lowest border border-surface-border rounded-DEFAULT max-w-md w-full p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150">
+          <div className="bg-surface-container-lowest border border-surface-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-150">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded bg-red-100 text-status-danger flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-red-100 text-status-danger flex items-center justify-center">
                 <span className="material-symbols-outlined text-[24px]">assignment_turned_in</span>
               </div>
               <div>
@@ -646,7 +732,7 @@ export const SimulasiCAT: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-3.5 bg-surface-container-low border border-surface-border rounded text-xs space-y-1.5">
+            <div className="p-3.5 bg-surface-container-low border border-surface-border rounded-xl text-xs space-y-1.5">
               <div className="flex justify-between">
                 <span>Soal Dijawab:</span>
                 <span className="font-data-mono font-bold text-on-surface">{answeredCount} dari {activeQuestionsList.length}</span>
@@ -665,22 +751,32 @@ export const SimulasiCAT: React.FC = () => {
               </div>
             </div>
 
+            {unansweredCount > 0 && (
+              <div className="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border border-amber-200 text-xs flex items-center gap-2">
+                <span className="material-symbols-outlined text-sm">warning</span>
+                <span>Masih ada <b>{unansweredCount} soal</b> yang belum Anda jawab!</span>
+              </div>
+            )}
+
             <p className="text-xs text-secondary">
               Setelah selesai, skor Anda akan dihitung otomatis sesuai rumus BKN dan soal salah akan dimasukkan ke <b>Mistake Bank</b>.
             </p>
 
             <div className="flex justify-end gap-3 pt-2">
               <button
+                disabled={isSubmitting}
                 onClick={() => setShowConfirmModal(false)}
-                className="px-4 py-2 border border-surface-border rounded text-xs font-bold hover:bg-surface-container"
+                className="px-4 py-2 border border-surface-border rounded-xl text-xs font-bold hover:bg-surface-container cursor-pointer"
               >
                 Kembali Pengerjaan
               </button>
               <button
+                disabled={isSubmitting}
                 onClick={handleFinishExam}
-                className="px-4 py-2 bg-status-danger text-white rounded text-xs font-bold hover:bg-red-800"
+                className="px-4 py-2 bg-status-danger text-white rounded-xl text-xs font-bold hover:bg-red-800 flex items-center gap-2 disabled:opacity-50 cursor-pointer shadow-sm"
               >
-                Ya, Kumpulkan Sekarang
+                {isSubmitting && <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />}
+                <span>Ya, Kumpulkan Sekarang</span>
               </button>
             </div>
           </div>
