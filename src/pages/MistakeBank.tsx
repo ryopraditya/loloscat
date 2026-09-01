@@ -1,13 +1,23 @@
 import React, { useState, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
-import { MistakeItem, ExamCategory } from '../types';
+import { MistakeItem, MistakeReason } from '../types';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
 
+const MISTAKE_REASON_LABELS: Record<MistakeReason, { label: string; badgeClass: string }> = {
+  MISREAD: { label: 'Kurang Teliti / Salah Baca', badgeClass: 'bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300' },
+  CONCEPT_GAP: { label: 'Belum Paham Konsep', badgeClass: 'bg-red-100 text-status-danger dark:bg-red-950/40 dark:text-red-300' },
+  TIME_PRESSURE: { label: 'Kehabisan Waktu', badgeClass: 'bg-orange-100 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300' },
+  CALCULATION_ERROR: { label: 'Salah Hitung', badgeClass: 'bg-purple-100 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300' },
+  CARELESS: { label: 'Terburu-buru', badgeClass: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-300' },
+  OTHER: { label: 'Lainnya', badgeClass: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300' },
+};
+
 export const MistakeBank: React.FC = () => {
-  const { mistakes, resolveMistake, refreshData } = useApp();
+  const { mistakes, resolveMistake, updateMistake, refreshData } = useApp();
   const [filterCategory, setFilterCategory] = useState<string>('ALL');
   const [filterStatus, setFilterStatus] = useState<'ALL' | 'UNRESOLVED' | 'RESOLVED'>('ALL');
   const [filterSubtopic, setFilterSubtopic] = useState<string>('ALL');
+  const [filterReason, setFilterReason] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
   // Active Drill Mode State
@@ -20,6 +30,11 @@ export const MistakeBank: React.FC = () => {
 
   // Single Item Modals
   const [viewDiscussionItem, setViewDiscussionItem] = useState<MistakeItem | null>(null);
+  const [editingNoteItem, setEditingNoteItem] = useState<MistakeItem | null>(null);
+  const [noteDraft, setNoteDraft] = useState<string>('');
+
+  // Revealed keys set for blind review
+  const [revealedKeyIds, setRevealedKeyIds] = useState<Set<string>>(new Set());
 
   // Subtopic list
   const availableSubtopics = useMemo(() => {
@@ -40,16 +55,27 @@ export const MistakeBank: React.FC = () => {
         (filterStatus === 'UNRESOLVED' && !m.is_resolved) ||
         (filterStatus === 'RESOLVED' && m.is_resolved);
       const matchSubtopic = filterSubtopic === 'ALL' || q.subtopic === filterSubtopic;
+      const matchReason = filterReason === 'ALL' || m.mistake_reason === filterReason;
       const matchSearch =
         q.text.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (q.subtopic && q.subtopic.toLowerCase().includes(searchQuery.toLowerCase()));
+        (q.subtopic && q.subtopic.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        (m.notes && m.notes.toLowerCase().includes(searchQuery.toLowerCase()));
 
-      return matchCategory && matchStatus && matchSubtopic && matchSearch;
+      return matchCategory && matchStatus && matchSubtopic && matchReason && matchSearch;
     });
-  }, [mistakes, filterCategory, filterStatus, filterSubtopic, searchQuery]);
+  }, [mistakes, filterCategory, filterStatus, filterSubtopic, filterReason, searchQuery]);
 
   const unresolvedCount = mistakes.filter((m) => !m.is_resolved).length;
   const resolvedCount = mistakes.filter((m) => m.is_resolved).length;
+
+  const toggleKeyReveal = (id: string) => {
+    setRevealedKeyIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
 
   // Start Batch Remedial Session
   const handleStartBatchRemedial = (itemsToDrill?: MistakeItem[]) => {
@@ -87,7 +113,7 @@ export const MistakeBank: React.FC = () => {
     if (isCorrect) {
       setDrillFeedback({
         isCorrect: true,
-        text: 'Luar biasa, benar! Anda telah memahami konsep soal ini dengan tepat.',
+        text: 'Luar biasa, benar! Anda telah menguasai butir soal ini.',
       });
       await resolveMistake(activeDrillItem.id);
       setDrillSessionScore((prev) => ({ correct: prev.correct + 1, total: prev.total + 1 }));
@@ -107,10 +133,32 @@ export const MistakeBank: React.FC = () => {
       setSelectedDrillAnswer(null);
       setDrillFeedback(null);
     } else {
-      // Session finished
       setIsBatchDrillActive(false);
       refreshData();
     }
+  };
+
+  // Open note modal
+  const handleOpenNoteEditor = (item: MistakeItem) => {
+    setEditingNoteItem(item);
+    setNoteDraft(item.notes || '');
+  };
+
+  // Save note
+  const handleSaveNote = async () => {
+    if (!editingNoteItem) return;
+    await updateMistake(editingNoteItem.id, { notes: noteDraft });
+    setEditingNoteItem(null);
+  };
+
+  // Change Reason
+  const handleChangeReason = async (item: MistakeItem, reason: MistakeReason) => {
+    await updateMistake(item.id, { mistake_reason: reason });
+  };
+
+  // Toggle Resolved status
+  const handleToggleResolved = async (item: MistakeItem) => {
+    await updateMistake(item.id, { is_resolved: !item.is_resolved });
   };
 
   return (
@@ -120,26 +168,28 @@ export const MistakeBank: React.FC = () => {
         <div>
           <div className="flex items-center gap-2">
             <h2 className="font-display-lg text-2xl md:text-3xl font-bold text-on-surface">
-              Mistake Bank &amp; Remedial
+              Mistake Bank &amp; Remedial 2.0
             </h2>
             <span className="text-xs px-2.5 py-0.5 bg-red-100 text-status-danger rounded-full font-data-mono font-bold border border-red-200">
               {unresolvedCount} Belum Dikuasai
             </span>
           </div>
           <p className="font-body-md text-secondary text-sm mt-1">
-            Koleksi otomatis butir soal yang salah dijawab untuk evaluasi terarah dan penguasaan tuntas.
+            Koleksi otomatis butir soal yang salah dijawab dengan klasifikasi penyebab kesalahan, catatan konsep, dan blind drill.
           </p>
         </div>
 
-        {unresolvedCount > 0 && (
-          <button
-            onClick={() => handleStartBatchRemedial()}
-            className="px-5 py-2.5 bg-primary text-on-primary font-bold text-xs rounded-xl hover:bg-surface-tint transition-all flex items-center gap-2 shadow-md cursor-pointer"
-          >
-            <span className="material-symbols-outlined text-[18px]">play_circle</span>
-            <span>Mulai Remedial Drill ({unresolvedCount} Soal)</span>
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-3">
+          {unresolvedCount > 0 && (
+            <button
+              onClick={() => handleStartBatchRemedial()}
+              className="px-5 py-2.5 bg-primary text-on-primary font-bold text-xs rounded-xl hover:bg-surface-tint transition-all flex items-center gap-2 shadow-md cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-[18px]">play_circle</span>
+              <span>Mulai Remedial Drill ({unresolvedCount} Soal)</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Summary Stat Cards */}
@@ -196,7 +246,7 @@ export const MistakeBank: React.FC = () => {
           ))}
         </div>
 
-        {/* Status & Subtopic Filters + Search */}
+        {/* Status, Reason & Subtopic Filters + Search */}
         <div className="flex flex-wrap items-center gap-2">
           <select
             value={filterStatus}
@@ -206,6 +256,20 @@ export const MistakeBank: React.FC = () => {
             <option value="ALL">Semua Status</option>
             <option value="UNRESOLVED">Perlu Drill (Belum Tuntas)</option>
             <option value="RESOLVED">Tuntas (Telah Dikuasai)</option>
+          </select>
+
+          <select
+            value={filterReason}
+            onChange={(e) => setFilterReason(e.target.value)}
+            className="px-2.5 py-1.5 border border-surface-border rounded-lg text-xs bg-surface-bright text-on-surface"
+          >
+            <option value="ALL">Semua Penyebab</option>
+            <option value="MISREAD">Salah Baca / Kurang Teliti</option>
+            <option value="CONCEPT_GAP">Belum Paham Konsep</option>
+            <option value="TIME_PRESSURE">Kehabisan Waktu</option>
+            <option value="CALCULATION_ERROR">Salah Hitung</option>
+            <option value="CARELESS">Terburu-buru</option>
+            <option value="OTHER">Lainnya</option>
           </select>
 
           {availableSubtopics.length > 0 && (
@@ -229,7 +293,7 @@ export const MistakeBank: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari subtopik / kata kunci..."
+              placeholder="Cari subtopik / catatan..."
               className="w-full pl-8 pr-3 py-1.5 border border-surface-border rounded-lg text-xs bg-surface-bright text-on-surface focus:outline-none focus:border-primary"
             />
           </div>
@@ -254,9 +318,10 @@ export const MistakeBank: React.FC = () => {
               <thead>
                 <tr>
                   <th className="w-16">Kategori</th>
-                  <th>Subtopik / Butir Soal</th>
+                  <th>Subtopik / Butir Soal &amp; Catatan</th>
+                  <th className="w-36">Penyebab Kesalahan</th>
                   <th className="text-center w-20">Salah</th>
-                  <th className="w-32">Jawaban Anda</th>
+                  <th className="w-36">Jawaban Terakhir</th>
                   <th className="w-28 text-center">Status</th>
                   <th className="text-right w-44">Aksi Remedial</th>
                 </tr>
@@ -265,6 +330,9 @@ export const MistakeBank: React.FC = () => {
                 {filteredMistakes.map((item) => {
                   const q = item.question;
                   if (!q) return null;
+                  const isKeyRevealed = revealedKeyIds.has(item.id);
+                  const reasonMeta = item.mistake_reason ? MISTAKE_REASON_LABELS[item.mistake_reason] : null;
+
                   return (
                     <tr key={item.id} className="hover:bg-surface-container-low/50 transition-colors">
                       <td>
@@ -279,26 +347,70 @@ export const MistakeBank: React.FC = () => {
                         <p className="text-xs text-secondary line-clamp-2">
                           {q.text}
                         </p>
+                        {item.notes && (
+                          <div className="mt-1 flex items-center gap-1 text-[11px] text-primary font-medium">
+                            <span className="material-symbols-outlined text-[14px]">edit_note</span>
+                            <span className="italic line-clamp-1">{item.notes}</span>
+                          </div>
+                        )}
+                      </td>
+                      <td>
+                        <select
+                          value={item.mistake_reason || ''}
+                          onChange={(e) => handleChangeReason(item, e.target.value as MistakeReason)}
+                          className="px-2 py-1 text-[11px] border border-surface-border rounded-lg bg-surface-container-low text-on-surface font-medium focus:outline-none focus:border-primary"
+                        >
+                          <option value="">Pilih Penyebab...</option>
+                          <option value="MISREAD">Salah Baca / Kurang Teliti</option>
+                          <option value="CONCEPT_GAP">Belum Paham Konsep</option>
+                          <option value="TIME_PRESSURE">Kehabisan Waktu</option>
+                          <option value="CALCULATION_ERROR">Salah Hitung</option>
+                          <option value="CARELESS">Terburu-buru</option>
+                          <option value="OTHER">Lainnya</option>
+                        </select>
                       </td>
                       <td className="text-center font-data-mono font-bold text-status-danger">
                         {item.wrong_count}x
                       </td>
                       <td className="text-xs font-data-mono">
-                        Opsi <b className="text-status-danger">{item.last_user_answer || '-'}</b> (Kunci: <b className="text-status-success">{q.correct_answer}</b>)
+                        <div>
+                          <span>Dipilih: <b className="text-status-danger">{item.last_user_answer || '-'}</b></span>
+                        </div>
+                        <div className="mt-0.5">
+                          {isKeyRevealed ? (
+                            <span>Kunci: <b className="text-status-success">{q.correct_answer}</b></span>
+                          ) : (
+                            <button
+                              onClick={() => toggleKeyReveal(item.id)}
+                              className="text-[10px] text-primary hover:underline font-sans cursor-pointer"
+                            >
+                              [Buka Kunci]
+                            </button>
+                          )}
+                        </div>
                       </td>
                       <td className="text-center">
-                        <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        <button
+                          onClick={() => handleToggleResolved(item)}
+                          className={`text-[10px] font-bold px-2.5 py-1 rounded-full cursor-pointer transition-all border ${
                             item.is_resolved
-                              ? 'bg-green-100 text-status-success border border-green-200'
-                              : 'bg-red-100 text-status-danger border border-red-200'
+                              ? 'bg-green-100 text-status-success border-green-300 hover:bg-green-200'
+                              : 'bg-red-100 text-status-danger border-red-300 hover:bg-red-200'
                           }`}
+                          title="Klik untuk ubah status"
                         >
-                          {item.is_resolved ? 'Tuntas' : 'Perlu Drill'}
-                        </span>
+                          {item.is_resolved ? '✓ Tuntas' : 'Perlu Drill'}
+                        </button>
                       </td>
                       <td className="text-right">
                         <div className="flex items-center justify-end gap-1.5">
+                          <button
+                            onClick={() => handleOpenNoteEditor(item)}
+                            className="p-1 border border-surface-border rounded-lg text-secondary hover:text-on-surface hover:bg-surface-container cursor-pointer"
+                            title="Tulis Catatan / Key Takeaway"
+                          >
+                            <span className="material-symbols-outlined text-[16px]">edit_note</span>
+                          </button>
                           <button
                             onClick={() => setViewDiscussionItem(item)}
                             className="px-2.5 py-1 border border-surface-border rounded-lg text-xs text-secondary hover:text-on-surface hover:bg-surface-container cursor-pointer"
@@ -490,6 +602,53 @@ export const MistakeBank: React.FC = () => {
                 className="px-4 py-2 bg-primary text-on-primary rounded-xl text-xs font-bold hover:bg-surface-tint cursor-pointer"
               >
                 Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* NOTE EDITOR MODAL */}
+      {editingNoteItem && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+          <div className="bg-surface-container-lowest border border-surface-border rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-in zoom-in-95">
+            <div className="flex justify-between items-start border-b border-surface-border pb-3">
+              <h3 className="font-headline-md text-base font-bold text-on-surface">
+                Catatan Evaluasi / Key Takeaway
+              </h3>
+              <button
+                onClick={() => setEditingNoteItem(null)}
+                className="text-secondary hover:text-on-surface cursor-pointer"
+              >
+                <span className="material-symbols-outlined">close</span>
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              <p className="text-xs text-secondary">
+                Tuliskan rumus, pasal regulasi kearsipan, atau poin penting agar tidak mengulangi kesalahan yang sama:
+              </p>
+              <textarea
+                value={noteDraft}
+                onChange={(e) => setNoteDraft(e.target.value)}
+                placeholder="Contoh: Ingat Pasal 21 UU 43/2009 tentang retensi arsip inaktif..."
+                rows={4}
+                className="w-full p-3 border border-surface-border rounded-xl text-xs bg-surface-bright text-on-surface focus:outline-none focus:border-primary"
+              />
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2 border-t border-surface-border">
+              <button
+                onClick={() => setEditingNoteItem(null)}
+                className="px-4 py-2 border border-surface-border rounded-xl text-xs font-bold hover:bg-surface-container cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                onClick={handleSaveNote}
+                className="px-5 py-2 bg-primary text-on-primary rounded-xl text-xs font-bold hover:bg-surface-tint cursor-pointer shadow-sm"
+              >
+                Simpan Catatan
               </button>
             </div>
           </div>

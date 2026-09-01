@@ -15,6 +15,7 @@ import {
   saveExamResult,
   recordMistakes,
   resolveMistakeItem,
+  updateMistakeItem,
   updateFlashcardRating,
   saveQuestionPackageWithQuestions,
   getUserRole,
@@ -52,6 +53,10 @@ interface AppContextType {
     timeSpentSeconds: number
   ) => Promise<ExamResult>;
   resolveMistake: (mistakeId: string) => Promise<void>;
+  updateMistake: (
+    mistakeId: string,
+    patch: Partial<Pick<MistakeItem, 'is_resolved' | 'mistake_reason' | 'notes'>>
+  ) => Promise<void>;
   rateFlashcard: (deckId: string, cardId: string, rating: FlashcardRating) => Promise<void>;
   importPackage: (
     pkg: Omit<QuestionPackage, 'id'>, 
@@ -187,6 +192,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     await resolveMistakeItem(mistakeId);
   }, []);
 
+  const updateMistake = useCallback(async (
+    mistakeId: string,
+    patch: Partial<Pick<MistakeItem, 'is_resolved' | 'mistake_reason' | 'notes'>>
+  ) => {
+    setMistakes((prev) =>
+      prev.map((m) =>
+        m.id === mistakeId
+          ? {
+              ...m,
+              ...patch,
+              ...(patch.is_resolved !== undefined
+                ? { resolved_at: patch.is_resolved ? new Date().toISOString() : null }
+                : {}),
+            }
+          : m
+      )
+    );
+    await updateMistakeItem(mistakeId, patch);
+  }, []);
+
   const rateFlashcard = useCallback(async (
     deckId: string,
     cardId: string,
@@ -285,6 +310,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     refreshData,
     submitExam,
     resolveMistake,
+    updateMistake,
     rateFlashcard,
     importPackage,
     updatePackage,
@@ -309,6 +335,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     refreshData,
     submitExam,
     resolveMistake,
+    updateMistake,
     rateFlashcard,
     importPackage,
     updatePackage,

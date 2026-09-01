@@ -76,6 +76,14 @@ export interface ExamResult {
   completed_at: string;
 }
 
+export type MistakeReason = 
+  | 'MISREAD' 
+  | 'CONCEPT_GAP' 
+  | 'TIME_PRESSURE' 
+  | 'CALCULATION_ERROR' 
+  | 'CARELESS' 
+  | 'OTHER';
+
 export interface MistakeItem {
   id: string;
   user_id?: string;
@@ -87,6 +95,7 @@ export interface MistakeItem {
   created_at?: string;
   resolved_at?: string | null;
   notes?: string;
+  mistake_reason?: MistakeReason;
   question?: Question;
 }
 

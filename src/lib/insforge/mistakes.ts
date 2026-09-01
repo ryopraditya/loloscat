@@ -54,14 +54,28 @@ export async function getMistakeBank(): Promise<MistakeItem[]> {
   return getLocal<MistakeItem[]>(STORAGE_KEYS.MISTAKES, INITIAL_MISTAKES);
 }
 
-export async function resolveMistakeItem(mistakeId: string): Promise<void> {
+export async function updateMistakeItem(
+  mistakeId: string,
+  patch: Partial<Pick<MistakeItem, 'is_resolved' | 'mistake_reason' | 'notes'>>
+): Promise<void> {
   const current = getLocal<MistakeItem[]>(STORAGE_KEYS.MISTAKES, INITIAL_MISTAKES);
-  const updated = current.map((m) =>
-    m.id === mistakeId
-      ? { ...m, is_resolved: true, resolved_at: new Date().toISOString() }
-      : m
-  );
+  const updated = current.map((m) => {
+    if (m.id === mistakeId) {
+      return {
+        ...m,
+        ...patch,
+        ...(patch.is_resolved !== undefined
+          ? { resolved_at: patch.is_resolved ? new Date().toISOString() : null }
+          : {}),
+      };
+    }
+    return m;
+  });
   setLocal(STORAGE_KEYS.MISTAKES, updated);
+}
+
+export async function resolveMistakeItem(mistakeId: string): Promise<void> {
+  return updateMistakeItem(mistakeId, { is_resolved: true });
 }
 
 export async function clearMistakeBank(): Promise<void> {
