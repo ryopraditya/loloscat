@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
@@ -10,6 +10,8 @@ import {
   generateStructuredStudyPlan,
   StudyPlanItem
 } from '../lib/remedialEngine';
+import { calculatePersonalStudyIntelligence } from '../lib/personalIntelligence';
+import { generateAdaptiveStudyPlan2, StudyIntensity } from '../lib/adaptivePlanner';
 
 export const Dashboard: React.FC = () => {
   const { packages, results, mistakes, decks, userRole, setActivePackage, importPackage } = useApp();
@@ -17,6 +19,27 @@ export const Dashboard: React.FC = () => {
   const navigate = useNavigate();
 
   const [activePlanTab, setActivePlanTab] = useState<'today' | 'thisWeek' | 'review' | 'retake'>('today');
+  const [studyIntensity, setStudyIntensity] = useState<StudyIntensity>('BALANCED');
+  const [completedTaskIds, setCompletedTaskIds] = useState<string[]>(() => {
+    if (typeof localStorage !== 'undefined') {
+      try {
+        return JSON.parse(localStorage.getItem('loloscat_completed_plan_tasks') || '[]');
+      } catch {
+        return [];
+      }
+    }
+    return [];
+  });
+
+  const toggleTaskCompletion = (taskId: string) => {
+    setCompletedTaskIds((prev) => {
+      const updated = prev.includes(taskId) ? prev.filter((id) => id !== taskId) : [...prev, taskId];
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('loloscat_completed_plan_tasks', JSON.stringify(updated));
+      }
+      return updated;
+    });
+  };
 
   const unresolvedMistakes = mistakes.filter((m) => !m.is_resolved);
   const dueFlashcards = decks.reduce(
@@ -33,9 +56,13 @@ export const Dashboard: React.FC = () => {
     return calculateStudyStreak(results, mistakes, decks);
   }, [results, mistakes, decks]);
 
-  // 2. Calculate Exam Readiness
+  // 2. Personal Study Intelligence & Exam Readiness
   const readinessReport = useMemo(() => {
     return calculateExamReadiness(results, mistakes, decks);
+  }, [results, mistakes, decks]);
+
+  const studyIntel = useMemo(() => {
+    return calculatePersonalStudyIntelligence(results, mistakes, decks);
   }, [results, mistakes, decks]);
 
   // 3. Calculate Real Dynamic Weak Subtopics
@@ -47,12 +74,12 @@ export const Dashboard: React.FC = () => {
     return analyzeWeakSubtopics(results, mistakes, allQuestions);
   }, [results, mistakes, allQuestions]);
 
-  // 4. Structured Study Plan
-  const studyPlan = useMemo(() => {
-    return generateStructuredStudyPlan(results, mistakes, decks, packages);
-  }, [results, mistakes, decks, packages]);
+  // 4. Adaptive Study Plan 2.0
+  const adaptivePlan2 = useMemo(() => {
+    return generateAdaptiveStudyPlan2(results, mistakes, decks, studyIntensity, completedTaskIds);
+  }, [results, mistakes, decks, studyIntensity, completedTaskIds]);
 
-  // 5. Global Accuracy & Avg Time Analytics (No fake numbers)
+  // 5. Global Accuracy & Avg Time Analytics
   const analyticsSummary = useMemo(() => {
     if (results.length === 0) {
       return {
@@ -284,185 +311,245 @@ export const Dashboard: React.FC = () => {
         </div>
       </div>
 
+      {/* ── PERSONAL STUDY INTELLIGENCE & SUBTEST READINESS ── */}
+      <div className="card-util p-5 md:p-6 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-surface-border pb-3">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="material-symbols-outlined text-primary text-xl">psychology</span>
+              <h3 className="font-headline-sm text-base font-bold text-on-surface uppercase tracking-wider font-label-caps">
+                DIAGNOSIS KESIAPAN PER SUBTES (TWK · TIU · TKP)
+              </h3>
+            </div>
+            <p className="text-xs text-secondary mt-0.5">
+              {studyIntel.confidenceDisclaimer}
+            </p>
+          </div>
+          <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border font-data-mono ${
+            studyIntel.evidenceConfidence === 'HIGH'
+              ? 'bg-green-100 text-status-success border-green-300'
+              : studyIntel.evidenceConfidence === 'MEDIUM'
+              ? 'bg-amber-100 text-amber-800 border-amber-300'
+              : 'bg-surface-container text-secondary border-surface-border'
+          }`}>
+            Confidence: {studyIntel.evidenceConfidence}
+          </span>
+        </div>
+
+        {/* 3 Subtest Readiness Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          {/* TWK */}
+          <div className="p-4 rounded-xl border border-surface-border bg-surface-container-low space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold font-label-caps text-secondary">TWK (PG: 65)</span>
+              <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${
+                studyIntel.subtests.twk.status === 'SAFE'
+                  ? 'bg-green-100 text-status-success'
+                  : studyIntel.subtests.twk.status === 'BORDERLINE'
+                  ? 'bg-amber-100 text-amber-800'
+                  : 'bg-red-100 text-status-danger'
+              }`}>
+                {studyIntel.subtests.twk.status}
+              </span>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="font-data-mono text-2xl font-bold text-on-surface">
+                {studyIntel.subtests.twk.averageScore}
+              </span>
+              <span className={`text-xs font-bold font-data-mono ${
+                studyIntel.subtests.twk.deltaToPassingGrade >= 0 ? 'text-status-success' : 'text-status-danger'
+              }`}>
+                {studyIntel.subtests.twk.deltaToPassingGrade >= 0 ? `+${studyIntel.subtests.twk.deltaToPassingGrade}` : studyIntel.subtests.twk.deltaToPassingGrade} poin
+              </span>
+            </div>
+            <p className="text-[11px] text-secondary leading-relaxed">
+              {studyIntel.subtests.twk.explanation}
+            </p>
+          </div>
+
+          {/* TIU */}
+          <div className="p-4 rounded-xl border border-surface-border bg-surface-container-low space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold font-label-caps text-secondary">TIU (PG: 80)</span>
+              <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${
+                studyIntel.subtests.tiu.status === 'SAFE'
+                  ? 'bg-green-100 text-status-success'
+                  : studyIntel.subtests.tiu.status === 'BORDERLINE'
+                  ? 'bg-amber-100 text-amber-800'
+                  : 'bg-red-100 text-status-danger'
+              }`}>
+                {studyIntel.subtests.tiu.status}
+              </span>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="font-data-mono text-2xl font-bold text-on-surface">
+                {studyIntel.subtests.tiu.averageScore}
+              </span>
+              <span className={`text-xs font-bold font-data-mono ${
+                studyIntel.subtests.tiu.deltaToPassingGrade >= 0 ? 'text-status-success' : 'text-status-danger'
+              }`}>
+                {studyIntel.subtests.tiu.deltaToPassingGrade >= 0 ? `+${studyIntel.subtests.tiu.deltaToPassingGrade}` : studyIntel.subtests.tiu.deltaToPassingGrade} poin
+              </span>
+            </div>
+            <p className="text-[11px] text-secondary leading-relaxed">
+              {studyIntel.subtests.tiu.explanation}
+            </p>
+          </div>
+
+          {/* TKP */}
+          <div className="p-4 rounded-xl border border-surface-border bg-surface-container-low space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold font-label-caps text-secondary">TKP (PG: 166)</span>
+              <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${
+                studyIntel.subtests.tkp.status === 'SAFE'
+                  ? 'bg-green-100 text-status-success'
+                  : studyIntel.subtests.tkp.status === 'BORDERLINE'
+                  ? 'bg-amber-100 text-amber-800'
+                  : 'bg-red-100 text-status-danger'
+              }`}>
+                {studyIntel.subtests.tkp.status}
+              </span>
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="font-data-mono text-2xl font-bold text-on-surface">
+                {studyIntel.subtests.tkp.averageScore}
+              </span>
+              <span className={`text-xs font-bold font-data-mono ${
+                studyIntel.subtests.tkp.deltaToPassingGrade >= 0 ? 'text-status-success' : 'text-status-danger'
+              }`}>
+                {studyIntel.subtests.tkp.deltaToPassingGrade >= 0 ? `+${studyIntel.subtests.tkp.deltaToPassingGrade}` : studyIntel.subtests.tkp.deltaToPassingGrade} poin
+              </span>
+            </div>
+            <p className="text-[11px] text-secondary leading-relaxed">
+              {studyIntel.subtests.tkp.explanation}
+            </p>
+          </div>
+        </div>
+
+        {/* Speed & Consistency Insights */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2">
+          <div className="p-3.5 bg-surface-container-low border border-surface-border rounded-xl flex items-start gap-3">
+            <div className="p-2 bg-primary/10 text-primary rounded-lg shrink-0">
+              <span className="material-symbols-outlined text-lg">speed</span>
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-on-surface">Pacing Kecepatan: {studyIntel.speed.label}</span>
+              </div>
+              <p className="text-[11px] text-secondary mt-0.5 leading-relaxed">
+                {studyIntel.speed.recommendation}
+              </p>
+            </div>
+          </div>
+
+          <div className="p-3.5 bg-surface-container-low border border-surface-border rounded-xl flex items-start gap-3">
+            <div className="p-2 bg-primary/10 text-primary rounded-lg shrink-0">
+              <span className="material-symbols-outlined text-lg">stacked_line_chart</span>
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold text-on-surface">Konsistensi Skor: {studyIntel.consistency.consistencyRating} ({studyIntel.consistency.consistencyIndex}%)</span>
+              </div>
+              <p className="text-[11px] text-secondary mt-0.5 leading-relaxed">
+                {studyIntel.consistency.description}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Grid: 2 Columns (Primary Actions & Stats) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left 8 Cols: Structured Study Plan & Continue Learning */}
         <div className="lg:col-span-8 space-y-6">
           {/* ── ACTIONABLE STUDY PLAN TABS ── */}
           <div className="card-util p-5 md:p-6 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-surface-border pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-border pb-3">
               <div>
-                <h3 className="font-headline-sm text-base font-bold text-on-surface uppercase tracking-wider font-label-caps">
-                  SMART STUDY PLAN (RENCANA BELAJAR TERSTRUKTUR)
-                </h3>
+                <div className="flex items-center gap-2">
+                  <h3 className="font-headline-sm text-base font-bold text-on-surface uppercase tracking-wider font-label-caps">
+                    ADAPTIVE STUDY PLAN 2.0
+                  </h3>
+                  <span className="text-[10px] font-bold px-2 py-0.5 bg-primary/10 text-primary rounded-full border border-primary/20">
+                    {adaptivePlan2.overallProgressPercentage}% Tuntas
+                  </span>
+                </div>
                 <p className="text-xs text-secondary mt-0.5">
-                  {studyPlan.overallSummary}
+                  Target: {adaptivePlan2.targetDailyQuestions} soal/hari · {adaptivePlan2.weeklyTargetQuestions} soal/minggu
                 </p>
               </div>
 
-              {/* Tabs */}
+              {/* Intensity Switcher */}
               <div className="flex items-center gap-1 bg-surface-container p-1 rounded-xl shrink-0 text-xs">
-                <button
-                  onClick={() => setActivePlanTab('today')}
-                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                    activePlanTab === 'today'
-                      ? 'bg-surface-container-lowest text-on-surface shadow-sm'
-                      : 'text-secondary hover:text-on-surface'
-                  }`}
-                >
-                  Hari Ini
-                </button>
-                <button
-                  onClick={() => setActivePlanTab('thisWeek')}
-                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                    activePlanTab === 'thisWeek'
-                      ? 'bg-surface-container-lowest text-on-surface shadow-sm'
-                      : 'text-secondary hover:text-on-surface'
-                  }`}
-                >
-                  Minggu Ini
-                </button>
-                <button
-                  onClick={() => setActivePlanTab('review')}
-                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                    activePlanTab === 'review'
-                      ? 'bg-surface-container-lowest text-on-surface shadow-sm'
-                      : 'text-secondary hover:text-on-surface'
-                  }`}
-                >
-                  Review ({unresolvedMistakes.length})
-                </button>
-                <button
-                  onClick={() => setActivePlanTab('retake')}
-                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
-                    activePlanTab === 'retake'
-                      ? 'bg-surface-container-lowest text-on-surface shadow-sm'
-                      : 'text-secondary hover:text-on-surface'
-                  }`}
-                >
-                  Ulangi
-                </button>
+                {(['LIGHT', 'BALANCED', 'INTENSIVE'] as const).map((lvl) => (
+                  <button
+                    key={lvl}
+                    onClick={() => setStudyIntensity(lvl)}
+                    className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                      studyIntensity === lvl
+                        ? 'bg-surface-container-lowest text-primary shadow-sm'
+                        : 'text-secondary hover:text-on-surface'
+                    }`}
+                  >
+                    {lvl === 'LIGHT' ? 'Santai' : lvl === 'BALANCED' ? 'Standar' : 'Intensif'}
+                  </button>
+                ))}
               </div>
             </div>
 
-            {/* Tab Contents */}
-            <div className="space-y-3">
-              {activePlanTab === 'today' && (
-                studyPlan.today.length > 0 ? (
-                  studyPlan.today.map((item) => (
-                    <div
-                      key={item.id}
-                      className="p-3.5 bg-surface-container-low border border-surface-border rounded-xl flex items-center justify-between hover:bg-surface-container transition-colors"
-                    >
-                      <div className="space-y-0.5">
-                        <div className="flex items-center gap-2">
-                          <span className={`text-[9px] font-bold px-2 py-0.2 rounded font-label-caps uppercase ${
-                            item.priority === 'HIGH'
-                              ? 'bg-red-100 text-status-danger'
-                              : item.priority === 'MEDIUM'
-                              ? 'bg-amber-100 text-amber-700'
-                              : 'bg-blue-100 text-primary'
-                          }`}>
-                            {item.priority}
-                          </span>
-                          <h4 className="font-semibold text-sm text-on-surface">{item.title}</h4>
-                        </div>
-                        <p className="text-xs text-secondary">{item.description}</p>
-                      </div>
-                      <div className="flex items-center gap-3 shrink-0">
-                        <span className="text-xs font-data-mono text-secondary">{item.estimatedMinutes}m</span>
-                        <button
-                          onClick={() => handleExecutePlanItem(item)}
-                          className="px-3 py-1.5 bg-primary text-on-primary font-bold text-xs rounded-lg hover:bg-surface-tint transition-all cursor-pointer shadow-sm"
-                        >
-                          KERJAKAN
-                        </button>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <div className="p-6 text-center text-xs text-secondary bg-surface-container-low rounded-xl">
-                    Target belajar hari ini telah tuntas! Siap melanjutkan simulasi SKD penuh.
-                  </div>
-                )
-              )}
-
-              {activePlanTab === 'thisWeek' && (
-                studyPlan.thisWeek.map((item) => (
-                  <div
-                    key={item.id}
-                    className="p-3.5 bg-surface-container-low border border-surface-border rounded-xl flex items-center justify-between hover:bg-surface-container transition-colors"
-                  >
+            {/* Weekly Schedule 7-Day Checklist */}
+            <div className="space-y-2.5">
+              {adaptivePlan2.weeklySchedule.map((item) => (
+                <div
+                  key={item.id}
+                  className={`p-3.5 border rounded-xl flex items-center justify-between transition-all ${
+                    item.isCompleted
+                      ? 'bg-green-50/40 border-green-200 opacity-80'
+                      : 'bg-surface-container-low border-surface-border hover:bg-surface-container'
+                  }`}
+                >
+                  <div className="flex items-start gap-3">
+                    <input
+                      type="checkbox"
+                      checked={item.isCompleted}
+                      onChange={() => toggleTaskCompletion(item.id)}
+                      className="mt-1 h-4 w-4 rounded text-primary focus:ring-primary border-surface-border cursor-pointer"
+                    />
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="text-[9px] font-bold px-2 py-0.2 rounded font-label-caps uppercase bg-primary text-on-primary">
-                          TARGET
+                        <span className="font-data-mono text-[10px] font-bold text-secondary bg-surface-container-lowest px-1.5 py-0.2 rounded border border-surface-border">
+                          {item.dayName}
                         </span>
-                        <h4 className="font-semibold text-sm text-on-surface">{item.title}</h4>
+                        <h4 className={`font-semibold text-xs md:text-sm ${
+                          item.isCompleted ? 'line-through text-secondary' : 'text-on-surface'
+                        }`}>
+                          {item.title}
+                        </h4>
                       </div>
-                      <p className="text-xs text-secondary">{item.description}</p>
+                      <p className="text-[11px] text-secondary">
+                        {item.priorityRationale} · Target: {item.targetQuestions} soal ({item.estimatedMinutes}m)
+                      </p>
                     </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
                     <button
-                      onClick={() => handleExecutePlanItem(item)}
-                      className="px-3 py-1.5 border border-surface-border bg-surface-container text-on-surface font-bold text-xs rounded-lg hover:border-primary hover:text-primary transition-all cursor-pointer shrink-0"
+                      onClick={() => {
+                        if (item.category === 'SIMULATION') {
+                          handleStartExam();
+                        } else if (item.category === 'MISTAKE_REVIEW') {
+                          navigate('/mistake-bank');
+                        } else {
+                          handleLaunchTargetedDrill(item.subtopic);
+                        }
+                      }}
+                      className="px-3 py-1.5 bg-primary text-on-primary font-bold text-xs rounded-lg hover:bg-surface-tint transition-all cursor-pointer shadow-sm"
                     >
                       MULAI
                     </button>
                   </div>
-                ))
-              )}
-
-              {activePlanTab === 'review' && (
-                studyPlan.review.length > 0 ? (
-                  studyPlan.review.map((item) => (
-                    <div
-                      key={item.id}
-                      className="p-3.5 bg-surface-container-low border border-surface-border rounded-xl flex items-center justify-between hover:bg-surface-container transition-colors"
-                    >
-                      <div>
-                        <h4 className="font-semibold text-sm text-on-surface">{item.title}</h4>
-                        <p className="text-xs text-secondary">{item.description}</p>
-                      </div>
-                      <button
-                        onClick={() => navigate('/mistake-bank')}
-                        className="px-3 py-1.5 border border-surface-border bg-surface-container text-on-surface font-bold text-xs rounded-lg hover:border-primary hover:text-primary transition-all cursor-pointer shrink-0"
-                      >
-                        BEDAH SOAL
-                      </button>
-                    </div>
-                  ))
-                ) : (
-                  <div className="p-6 text-center text-xs text-secondary bg-surface-container-low rounded-xl">
-                    Mistake Bank bersih (0 butir salah tersisa).
-                  </div>
-                )
-              )}
-
-              {activePlanTab === 'retake' && (
-                studyPlan.retake.length > 0 ? (
-                  studyPlan.retake.map((item) => (
-                    <div
-                      key={item.id}
-                      className="p-3.5 bg-surface-container-low border border-surface-border rounded-xl flex items-center justify-between hover:bg-surface-container transition-colors"
-                    >
-                      <div>
-                        <h4 className="font-semibold text-sm text-on-surface">{item.title}</h4>
-                        <p className="text-xs text-secondary">{item.description}</p>
-                      </div>
-                      <button
-                        onClick={() => navigate('/simulasi-cat')}
-                        className="px-3 py-1.5 bg-primary text-on-primary font-bold text-xs rounded-lg hover:bg-surface-tint transition-all cursor-pointer shrink-0"
-                      >
-                        RETAKE
-                      </button>
-                    </div>
-                  ))
-                ) : (
-                  <div className="p-6 text-center text-xs text-secondary bg-surface-container-low rounded-xl">
-                    Semua simulasi yang dikerjakan telah memenuhi passing grade resmi BKN.
-                  </div>
-                )
-              )}
+                </div>
+              ))}
             </div>
           </div>
 

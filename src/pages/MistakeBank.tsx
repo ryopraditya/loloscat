@@ -2,6 +2,12 @@ import React, { useState, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { MistakeItem, MistakeReason } from '../types';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
+import { 
+  analyzeMistakeIntelligence, 
+  calculateMistakePriorityScore, 
+  getMistakeSpacingStatus, 
+  extractTargetedRemedialQuestions 
+} from '../lib/mistakeIntelligence';
 
 const MISTAKE_REASON_LABELS: Record<MistakeReason, { label: string; badgeClass: string }> = {
   MISREAD: { label: 'Kurang Teliti / Salah Baca', badgeClass: 'bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300' },
@@ -19,6 +25,10 @@ export const MistakeBank: React.FC = () => {
   const [filterSubtopic, setFilterSubtopic] = useState<string>('ALL');
   const [filterReason, setFilterReason] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
+
+  const mistakeIntel = useMemo(() => {
+    return analyzeMistakeIntelligence(mistakes);
+  }, [mistakes]);
 
   // Active Drill Mode State
   const [drillQueue, setDrillQueue] = useState<MistakeItem[]>([]);
@@ -227,6 +237,43 @@ export const MistakeBank: React.FC = () => {
         </div>
       </div>
 
+      {/* ── MISTAKE INTELLIGENCE: REPEATED MISTAKES & CAUSE TRENDS ── */}
+      {mistakeIntel.repeatedMistakesCount > 0 && (
+        <div className="card-util p-4 md:p-5 bg-purple-50/70 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
+          <div className="flex items-start gap-3">
+            <div className="p-2.5 bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 rounded-xl shrink-0">
+              <span className="material-symbols-outlined text-2xl">priority_high</span>
+            </div>
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-2">
+                <h4 className="font-headline-sm text-sm font-bold text-on-surface">
+                  Deteksi Kesalahan Berulang ({mistakeIntel.repeatedMistakesCount} Soal Gagal &ge; 2 Kali)
+                </h4>
+                <span className="text-[10px] font-bold px-2 py-0.2 rounded-full bg-purple-200 text-purple-800">
+                  Prioritas Utama
+                </span>
+              </div>
+              <p className="text-xs text-secondary max-w-2xl leading-relaxed">
+                Soal-soal ini mengalami kegagalan berulang. Disarankan untuk membedah konsep dan mencoba ulang dengan mode blind-answer.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              onClick={() => {
+                const repeatedItems = mistakes.filter((m) => (m.wrong_count || 1) >= 2 && !m.is_resolved);
+                handleStartBatchRemedial(repeatedItems.length > 0 ? repeatedItems : undefined);
+              }}
+              className="px-4 py-2 bg-purple-600 text-white font-bold text-xs rounded-xl hover:bg-purple-700 transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-sm">target</span>
+              <span>Drill Soal Berulang ({mistakeIntel.repeatedMistakesCount})</span>
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Filter and Search Bar */}
       <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 shadow-sm">
         {/* Category Buttons */}
@@ -332,6 +379,8 @@ export const MistakeBank: React.FC = () => {
                   if (!q) return null;
                   const isKeyRevealed = revealedKeyIds.has(item.id);
                   const reasonMeta = item.mistake_reason ? MISTAKE_REASON_LABELS[item.mistake_reason] : null;
+                  const priority = calculateMistakePriorityScore(item);
+                  const isRepeated = (item.wrong_count || 1) >= 2;
 
                   return (
                     <tr key={item.id} className="hover:bg-surface-container-low/50 transition-colors">
@@ -341,9 +390,21 @@ export const MistakeBank: React.FC = () => {
                         </span>
                       </td>
                       <td>
-                        <p className="font-semibold text-xs text-on-surface mb-0.5">
-                          {q.subtopic || 'Umum'}
-                        </p>
+                        <div className="flex items-center gap-1.5 mb-0.5">
+                          <p className="font-semibold text-xs text-on-surface">
+                            {q.subtopic || 'Umum'}
+                          </p>
+                          {isRepeated && (
+                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-purple-100 text-purple-700 border border-purple-200">
+                              Berulang {item.wrong_count}x
+                            </span>
+                          )}
+                          {priority >= 50 && (
+                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-red-100 text-status-danger border border-red-200">
+                              P{priority}
+                            </span>
+                          )}
+                        </div>
                         <p className="text-xs text-secondary line-clamp-2">
                           {q.text}
                         </p>
