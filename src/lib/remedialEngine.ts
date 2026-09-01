@@ -184,3 +184,217 @@ export function generateAdaptiveRemedialPackage(
     selectedQuestions: selected,
   };
 }
+
+export interface StudyPlanItem {
+  id: string;
+  type: 'DRILL' | 'SIMULATION' | 'FLASHCARD' | 'MISTAKE_REVIEW';
+  title: string;
+  description: string;
+  estimatedMinutes: number;
+  priority: 'HIGH' | 'MEDIUM' | 'NORMAL';
+  actionUrl: string;
+  subtopicTarget?: string;
+  completed?: boolean;
+}
+
+export interface StructuredStudyPlan {
+  today: StudyPlanItem[];
+  thisWeek: StudyPlanItem[];
+  review: StudyPlanItem[];
+  retake: StudyPlanItem[];
+  overallSummary: string;
+}
+
+/**
+ * Computes genuine consecutive study streak from actual timestamped activities.
+ */
+export function calculateStudyStreak(
+  examResults: ExamResult[],
+  mistakes: MistakeItem[],
+  decks: any[] = []
+): { currentStreak: number; lastActiveDate: string | null; activeDates: string[] } {
+  const dateSet = new Set<string>();
+
+  examResults.forEach((r) => {
+    if (r.completed_at) {
+      dateSet.add(r.completed_at.slice(0, 10));
+    }
+  });
+
+  mistakes.forEach((m) => {
+    if (m.last_attempt_at) {
+      dateSet.add(m.last_attempt_at.slice(0, 10));
+    }
+  });
+
+  decks.forEach((d) => {
+    d.cards?.forEach((c: any) => {
+      if (c.last_reviewed_at) {
+        dateSet.add(c.last_reviewed_at.slice(0, 10));
+      }
+    });
+  });
+
+  const sortedDates = Array.from(dateSet).sort().reverse();
+  if (sortedDates.length === 0) {
+    return { currentStreak: 0, lastActiveDate: null, activeDates: [] };
+  }
+
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+
+  const lastActive = sortedDates[0];
+  if (lastActive !== todayStr && lastActive !== yesterday) {
+    return { currentStreak: 0, lastActiveDate: lastActive, activeDates: sortedDates };
+  }
+
+  let streak = 0;
+  let checkDate = new Date(lastActive);
+
+  for (let i = 0; i < sortedDates.length; i++) {
+    const expectedStr = checkDate.toISOString().slice(0, 10);
+    if (sortedDates.includes(expectedStr)) {
+      streak += 1;
+      checkDate = new Date(checkDate.getTime() - 86400000);
+    } else {
+      break;
+    }
+  }
+
+  return { currentStreak: streak, lastActiveDate: lastActive, activeDates: sortedDates };
+}
+
+/**
+ * Generates an explainable structured study plan derived from genuine performance data.
+ */
+export function generateStructuredStudyPlan(
+  results: ExamResult[],
+  mistakes: MistakeItem[],
+  decks: any[],
+  packages: QuestionPackage[]
+): StructuredStudyPlan {
+  const weaknesses = analyzeWeakSubtopics(results, mistakes);
+  const unresolved = mistakes.filter((m) => !m.is_resolved);
+  const dueCardsCount = decks.reduce(
+    (acc, d) =>
+      acc + (d.cards?.filter((c: any) => new Date(c.next_review_at) <= new Date()).length || 0),
+    0
+  );
+
+  const today: StudyPlanItem[] = [];
+  const thisWeek: StudyPlanItem[] = [];
+  const review: StudyPlanItem[] = [];
+  const retake: StudyPlanItem[] = [];
+
+  // Today's Plan
+  if (weaknesses.length > 0) {
+    today.push({
+      id: 'today-drill-weakness',
+      type: 'DRILL',
+      title: `Drill Subtopik Lemah: ${weaknesses[0].subtopic}`,
+      description: `Akurasi ${weaknesses[0].accuracy}% (${weaknesses[0].unresolvedMistakeCount} soal salah belum tuntas). Perkuat konsep dasar materi ini.`,
+      estimatedMinutes: 15,
+      priority: 'HIGH',
+      actionUrl: '/simulasi-cat',
+      subtopicTarget: weaknesses[0].subtopic,
+    });
+  }
+
+  if (dueCardsCount > 0) {
+    today.push({
+      id: 'today-flashcards',
+      type: 'FLASHCARD',
+      title: `Review ${dueCardsCount} Kartu Hafalan Due`,
+      description: 'Hafalkan pasal UU No. 43/2009 & norma kearsipan ANRI via Spaced Repetition.',
+      estimatedMinutes: 10,
+      priority: 'MEDIUM',
+      actionUrl: '/flashcards',
+    });
+  } else if (decks.length > 0) {
+    today.push({
+      id: 'today-flashcards-deck',
+      type: 'FLASHCARD',
+      title: 'Review Kilat Flashcards Kearsipan',
+      description: 'Pertahankan retensi memori regulasi kearsipan dengan 5 menit review harian.',
+      estimatedMinutes: 5,
+      priority: 'NORMAL',
+      actionUrl: '/flashcards',
+    });
+  }
+
+  if (unresolved.length > 0) {
+    today.push({
+      id: 'today-mistakes',
+      type: 'MISTAKE_REVIEW',
+      title: `Tuntaskan ${Math.min(unresolved.length, 5)} Soal di Mistake Bank`,
+      description: `Ada total ${unresolved.length} butir salah yang membutuhkan evaluasi konsep.`,
+      estimatedMinutes: 12,
+      priority: 'HIGH',
+      actionUrl: '/mistake-bank',
+    });
+  }
+
+  // This Week's Plan
+  thisWeek.push({
+    id: 'week-sim-full',
+    type: 'SIMULATION',
+    title: 'Simulasi Lengkap SKD CAT BKN 110 Menit',
+    description: 'Uji daya tahan dan manajemen waktu resmi BKN (TWK 30, TIU 35, TKP 45 soal).',
+    estimatedMinutes: 110,
+    priority: 'HIGH',
+    actionUrl: '/simulasi-cat',
+  });
+
+  if (weaknesses.length > 1) {
+    thisWeek.push({
+      id: 'week-drill-second',
+      type: 'DRILL',
+      title: `Penajaman Subtopik: ${weaknesses[1].subtopic}`,
+      description: `Akurasi ${weaknesses[1].accuracy}%. Selesaikan 15 soal latihan terarah.`,
+      estimatedMinutes: 20,
+      priority: 'MEDIUM',
+      actionUrl: '/simulasi-cat',
+      subtopicTarget: weaknesses[1].subtopic,
+    });
+  }
+
+  // Review Plan
+  unresolved.slice(0, 3).forEach((m, idx) => {
+    review.push({
+      id: `review-mistake-${m.id}`,
+      type: 'MISTAKE_REVIEW',
+      title: `Evaluasi Soal ${m.question?.category || 'SKD'}: ${m.question?.subtopic || 'Umum'}`,
+      description: (m.question?.text || '').slice(0, 90) + '...',
+      estimatedMinutes: 3,
+      priority: 'MEDIUM',
+      actionUrl: '/mistake-bank',
+    });
+  });
+
+  // Retake Plan (Failed attempts)
+  const failedResults = results.filter((r) => !r.is_passed);
+  failedResults.slice(0, 2).forEach((res) => {
+    retake.push({
+      id: `retake-res-${res.id}`,
+      type: 'SIMULATION',
+      title: `Ulangi Paket: ${res.package_title || 'Simulasi SKD'}`,
+      description: `Skor sebelumnya: ${res.total_score} (TWK: ${res.score_twk}, TIU: ${res.score_tiu}, TKP: ${res.score_tkp}). Target tembus Passing Grade.`,
+      estimatedMinutes: 100,
+      priority: 'HIGH',
+      actionUrl: '/simulasi-cat',
+    });
+  });
+
+  const overallSummary =
+    weaknesses.length > 0
+      ? `Prioritas utama minggu ini: perbaiki pemahaman pada materi ${weaknesses[0].subtopic} (${weaknesses[0].accuracy}% akurasi) dan tuntaskan ${unresolved.length} catatan salah.`
+      : 'Performa stabil. Pertahankan ritme simulasi mingguan dan review flashcards harian.';
+
+  return {
+    today,
+    thisWeek,
+    review,
+    retake,
+    overallSummary,
+  };
+}

@@ -1,5 +1,9 @@
-import { describe, it, expect } from 'vitest';
-import { analyzeWeakSubtopics, generateAdaptiveRemedialPackage } from '../lib/remedialEngine';
+import { 
+  analyzeWeakSubtopics, 
+  generateAdaptiveRemedialPackage,
+  calculateStudyStreak,
+  generateStructuredStudyPlan
+} from '../lib/remedialEngine';
 import { ExamResult, MistakeItem, Question } from '../types';
 
 describe('Adaptive Remedial Engine', () => {
@@ -96,5 +100,41 @@ describe('Adaptive Remedial Engine', () => {
     expect(result.packageMeta.category).toBe('DRILL');
     expect(result.packageMeta.title).toContain('Silogisme');
     expect(result.selectedQuestions.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('calculates genuine study streak from activity timestamps', () => {
+    const today = new Date().toISOString();
+    const yesterday = new Date(Date.now() - 86400000).toISOString();
+    const twoDaysAgo = new Date(Date.now() - 172800000).toISOString();
+
+    const activeResults: ExamResult[] = [
+      {
+        ...mockExamResults[0],
+        completed_at: today,
+      },
+      {
+        ...mockExamResults[0],
+        id: 'res2',
+        completed_at: yesterday,
+      },
+      {
+        ...mockExamResults[0],
+        id: 'res3',
+        completed_at: twoDaysAgo,
+      },
+    ];
+
+    const streak = calculateStudyStreak(activeResults, []);
+    expect(streak.currentStreak).toBe(3);
+    expect(streak.activeDates.length).toBe(3);
+  });
+
+  it('generates an explainable structured study plan with Today, This Week, Review, and Retake categories', () => {
+    const plan = generateStructuredStudyPlan(mockExamResults, mockMistakes, [], []);
+    expect(plan.today.length).toBeGreaterThan(0);
+    expect(plan.thisWeek.length).toBeGreaterThan(0);
+    expect(plan.review.length).toBeGreaterThan(0);
+    expect(plan.overallSummary).toBeDefined();
+    expect(plan.today.some((t) => t.subtopicTarget === 'Silogisme')).toBe(true);
   });
 });

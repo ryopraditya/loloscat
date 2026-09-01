@@ -1,14 +1,22 @@
-import React, { useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import { calculateExamReadiness } from '../lib/examReadiness';
-import { analyzeWeakSubtopics, generateAdaptiveRemedialPackage } from '../lib/remedialEngine';
+import { 
+  analyzeWeakSubtopics, 
+  generateAdaptiveRemedialPackage, 
+  calculateStudyStreak, 
+  generateStructuredStudyPlan,
+  StudyPlanItem
+} from '../lib/remedialEngine';
 
 export const Dashboard: React.FC = () => {
   const { packages, results, mistakes, decks, userRole, setActivePackage, importPackage } = useApp();
   const { user, insforgeConfig } = useAuth();
   const navigate = useNavigate();
+
+  const [activePlanTab, setActivePlanTab] = useState<'today' | 'thisWeek' | 'review' | 'retake'>('today');
 
   const unresolvedMistakes = mistakes.filter((m) => !m.is_resolved);
   const dueFlashcards = decks.reduce(
@@ -20,12 +28,17 @@ export const Dashboard: React.FC = () => {
   const latestResult = results[0];
   const activePkg = packages[0];
 
-  // 1. Calculate Exam Readiness
+  // 1. Calculate Real Study Streak
+  const streakInfo = useMemo(() => {
+    return calculateStudyStreak(results, mistakes, decks);
+  }, [results, mistakes, decks]);
+
+  // 2. Calculate Exam Readiness
   const readinessReport = useMemo(() => {
     return calculateExamReadiness(results, mistakes, decks);
   }, [results, mistakes, decks]);
 
-  // 2. Calculate Real Dynamic Weak Subtopics
+  // 3. Calculate Real Dynamic Weak Subtopics
   const allQuestions = useMemo(() => {
     return packages.flatMap((p) => p.questions || []);
   }, [packages]);
@@ -33,6 +46,38 @@ export const Dashboard: React.FC = () => {
   const dynamicWeaknesses = useMemo(() => {
     return analyzeWeakSubtopics(results, mistakes, allQuestions);
   }, [results, mistakes, allQuestions]);
+
+  // 4. Structured Study Plan
+  const studyPlan = useMemo(() => {
+    return generateStructuredStudyPlan(results, mistakes, decks, packages);
+  }, [results, mistakes, decks, packages]);
+
+  // 5. Global Accuracy & Avg Time Analytics (No fake numbers)
+  const analyticsSummary = useMemo(() => {
+    if (results.length === 0) {
+      return {
+        accuracy: 0,
+        avgTimePerQ: 0,
+        totalAnswered: 0,
+        passRate: 0,
+      };
+    }
+    const totalCorrect = results.reduce((acc, r) => acc + (r.correct_count || 0), 0);
+    const totalQuestions = results.reduce((acc, r) => acc + (r.total_questions || 110), 0);
+    const totalTimeSpent = results.reduce((acc, r) => acc + (r.time_spent_seconds || 0), 0);
+    const passedCount = results.filter((r) => r.is_passed).length;
+
+    const accuracy = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+    const avgTimePerQ = totalQuestions > 0 ? Math.round(totalTimeSpent / totalQuestions) : 0;
+    const passRate = Math.round((passedCount / results.length) * 100);
+
+    return {
+      accuracy,
+      avgTimePerQ,
+      totalAnswered: totalQuestions,
+      passRate,
+    };
+  }, [results]);
 
   const handleStartExam = (pkg = activePkg) => {
     if (pkg) {
@@ -62,15 +107,36 @@ export const Dashboard: React.FC = () => {
     navigate('/simulasi-cat');
   };
 
+  const handleExecutePlanItem = (item: StudyPlanItem) => {
+    if (item.subtopicTarget) {
+      handleLaunchTargetedDrill(item.subtopicTarget);
+    } else {
+      navigate(item.actionUrl);
+    }
+  };
+
   return (
     <div className="p-4 md:p-container-padding max-w-max-width-content mx-auto space-y-6">
-      {/* Top Greeting & Sync Banner */}
+      {/* Top Greeting & Study Streak Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-surface-border pb-4">
         <div>
-          <h2 className="font-display-lg text-2xl md:text-3xl font-bold text-on-surface">
-            Selamat datang kembali{user?.name ? `, ${user.name.split(' ')[0]}` : ''}
-          </h2>
-          <p className="font-body-md text-secondary text-sm md:text-base">
+          <div className="flex items-center gap-3">
+            <h2 className="font-display-lg text-2xl md:text-3xl font-bold text-on-surface">
+              Selamat datang kembali{user?.name ? `, ${user.name.split(' ')[0]}` : ''}
+            </h2>
+            {streakInfo.currentStreak > 0 ? (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold font-data-mono">
+                <span>🔥</span>
+                <span>{streakInfo.currentStreak} Hari Beruntun</span>
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-surface-container text-secondary text-xs font-data-mono">
+                <span>📅</span>
+                <span>Mulai Belajar Hari Ini</span>
+              </span>
+            )}
+          </div>
+          <p className="font-body-md text-secondary text-sm md:text-base mt-0.5">
             Persiapan Arsiparis Ahli Pertama · Target SKD 550 · Standar Resmi BKN
           </p>
         </div>
@@ -136,7 +202,7 @@ export const Dashboard: React.FC = () => {
         {/* Breakdown Metric Pills */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full md:w-auto text-xs shrink-0">
           <div className="p-2.5 bg-surface-container-low border border-surface-border rounded-xl text-center">
-            <span className="text-[10px] text-secondary font-label-caps block">SIMULASI</span>
+            <span className="text-[10px] text-secondary font-label-caps block">PASSING RATE</span>
             <span className="font-data-mono font-bold text-on-surface">{readinessReport.breakdown.simPassingRate}%</span>
           </div>
           <div className="p-2.5 bg-surface-container-low border border-surface-border rounded-xl text-center">
@@ -154,176 +220,283 @@ export const Dashboard: React.FC = () => {
         </div>
       </div>
 
+      {/* ── METRIC SNAPSHOT STATS (Real History) ── */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
+          <div className="flex items-center justify-between text-secondary mb-1">
+            <span className="text-[11px] font-bold font-label-caps uppercase tracking-wider">AKURASI GLOBAL</span>
+            <span className="material-symbols-outlined text-[18px] text-primary">target</span>
+          </div>
+          <span className="font-data-mono text-2xl font-bold text-on-surface block">
+            {analyticsSummary.accuracy}%
+          </span>
+          <span className="text-[10px] text-secondary">
+            {results.length > 0 ? `Dari ${results.length} sesi simulasi` : 'Belum ada data pengerjaan'}
+          </span>
+        </div>
+
+        <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
+          <div className="flex items-center justify-between text-secondary mb-1">
+            <span className="text-[11px] font-bold font-label-caps uppercase tracking-wider">RATA WAKTU / SOAL</span>
+            <span className="material-symbols-outlined text-[18px] text-primary">speed</span>
+          </div>
+          <span className="font-data-mono text-2xl font-bold text-on-surface block">
+            {analyticsSummary.avgTimePerQ > 0 ? `${analyticsSummary.avgTimePerQ}d` : '-'}
+          </span>
+          <span className="text-[10px] text-secondary">
+            Target BKN: maks 54 detik/soal
+          </span>
+        </div>
+
+        <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
+          <div className="flex items-center justify-between text-secondary mb-1">
+            <span className="text-[11px] font-bold font-label-caps uppercase tracking-wider">SKOR CAT TERAKHIR</span>
+            <span className="material-symbols-outlined text-[18px] text-primary">scoreboard</span>
+          </div>
+          <div className="flex items-baseline gap-2">
+            <span className="font-data-mono text-2xl font-bold text-on-surface">
+              {latestResult?.total_score || 0}
+            </span>
+            {latestResult && (
+              <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded font-label-caps uppercase ${
+                latestResult.is_passed ? 'bg-green-100 text-status-success' : 'bg-red-100 text-status-danger'
+              }`}>
+                {latestResult.is_passed ? 'LULUS PG' : 'BELUM LULUS'}
+              </span>
+            )}
+          </div>
+          <span className="text-[10px] text-secondary">
+            {latestResult ? `TWK: ${latestResult.score_twk} · TIU: ${latestResult.score_tiu} · TKP: ${latestResult.score_tkp}` : 'Belum ada riwayat'}
+          </span>
+        </div>
+
+        <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
+          <div className="flex items-center justify-between text-secondary mb-1">
+            <span className="text-[11px] font-bold font-label-caps uppercase tracking-wider">SOAL SALAH TERSISA</span>
+            <span className="material-symbols-outlined text-[18px] text-status-danger">assignment_late</span>
+          </div>
+          <span className="font-data-mono text-2xl font-bold text-status-danger block">
+            {unresolvedMistakes.length}
+          </span>
+          <span className="text-[10px] text-secondary">
+            Perlu remedial di Mistake Bank
+          </span>
+        </div>
+      </div>
+
       {/* Grid: 2 Columns (Primary Actions & Stats) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left 8 Cols: Continue Learning & Priorities */}
+        {/* Left 8 Cols: Structured Study Plan & Continue Learning */}
         <div className="lg:col-span-8 space-y-6">
-          {/* Continue Learning Card */}
-          {activePkg ? (
-            <div className="card-util p-5 md:p-6 bg-surface-container-lowest rounded-2xl border border-surface-border flex flex-col justify-between border-l-4 border-l-primary shadow-sm">
-              <div className="flex justify-between items-start mb-3">
-                <span className="font-label-caps text-label-caps text-primary uppercase tracking-wider font-bold">
-                  CONTINUE LEARNING
-                </span>
-                <span className="px-2.5 py-0.5 text-xs font-data-mono font-bold bg-surface-container text-on-surface rounded-md border border-surface-border">
-                  {activePkg.category || 'SKD'}
-                </span>
-              </div>
-
-              <div className="mb-4">
-                <h3 className="font-headline-md text-lg md:text-xl font-bold text-on-surface mb-1">
-                  {activePkg.title}
+          {/* ── ACTIONABLE STUDY PLAN TABS ── */}
+          <div className="card-util p-5 md:p-6 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-surface-border pb-3">
+              <div>
+                <h3 className="font-headline-sm text-base font-bold text-on-surface uppercase tracking-wider font-label-caps">
+                  SMART STUDY PLAN (RENCANA BELAJAR TERSTRUKTUR)
                 </h3>
-                <p className="font-body-sm text-secondary text-sm">
-                  {activePkg.questions?.length || activePkg.total_questions || 0} soal · {activePkg.time_limit_minutes} menit · Standar CAT BKN
+                <p className="text-xs text-secondary mt-0.5">
+                  {studyPlan.overallSummary}
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-surface-border">
-                <div className="flex items-center gap-4 text-xs text-secondary">
-                  <span className="flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[16px] text-primary">quiz</span>
-                    {activePkg.questions?.length || activePkg.total_questions || 0} Soal
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[16px] text-primary">timer</span>
-                    {activePkg.time_limit_minutes} Menit
-                  </span>
-                </div>
+              {/* Tabs */}
+              <div className="flex items-center gap-1 bg-surface-container p-1 rounded-xl shrink-0 text-xs">
                 <button
-                  onClick={() => handleStartExam(activePkg)}
-                  className="px-4 py-2 bg-primary text-on-primary font-bold text-xs rounded-xl hover:bg-surface-tint transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+                  onClick={() => setActivePlanTab('today')}
+                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                    activePlanTab === 'today'
+                      ? 'bg-surface-container-lowest text-on-surface shadow-sm'
+                      : 'text-secondary hover:text-on-surface'
+                  }`}
                 >
-                  <span>LANJUTKAN</span>
-                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  Hari Ini
+                </button>
+                <button
+                  onClick={() => setActivePlanTab('thisWeek')}
+                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                    activePlanTab === 'thisWeek'
+                      ? 'bg-surface-container-lowest text-on-surface shadow-sm'
+                      : 'text-secondary hover:text-on-surface'
+                  }`}
+                >
+                  Minggu Ini
+                </button>
+                <button
+                  onClick={() => setActivePlanTab('review')}
+                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                    activePlanTab === 'review'
+                      ? 'bg-surface-container-lowest text-on-surface shadow-sm'
+                      : 'text-secondary hover:text-on-surface'
+                  }`}
+                >
+                  Review ({unresolvedMistakes.length})
+                </button>
+                <button
+                  onClick={() => setActivePlanTab('retake')}
+                  className={`px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                    activePlanTab === 'retake'
+                      ? 'bg-surface-container-lowest text-on-surface shadow-sm'
+                      : 'text-secondary hover:text-on-surface'
+                  }`}
+                >
+                  Ulangi
                 </button>
               </div>
             </div>
-          ) : (
-            <div className="card-util p-6 bg-surface-container-lowest rounded-2xl border border-surface-border flex flex-col justify-between shadow-sm">
-              <div className="flex justify-between items-start mb-2">
-                <span className="font-label-caps text-label-caps text-secondary uppercase tracking-wider font-bold">
-                  SIMULASI CAT
-                </span>
-                <span className="px-2.5 py-0.5 text-xs font-data-mono font-bold bg-surface-container text-secondary rounded border border-surface-border">
-                  KOSONG
-                </span>
-              </div>
-              <div className="my-2">
-                <h3 className="font-headline-md text-base font-bold text-on-surface mb-1">
-                  Belum Ada Paket Soal Tersedia
-                </h3>
-                <p className="font-body-sm text-secondary text-xs">
-                  {userRole === 'ADMIN'
-                    ? 'Import file JSON/CSV paket soal untuk mulai mengerjakan simulasi dan latihan.'
-                    : 'Paket soal saat ini belum diimpor oleh Administrator.'}
-                </p>
-              </div>
-              <div className="pt-3 border-t border-surface-border flex justify-end">
-                {userRole === 'ADMIN' ? (
-                  <button
-                    onClick={() => navigate('/import')}
-                    className="px-4 py-2 bg-primary text-on-primary font-bold text-xs rounded-xl flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-[16px]">upload_file</span>
-                    <span>Import Soal</span>
-                  </button>
-                ) : (
-                  <button
-                    onClick={() => navigate('/bank-soal')}
-                    className="px-4 py-2 border border-surface-border bg-surface-container text-xs font-bold rounded-xl text-on-surface cursor-pointer"
-                  >
-                    Buka Bank Soal
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
 
-          {/* Today's Priorities */}
-          <div className="card-util p-5 md:p-6 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="font-headline-sm text-base font-bold text-on-surface uppercase tracking-wider font-label-caps">
-                TODAY'S PRIORITIES
-              </h3>
-              <span className="text-xs text-secondary font-data-mono">
-                {new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'short' })}
-              </span>
-            </div>
-
+            {/* Tab Contents */}
             <div className="space-y-3">
-              {/* Priority 1: Flashcards */}
-              <div className="p-3 bg-surface-container-low border border-surface-border rounded-xl flex items-center justify-between hover:bg-surface-container transition-colors">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-950/40 text-primary flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[20px]">style</span>
+              {activePlanTab === 'today' && (
+                studyPlan.today.length > 0 ? (
+                  studyPlan.today.map((item) => (
+                    <div
+                      key={item.id}
+                      className="p-3.5 bg-surface-container-low border border-surface-border rounded-xl flex items-center justify-between hover:bg-surface-container transition-colors"
+                    >
+                      <div className="space-y-0.5">
+                        <div className="flex items-center gap-2">
+                          <span className={`text-[9px] font-bold px-2 py-0.2 rounded font-label-caps uppercase ${
+                            item.priority === 'HIGH'
+                              ? 'bg-red-100 text-status-danger'
+                              : item.priority === 'MEDIUM'
+                              ? 'bg-amber-100 text-amber-700'
+                              : 'bg-blue-100 text-primary'
+                          }`}>
+                            {item.priority}
+                          </span>
+                          <h4 className="font-semibold text-sm text-on-surface">{item.title}</h4>
+                        </div>
+                        <p className="text-xs text-secondary">{item.description}</p>
+                      </div>
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="text-xs font-data-mono text-secondary">{item.estimatedMinutes}m</span>
+                        <button
+                          onClick={() => handleExecutePlanItem(item)}
+                          className="px-3 py-1.5 bg-primary text-on-primary font-bold text-xs rounded-lg hover:bg-surface-tint transition-all cursor-pointer shadow-sm"
+                        >
+                          KERJAKAN
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <div className="p-6 text-center text-xs text-secondary bg-surface-container-low rounded-xl">
+                    Target belajar hari ini telah tuntas! Siap melanjutkan simulasi SKD penuh.
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-sm text-on-surface">
-                      {dueFlashcards > 0 ? `${dueFlashcards} flashcards jatuh tempo hari ini` : 'Flashcards UU No. 43/2009 siap review'}
-                    </h4>
-                    <p className="text-xs text-secondary">
-                      Regulasi kearsipan &amp; norma ANRI (Spaced Repetition SM-2)
-                    </p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => navigate('/flashcards')}
-                  className="px-3 py-1.5 border border-surface-border bg-surface-container text-on-surface font-bold text-xs rounded-lg hover:border-primary hover:text-primary transition-all cursor-pointer"
-                >
-                  REVIEW
-                </button>
-              </div>
+                )
+              )}
 
-              {/* Priority 2: Mistake Bank */}
-              <div className="p-3 bg-surface-container-low border border-surface-border rounded-xl flex items-center justify-between hover:bg-surface-container transition-colors">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-950/40 text-status-danger flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[20px]">assignment_late</span>
+              {activePlanTab === 'thisWeek' && (
+                studyPlan.thisWeek.map((item) => (
+                  <div
+                    key={item.id}
+                    className="p-3.5 bg-surface-container-low border border-surface-border rounded-xl flex items-center justify-between hover:bg-surface-container transition-colors"
+                  >
+                    <div className="space-y-0.5">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[9px] font-bold px-2 py-0.2 rounded font-label-caps uppercase bg-primary text-on-primary">
+                          TARGET
+                        </span>
+                        <h4 className="font-semibold text-sm text-on-surface">{item.title}</h4>
+                      </div>
+                      <p className="text-xs text-secondary">{item.description}</p>
+                    </div>
+                    <button
+                      onClick={() => handleExecutePlanItem(item)}
+                      className="px-3 py-1.5 border border-surface-border bg-surface-container text-on-surface font-bold text-xs rounded-lg hover:border-primary hover:text-primary transition-all cursor-pointer shrink-0"
+                    >
+                      MULAI
+                    </button>
                   </div>
-                  <div>
-                    <h4 className="font-semibold text-sm text-on-surface">
-                      {unresolvedMistakes.length > 0
-                        ? `${unresolvedMistakes.length} butir soal di Mistake Bank belum tuntas`
-                        : 'Mistake Bank tuntas (0 catatan salah)'}
-                    </h4>
-                    <p className="text-xs text-secondary">
-                      Evaluasi kesalahan dan remedial konsep hingga 100%
-                    </p>
+                ))
+              )}
+
+              {activePlanTab === 'review' && (
+                studyPlan.review.length > 0 ? (
+                  studyPlan.review.map((item) => (
+                    <div
+                      key={item.id}
+                      className="p-3.5 bg-surface-container-low border border-surface-border rounded-xl flex items-center justify-between hover:bg-surface-container transition-colors"
+                    >
+                      <div>
+                        <h4 className="font-semibold text-sm text-on-surface">{item.title}</h4>
+                        <p className="text-xs text-secondary">{item.description}</p>
+                      </div>
+                      <button
+                        onClick={() => navigate('/mistake-bank')}
+                        className="px-3 py-1.5 border border-surface-border bg-surface-container text-on-surface font-bold text-xs rounded-lg hover:border-primary hover:text-primary transition-all cursor-pointer shrink-0"
+                      >
+                        BEDAH SOAL
+                      </button>
+                    </div>
+                  ))
+                ) : (
+                  <div className="p-6 text-center text-xs text-secondary bg-surface-container-low rounded-xl">
+                    Mistake Bank bersih (0 butir salah tersisa).
                   </div>
-                </div>
-                <button
-                  onClick={() => navigate('/mistake-bank')}
-                  className="px-3 py-1.5 border border-surface-border bg-surface-container text-on-surface font-bold text-xs rounded-lg hover:border-primary hover:text-primary transition-all cursor-pointer"
-                >
-                  DRILL
-                </button>
-              </div>
+                )
+              )}
+
+              {activePlanTab === 'retake' && (
+                studyPlan.retake.length > 0 ? (
+                  studyPlan.retake.map((item) => (
+                    <div
+                      key={item.id}
+                      className="p-3.5 bg-surface-container-low border border-surface-border rounded-xl flex items-center justify-between hover:bg-surface-container transition-colors"
+                    >
+                      <div>
+                        <h4 className="font-semibold text-sm text-on-surface">{item.title}</h4>
+                        <p className="text-xs text-secondary">{item.description}</p>
+                      </div>
+                      <button
+                        onClick={() => navigate('/simulasi-cat')}
+                        className="px-3 py-1.5 bg-primary text-on-primary font-bold text-xs rounded-lg hover:bg-surface-tint transition-all cursor-pointer shrink-0"
+                      >
+                        RETAKE
+                      </button>
+                    </div>
+                  ))
+                ) : (
+                  <div className="p-6 text-center text-xs text-secondary bg-surface-container-low rounded-xl">
+                    Semua simulasi yang dikerjakan telah memenuhi passing grade resmi BKN.
+                  </div>
+                )
+              )}
             </div>
           </div>
 
           {/* ── TOP WEAK AREAS (ADAPTIVE DIAGNOSTICS) ── */}
           <div className="card-util p-5 md:p-6 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
-            <h3 className="font-headline-sm text-base font-bold text-on-surface mb-4 uppercase tracking-wider font-label-caps">
-              TOP WEAK AREAS (DIAGNOSIS KELULUSAN ADAPTIF)
-            </h3>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-headline-sm text-base font-bold text-on-surface uppercase tracking-wider font-label-caps">
+                TOP WEAK AREAS (PEMETAAN SUBTOPIK LEMAH)
+              </h3>
+              <span className="text-xs text-secondary font-data-mono">
+                {dynamicWeaknesses.length} Subtopik Teridentifikasi
+              </span>
+            </div>
 
             {dynamicWeaknesses.length > 0 ? (
               <div className="space-y-3">
                 {dynamicWeaknesses.slice(0, 3).map((w, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-3 border border-surface-border rounded-xl bg-surface-container-low">
+                  <div key={idx} className="flex items-center justify-between p-3.5 border border-surface-border rounded-xl bg-surface-container-low">
                     <div>
-                      <span className="text-xs font-bold text-secondary font-label-caps">{w.category}</span>
+                      <span className="text-[10px] font-bold text-secondary font-label-caps uppercase">{w.category}</span>
                       <p className="font-semibold text-sm text-on-surface">{w.subtopic}</p>
-                      <span className="text-[10px] text-secondary font-data-mono">
-                        {w.unresolvedMistakeCount} butir salah belum tuntas
+                      <span className="text-[11px] text-secondary font-data-mono">
+                        {w.unresolvedMistakeCount} butir salah belum tuntas · Total dihadapi: {w.totalEncountered} soal
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-data-mono font-bold text-sm text-status-warning">{w.accuracy}%</span>
+                      <span className={`font-data-mono font-bold text-sm ${
+                        w.accuracy < 50 ? 'text-status-danger' : w.accuracy < 70 ? 'text-status-warning' : 'text-status-success'
+                      }`}>
+                        {w.accuracy}%
+                      </span>
                       <button
                         onClick={() => handleLaunchTargetedDrill(w.subtopic)}
-                        className="px-3 py-1 bg-surface-container hover:bg-surface-container-high border border-surface-border text-on-surface font-bold text-xs rounded-lg hover:border-primary hover:text-primary transition-all cursor-pointer"
+                        className="px-3.5 py-1.5 bg-primary text-on-primary font-bold text-xs rounded-lg hover:bg-surface-tint transition-all cursor-pointer shadow-sm"
                       >
                         DRILL
                       </button>
@@ -333,13 +506,13 @@ export const Dashboard: React.FC = () => {
               </div>
             ) : (
               <div className="p-6 text-center text-xs text-secondary bg-surface-container-low rounded-xl">
-                Selesaikan simulasi CAT untuk mengaktifkan pemetaan kelemahan subtopik otomatis.
+                Selesaikan minimal 1 simulasi CAT untuk mengaktifkan pemetaan kelemahan subtopik otomatis.
               </div>
             )}
           </div>
         </div>
 
-        {/* Right 4 Cols: Progress Target & Quick Tools */}
+        {/* Right 4 Cols: Target & Quick Action Tools */}
         <div className="lg:col-span-4 space-y-6">
           {/* Target Score Card */}
           <div className="card-util p-5 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
@@ -449,7 +622,7 @@ export const Dashboard: React.FC = () => {
                   <span className="material-symbols-outlined text-[20px] text-primary">upload_file</span>
                   <div>
                     <div className="flex items-center gap-1">
-                      <h5 className="font-semibold text-xs text-on-surface">Import JSON Soal</h5>
+                      <h5 className="font-semibold text-xs text-on-surface">Import Soal JSON/CSV</h5>
                       <span className="text-[9px] font-bold px-1 rounded bg-primary text-on-primary">ADMIN</span>
                     </div>
                     <p className="text-[11px] text-secondary">Digitasi paket soal Sang Tutor</p>
@@ -458,24 +631,6 @@ export const Dashboard: React.FC = () => {
                 <span className="material-symbols-outlined text-[16px] text-secondary">chevron_right</span>
               </button>
             )}
-          </div>
-
-          {/* Insforge Storage / DB Status */}
-          <div className="card-util p-4 bg-surface-container-lowest text-xs text-secondary space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="font-semibold text-on-surface">Insforge Cloud</span>
-              <span className="font-data-mono">{insforgeConfig.isConnected ? 'Connected' : 'Offline'}</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span>Paket Terdaftar</span>
-              <span className="font-data-mono font-bold text-on-surface">{packages.length}</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span>Kartu Flashcards</span>
-              <span className="font-data-mono font-bold text-on-surface">
-                {decks.reduce((a, d) => a + (d.cards?.length || 0), 0)}
-              </span>
-            </div>
           </div>
         </div>
       </div>
