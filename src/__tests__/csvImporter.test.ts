@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseAndValidateCsv, generateCsvTemplate } from '../lib/csvImporter';
+import { parseAndValidateCsv, generateCsvTemplate, sanitizeCsvCell } from '../lib/csvImporter';
 
 describe('CSV Question Importer Engine', () => {
   it('generates a valid CSV template string with expected headers', () => {
@@ -49,5 +49,14 @@ describe('CSV Question Importer Engine', () => {
 
     const res = parseAndValidateCsv(csvContent);
     expect(res.duplicateCount).toBe(1);
+  });
+
+  it('escapes dangerous CSV formula injection prefixes safely', () => {
+    expect(sanitizeCsvCell('=1+1')).toBe("'=1+1");
+    expect(sanitizeCsvCell('@SUM(A1:A10)')).toBe("'@SUM(A1:A10)");
+    expect(sanitizeCsvCell('-cmd|/C calc!A0')).toBe("'-cmd|/C calc!A0");
+    expect(sanitizeCsvCell('+cmd|/C calc!A0')).toBe("'+cmd|/C calc!A0");
+    expect(sanitizeCsvCell('Normal Text')).toBe('Normal Text');
+    expect(sanitizeCsvCell('Text with, comma')).toBe('"Text with, comma"');
   });
 });

@@ -223,6 +223,27 @@ export function parseAndValidateCsv(csvContent: string): CsvParseResult {
 }
 
 /**
+ * Safely sanitizes a field for CSV export, escaping formula injection (=, +, -, @, tab, cr)
+ * and properly quoting fields with commas, quotes, or newlines.
+ */
+export function sanitizeCsvCell(value: string | number | null | undefined): string {
+  if (value === null || value === undefined) return '';
+  let str = String(value);
+
+  // Neutralize CSV Formula Injection vulnerabilities (DDE / Excel Command Execution)
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = "'" + str;
+  }
+
+  // Quote if contains commas, quotes, or newlines
+  if (/[",\n\r]/.test(str)) {
+    str = `"${str.replace(/"/g, '""')}"`;
+  }
+
+  return str;
+}
+
+/**
  * Generates an empty / formatted sample CSV template
  */
 export function generateCsvTemplate(): string {

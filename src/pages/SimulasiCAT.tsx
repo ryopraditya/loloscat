@@ -229,22 +229,6 @@ export const SimulasiCAT: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isStarted, isFinished, showConfirmModal, currentQuestion, currentIndex, activeQuestionsList.length]);
 
-  const toggleUncertain = () => {
-    if (!currentQuestion) return;
-    setUncertainAnswers((prev) => ({
-      ...prev,
-      [currentQuestion.id]: !prev[currentQuestion.id],
-    }));
-  };
-
-  const toggleBookmark = () => {
-    if (!currentQuestion) return;
-    setBookmarkedQuestions((prev) => ({
-      ...prev,
-      [currentQuestion.id]: !prev[currentQuestion.id],
-    }));
-  };
-
   if (!currentQuestion || questions.length === 0) {
     return (
       <div className="p-8 text-center max-w-xl mx-auto space-y-5 my-12 bg-surface-container-lowest border border-surface-border rounded-2xl shadow-sm">

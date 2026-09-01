@@ -70,6 +70,8 @@ export function saveAIConfig(config: Partial<AIConfig>) {
   const updated: AIConfig = {
     ...current,
     ...config,
+    geminiApiKey: config.geminiApiKey !== undefined ? config.geminiApiKey.trim() : current.geminiApiKey,
+    groqApiKey: config.groqApiKey !== undefined ? config.groqApiKey.trim() : current.groqApiKey,
     geminiModel: config.geminiModel || current.geminiModel || 'gemini-3.7-flash',
     groqModel: config.groqModel || current.groqModel || 'qwen/qwen3.6-27b',
     model: config.provider === 'groq'
