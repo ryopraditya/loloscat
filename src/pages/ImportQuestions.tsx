@@ -1,10 +1,11 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { Question, ExamCategory } from '../types';
 import { SANG_TUTOR_SYLLABUS, getAllSubChapters, SubChapter, getSubChapterTemplateData } from '../lib/syllabus';
 import { validateQuestionsJSON, extractJSONMetadata, JSONFileMetadata } from '../lib/jsonValidator';
 import { parseAndValidateCsv, generateCsvTemplate, CsvValidationError } from '../lib/csvImporter';
+import { auditQuestionPackageQuality } from '../lib/questionQuality';
 
 /* ─── Category badge colours ─── */
 const CAT_COLOUR: Record<string, string> = {
@@ -527,15 +528,18 @@ export const ImportQuestions: React.FC = () => {
         </div>
       )}
 
-      {/* ── Validation Summary ── */}
+      {/* ── Validation Summary & Quality Audit ── */}
       {(validationErrors.length > 0 || validationWarnings.length > 0 || parsedQuestions.length > 0) && (
-        <div className="card-util p-5 bg-surface-container-lowest rounded-2xl border border-surface-border space-y-3 shadow-sm">
+        <div className="card-util p-5 bg-surface-container-lowest rounded-2xl border border-surface-border space-y-4 shadow-sm">
           <div className="flex items-center justify-between">
-            <h3 className="font-headline-sm text-sm font-bold text-on-surface uppercase tracking-wider font-label-caps">
-              RINGKASAN VALIDASI SKEMA
-            </h3>
+            <div className="flex items-center gap-2">
+              <span className="material-symbols-outlined text-amber-500 text-lg">fact_check</span>
+              <h3 className="font-headline-sm text-sm font-bold text-on-surface uppercase tracking-wider font-label-caps">
+                AUDIT KUALITAS &amp; VALIDASI SKEMA
+              </h3>
+            </div>
             {duplicateCount > 0 && (
-              <span className="text-[11px] font-bold px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full border border-amber-200">
+              <span className="text-[11px] font-bold px-2.5 py-0.5 bg-amber-100 text-amber-800 rounded-full border border-amber-200">
                 {duplicateCount} Duplikat Terdeteksi
               </span>
             )}
@@ -565,6 +569,31 @@ export const ImportQuestions: React.FC = () => {
               </span>
             </div>
           </div>
+
+          {/* Duplicate pairs warning */}
+          {parsedQuestions.length > 1 && (
+            (() => {
+              const qa = auditQuestionPackageQuality(parsedQuestions);
+              if (qa.duplicatePairs.length > 0) {
+                return (
+                  <div className="p-3.5 bg-purple-50 text-purple-900 border border-purple-200 rounded-xl text-xs space-y-1.5">
+                    <div className="flex items-center gap-1.5 font-bold">
+                      <span className="material-symbols-outlined text-base text-purple-700">content_copy</span>
+                      <span>Ditemukan {qa.duplicatePairs.length} Pasang Potensi Soal Duplikat (&gt;85% Mirip):</span>
+                    </div>
+                    <ul className="list-disc pl-5 space-y-1 text-purple-800">
+                      {qa.duplicatePairs.slice(0, 5).map((p, idx) => (
+                        <li key={idx}>
+                          Soal #{p.q1Index + 1} &amp; Soal #{p.q2Index + 1} ({p.similarity}% kemiripan) — <i>"{p.sampleText}"</i>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              }
+              return null;
+            })()
+          )}
 
           {validationErrors.length > 0 && (
             <div className="p-3 bg-red-50 text-status-danger border border-red-200 rounded-xl text-xs space-y-1">

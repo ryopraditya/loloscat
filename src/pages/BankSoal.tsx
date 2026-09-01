@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { QuestionPackage, Question, QuestionOption, ExamCategory, QuestionCategory } from '../types';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
+import { auditQuestionPackageQuality, validateLatexSyntax } from '../lib/questionQuality';
 
 export const BankSoal: React.FC = () => {
   const { 
@@ -21,8 +22,28 @@ export const BankSoal: React.FC = () => {
   const navigate = useNavigate();
 
   const [selectedPkgId, setSelectedPkgId] = useState<string>(packages[0]?.id || '');
-  const currentPkg = packages.find((p) => p.id === selectedPkgId) || packages[0];
+  const [filterCategory, setFilterCategory] = useState<'ALL' | 'SKD' | 'SKB' | 'DRILL'>('ALL');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showQualityReportModal, setShowQualityReportModal] = useState(false);
+
+  const filteredPackages = useMemo(() => {
+    return packages.filter((pkg) => {
+      const matchCat =
+        filterCategory === 'ALL' ||
+        (filterCategory === 'SKB' ? (pkg.category || '').startsWith('SKB') : pkg.category === filterCategory);
+      const matchSearch =
+        pkg.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (pkg.description && pkg.description.toLowerCase().includes(searchQuery.toLowerCase()));
+      return matchCat && matchSearch;
+    });
+  }, [packages, filterCategory, searchQuery]);
+
+  const currentPkg = packages.find((p) => p.id === selectedPkgId) || filteredPackages[0] || packages[0];
   const questions = currentPkg?.questions || [];
+
+  const qualityReport = useMemo(() => {
+    return auditQuestionPackageQuality(questions);
+  }, [questions]);
 
   // Gating rule: Admin can always view, Peserta only if completed at least once
   const hasCompletedExam = currentPkg ? results.some((r) => r.package_id === currentPkg.id) : false;
@@ -194,8 +215,40 @@ export const BankSoal: React.FC = () => {
         </div>
       ) : (
         <>
+          {/* Discovery Filter Bar */}
+          <div className="card-util p-3.5 bg-surface-container-lowest border border-surface-border rounded-2xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shadow-sm">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(['ALL', 'SKD', 'SKB', 'DRILL'] as const).map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setFilterCategory(cat)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    filterCategory === cat
+                      ? 'bg-primary text-on-primary shadow-sm'
+                      : 'border border-surface-border bg-surface-container-low text-secondary hover:bg-surface-container'
+                  }`}
+                >
+                  {cat === 'ALL' ? 'Semua Paket' : cat === 'SKB' ? 'SKB Arsiparis' : cat}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative flex-1 min-w-[200px] max-w-md">
+              <span className="material-symbols-outlined absolute left-2.5 top-2 text-secondary text-[16px]">
+                search
+              </span>
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cari nama paket simulasi..."
+                className="w-full pl-8 pr-3 py-1.5 border border-surface-border rounded-lg text-xs bg-surface-bright text-on-surface focus:outline-none focus:border-primary"
+              />
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {packages.map((pkg) => {
+            {filteredPackages.map((pkg) => {
               const isSelected = pkg.id === selectedPkgId;
               const pkgCompleted = results.some((r) => r.package_id === pkg.id);
 
@@ -203,10 +256,10 @@ export const BankSoal: React.FC = () => {
                 <div
                   key={pkg.id}
                   onClick={() => setSelectedPkgId(pkg.id)}
-                  className={`card-util p-4 bg-surface-container-lowest cursor-pointer transition-all relative ${
+                  className={`card-util p-4 bg-surface-container-lowest rounded-2xl border cursor-pointer transition-all relative ${
                     isSelected
                       ? 'border-primary ring-2 ring-primary/20 shadow-sm'
-                      : 'hover:border-slate-400'
+                      : 'border-surface-border hover:border-slate-400'
                   }`}
                 >
                   <div className="flex justify-between items-start mb-2">
@@ -247,7 +300,7 @@ export const BankSoal: React.FC = () => {
                               e.stopPropagation();
                               setEditingPkg(pkg);
                             }}
-                            className="p-1 text-secondary hover:text-primary rounded hover:bg-surface-container"
+                            className="p-1 text-secondary hover:text-primary rounded hover:bg-surface-container cursor-pointer"
                             title="Edit Paket"
                           >
                             <span className="material-symbols-outlined text-[16px]">edit</span>
@@ -257,7 +310,7 @@ export const BankSoal: React.FC = () => {
                               e.stopPropagation();
                               setPkgToDelete(pkg);
                             }}
-                            className="p-1 text-secondary hover:text-status-danger rounded hover:bg-surface-container"
+                            className="p-1 text-secondary hover:text-status-danger rounded hover:bg-surface-container cursor-pointer"
                             title="Hapus Paket"
                           >
                             <span className="material-symbols-outlined text-[16px]">delete</span>
@@ -271,7 +324,7 @@ export const BankSoal: React.FC = () => {
                           setActivePackage(pkg);
                           navigate('/simulasi-cat');
                         }}
-                        className="px-3 py-1 bg-primary text-on-primary text-xs font-bold rounded hover:bg-surface-tint"
+                        className="px-3 py-1 bg-primary text-on-primary text-xs font-bold rounded-lg hover:bg-surface-tint cursor-pointer shadow-sm"
                       >
                         Mulai Ujian
                       </button>
@@ -284,55 +337,64 @@ export const BankSoal: React.FC = () => {
 
           {/* Selected Package Details & Questions List */}
           {currentPkg && (
-            <div className="card-util p-5 bg-surface-container-lowest space-y-4">
+            <div className="card-util p-5 bg-surface-container-lowest rounded-2xl border border-surface-border space-y-4 shadow-sm">
               {/* Package Header Bar */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-border pb-3">
                 <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-headline-md text-lg font-bold text-on-surface">
-                  {currentPkg.title}
-                </h3>
-                <span className="font-label-caps text-[10px] font-bold px-2 py-0.5 bg-surface-container-low border border-surface-border rounded text-secondary uppercase">
-                  {currentPkg.category}
-                </span>
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-headline-md text-lg font-bold text-on-surface">
+                      {currentPkg.title}
+                    </h3>
+                    <span className="font-label-caps text-[10px] font-bold px-2 py-0.5 bg-surface-container-low border border-surface-border rounded text-secondary uppercase">
+                      {currentPkg.category}
+                    </span>
+                  </div>
+                  <p className="text-xs text-secondary mt-0.5">
+                    Total {questions.length} butir soal · Durasi: {currentPkg.time_limit_minutes} menit
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    onClick={() => setShowQualityReportModal(true)}
+                    className="px-3 py-1.5 border border-surface-border bg-surface-container-low text-xs font-bold rounded-lg hover:bg-surface-container flex items-center gap-1.5 text-on-surface cursor-pointer"
+                    title="Audit Kualitas & Duplikasi Soal"
+                  >
+                    <span className="material-symbols-outlined text-[16px] text-amber-500">fact_check</span>
+                    <span>Audit QA ({qualityReport.errorCount} Err, {qualityReport.warningCount} Warn)</span>
+                  </button>
+
+                  {userRole === 'ADMIN' && (
+                    <>
+                      <button
+                        onClick={() => setEditingPkg(currentPkg)}
+                        className="px-3 py-1.5 border border-surface-border bg-surface-container-low text-xs font-bold rounded-lg hover:bg-surface-container flex items-center gap-1 text-on-surface cursor-pointer"
+                      >
+                        <span className="material-symbols-outlined text-[16px]">edit</span>
+                        <span>Edit Paket</span>
+                      </button>
+                      <button
+                        onClick={() => setIsAddingQuestion(true)}
+                        className="px-3 py-1.5 bg-primary text-on-primary text-xs font-bold rounded-lg hover:bg-surface-tint flex items-center gap-1 shadow-sm cursor-pointer"
+                      >
+                        <span className="material-symbols-outlined text-[16px]">add</span>
+                        <span>Tambah Soal</span>
+                      </button>
+                    </>
+                  )}
+
+                  <button
+                    onClick={() => {
+                      setActivePackage(currentPkg);
+                      navigate('/simulasi-cat');
+                    }}
+                    className="px-4 py-1.5 bg-primary text-on-primary font-bold text-xs rounded-lg hover:bg-surface-tint flex items-center gap-1 shadow-sm cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[16px]">play_arrow</span>
+                    <span>Kerjakan Paket Ini</span>
+                  </button>
+                </div>
               </div>
-              <p className="text-xs text-secondary mt-0.5">
-                Total {questions.length} butir soal · Durasi: {currentPkg.time_limit_minutes} menit
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              {userRole === 'ADMIN' && (
-                <>
-                  <button
-                    onClick={() => setEditingPkg(currentPkg)}
-                    className="px-3 py-1.5 border border-surface-border bg-surface-container-low text-xs font-bold rounded hover:bg-surface-container flex items-center gap-1 text-on-surface"
-                  >
-                    <span className="material-symbols-outlined text-[16px]">edit</span>
-                    <span>Edit Paket</span>
-                  </button>
-                  <button
-                    onClick={() => setIsAddingQuestion(true)}
-                    className="px-3 py-1.5 bg-primary text-on-primary text-xs font-bold rounded hover:bg-surface-tint flex items-center gap-1 shadow-sm"
-                  >
-                    <span className="material-symbols-outlined text-[16px]">add</span>
-                    <span>Tambah Soal</span>
-                  </button>
-                </>
-              )}
-
-              <button
-                onClick={() => {
-                  setActivePackage(currentPkg);
-                  navigate('/simulasi-cat');
-                }}
-                className="px-4 py-1.5 bg-primary text-on-primary font-bold text-xs rounded hover:bg-surface-tint flex items-center gap-1 shadow-sm"
-              >
-                <span className="material-symbols-outlined text-[16px]">play_arrow</span>
-                <span>Kerjakan Paket Ini</span>
-              </button>
-            </div>
-          </div>
 
           {/* Gating Notice for Peserta */}
           {!canViewDiscussion && (
@@ -898,7 +960,7 @@ export const BankSoal: React.FC = () => {
       {/* ============================================================= */}
       {questionToDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="bg-surface-container-lowest border border-surface-border rounded-DEFAULT max-w-sm w-full p-6 shadow-2xl space-y-4">
+          <div className="bg-surface-container-lowest border border-surface-border rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-center gap-3 text-status-danger">
               <span className="material-symbols-outlined text-3xl">warning</span>
               <h3 className="font-headline-md text-base font-bold text-on-surface">
@@ -911,15 +973,121 @@ export const BankSoal: React.FC = () => {
             <div className="flex justify-end gap-2 pt-2 border-t border-surface-border">
               <button
                 onClick={() => setQuestionToDelete(null)}
-                className="px-4 py-2 border border-surface-border rounded text-xs font-bold hover:bg-surface-container"
+                className="px-4 py-2 border border-surface-border rounded-xl text-xs font-bold hover:bg-surface-container cursor-pointer"
               >
                 Batal
               </button>
               <button
                 onClick={handleConfirmDeleteQuestion}
-                className="px-4 py-2 bg-status-danger text-white rounded text-xs font-bold hover:bg-red-800"
+                className="px-4 py-2 bg-status-danger text-white rounded-xl text-xs font-bold hover:bg-red-800 cursor-pointer"
               >
                 Ya, Hapus Soal
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ============================================================= */}
+      {/* MODAL: QUESTION QUALITY & DUPLICATE AUDIT REPORT */}
+      {/* ============================================================= */}
+      {showQualityReportModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 overflow-y-auto">
+          <div className="bg-surface-container-lowest border border-surface-border rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-5 animate-in zoom-in-95 duration-150 my-8">
+            <div className="flex items-center justify-between border-b border-surface-border pb-3">
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-amber-500 text-2xl">fact_check</span>
+                <div>
+                  <h3 className="font-headline-md text-lg font-bold text-on-surface">
+                    Laporan Audit Kualitas Soal (QA)
+                  </h3>
+                  <p className="text-xs text-secondary">
+                    {currentPkg.title} ({questions.length} Butir Soal)
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowQualityReportModal(false)}
+                className="p-1.5 text-secondary hover:text-on-surface rounded-lg hover:bg-surface-container cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-xl">close</span>
+              </button>
+            </div>
+
+            {/* Quality Summary Metric Badges */}
+            <div className="grid grid-cols-3 gap-3">
+              <div className={`p-3.5 rounded-xl border text-center ${
+                qualityReport.errorCount === 0
+                  ? 'bg-green-50 border-green-200 text-status-success'
+                  : 'bg-red-50 border-red-200 text-status-danger'
+              }`}>
+                <span className="text-[10px] font-bold uppercase tracking-wider block font-label-caps">Fatal Errors</span>
+                <span className="font-data-mono text-2xl font-bold">{qualityReport.errorCount}</span>
+                <span className="text-[10px] block opacity-80">{qualityReport.errorCount === 0 ? 'Semua Valid' : 'Wajib Diperbaiki'}</span>
+              </div>
+
+              <div className={`p-3.5 rounded-xl border text-center ${
+                qualityReport.warningCount === 0
+                  ? 'bg-surface-container-low border-surface-border text-secondary'
+                  : 'bg-amber-50 border-amber-200 text-amber-700'
+              }`}>
+                <span className="text-[10px] font-bold uppercase tracking-wider block font-label-caps">Peringatan</span>
+                <span className="font-data-mono text-2xl font-bold">{qualityReport.warningCount}</span>
+                <span className="text-[10px] block opacity-80">Pembahasan / Format</span>
+              </div>
+
+              <div className={`p-3.5 rounded-xl border text-center ${
+                qualityReport.duplicatePairs.length === 0
+                  ? 'bg-surface-container-low border-surface-border text-secondary'
+                  : 'bg-purple-50 border-purple-200 text-purple-700'
+              }`}>
+                <span className="text-[10px] font-bold uppercase tracking-wider block font-label-caps">Potensi Duplikat</span>
+                <span className="font-data-mono text-2xl font-bold">{qualityReport.duplicatePairs.length}</span>
+                <span className="text-[10px] block opacity-80">&gt;85% Kemiripan</span>
+              </div>
+            </div>
+
+            {/* Issues List */}
+            <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+              <h4 className="font-headline-sm text-xs font-bold text-on-surface uppercase tracking-wider font-label-caps">
+                Daftar Temuan ({qualityReport.issues.length} catatan)
+              </h4>
+
+              {qualityReport.issues.length === 0 ? (
+                <div className="p-4 bg-green-50/60 border border-green-200 rounded-xl text-xs text-status-success flex items-center gap-2">
+                  <span className="material-symbols-outlined text-base">check_circle</span>
+                  <span>Luar biasa! Seluruh {questions.length} butir soal memenuhi standar format BKN dan tidak ditemukan cacat struktur.</span>
+                </div>
+              ) : (
+                qualityReport.issues.map((issue, idx) => (
+                  <div
+                    key={idx}
+                    className={`p-3 rounded-xl border text-xs flex items-start gap-2.5 ${
+                      issue.type === 'ERROR'
+                        ? 'bg-red-50/50 border-red-200 text-status-danger'
+                        : issue.code === 'POTENTIAL_DUPLICATE'
+                        ? 'bg-purple-50/50 border-purple-200 text-purple-800'
+                        : 'bg-amber-50/50 border-amber-200 text-amber-800'
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-base shrink-0 mt-0.5">
+                      {issue.type === 'ERROR' ? 'error' : issue.code === 'POTENTIAL_DUPLICATE' ? 'content_copy' : 'warning'}
+                    </span>
+                    <div className="flex-1 leading-relaxed">
+                      <span className="font-bold font-data-mono mr-1.5">[{issue.code}]</span>
+                      <span>{issue.message}</span>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="flex justify-end pt-3 border-t border-surface-border">
+              <button
+                onClick={() => setShowQualityReportModal(false)}
+                className="px-5 py-2 bg-primary text-on-primary text-xs font-bold rounded-xl hover:bg-surface-tint cursor-pointer"
+              >
+                Tutup Laporan
               </button>
             </div>
           </div>
