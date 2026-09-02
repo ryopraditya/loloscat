@@ -3,9 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { Question, ExamResult } from '../types';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
+import { PostExamDebrief } from '../components/PostExamDebrief';
 
 export const SimulasiCAT: React.FC = () => {
-  const { packages, activePackage, submitExam } = useApp();
+  const { packages, results, activePackage, submitExam } = useApp();
   const navigate = useNavigate();
 
   // Find a package that has questions
@@ -767,104 +768,17 @@ export const SimulasiCAT: React.FC = () => {
         </div>
       )}
 
-      {/* EXAM RESULT & EVALUATION MODAL */}
+      {/* POST EXAM DEBRIEF MODAL */}
       {examResult && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 overflow-y-auto">
-          <div className="bg-surface-container-lowest border border-surface-border rounded-DEFAULT max-w-2xl w-full p-6 shadow-2xl my-8 space-y-6 animate-in zoom-in-95 duration-200">
-            {/* Header Result */}
-            <div className="text-center pb-4 border-b border-surface-border">
-              <span className={'inline-block px-3 py-1 rounded text-xs font-bold uppercase mb-2 ' + (
-                examResult.is_passed ? 'bg-green-100 text-status-success' : 'bg-red-100 text-status-danger'
-              )}>
-                {examResult.is_passed ? '✓ MEMENUHI PASSING GRADE BKN' : '✗ BELUM MEMENUHI PASSING GRADE'}
-              </span>
-              <h3 className="font-display-lg text-3xl font-bold text-on-surface">
-                {examResult.total_score} <span className="text-base text-secondary font-normal font-data-mono">/ {activeQuestionsList.length * 5}</span>
-              </h3>
-              <p className="text-xs text-secondary mt-1">
-                {examResult.package_title} · Waktu: {Math.round(examResult.time_spent_seconds / 60)} menit
-              </p>
-            </div>
-
-            {/* Score Breakdown Cards */}
-            <div className="grid grid-cols-3 gap-3">
-              <div className="p-3 bg-surface-container-low border border-surface-border rounded text-center">
-                <span className="block text-[11px] font-bold text-secondary font-label-caps">TWK</span>
-                <span className="font-data-mono text-xl font-bold text-on-surface">
-                  {examResult.score_twk}
-                </span>
-                <span className="block text-[10px] text-secondary">
-                  PG: 65 ({examResult.score_twk >= 65 ? 'Lolos' : 'Gagal'})
-                </span>
-              </div>
-              <div className="p-3 bg-surface-container-low border border-surface-border rounded text-center">
-                <span className="block text-[11px] font-bold text-secondary font-label-caps">TIU</span>
-                <span className="font-data-mono text-xl font-bold text-on-surface">
-                  {examResult.score_tiu}
-                </span>
-                <span className="block text-[10px] text-secondary">
-                  PG: 80 ({examResult.score_tiu >= 80 ? 'Lolos' : 'Gagal'})
-                </span>
-              </div>
-              <div className="p-3 bg-surface-container-low border border-surface-border rounded text-center">
-                <span className="block text-[11px] font-bold text-secondary font-label-caps">TKP</span>
-                <span className="font-data-mono text-xl font-bold text-on-surface">
-                  {examResult.score_tkp}
-                </span>
-                <span className="block text-[10px] text-secondary">
-                  PG: 166 ({examResult.score_tkp >= 166 ? 'Lolos' : 'Gagal'})
-                </span>
-              </div>
-            </div>
-
-            {/* Weak Subtopics & Action */}
-            {examResult.breakdown.weak_subtopics.length > 0 && (
-              <div className="p-4 bg-surface-container-low border border-surface-border rounded space-y-2">
-                <h4 className="font-headline-sm text-xs font-bold text-on-surface uppercase tracking-wider font-label-caps">
-                  TOP TOPIC TO IMPROVE (MISTAKE BANK DIISI)
-                </h4>
-                <div className="space-y-1.5">
-                  {examResult.breakdown.weak_subtopics.map((st, idx) => (
-                    <div key={idx} className="flex justify-between text-xs items-center bg-white p-2 rounded border border-surface-border">
-                      <span className="font-semibold text-on-surface">{st.category} — {st.name}</span>
-                      <span className="font-data-mono font-bold text-status-warning">{st.accuracy}% akurasi</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-surface-border">
-              {examResult.wrong_count > 0 ? (
-                <button
-                  onClick={() => navigate('/mistake-bank')}
-                  className="px-4 py-2 bg-error-container text-error font-bold text-xs rounded hover:bg-error/20 flex items-center gap-1.5"
-                >
-                  <span className="material-symbols-outlined text-[16px]">assignment_late</span>
-                  <span>Drill Mistake Bank ({examResult.wrong_count} Soal)</span>
-                </button>
-              ) : (
-                <div />
-              )}
-
-              <div className="flex gap-2">
-                <button
-                  onClick={() => navigate('/riwayat-ujian')}
-                  className="px-4 py-2 border border-surface-border rounded text-xs font-bold hover:bg-surface-container"
-                >
-                  Lihat Riwayat
-                </button>
-                <button
-                  onClick={() => navigate('/')}
-                  className="px-4 py-2 bg-primary text-on-primary rounded text-xs font-bold hover:bg-surface-tint"
-                >
-                  Kembali ke Dashboard
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+        <PostExamDebrief
+          currentResult={examResult}
+          previousResult={results[1]}
+          onClose={() => setExamResult(null)}
+          onLaunchRemedial={() => {
+            setExamResult(null);
+            navigate('/mistake-bank');
+          }}
+        />
       )}
     </div>
   );

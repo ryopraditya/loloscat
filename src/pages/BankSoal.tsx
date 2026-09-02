@@ -4,11 +4,13 @@ import { useApp } from '../context/AppContext';
 import { QuestionPackage, Question, QuestionOption, ExamCategory, QuestionCategory } from '../types';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { auditQuestionPackageQuality, validateLatexSyntax } from '../lib/questionQuality';
+import { rankRecommendedPackages } from '../lib/contentDiscovery';
 
 export const BankSoal: React.FC = () => {
   const { 
     packages, 
     results, 
+    mistakes,
     activePackage, 
     setActivePackage, 
     userRole, 
@@ -25,6 +27,10 @@ export const BankSoal: React.FC = () => {
   const [filterCategory, setFilterCategory] = useState<'ALL' | 'SKD' | 'SKB' | 'DRILL'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [showQualityReportModal, setShowQualityReportModal] = useState(false);
+
+  const recommendedRankings = useMemo(() => {
+    return rankRecommendedPackages(packages, results, mistakes);
+  }, [packages, results, mistakes]);
 
   const filteredPackages = useMemo(() => {
     return packages.filter((pkg) => {
@@ -215,6 +221,52 @@ export const BankSoal: React.FC = () => {
         </div>
       ) : (
         <>
+          {/* ── PERSONALIZED CONTENT DISCOVERY BANNER ── */}
+          {recommendedRankings.length > 0 && (
+            <div className="card-util p-5 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm space-y-3">
+              <div className="flex items-center justify-between border-b border-surface-border pb-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+                  <h3 className="font-headline-sm text-sm font-bold text-on-surface uppercase tracking-wider font-label-caps">
+                    REKOMENDASI PAKET SOAL TERPILIH UNTUK ANDA
+                  </h3>
+                </div>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                  Deterministic Ranking
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                {recommendedRankings.slice(0, 3).map((rec) => (
+                  <div
+                    key={rec.package.id}
+                    onClick={() => setSelectedPkgId(rec.package.id)}
+                    className={`p-3.5 border rounded-xl cursor-pointer transition-all ${
+                      selectedPkgId === rec.package.id
+                        ? 'border-primary bg-primary/5 shadow-sm'
+                        : 'border-surface-border bg-surface-container-low hover:border-primary/50'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="text-[9px] font-bold px-2 py-0.5 rounded uppercase bg-primary text-on-primary">
+                        {rec.badgeLabel}
+                      </span>
+                      <span className="text-[10px] font-data-mono font-bold text-secondary">
+                        {rec.package.total_questions} Soal
+                      </span>
+                    </div>
+                    <h4 className="font-bold text-xs text-on-surface line-clamp-1 mb-1">
+                      {rec.package.title}
+                    </h4>
+                    <p className="text-[11px] text-secondary line-clamp-2 leading-relaxed">
+                      {rec.rationale}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Discovery Filter Bar */}
           <div className="card-util p-3.5 bg-surface-container-lowest border border-surface-border rounded-2xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shadow-sm">
             <div className="flex flex-wrap items-center gap-1.5">
