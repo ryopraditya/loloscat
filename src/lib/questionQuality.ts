@@ -29,6 +29,32 @@ export function normalizeTextFingerprint(text: string): string {
 }
 
 /**
+ * Extracts trigram set from text for high-performance Jaccard similarity.
+ */
+export function getTrigramSet(text: string): Set<string> {
+  const norm = normalizeTextFingerprint(text);
+  const set = new Set<string>();
+  for (let i = 0; i <= norm.length - 3; i++) {
+    set.add(norm.substring(i, i + 3));
+  }
+  return set;
+}
+
+/**
+ * Calculates fast Jaccard similarity from precomputed Set<string>.
+ */
+export function calculateSetSimilarity(setA: Set<string>, setB: Set<string>): number {
+  if (setA.size === 0 || setB.size === 0) return 0.0;
+  const [small, large] = setA.size < setB.size ? [setA, setB] : [setB, setA];
+  let intersection = 0;
+  small.forEach((item) => {
+    if (large.has(item)) intersection++;
+  });
+  const union = setA.size + setB.size - intersection;
+  return union > 0 ? intersection / union : 0;
+}
+
+/**
  * Calculates Jaccard similarity coefficient between two strings based on 3-character n-grams.
  */
 export function calculateTextSimilarity(textA: string, textB: string): number {
@@ -38,26 +64,9 @@ export function calculateTextSimilarity(textA: string, textB: string): number {
   if (normA === normB) return 1.0;
   if (!normA || !normB) return 0.0;
 
-  const getTrigrams = (str: string) => {
-    const set = new Set<string>();
-    for (let i = 0; i <= str.length - 3; i++) {
-      set.add(str.substring(i, i + 3));
-    }
-    return set;
-  };
-
-  const triA = getTrigrams(normA);
-  const triB = getTrigrams(normB);
-
-  if (triA.size === 0 || triB.size === 0) return 0.0;
-
-  let intersection = 0;
-  triA.forEach((tri) => {
-    if (triB.has(tri)) intersection++;
-  });
-
-  const union = triA.size + triB.size - intersection;
-  return union > 0 ? intersection / union : 0;
+  const setA = getTrigramSet(normA);
+  const setB = getTrigramSet(normB);
+  return calculateSetSimilarity(setA, setB);
 }
 
 /**
@@ -208,29 +217,45 @@ export function auditQuestionPackageQuality(
     }
   });
 
-  // 4. Duplicate Detection (pairwise comparison)
+  // 4. Duplicate Detection (Length-pruned Jaccard pairwise comparison)
+  const trigramSets = questions.map((q) => (q.text && q.text.length > 20 ? getTrigramSet(q.text) : null));
+  const textLengths = questions.map((q) => (q.text ? q.text.length : 0));
+
   for (let i = 0; i < questions.length; i++) {
+    const setA = trigramSets[i];
+    if (!setA || setA.size === 0) continue;
+    const lenA = textLengths[i];
+
     for (let j = i + 1; j < questions.length; j++) {
-      const textA = questions[i]?.text || '';
-      const textB = questions[j]?.text || '';
-      if (textA.length > 20 && textB.length > 20) {
-        const similarity = calculateTextSimilarity(textA, textB);
-        if (similarity >= 0.85) {
-          duplicatePairs.push({
-            q1Index: i,
-            q2Index: j,
-            similarity: Math.round(similarity * 100),
-            sampleText: textA.slice(0, 80) + '...',
-          });
-          issues.push({
-            type: 'WARNING',
-            code: 'POTENTIAL_DUPLICATE',
-            message: `Kemungkinan duplikasi (${Math.round(similarity * 100)}% kemiripan) antara Soal #${(questions[i].question_number || i + 1)} dan Soal #${(questions[j].question_number || j + 1)}.`,
-            questionIndex: i,
-            questionNumber: questions[i].question_number || i + 1,
-          });
-          warningCount++;
-        }
+      const setB = trigramSets[j];
+      if (!setB || setB.size === 0) continue;
+      const lenB = textLengths[j];
+
+      // Quick integer length check: if character length differs by > 20%, Jaccard cannot reach 85%
+      const minLen = Math.min(lenA, lenB);
+      const maxLen = Math.max(lenA, lenB);
+      if (maxLen > 0 && minLen / maxLen < 0.8) continue;
+
+      const minSize = Math.min(setA.size, setB.size);
+      const maxSize = Math.max(setA.size, setB.size);
+      if (minSize / maxSize < 0.8) continue;
+
+      const similarity = calculateSetSimilarity(setA, setB);
+      if (similarity >= 0.85) {
+        duplicatePairs.push({
+          q1Index: i,
+          q2Index: j,
+          similarity: Math.round(similarity * 100),
+          sampleText: (questions[i]?.text || '').slice(0, 80) + '...',
+        });
+        issues.push({
+          type: 'WARNING',
+          code: 'POTENTIAL_DUPLICATE',
+          message: `Kemungkinan duplikasi (${Math.round(similarity * 100)}% kemiripan) antara Soal #${(questions[i].question_number || i + 1)} dan Soal #${(questions[j].question_number || j + 1)}.`,
+          questionIndex: i,
+          questionNumber: questions[i].question_number || i + 1,
+        });
+        warningCount++;
       }
     }
   }

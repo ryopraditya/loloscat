@@ -107,9 +107,11 @@ export const Dashboard: React.FC = () => {
   }, [results]);
 
   const handleStartExam = (pkg = activePkg) => {
-    if (pkg) {
+    if (pkg && pkg.questions && pkg.questions.length > 0) {
       setActivePackage(pkg);
       navigate('/simulasi-cat');
+    } else {
+      navigate('/bank-soal');
     }
   };
 

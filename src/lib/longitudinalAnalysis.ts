@@ -90,7 +90,11 @@ export function analyzeLongitudinalPerformance(results: ExamResult[]): Longitudi
   }
 
   // Chronological order: earliest (index 0) to latest (index n-1)
-  const sortedChronological = [...results].reverse();
+  const sortedChronological = [...results].sort((a, b) => {
+    const timeA = new Date(a.completed_at || a.created_at || 0).getTime();
+    const timeB = new Date(b.completed_at || b.created_at || 0).getTime();
+    return timeA - timeB;
+  });
 
   const chronologicalPoints: ScoreTrendPoint[] = sortedChronological.map((r, idx) => {
     const totalQ = r.total_questions || (r.breakdown?.total_twk_questions || 30) + (r.breakdown?.total_tiu_questions || 35) + (r.breakdown?.total_tkp_questions || 45);
@@ -155,23 +159,26 @@ export function analyzeLongitudinalPerformance(results: ExamResult[]): Longitudi
   let trajectoryDescription = 'Perlu lebih banyak simulasi untuk menarik kesimpulan tren.';
 
   if (totalSessions >= 2) {
-    const totalVariance = allScores.reduce((acc, s) => acc + Math.pow(s - (allScores.reduce((a, b) => a + b, 0) / totalSessions), 2), 0) / totalSessions;
-    const stdDev = Math.sqrt(totalVariance);
+    const recentWindow = chronologicalPoints.slice(-5);
+    const recentScores = recentWindow.map((p) => p.totalScore);
+    const recentMean = recentScores.reduce((a, b) => a + b, 0) / recentScores.length;
+    const recentVariance = recentScores.reduce((acc, s) => acc + Math.pow(s - recentMean, 2), 0) / recentScores.length;
+    const recentStdDev = Math.sqrt(recentVariance);
 
     const recentDelta = last3Points[last3Points.length - 1].totalScore - last3Points[0].totalScore;
 
-    if (stdDev > 35) {
+    if (recentStdDev > 35 && Math.abs(recentDelta) <= 10) {
       trajectory = 'VOLATILE';
       trajectoryLabel = 'Fluktuatif (Volatile) ⚠️';
-      trajectoryDescription = `Skor mengalami deviasi tinggi (±${Math.round(stdDev)} poin). Stabilitas penguasaan materi antar paket soal belum merata.`;
-    } else if (recentDelta > 10) {
+      trajectoryDescription = `Skor mengalami deviasi tinggi (±${Math.round(recentStdDev)} poin). Stabilitas penguasaan materi antar paket soal belum merata.`;
+    } else if (recentDelta > 10 || (overallScoreDelta >= 30 && recentDelta >= 0)) {
       trajectory = 'IMPROVING';
       trajectoryLabel = 'Meningkat (Improving) 📈';
-      trajectoryDescription = `Tren skor meningkat +${recentDelta} poin pada sesi-sesi terakhir. Terus pertahankan pola belajar saat ini.`;
+      trajectoryDescription = `Tren skor meningkat (+${overallScoreDelta} poin keseluruhan). Terus pertahankan pola belajar saat ini.`;
     } else if (recentDelta < -10) {
       trajectory = 'DECLINING';
       trajectoryLabel = 'Menurun (Declining) 📉';
-      trajectoryDescription = `Skor mengalami penurunan ${recentDelta} poin pada sesi terakhir. Segera evaluasi kelemahan di Mistake Bank.`;
+      trajectoryDescription = `Skor mengalami penurunan (${recentDelta} poin pada sesi terakhir). Segera evaluasi kelemahan di Mistake Bank.`;
     } else {
       trajectory = 'PLATEAU';
       trajectoryLabel = 'Stabil (Plateau) ⏸️';
