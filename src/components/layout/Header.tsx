@@ -81,8 +81,8 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, title, badge
           {/* Night Mode / Theme Toggle Button */}
           <button
             onClick={toggleTheme}
-            className="p-2 text-secondary hover:text-on-surface hover:bg-surface-container rounded-DEFAULT transition-all flex items-center justify-center"
-            title={`Tema: ${theme === 'system' ? 'Sistem (' + resolvedTheme + ')' : theme === 'dark' ? 'Mode Malam Aktif' : 'Mode Terang Aktif'} (Klik untuk berganti tema)`}
+            className="p-2 text-secondary hover:text-on-surface hover:bg-surface-container rounded-md transition-all flex items-center justify-center cursor-pointer"
+            title={`Tema: ${theme === 'system' ? 'Sistem (' + resolvedTheme + ')' : theme === 'dark' ? 'Mode Malam Aktif' : 'Mode Terang Aktif'}`}
             aria-label="Ganti Tema"
           >
             {resolvedTheme === 'dark' ? (
@@ -98,16 +98,16 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, title, badge
 
           <button
             onClick={() => navigate('/ai-tutor')}
-            className="p-2 text-secondary hover:text-on-surface hover:bg-surface-container rounded transition-colors"
-            title="Buka AI Tutor"
+            className="p-2 text-secondary hover:text-on-surface hover:bg-surface-container rounded-md transition-colors cursor-pointer"
+            title="Buka AI Tutor Bedah Soal"
           >
-            <span className="material-symbols-outlined text-[20px]">psychology</span>
+            <span className="material-symbols-outlined text-[20px]">auto_awesome</span>
           </button>
 
           <button
             onClick={() => navigate('/settings')}
-            className="p-2 text-secondary hover:text-on-surface hover:bg-surface-container rounded transition-colors"
-            title="Pengaturan & Insforge"
+            className="p-2 text-secondary hover:text-on-surface hover:bg-surface-container rounded-md transition-colors cursor-pointer"
+            title="Pengaturan & Cloud"
           >
             <span className="material-symbols-outlined text-[20px]">settings</span>
           </button>
@@ -117,7 +117,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, title, badge
             {user ? (
               <button
                 onClick={() => setShowUserMenu(!showUserMenu)}
-                className="flex items-center gap-2 p-1 rounded hover:bg-surface-container transition-colors"
+                className="flex items-center gap-2 p-1 rounded-md hover:bg-surface-container transition-colors cursor-pointer"
               >
                 <div className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs border border-surface-border">
                   {user.name ? user.name[0].toUpperCase() : 'U'}
@@ -129,17 +129,17 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, title, badge
             ) : (
               <button
                 onClick={() => navigate('/login')}
-                className="px-3 py-1.5 text-xs font-bold bg-primary text-on-primary rounded hover:bg-surface-tint transition-colors flex items-center gap-1.5 shadow-sm"
+                className="btn-primary py-1.5 px-3 text-xs"
               >
                 <span className="material-symbols-outlined text-[16px]">login</span>
-                <span>Masuk / Login</span>
+                <span>Masuk</span>
               </button>
             )}
 
             {/* Dropdown Menu */}
             {showUserMenu && user && (
               <div
-                className="absolute right-0 mt-2 w-64 bg-surface-container-lowest border border-surface-border rounded-DEFAULT shadow-lg py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                className="absolute right-0 mt-2 w-64 bg-surface-container-lowest border border-surface-border rounded-lg shadow-lg py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
                 onClick={() => setShowUserMenu(false)}
               >
                 <div className="px-4 py-2 border-b border-surface-border space-y-1">

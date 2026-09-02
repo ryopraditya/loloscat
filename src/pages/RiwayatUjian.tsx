@@ -102,35 +102,35 @@ export const RiwayatUjian: React.FC = () => {
 
       {/* Analytics Summary Cards */}
       {stats && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="card-academic p-4 bg-surface-container-lowest">
             <span className="text-[10px] font-bold text-secondary font-label-caps uppercase block">TOTAL SIMULASI</span>
-            <div className="font-data-mono text-2xl font-bold text-on-surface mt-1">{stats.total} Sesi</div>
+            <div className="font-data-mono text-xl font-bold text-on-surface mt-1">{stats.total} Sesi</div>
             <span className="text-[11px] text-status-success font-semibold">{stats.passed} Lolos PG</span>
           </div>
 
-          <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
+          <div className="card-academic p-4 bg-surface-container-lowest">
             <span className="text-[10px] font-bold text-secondary font-label-caps uppercase block">RATA-RATA SKOR</span>
-            <div className="font-data-mono text-2xl font-bold text-primary mt-1">{stats.avgScore}</div>
+            <div className="font-data-mono text-xl font-bold text-primary mt-1">{stats.avgScore}</div>
             <span className="text-[11px] text-secondary">Target: &ge; 400</span>
           </div>
 
-          <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
+          <div className="card-academic p-4 bg-surface-container-lowest">
             <span className="text-[10px] font-bold text-secondary font-label-caps uppercase block">SKOR TERTINGGI</span>
-            <div className="font-data-mono text-2xl font-bold text-status-success mt-1">{stats.maxScore}</div>
+            <div className="font-data-mono text-xl font-bold text-status-success mt-1">{stats.maxScore}</div>
             <span className="text-[11px] text-secondary">Maksimum SKD: 550</span>
           </div>
 
-          <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
+          <div className="card-academic p-4 bg-surface-container-lowest">
             <span className="text-[10px] font-bold text-secondary font-label-caps uppercase block">PASSING GRADE RATE</span>
-            <div className="font-data-mono text-2xl font-bold text-on-surface mt-1">{stats.passRate}%</div>
+            <div className="font-data-mono text-xl font-bold text-on-surface mt-1">{stats.passRate}%</div>
             <span className="text-[11px] text-secondary font-data-mono">TWK:{stats.avgTwk} TIU:{stats.avgTiu} TKP:{stats.avgTkp}</span>
           </div>
         </div>
       )}
 
       {/* Results Table */}
-      <div className="card-util bg-surface-container-lowest rounded-2xl border border-surface-border overflow-hidden shadow-sm">
+      <div className="card-academic bg-surface-container-lowest overflow-hidden">
         {results.length === 0 ? (
           <div className="p-12 text-center text-secondary text-xs space-y-2">
             <span className="material-symbols-outlined text-4xl text-secondary">history_toggle_off</span>
@@ -155,8 +155,8 @@ export const RiwayatUjian: React.FC = () => {
               </thead>
               <tbody>
                 {results.map((res) => (
-                  <tr key={res.id} className="hover:bg-surface-container-low/60 transition-colors">
-                    <td className="text-xs font-data-mono">
+                  <tr key={res.id} className="hover:bg-surface-container-low/40 transition-colors">
+                    <td className="text-xs font-data-mono text-secondary">
                       {new Date(res.completed_at).toLocaleDateString('id-ID', {
                         day: 'numeric',
                         month: 'short',
@@ -182,10 +182,10 @@ export const RiwayatUjian: React.FC = () => {
                     </td>
                     <td>
                       <span
-                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full border inline-flex items-center gap-1 ${
+                        className={`text-[10px] font-bold px-2 py-0.5 rounded-sm border inline-flex items-center gap-1 ${
                           res.is_passed
-                            ? 'bg-green-50 text-status-success border-green-200'
-                            : 'bg-red-50 text-status-danger border-red-200'
+                            ? 'bg-emerald-50 text-status-success border-emerald-300'
+                            : 'bg-rose-50 text-status-danger border-rose-300'
                         }`}
                       >
                         <span className="material-symbols-outlined text-[12px]">
@@ -201,18 +201,18 @@ export const RiwayatUjian: React.FC = () => {
                       <div className="flex items-center justify-center gap-1">
                         <button
                           onClick={() => setSelectedResultDetail(res)}
-                          className="px-2 py-1 bg-surface-container hover:bg-surface-container-high border border-surface-border text-on-surface rounded-lg text-xs font-bold transition-colors cursor-pointer"
-                          title="Lihat Detail Evaluasi"
+                          className="btn-secondary py-1 px-2 text-xs"
+                          title="Lihat Evaluasi Detail"
                         >
-                          Detail
+                          Evaluasi
                         </button>
                         {userRole === 'ADMIN' && (
                           <button
                             onClick={() => setItemToDelete(res)}
-                            className="p-1 text-secondary hover:text-status-danger rounded hover:bg-surface-container transition-colors cursor-pointer"
-                            title="Hapus Riwayat Ini"
+                            className="p-1 border border-surface-border rounded-md text-secondary hover:text-status-danger hover:bg-surface-container cursor-pointer"
+                            title="Hapus Riwayat (Admin)"
                           >
-                            <span className="material-symbols-outlined text-[16px]">delete</span>
+                            <span className="material-symbols-outlined text-[14px]">delete</span>
                           </button>
                         )}
                       </div>

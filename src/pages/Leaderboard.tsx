@@ -184,12 +184,12 @@ export const Leaderboard: React.FC = () => {
 
       {/* Top 3 Podium (Rank 1, 2, 3) */}
       {topThree.length >= 3 && !searchQuery && selectedCategory === 'ALL' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
           {/* Rank 2 - Silver */}
-          <div className="card-util p-5 bg-surface-container-lowest border-t-4 border-t-slate-400 flex flex-col justify-between order-2 md:order-1 relative overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+          <div className="card-academic p-5 bg-surface-container-lowest border-t-2 border-t-slate-400 flex flex-col justify-between order-2 md:order-1 relative overflow-hidden">
             <div className="flex justify-between items-start mb-3">
-              <span className="text-2xl">🥈</span>
-              <span className="font-data-mono font-bold text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-300">
+              <span className="text-xl">🥈</span>
+              <span className="font-data-mono font-bold text-xs px-2 py-0.2 rounded bg-slate-100 text-slate-700 border border-slate-300">
                 Peringkat #2
               </span>
             </div>
@@ -200,7 +200,7 @@ export const Leaderboard: React.FC = () => {
             <div className="pt-3 border-t border-surface-border flex items-baseline justify-between">
               <div>
                 <span className="text-[10px] text-secondary font-label-caps block">TOTAL SKOR</span>
-                <span className="font-data-mono text-2xl font-black text-on-surface">{topThree[1].total_score}</span>
+                <span className="font-data-mono text-2xl font-bold text-on-surface">{topThree[1].total_score}</span>
               </div>
               <div className="text-right text-xs font-data-mono text-secondary">
                 <span>TWK: {topThree[1].score_twk}</span><br />
@@ -210,13 +210,10 @@ export const Leaderboard: React.FC = () => {
           </div>
 
           {/* Rank 1 - Gold (Center, prominent) */}
-          <div className="card-util p-6 bg-surface-container-lowest border-2 border-yellow-400/70 border-t-4 border-t-yellow-500 flex flex-col justify-between order-1 md:order-2 relative overflow-hidden shadow-md ring-2 ring-yellow-400/20">
-            <div className="absolute top-0 right-0 bg-yellow-500 text-slate-950 text-[10px] font-black uppercase px-3 py-0.5 rounded-bl-lg font-label-caps">
-              TOP SKOR NASIONAL
-            </div>
+          <div className="card-academic p-5 bg-surface-container-lowest border-t-2 border-t-amber-500 flex flex-col justify-between order-1 md:order-2 relative overflow-hidden">
             <div className="flex justify-between items-start mb-3">
-              <span className="text-3xl">🥇</span>
-              <span className="font-data-mono font-bold text-xs px-2.5 py-0.5 rounded bg-yellow-100 text-yellow-800 border border-yellow-300">
+              <span className="text-2xl">🥇</span>
+              <span className="font-data-mono font-bold text-xs px-2.5 py-0.2 rounded bg-amber-50 text-amber-800 border border-amber-300">
                 Peringkat #1
               </span>
             </div>
@@ -226,8 +223,8 @@ export const Leaderboard: React.FC = () => {
             </div>
             <div className="pt-3 border-t border-surface-border flex items-baseline justify-between">
               <div>
-                <span className="text-[10px] text-yellow-800 font-label-caps font-bold block">TOTAL SKOR</span>
-                <span className="font-data-mono text-3xl font-black text-on-surface">{topThree[0].total_score}</span>
+                <span className="text-[10px] text-amber-800 font-label-caps font-bold block">TOTAL SKOR</span>
+                <span className="font-data-mono text-3xl font-bold text-on-surface">{topThree[0].total_score}</span>
               </div>
               <div className="text-right text-xs font-data-mono text-secondary">
                 <span className="text-status-success font-bold">Lolos Passing Grade</span><br />
@@ -237,10 +234,10 @@ export const Leaderboard: React.FC = () => {
           </div>
 
           {/* Rank 3 - Bronze */}
-          <div className="card-util p-5 bg-surface-container-lowest border-t-4 border-t-amber-700 flex flex-col justify-between order-3 md:order-3 relative overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+          <div className="card-academic p-5 bg-surface-container-lowest border-t-2 border-t-amber-700 flex flex-col justify-between order-3 md:order-3 relative overflow-hidden">
             <div className="flex justify-between items-start mb-3">
-              <span className="text-2xl">🥉</span>
-              <span className="font-data-mono font-bold text-xs px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
+              <span className="text-xl">🥉</span>
+              <span className="font-data-mono font-bold text-xs px-2 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300">
                 Peringkat #3
               </span>
             </div>
@@ -251,7 +248,7 @@ export const Leaderboard: React.FC = () => {
             <div className="pt-3 border-t border-surface-border flex items-baseline justify-between">
               <div>
                 <span className="text-[10px] text-secondary font-label-caps block">TOTAL SKOR</span>
-                <span className="font-data-mono text-2xl font-black text-on-surface">{topThree[2].total_score}</span>
+                <span className="font-data-mono text-2xl font-bold text-on-surface">{topThree[2].total_score}</span>
               </div>
               <div className="text-right text-xs font-data-mono text-secondary">
                 <span>TWK: {topThree[2].score_twk}</span><br />

@@ -107,17 +107,17 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
         </div>
 
         {/* Auth Card */}
-        <div className="card-util p-6 sm:p-8 bg-surface-container-lowest border border-surface-border shadow-xl rounded-2xl space-y-5">
+        <div className="card-academic p-6 sm:p-8 bg-surface-container-lowest space-y-5">
           {/* Google Sign-In Trigger */}
           <div className="space-y-3">
             <button
               type="button"
               disabled={loading}
               onClick={() => setShowGoogleModal(true)}
-              className="w-full py-3 px-4 bg-white border border-surface-border rounded-xl text-on-surface font-bold text-xs sm:text-sm hover:bg-slate-50 transition-all flex items-center justify-center gap-3 shadow-sm hover:border-slate-400 active:scale-[0.99] disabled:opacity-60"
+              className="w-full py-2.5 px-4 bg-surface-container-lowest border border-surface-border rounded-md text-on-surface font-bold text-xs sm:text-sm hover:bg-surface-container-low transition-colors flex items-center justify-center gap-3 active:translate-y-0.5 disabled:opacity-60 cursor-pointer"
             >
               {/* Google 4-Color SVG Icon */}
-              <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                 <path
                   fill="#4285F4"
                   d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
@@ -142,14 +142,14 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
           {/* Divider */}
           <div className="relative flex items-center justify-center">
             <div className="border-t border-surface-border w-full" />
-            <span className="bg-surface-container-lowest px-3 text-[11px] text-secondary font-label-caps uppercase tracking-wider relative">
+            <span className="bg-surface-container-lowest px-3 text-[10px] text-secondary font-label-caps uppercase tracking-wider relative font-data-mono">
               atau dengan email
             </span>
           </div>
 
           {/* Error Notice */}
           {errorMsg && (
-            <div className="p-3 bg-red-50 border border-red-200 text-status-danger rounded text-xs flex items-center gap-2">
+            <div className="p-3 bg-rose-50 border border-rose-200 text-status-danger rounded-md text-xs flex items-center gap-2">
               <span className="material-symbols-outlined text-[18px]">error</span>
               <span>{errorMsg}</span>
             </div>
@@ -167,7 +167,7 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Nama Peserta"
-                  className="w-full px-3 py-2 border border-surface-border rounded bg-surface-bright text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                  className="w-full px-3 py-2 border border-surface-border rounded-md bg-surface-container-lowest text-xs text-on-surface focus:border-primary outline-none"
                   required={isRegister}
                 />
               </div>
@@ -182,7 +182,7 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@email.com"
-                className="w-full px-3 py-2 border border-surface-border rounded bg-surface-bright text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                className="w-full px-3 py-2 border border-surface-border rounded-md bg-surface-container-lowest text-xs text-on-surface focus:border-primary outline-none"
                 required
               />
             </div>
@@ -196,7 +196,7 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 border border-surface-border rounded bg-surface-bright text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                className="w-full px-3 py-2 border border-surface-border rounded-md bg-surface-container-lowest text-xs text-on-surface focus:border-primary outline-none"
                 required
               />
             </div>
@@ -204,7 +204,7 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 bg-primary text-on-primary font-bold text-xs rounded hover:bg-surface-tint transition-all disabled:opacity-50 shadow-sm flex items-center justify-center gap-2"
+              className="w-full btn-primary py-2.5 text-xs font-bold flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {loading ? (
                 <span>Memproses...</span>
@@ -223,7 +223,7 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
           </form>
 
           {/* Toggle Register / Login */}
-          <div className="text-center pt-1 border-t border-surface-border text-xs text-secondary">
+          <div className="text-center pt-2 border-t border-surface-border text-xs text-secondary">
             {isRegister ? (
               <p>
                 Sudah punya akun?{' '}
@@ -233,7 +233,7 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
                     setIsRegister(false);
                     setErrorMsg(null);
                   }}
-                  className="text-primary font-bold hover:underline"
+                  className="text-primary font-bold hover:underline cursor-pointer"
                 >
                   Masuk di sini
                 </button>
@@ -247,7 +247,7 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
                     setIsRegister(true);
                     setErrorMsg(null);
                   }}
-                  className="text-primary font-bold hover:underline"
+                  className="text-primary font-bold hover:underline cursor-pointer"
                 >
                   Daftar Peserta Baru
                 </button>

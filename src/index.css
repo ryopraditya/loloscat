@@ -13,20 +13,20 @@
     --color-surface-container: #E9ECEF;
     --color-surface-container-high: #DEE2E6;
     --color-surface-container-highest: #CED4DA;
-    --color-on-surface: #111827;
-    --color-on-surface-variant: #374151;
-    --color-secondary: #6B7280;
-    --color-muted-text: #9CA3AF;
-    --color-surface-border: #E5E7EB;
+    --color-on-surface: #0F172A;
+    --color-on-surface-variant: #334155;
+    --color-secondary: #475569;
+    --color-muted-text: #94A3B8;
+    --color-surface-border: #E2E8F0;
     --color-primary: #0F172A;
     --color-on-primary: #FFFFFF;
     --color-accent: #0D9488;
     --color-accent-strong: #0F766E;
     --color-accent-surface: #F0FDFA;
-    --color-surface-tint: #475569;
+    --color-surface-tint: #334155;
 
-    --color-state-neutral: #6B7280;
-    --color-state-neutral-bg: #F3F4F6;
+    --color-state-neutral: #64748B;
+    --color-state-neutral-bg: #F1F5F9;
     --color-state-in-progress: #0D9488;
     --color-state-in-progress-bg: #CCFBF1;
     --color-state-mastered: #059669;
@@ -48,9 +48,9 @@
     --color-surface-container-high: #242932;
     --color-surface-container-highest: #2D343F;
     --color-on-surface: #F2F4F7;
-    --color-on-surface-variant: #D0D5DD;
-    --color-secondary: #A8AFBA;
-    --color-muted-text: #737B87;
+    --color-on-surface-variant: #CBD5E1;
+    --color-secondary: #94A3B8;
+    --color-muted-text: #64748B;
     --color-surface-border: #2A3038;
     --color-primary: #5DD6C0;
     --color-on-primary: #0F1115;
@@ -60,8 +60,8 @@
     --color-surface-tint: #21B8A5;
 
     /* Semantic Learning States */
-    --color-state-neutral: #737B87;
-    --color-state-neutral-bg: rgba(115, 123, 135, 0.18);
+    --color-state-neutral: #64748B;
+    --color-state-neutral-bg: rgba(100, 116, 139, 0.18);
     --color-state-in-progress: #5DD6C0;
     --color-state-in-progress-bg: rgba(93, 214, 192, 0.15);
     --color-state-mastered: #34D399;
@@ -73,43 +73,67 @@
   }
 
   body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--color-surface);
     color: var(--color-on-surface);
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--color-on-surface);
+    letter-spacing: -0.015em;
   }
 }
 
-/* Study Card Styling */
-.card-util {
-  background-color: var(--color-surface-container-lowest);
-  border: 1px solid var(--color-surface-border);
-  border-radius: 0.5rem;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+@layer components {
+  /* Academic Card Container */
+  .card-util,
+  .card-academic {
+    background-color: var(--color-surface-container-lowest);
+    border: 1px solid var(--color-surface-border);
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  /* Tactile Buttons */
+  .btn-primary {
+    @apply bg-primary text-on-primary font-bold text-xs md:text-sm rounded-md px-4 py-2.5 transition-all inline-flex items-center justify-center gap-2 border border-primary active:translate-y-0.5 active:shadow-none shadow-tactile-sm cursor-pointer disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-container-lowest text-on-surface font-semibold text-xs md:text-sm rounded-md px-4 py-2.5 transition-all inline-flex items-center justify-center gap-2 border border-surface-border hover:bg-surface-container-low hover:border-slate-400 active:translate-y-0.5 cursor-pointer disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-secondary hover:text-on-surface hover:bg-surface-container-low font-medium text-xs md:text-sm rounded-md px-3 py-2 transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50;
+  }
+
+  /* Academic Badge */
+  .badge-academic {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-[11px] font-bold font-data-mono uppercase tracking-wider border;
+  }
 }
 
 /* Table styles for high info density */
 .table-util th {
   font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--color-on-surface);
   border-bottom: 2px solid var(--color-surface-border);
-  padding: 12px 16px;
+  padding: 10px 14px;
   text-align: left;
   background-color: var(--color-surface-container-low);
 }
 
 .table-util td {
   font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
+  font-size: 13px;
   border-bottom: 1px solid var(--color-surface-border);
-  padding: 16px;
+  padding: 12px 14px;
   color: var(--color-on-surface-variant);
 }
 

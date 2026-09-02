@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
@@ -7,7 +7,6 @@ import {
   analyzeWeakSubtopics, 
   generateAdaptiveRemedialPackage, 
   calculateStudyStreak, 
-  generateStructuredStudyPlan,
   StudyPlanItem
 } from '../lib/remedialEngine';
 import { calculatePersonalStudyIntelligence } from '../lib/personalIntelligence';
@@ -15,10 +14,9 @@ import { generateAdaptiveStudyPlan2, StudyIntensity } from '../lib/adaptivePlann
 
 export const Dashboard: React.FC = () => {
   const { packages, results, mistakes, decks, userRole, setActivePackage, importPackage } = useApp();
-  const { user, insforgeConfig } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
-  const [activePlanTab, setActivePlanTab] = useState<'today' | 'thisWeek' | 'review' | 'retake'>('today');
   const [studyIntensity, setStudyIntensity] = useState<StudyIntensity>('BALANCED');
   const [completedTaskIds, setCompletedTaskIds] = useState<string[]>(() => {
     if (typeof localStorage !== 'undefined') {
@@ -42,12 +40,6 @@ export const Dashboard: React.FC = () => {
   };
 
   const unresolvedMistakes = mistakes.filter((m) => !m.is_resolved);
-  const dueFlashcards = decks.reduce(
-    (acc, d) =>
-      acc + (d.cards?.filter((c) => new Date(c.next_review_at) <= new Date()).length || 0),
-    0
-  );
-
   const latestResult = results[0];
   const activePkg = packages[0];
 
@@ -136,54 +128,46 @@ export const Dashboard: React.FC = () => {
     navigate('/simulasi-cat');
   };
 
-  const handleExecutePlanItem = (item: StudyPlanItem) => {
-    if (item.subtopicTarget) {
-      handleLaunchTargetedDrill(item.subtopicTarget);
-    } else {
-      navigate(item.actionUrl);
-    }
-  };
-
   return (
     <div className="p-4 md:p-container-padding max-w-max-width-content mx-auto space-y-6">
-      {/* Top Greeting & Study Streak Banner */}
+      {/* ── TOP HEADER & GREETING ── */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-surface-border pb-4">
         <div>
           <div className="flex items-center gap-3">
             <h2 className="font-display-lg text-2xl md:text-3xl font-bold text-on-surface">
-              Selamat datang kembali{user?.name ? `, ${user.name.split(' ')[0]}` : ''}
+              {user?.name ? `Halo, ${user.name.split(' ')[0]}` : 'Workspace Belajar CPNS'}
             </h2>
             {streakInfo.currentStreak > 0 ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-xs font-bold font-data-mono">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 text-xs font-bold font-data-mono">
                 <span>🔥</span>
                 <span>{streakInfo.currentStreak} Hari Beruntun</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-surface-container text-secondary text-xs font-data-mono">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-surface-container text-secondary text-xs font-data-mono">
                 <span>📅</span>
                 <span>Mulai Belajar Hari Ini</span>
               </span>
             )}
           </div>
-          <p className="font-body-md text-secondary text-sm md:text-base mt-0.5">
-            Persiapan Arsiparis Ahli Pertama · Target SKD 550 · Standar Resmi BKN
+          <p className="font-body-md text-secondary text-xs md:text-sm mt-0.5">
+            Persiapan Seleksi CPNS Arsiparis Ahli Pertama · Standar Resmi BKN & ANRI
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <button
             onClick={() => handleStartExam()}
-            className="px-5 py-2.5 bg-primary hover:bg-surface-tint text-on-primary font-bold text-xs md:text-sm rounded-xl transition-all flex items-center gap-2 shadow-md cursor-pointer"
+            className="btn-primary py-2.5 px-5 text-sm"
           >
             <span className="material-symbols-outlined text-[18px]">play_arrow</span>
-            <span>Mulai Simulasi CAT</span>
+            <span>Mulai Simulasi CAT (110 Soal)</span>
           </button>
         </div>
       </div>
 
-      {/* ── EXAM READINESS INDEX GAUGE BANNER ── */}
-      <div className="card-util p-6 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-5">
+      {/* ── SECTION 1: EXAM READINESS HERO (The 5-Second Test) ── */}
+      <div className="card-academic p-5 md:p-6 bg-surface-container-lowest flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="flex items-center gap-5 w-full md:w-auto">
           {/* Circular Score Gauge */}
           <div className="relative w-24 h-24 flex items-center justify-center shrink-0">
             <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
@@ -194,7 +178,7 @@ export const Dashboard: React.FC = () => {
                 d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
               />
               <path
-                className="text-primary stroke-current transition-all duration-1000"
+                className="text-accent stroke-current transition-all duration-1000"
                 strokeDasharray={`${readinessReport.compositeScore}, 100`}
                 strokeWidth="3.5"
                 strokeLinecap="round"
@@ -203,153 +187,80 @@ export const Dashboard: React.FC = () => {
               />
             </svg>
             <div className="absolute flex flex-col items-center">
-              <span className="font-data-mono text-2xl font-extrabold text-on-surface leading-none">
+              <span className="font-data-mono text-2xl font-bold text-on-surface leading-none">
                 {readinessReport.compositeScore}%
               </span>
-              <span className="text-[9px] text-secondary font-bold uppercase tracking-wider mt-0.5">READINESS</span>
+              <span className="text-[9px] text-muted-text font-bold uppercase tracking-wider mt-0.5 font-data-mono">
+                KESIAPAN
+              </span>
             </div>
           </div>
 
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="font-label-caps text-[10px] font-bold uppercase tracking-wider text-secondary">
-                INDIKATOR KESIAPAN TEMPUR SKD
+          <div className="space-y-1 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-secondary font-label-caps">
+                Status Kesiapan SKD
               </span>
-              <span className={`px-2.5 py-0.5 text-[11px] font-bold rounded-full border ${readinessReport.badgeClass}`}>
+              <span className={`px-2 py-0.5 text-[11px] font-bold rounded-sm border ${readinessReport.badgeClass}`}>
                 {readinessReport.label}
               </span>
             </div>
             <h3 className="font-headline-md text-base md:text-lg font-bold text-on-surface">
               {readinessReport.description}
             </h3>
-            <p className="text-xs text-secondary max-w-xl">
-              {readinessReport.recommendations[0] || 'Pertahankan konsistensi latihan harian.'}
+            <p className="text-xs text-secondary leading-relaxed">
+              {readinessReport.recommendations[0] || 'Pertahankan konsistensi latihan harian dan tuntaskan soal salah di Mistake Bank.'}
             </p>
           </div>
         </div>
 
-        {/* Breakdown Metric Pills */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full md:w-auto text-xs shrink-0">
-          <div className="p-2.5 bg-surface-container-low border border-surface-border rounded-xl text-center">
+        {/* Breakdown Metric Summary */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full md:w-auto text-xs shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-surface-border">
+          <div className="p-2.5 bg-surface-container-low/60 border border-surface-border rounded-md text-center">
             <span className="text-[10px] text-secondary font-label-caps block">PASSING RATE</span>
-            <span className="font-data-mono font-bold text-on-surface">{readinessReport.breakdown.simPassingRate}%</span>
+            <span className="font-data-mono font-bold text-sm text-on-surface">{readinessReport.breakdown.simPassingRate}%</span>
           </div>
-          <div className="p-2.5 bg-surface-container-low border border-surface-border rounded-xl text-center">
+          <div className="p-2.5 bg-surface-container-low/60 border border-surface-border rounded-md text-center">
             <span className="text-[10px] text-secondary font-label-caps block">MISTAKE BANK</span>
-            <span className="font-data-mono font-bold text-status-success">{readinessReport.breakdown.mistakeResolutionRate}%</span>
+            <span className="font-data-mono font-bold text-sm text-status-success">{readinessReport.breakdown.mistakeResolutionRate}%</span>
           </div>
-          <div className="p-2.5 bg-surface-container-low border border-surface-border rounded-xl text-center">
+          <div className="p-2.5 bg-surface-container-low/60 border border-surface-border rounded-md text-center">
             <span className="text-[10px] text-secondary font-label-caps block">FLASHCARD</span>
-            <span className="font-data-mono font-bold text-primary">{readinessReport.breakdown.flashcardMastery}%</span>
+            <span className="font-data-mono font-bold text-sm text-accent">{readinessReport.breakdown.flashcardMastery}%</span>
           </div>
-          <div className="p-2.5 bg-surface-container-low border border-surface-border rounded-xl text-center">
-            <span className="text-[10px] text-secondary font-label-caps block">VOL. UJIAN</span>
-            <span className="font-data-mono font-bold text-on-surface">{results.length} Sesi</span>
+          <div className="p-2.5 bg-surface-container-low/60 border border-surface-border rounded-md text-center">
+            <span className="text-[10px] text-secondary font-label-caps block">VOL. SIMULASI</span>
+            <span className="font-data-mono font-bold text-sm text-on-surface">{results.length} Sesi</span>
           </div>
         </div>
       </div>
 
-      {/* ── METRIC SNAPSHOT STATS (Real History) ── */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
-          <div className="flex items-center justify-between text-secondary mb-1">
-            <span className="text-[11px] font-bold font-label-caps uppercase tracking-wider">AKURASI GLOBAL</span>
-            <span className="material-symbols-outlined text-[18px] text-primary">target</span>
-          </div>
-          <span className="font-data-mono text-2xl font-bold text-on-surface block">
-            {analyticsSummary.accuracy}%
-          </span>
-          <span className="text-[10px] text-secondary">
-            {results.length > 0 ? `Dari ${results.length} sesi simulasi` : 'Belum ada data pengerjaan'}
-          </span>
-        </div>
-
-        <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
-          <div className="flex items-center justify-between text-secondary mb-1">
-            <span className="text-[11px] font-bold font-label-caps uppercase tracking-wider">RATA WAKTU / SOAL</span>
-            <span className="material-symbols-outlined text-[18px] text-primary">speed</span>
-          </div>
-          <span className="font-data-mono text-2xl font-bold text-on-surface block">
-            {analyticsSummary.avgTimePerQ > 0 ? `${analyticsSummary.avgTimePerQ}d` : '-'}
-          </span>
-          <span className="text-[10px] text-secondary">
-            Target BKN: maks 54 detik/soal
-          </span>
-        </div>
-
-        <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
-          <div className="flex items-center justify-between text-secondary mb-1">
-            <span className="text-[11px] font-bold font-label-caps uppercase tracking-wider">SKOR CAT TERAKHIR</span>
-            <span className="material-symbols-outlined text-[18px] text-primary">scoreboard</span>
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="font-data-mono text-2xl font-bold text-on-surface">
-              {latestResult?.total_score || 0}
-            </span>
-            {latestResult && (
-              <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded font-label-caps uppercase ${
-                latestResult.is_passed ? 'bg-green-100 text-status-success' : 'bg-red-100 text-status-danger'
-              }`}>
-                {latestResult.is_passed ? 'LULUS PG' : 'BELUM LULUS'}
-              </span>
-            )}
-          </div>
-          <span className="text-[10px] text-secondary">
-            {latestResult ? `TWK: ${latestResult.score_twk} · TIU: ${latestResult.score_tiu} · TKP: ${latestResult.score_tkp}` : 'Belum ada riwayat'}
-          </span>
-        </div>
-
-        <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
-          <div className="flex items-center justify-between text-secondary mb-1">
-            <span className="text-[11px] font-bold font-label-caps uppercase tracking-wider">SOAL SALAH TERSISA</span>
-            <span className="material-symbols-outlined text-[18px] text-status-danger">assignment_late</span>
-          </div>
-          <span className="font-data-mono text-2xl font-bold text-status-danger block">
-            {unresolvedMistakes.length}
-          </span>
-          <span className="text-[10px] text-secondary">
-            Perlu remedial di Mistake Bank
-          </span>
-        </div>
-      </div>
-
-      {/* ── PERSONAL STUDY INTELLIGENCE & SUBTEST READINESS ── */}
-      <div className="card-util p-5 md:p-6 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm space-y-4">
+      {/* ── SECTION 2: SUBTEST READINESS & DISTANCE TO PASSING GRADE ── */}
+      <div className="card-academic p-5 bg-surface-container-lowest space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-surface-border pb-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary text-xl">psychology</span>
-              <h3 className="font-headline-sm text-base font-bold text-on-surface uppercase tracking-wider font-label-caps">
-                DIAGNOSIS KESIAPAN PER SUBTES (TWK · TIU · TKP)
-              </h3>
-            </div>
-            <p className="text-xs text-secondary mt-0.5">
-              {studyIntel.confidenceDisclaimer}
-            </p>
+          <div className="flex items-center gap-2">
+            <span className="material-symbols-outlined text-primary text-xl">analytics</span>
+            <h3 className="font-headline-sm text-sm md:text-base font-bold text-on-surface uppercase tracking-wider font-label-caps">
+              Diagnosis Jarak Nilai vs Passing Grade BKN
+            </h3>
           </div>
-          <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border font-data-mono ${
-            studyIntel.evidenceConfidence === 'HIGH'
-              ? 'bg-green-100 text-status-success border-green-300'
-              : studyIntel.evidenceConfidence === 'MEDIUM'
-              ? 'bg-amber-100 text-amber-800 border-amber-300'
-              : 'bg-surface-container text-secondary border-surface-border'
-          }`}>
-            Confidence: {studyIntel.evidenceConfidence}
-          </span>
+          <div className="text-xs text-secondary font-data-mono">
+            Bukti Data: <span className="font-bold text-on-surface">{studyIntel.evidenceConfidence}</span> ({results.length} Simulasi)
+          </div>
         </div>
 
-        {/* 3 Subtest Readiness Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        {/* 3 Subtest Rows (Academic Table / Cards) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {/* TWK */}
-          <div className="p-4 rounded-xl border border-surface-border bg-surface-container-low space-y-2">
+          <div className="p-3.5 rounded-md border border-surface-border bg-surface-container-low/40 space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold font-label-caps text-secondary">TWK (PG: 65)</span>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${
+              <span className="text-xs font-bold text-secondary font-label-caps">TWK (Ambang Batas: 65)</span>
+              <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded uppercase ${
                 studyIntel.subtests.twk.status === 'SAFE'
-                  ? 'bg-green-100 text-status-success'
+                  ? 'bg-emerald-50 text-status-success border border-emerald-200'
                   : studyIntel.subtests.twk.status === 'BORDERLINE'
-                  ? 'bg-amber-100 text-amber-800'
-                  : 'bg-red-100 text-status-danger'
+                  ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                  : 'bg-rose-50 text-status-danger border border-rose-200'
               }`}>
                 {studyIntel.subtests.twk.status}
               </span>
@@ -364,21 +275,21 @@ export const Dashboard: React.FC = () => {
                 {studyIntel.subtests.twk.deltaToPassingGrade >= 0 ? `+${studyIntel.subtests.twk.deltaToPassingGrade}` : studyIntel.subtests.twk.deltaToPassingGrade} poin
               </span>
             </div>
-            <p className="text-[11px] text-secondary leading-relaxed">
+            <p className="text-[11px] text-secondary leading-relaxed line-clamp-2">
               {studyIntel.subtests.twk.explanation}
             </p>
           </div>
 
           {/* TIU */}
-          <div className="p-4 rounded-xl border border-surface-border bg-surface-container-low space-y-2">
+          <div className="p-3.5 rounded-md border border-surface-border bg-surface-container-low/40 space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold font-label-caps text-secondary">TIU (PG: 80)</span>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${
+              <span className="text-xs font-bold text-secondary font-label-caps">TIU (Ambang Batas: 80)</span>
+              <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded uppercase ${
                 studyIntel.subtests.tiu.status === 'SAFE'
-                  ? 'bg-green-100 text-status-success'
+                  ? 'bg-emerald-50 text-status-success border border-emerald-200'
                   : studyIntel.subtests.tiu.status === 'BORDERLINE'
-                  ? 'bg-amber-100 text-amber-800'
-                  : 'bg-red-100 text-status-danger'
+                  ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                  : 'bg-rose-50 text-status-danger border border-rose-200'
               }`}>
                 {studyIntel.subtests.tiu.status}
               </span>
@@ -393,21 +304,21 @@ export const Dashboard: React.FC = () => {
                 {studyIntel.subtests.tiu.deltaToPassingGrade >= 0 ? `+${studyIntel.subtests.tiu.deltaToPassingGrade}` : studyIntel.subtests.tiu.deltaToPassingGrade} poin
               </span>
             </div>
-            <p className="text-[11px] text-secondary leading-relaxed">
+            <p className="text-[11px] text-secondary leading-relaxed line-clamp-2">
               {studyIntel.subtests.tiu.explanation}
             </p>
           </div>
 
           {/* TKP */}
-          <div className="p-4 rounded-xl border border-surface-border bg-surface-container-low space-y-2">
+          <div className="p-3.5 rounded-md border border-surface-border bg-surface-container-low/40 space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold font-label-caps text-secondary">TKP (PG: 166)</span>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${
+              <span className="text-xs font-bold text-secondary font-label-caps">TKP (Ambang Batas: 166)</span>
+              <span className={`text-[10px] font-bold px-1.5 py-0.2 rounded uppercase ${
                 studyIntel.subtests.tkp.status === 'SAFE'
-                  ? 'bg-green-100 text-status-success'
+                  ? 'bg-emerald-50 text-status-success border border-emerald-200'
                   : studyIntel.subtests.tkp.status === 'BORDERLINE'
-                  ? 'bg-amber-100 text-amber-800'
-                  : 'bg-red-100 text-status-danger'
+                  ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                  : 'bg-rose-50 text-status-danger border border-rose-200'
               }`}>
                 {studyIntel.subtests.tkp.status}
               </span>
@@ -422,74 +333,55 @@ export const Dashboard: React.FC = () => {
                 {studyIntel.subtests.tkp.deltaToPassingGrade >= 0 ? `+${studyIntel.subtests.tkp.deltaToPassingGrade}` : studyIntel.subtests.tkp.deltaToPassingGrade} poin
               </span>
             </div>
-            <p className="text-[11px] text-secondary leading-relaxed">
+            <p className="text-[11px] text-secondary leading-relaxed line-clamp-2">
               {studyIntel.subtests.tkp.explanation}
             </p>
           </div>
         </div>
 
-        {/* Speed & Consistency Insights */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2">
-          <div className="p-3.5 bg-surface-container-low border border-surface-border rounded-xl flex items-start gap-3">
-            <div className="p-2 bg-primary/10 text-primary rounded-lg shrink-0">
-              <span className="material-symbols-outlined text-lg">speed</span>
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-on-surface">Pacing Kecepatan: {studyIntel.speed.label}</span>
-              </div>
-              <p className="text-[11px] text-secondary mt-0.5 leading-relaxed">
-                {studyIntel.speed.recommendation}
-              </p>
-            </div>
+        {/* Speed & Consistency Bar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs text-secondary border-t border-surface-border">
+          <div className="flex items-center gap-2">
+            <span className="material-symbols-outlined text-[16px] text-accent">speed</span>
+            <span>Pacing: <b>{studyIntel.speed.label}</b> ({analyticsSummary.avgTimePerQ > 0 ? `${analyticsSummary.avgTimePerQ}d/soal` : 'Belum diuji'})</span>
           </div>
-
-          <div className="p-3.5 bg-surface-container-low border border-surface-border rounded-xl flex items-start gap-3">
-            <div className="p-2 bg-primary/10 text-primary rounded-lg shrink-0">
-              <span className="material-symbols-outlined text-lg">stacked_line_chart</span>
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-on-surface">Konsistensi Skor: {studyIntel.consistency.consistencyRating} ({studyIntel.consistency.consistencyIndex}%)</span>
-              </div>
-              <p className="text-[11px] text-secondary mt-0.5 leading-relaxed">
-                {studyIntel.consistency.description}
-              </p>
-            </div>
+          <div className="flex items-center gap-2">
+            <span className="material-symbols-outlined text-[16px] text-primary">stacked_line_chart</span>
+            <span>Konsistensi Skor: <b>{studyIntel.consistency.consistencyRating}</b> ({studyIntel.consistency.consistencyIndex}%)</span>
           </div>
         </div>
       </div>
 
-      {/* Grid: 2 Columns (Primary Actions & Stats) */}
+      {/* ── SECTION 3: 2-COLUMN EDITORIAL WORKSPACE ── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left 8 Cols: Structured Study Plan & Continue Learning */}
+        {/* Left Column (8 cols): Adaptive Study Plan & Weak Areas */}
         <div className="lg:col-span-8 space-y-6">
-          {/* ── ACTIONABLE STUDY PLAN TABS ── */}
-          <div className="card-util p-5 md:p-6 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm space-y-4">
+          {/* Adaptive Study Plan 2.0 */}
+          <div className="card-academic p-5 bg-surface-container-lowest space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-border pb-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="font-headline-sm text-base font-bold text-on-surface uppercase tracking-wider font-label-caps">
-                    ADAPTIVE STUDY PLAN 2.0
+                  <h3 className="font-headline-sm text-base font-bold text-on-surface">
+                    Jadwal Belajar Adaptif 7-Hari
                   </h3>
-                  <span className="text-[10px] font-bold px-2 py-0.5 bg-primary/10 text-primary rounded-full border border-primary/20">
-                    {adaptivePlan2.overallProgressPercentage}% Tuntas
+                  <span className="text-[11px] font-bold px-2 py-0.5 bg-accent/10 text-accent rounded-full border border-accent/20 font-data-mono">
+                    {adaptivePlan2.overallProgressPercentage}% Selesai
                   </span>
                 </div>
                 <p className="text-xs text-secondary mt-0.5">
-                  Target: {adaptivePlan2.targetDailyQuestions} soal/hari · {adaptivePlan2.weeklyTargetQuestions} soal/minggu
+                  Target harian: {adaptivePlan2.targetDailyQuestions} soal ({adaptivePlan2.weeklyTargetQuestions} soal/minggu)
                 </p>
               </div>
 
               {/* Intensity Switcher */}
-              <div className="flex items-center gap-1 bg-surface-container p-1 rounded-xl shrink-0 text-xs">
+              <div className="flex items-center gap-1 bg-surface-container p-1 rounded-md shrink-0 text-xs">
                 {(['LIGHT', 'BALANCED', 'INTENSIVE'] as const).map((lvl) => (
                   <button
                     key={lvl}
                     onClick={() => setStudyIntensity(lvl)}
-                    className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-sm font-semibold transition-all cursor-pointer ${
                       studyIntensity === lvl
-                        ? 'bg-surface-container-lowest text-primary shadow-sm'
+                        ? 'bg-surface-container-lowest text-on-surface shadow-xs'
                         : 'text-secondary hover:text-on-surface'
                     }`}
                   >
@@ -499,85 +391,81 @@ export const Dashboard: React.FC = () => {
               </div>
             </div>
 
-            {/* Weekly Schedule 7-Day Checklist */}
-            <div className="space-y-2.5">
+            {/* Compact Weekly Schedule List */}
+            <div className="divide-y divide-surface-border">
               {adaptivePlan2.weeklySchedule.map((item) => (
                 <div
                   key={item.id}
-                  className={`p-3.5 border rounded-xl flex items-center justify-between transition-all ${
-                    item.isCompleted
-                      ? 'bg-green-50/40 border-green-200 opacity-80'
-                      : 'bg-surface-container-low border-surface-border hover:bg-surface-container'
+                  className={`py-3 flex items-center justify-between gap-3 transition-colors ${
+                    item.isCompleted ? 'opacity-60' : 'hover:bg-surface-container-low/40 px-2 rounded-md'
                   }`}
                 >
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-start gap-3 min-w-0">
                     <input
                       type="checkbox"
                       checked={item.isCompleted}
                       onChange={() => toggleTaskCompletion(item.id)}
-                      className="mt-1 h-4 w-4 rounded text-primary focus:ring-primary border-surface-border cursor-pointer"
+                      className="mt-1 h-4 w-4 rounded text-primary focus:ring-primary border-surface-border cursor-pointer shrink-0"
                     />
-                    <div className="space-y-0.5">
-                      <div className="flex items-center gap-2">
-                        <span className="font-data-mono text-[10px] font-bold text-secondary bg-surface-container-lowest px-1.5 py-0.2 rounded border border-surface-border">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-data-mono text-[10px] font-bold text-secondary bg-surface-container px-1.5 py-0.2 rounded">
                           {item.dayName}
                         </span>
-                        <h4 className={`font-semibold text-xs md:text-sm ${
+                        <h4 className={`font-semibold text-xs md:text-sm truncate ${
                           item.isCompleted ? 'line-through text-secondary' : 'text-on-surface'
                         }`}>
                           {item.title}
                         </h4>
                       </div>
-                      <p className="text-[11px] text-secondary">
-                        {item.priorityRationale} · Target: {item.targetQuestions} soal ({item.estimatedMinutes}m)
+                      <p className="text-[11px] text-secondary truncate mt-0.5">
+                        {item.priorityRationale} · {item.targetQuestions} soal ({item.estimatedMinutes}m)
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      onClick={() => {
-                        if (item.category === 'SIMULATION') {
-                          handleStartExam();
-                        } else if (item.category === 'MISTAKE_REVIEW') {
-                          navigate('/mistake-bank');
-                        } else {
-                          handleLaunchTargetedDrill(item.subtopic);
-                        }
-                      }}
-                      className="px-3 py-1.5 bg-primary text-on-primary font-bold text-xs rounded-lg hover:bg-surface-tint transition-all cursor-pointer shadow-sm"
-                    >
-                      MULAI
-                    </button>
-                  </div>
+                  <button
+                    onClick={() => {
+                      if (item.category === 'SIMULATION') {
+                        handleStartExam();
+                      } else if (item.category === 'MISTAKE_REVIEW') {
+                        navigate('/mistake-bank');
+                      } else {
+                        handleLaunchTargetedDrill(item.subtopic);
+                      }
+                    }}
+                    className="btn-secondary py-1 px-3 text-xs shrink-0"
+                  >
+                    MULAI
+                  </button>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* ── TOP WEAK AREAS (ADAPTIVE DIAGNOSTICS) ── */}
-          <div className="card-util p-5 md:p-6 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-headline-sm text-base font-bold text-on-surface uppercase tracking-wider font-label-caps">
-                TOP WEAK AREAS (PEMETAAN SUBTOPIK LEMAH)
+          {/* Top Weak Areas (Adaptive Diagnostics) */}
+          <div className="card-academic p-5 bg-surface-container-lowest space-y-4">
+            <div className="flex items-center justify-between border-b border-surface-border pb-3">
+              <h3 className="font-headline-sm text-base font-bold text-on-surface">
+                Subtopik Perlu Remedial (Top Weak Areas)
               </h3>
               <span className="text-xs text-secondary font-data-mono">
-                {dynamicWeaknesses.length} Subtopik Teridentifikasi
+                {dynamicWeaknesses.length} Teridentifikasi
               </span>
             </div>
 
             {dynamicWeaknesses.length > 0 ? (
-              <div className="space-y-3">
+              <div className="divide-y divide-surface-border">
                 {dynamicWeaknesses.slice(0, 3).map((w, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-3.5 border border-surface-border rounded-xl bg-surface-container-low">
-                    <div>
+                  <div key={idx} className="py-3 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
                       <span className="text-[10px] font-bold text-secondary font-label-caps uppercase">{w.category}</span>
-                      <p className="font-semibold text-sm text-on-surface">{w.subtopic}</p>
+                      <p className="font-semibold text-xs md:text-sm text-on-surface truncate">{w.subtopic}</p>
                       <span className="text-[11px] text-secondary font-data-mono">
-                        {w.unresolvedMistakeCount} butir salah belum tuntas · Total dihadapi: {w.totalEncountered} soal
+                        {w.unresolvedMistakeCount} salah belum tuntas · Total dihadapi: {w.totalEncountered} soal
                       </span>
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 shrink-0">
                       <span className={`font-data-mono font-bold text-sm ${
                         w.accuracy < 50 ? 'text-status-danger' : w.accuracy < 70 ? 'text-status-warning' : 'text-status-success'
                       }`}>
@@ -585,7 +473,7 @@ export const Dashboard: React.FC = () => {
                       </span>
                       <button
                         onClick={() => handleLaunchTargetedDrill(w.subtopic)}
-                        className="px-3.5 py-1.5 bg-primary text-on-primary font-bold text-xs rounded-lg hover:bg-surface-tint transition-all cursor-pointer shadow-sm"
+                        className="btn-primary py-1 px-3 text-xs"
                       >
                         DRILL
                       </button>
@@ -594,31 +482,31 @@ export const Dashboard: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <div className="p-6 text-center text-xs text-secondary bg-surface-container-low rounded-xl">
+              <div className="p-6 text-center text-xs text-secondary bg-surface-container-low/50 rounded-md">
                 Selesaikan minimal 1 simulasi CAT untuk mengaktifkan pemetaan kelemahan subtopik otomatis.
               </div>
             )}
           </div>
         </div>
 
-        {/* Right 4 Cols: Target & Quick Action Tools */}
+        {/* Right Column (4 cols): Target SKD Progress & Quick Actions */}
         <div className="lg:col-span-4 space-y-6">
           {/* Target Score Card */}
-          <div className="card-util p-5 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm">
-            <span className="font-label-caps text-label-caps text-primary uppercase tracking-wider block mb-2 font-bold">
-              SKD TARGET PROGRESS
+          <div className="card-academic p-5 bg-surface-container-lowest space-y-3">
+            <span className="font-label-caps text-[11px] text-secondary uppercase tracking-wider block font-bold">
+              TARGET SKD CPNS 2026
             </span>
-            <div className="flex items-baseline justify-between mb-2">
+            <div className="flex items-baseline justify-between">
               <span className="font-data-mono text-3xl font-bold text-on-surface">
                 {latestResult?.total_score || 0}
               </span>
-              <span className="font-data-mono text-sm text-secondary">
-                / target 550
+              <span className="font-data-mono text-xs text-secondary">
+                / target 472 (Maks 550)
               </span>
             </div>
 
             {/* Progress Bar */}
-            <div className="w-full bg-surface-container h-2 rounded-full overflow-hidden mb-4">
+            <div className="w-full bg-surface-container h-2 rounded-full overflow-hidden">
               <div
                 className="bg-primary h-full rounded-full transition-all duration-500"
                 style={{ width: `${Math.min(100, (((latestResult?.total_score || 0) / 550) * 100))}%` }}
@@ -627,21 +515,21 @@ export const Dashboard: React.FC = () => {
 
             {/* Sub-scores breakdown */}
             <div className="grid grid-cols-3 gap-2 pt-3 border-t border-surface-border text-center">
-              <div className="p-2 bg-surface-container-low rounded-xl border border-surface-border">
+              <div className="p-2 bg-surface-container-low/60 rounded-md border border-surface-border">
                 <span className="block text-[10px] font-bold text-secondary font-label-caps">TWK</span>
                 <span className="font-data-mono font-bold text-sm text-on-surface">
                   {latestResult?.score_twk || 0}
                 </span>
                 <span className="block text-[9px] text-secondary">PG: 65</span>
               </div>
-              <div className="p-2 bg-surface-container-low rounded-xl border border-surface-border">
+              <div className="p-2 bg-surface-container-low/60 rounded-md border border-surface-border">
                 <span className="block text-[10px] font-bold text-secondary font-label-caps">TIU</span>
                 <span className="font-data-mono font-bold text-sm text-on-surface">
                   {latestResult?.score_tiu || 0}
                 </span>
                 <span className="block text-[9px] text-secondary">PG: 80</span>
               </div>
-              <div className="p-2 bg-surface-container-low rounded-xl border border-surface-border">
+              <div className="p-2 bg-surface-container-low/60 rounded-md border border-surface-border">
                 <span className="block text-[10px] font-bold text-secondary font-label-caps">TKP</span>
                 <span className="font-data-mono font-bold text-sm text-on-surface">
                   {latestResult?.score_tkp || 0}
@@ -652,37 +540,20 @@ export const Dashboard: React.FC = () => {
           </div>
 
           {/* Quick Action Tools */}
-          <div className="card-util p-5 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm space-y-2.5">
-            <span className="font-label-caps text-label-caps text-secondary uppercase tracking-wider block mb-3 font-bold">
-              FITUR &amp; ARENA BELAJAR
+          <div className="card-academic p-5 bg-surface-container-lowest space-y-2">
+            <span className="font-label-caps text-[11px] text-secondary uppercase tracking-wider block mb-2 font-bold">
+              ALAT &amp; FITUR PENDUKUNG
             </span>
 
             <button
-              onClick={() => navigate('/duel')}
-              className="w-full p-3 border border-primary/30 rounded-xl bg-primary/5 hover:bg-primary/10 flex items-center justify-between transition-colors text-left shadow-sm cursor-pointer"
+              onClick={() => navigate('/mistake-bank')}
+              className="w-full p-2.5 border border-surface-border rounded-md bg-surface-container-low/40 hover:bg-surface-container flex items-center justify-between transition-colors text-left cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
-                <span className="material-symbols-outlined text-[22px] text-on-primary bg-primary rounded-lg p-1">sports_esports</span>
+                <span className="material-symbols-outlined text-[18px] text-status-danger">assignment_late</span>
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <h5 className="font-bold text-xs text-on-surface">Duel Arena Multiplayer</h5>
-                    <span className="text-[9px] font-black px-1.5 py-0.2 rounded bg-primary text-on-primary">HOT</span>
-                  </div>
-                  <p className="text-[11px] text-secondary">Adu kuis 1v1 dengan Power-Up &amp; Bot AI</p>
-                </div>
-              </div>
-              <span className="material-symbols-outlined text-[16px] text-secondary">chevron_right</span>
-            </button>
-
-            <button
-              onClick={() => navigate('/stitcher')}
-              className="w-full p-3 border border-surface-border rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-between transition-colors text-left cursor-pointer"
-            >
-              <div className="flex items-center gap-2.5">
-                <span className="material-symbols-outlined text-[20px] text-primary">view_stream</span>
-                <div>
-                  <h5 className="font-bold text-xs text-on-surface">Canvas Image Stitcher</h5>
-                  <p className="text-[11px] text-secondary">Gabungkan gambar tabel/soal &amp; ekspor WebP</p>
+                  <h5 className="font-bold text-xs text-on-surface">Mistake Bank</h5>
+                  <p className="text-[11px] text-secondary">{unresolvedMistakes.length} butir perlu diselesaikan</p>
                 </div>
               </div>
               <span className="material-symbols-outlined text-[16px] text-secondary">chevron_right</span>
@@ -690,13 +561,27 @@ export const Dashboard: React.FC = () => {
 
             <button
               onClick={() => navigate('/ai-tutor')}
-              className="w-full p-3 border border-surface-border rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-between transition-colors text-left cursor-pointer"
+              className="w-full p-2.5 border border-surface-border rounded-md bg-surface-container-low/40 hover:bg-surface-container flex items-center justify-between transition-colors text-left cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
-                <span className="material-symbols-outlined text-[20px] text-primary">psychology</span>
+                <span className="material-symbols-outlined text-[18px] text-accent">auto_awesome</span>
                 <div>
-                  <h5 className="font-bold text-xs text-on-surface">AI Tutor Workspace</h5>
-                  <p className="text-[11px] text-secondary">Konsultasi regulasi UU 43/2009 &amp; rumus cepat</p>
+                  <h5 className="font-bold text-xs text-on-surface">AI Bedah Soal (BYOK)</h5>
+                  <p className="text-[11px] text-secondary">Konsultasi UU 43/2009 &amp; trik TIU</p>
+                </div>
+              </div>
+              <span className="material-symbols-outlined text-[16px] text-secondary">chevron_right</span>
+            </button>
+
+            <button
+              onClick={() => navigate('/duel')}
+              className="w-full p-2.5 border border-surface-border rounded-md bg-surface-container-low/40 hover:bg-surface-container flex items-center justify-between transition-colors text-left cursor-pointer"
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="material-symbols-outlined text-[18px] text-primary">sports_esports</span>
+                <div>
+                  <h5 className="font-bold text-xs text-on-surface">Duel Arena 1v1</h5>
+                  <p className="text-[11px] text-secondary">Latihan cepat lawan AI Bot / Teman</p>
                 </div>
               </div>
               <span className="material-symbols-outlined text-[16px] text-secondary">chevron_right</span>
@@ -705,16 +590,13 @@ export const Dashboard: React.FC = () => {
             {userRole === 'ADMIN' && (
               <button
                 onClick={() => navigate('/import')}
-                className="w-full p-3 border border-surface-border rounded-xl bg-surface-container-low hover:bg-surface-container flex items-center justify-between transition-colors text-left"
+                className="w-full p-2.5 border border-surface-border rounded-md bg-surface-container-low/40 hover:bg-surface-container flex items-center justify-between transition-colors text-left cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[20px] text-primary">upload_file</span>
+                  <span className="material-symbols-outlined text-[18px] text-primary">upload_file</span>
                   <div>
-                    <div className="flex items-center gap-1">
-                      <h5 className="font-semibold text-xs text-on-surface">Import Soal JSON/CSV</h5>
-                      <span className="text-[9px] font-bold px-1 rounded bg-primary text-on-primary">ADMIN</span>
-                    </div>
-                    <p className="text-[11px] text-secondary">Digitasi paket soal Sang Tutor</p>
+                    <h5 className="font-bold text-xs text-on-surface">Import Soal (Admin)</h5>
+                    <p className="text-[11px] text-secondary">Digitasi paket soal JSON/CSV</p>
                   </div>
                 </div>
                 <span className="material-symbols-outlined text-[16px] text-secondary">chevron_right</span>

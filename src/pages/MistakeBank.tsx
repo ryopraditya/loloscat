@@ -171,121 +171,140 @@ export const MistakeBank: React.FC = () => {
     await updateMistake(item.id, { is_resolved: !item.is_resolved });
   };
 
+  // Mobile Filter Drawer state
+  const [showMobileFilterDrawer, setShowMobileFilterDrawer] = useState(false);
+
+  const activeFilterCount = useMemo(() => {
+    let count = 0;
+    if (filterCategory !== 'ALL') count++;
+    if (filterStatus !== 'ALL') count++;
+    if (filterSubtopic !== 'ALL') count++;
+    if (filterReason !== 'ALL') count++;
+    if (searchQuery.trim() !== '') count++;
+    return count;
+  }, [filterCategory, filterStatus, filterSubtopic, filterReason, searchQuery]);
+
+  const resetFilters = () => {
+    setFilterCategory('ALL');
+    setFilterStatus('ALL');
+    setFilterSubtopic('ALL');
+    setFilterReason('ALL');
+    setSearchQuery('');
+  };
+
   return (
     <div className="p-4 md:p-container-padding max-w-max-width-content mx-auto space-y-6">
-      {/* Top Banner */}
+      {/* ── TOP HEADER & PRIMARY CTA ── */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-surface-border pb-4">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5 flex-wrap">
             <h2 className="font-display-lg text-2xl md:text-3xl font-bold text-on-surface">
-              Mistake Bank &amp; Remedial 2.0
+              Mistake Bank
             </h2>
-            <span className="text-xs px-2.5 py-0.5 bg-red-100 text-status-danger rounded-full font-data-mono font-bold border border-red-200">
-              {unresolvedCount} Belum Dikuasai
+            <span className="text-xs px-2.5 py-0.5 bg-rose-50 text-status-danger rounded-full font-data-mono font-bold border border-rose-200">
+              {unresolvedCount} Butir Perlu Remedial
             </span>
           </div>
-          <p className="font-body-md text-secondary text-sm mt-1">
-            Koleksi otomatis butir soal yang salah dijawab dengan klasifikasi penyebab kesalahan, catatan konsep, dan blind drill.
+          <p className="font-body-md text-secondary text-xs md:text-sm mt-1">
+            Koleksi butir soal salah otomatis dengan prioritas remedial, diagnosis konsep, dan blind review.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex items-center gap-3">
           {unresolvedCount > 0 && (
             <button
               onClick={() => handleStartBatchRemedial()}
-              className="px-5 py-2.5 bg-primary text-on-primary font-bold text-xs rounded-xl hover:bg-surface-tint transition-all flex items-center gap-2 shadow-md cursor-pointer"
+              className="btn-primary py-2.5 px-5 text-sm w-full sm:w-auto"
             >
               <span className="material-symbols-outlined text-[18px]">play_circle</span>
-              <span>Mulai Remedial Drill ({unresolvedCount} Soal)</span>
+              <span>Mulai Drill Remedial ({unresolvedCount} Soal)</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Summary Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border flex items-center gap-3 shadow-sm">
-          <div className="w-10 h-10 rounded-xl bg-red-50 text-status-danger border border-red-200 flex items-center justify-center">
-            <span className="material-symbols-outlined text-[22px]">assignment_late</span>
+      {/* ── METRIC SUMMARY ── */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="card-academic p-4 bg-surface-container-lowest flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-md bg-rose-50 text-status-danger border border-rose-200 flex items-center justify-center shrink-0">
+            <span className="material-symbols-outlined text-[20px]">assignment_late</span>
           </div>
           <div>
             <span className="text-[10px] font-bold text-secondary font-label-caps uppercase">BELUM DIKUASAI</span>
-            <div className="font-data-mono text-xl font-extrabold text-status-danger">{unresolvedCount} Soal</div>
+            <div className="font-data-mono text-xl font-bold text-status-danger">{unresolvedCount} Soal</div>
           </div>
         </div>
 
-        <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border flex items-center gap-3 shadow-sm">
-          <div className="w-10 h-10 rounded-xl bg-green-50 text-status-success border border-green-200 flex items-center justify-center">
-            <span className="material-symbols-outlined text-[22px]">task_alt</span>
+        <div className="card-academic p-4 bg-surface-container-lowest flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-md bg-emerald-50 text-status-success border border-emerald-200 flex items-center justify-center shrink-0">
+            <span className="material-symbols-outlined text-[20px]">task_alt</span>
           </div>
           <div>
             <span className="text-[10px] font-bold text-secondary font-label-caps uppercase">TELAH TUNTAS</span>
-            <div className="font-data-mono text-xl font-extrabold text-status-success">{resolvedCount} Soal</div>
+            <div className="font-data-mono text-xl font-bold text-status-success">{resolvedCount} Soal</div>
           </div>
         </div>
 
-        <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border flex items-center gap-3 shadow-sm">
-          <div className="w-10 h-10 rounded-xl bg-blue-50 text-primary border border-blue-200 flex items-center justify-center">
-            <span className="material-symbols-outlined text-[22px]">percent</span>
+        <div className="card-academic p-4 bg-surface-container-lowest flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-md bg-teal-50 text-accent border border-teal-200 flex items-center justify-center shrink-0">
+            <span className="material-symbols-outlined text-[20px]">percent</span>
           </div>
           <div>
             <span className="text-[10px] font-bold text-secondary font-label-caps uppercase">TINGKAT PEMULIHAN</span>
-            <div className="font-data-mono text-xl font-extrabold text-primary">
+            <div className="font-data-mono text-xl font-bold text-on-surface">
               {mistakes.length > 0 ? Math.round((resolvedCount / mistakes.length) * 100) : 100}%
             </div>
           </div>
         </div>
       </div>
 
-      {/* ── MISTAKE INTELLIGENCE: REPEATED MISTAKES & CAUSE TRENDS ── */}
+      {/* ── REPEATED MISTAKES ALERT ── */}
       {mistakeIntel.repeatedMistakesCount > 0 && (
-        <div className="card-util p-4 md:p-5 bg-purple-50/70 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
+        <div className="card-academic p-4 bg-purple-50/70 dark:bg-purple-950/20 border-purple-200 dark:border-purple-800/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="p-2.5 bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 rounded-xl shrink-0">
-              <span className="material-symbols-outlined text-2xl">priority_high</span>
+            <div className="p-2 bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300 rounded-md shrink-0">
+              <span className="material-symbols-outlined text-xl">priority_high</span>
             </div>
-            <div className="space-y-0.5">
+            <div>
               <div className="flex items-center gap-2">
                 <h4 className="font-headline-sm text-sm font-bold text-on-surface">
-                  Deteksi Kesalahan Berulang ({mistakeIntel.repeatedMistakesCount} Soal Gagal &ge; 2 Kali)
+                  Kesalahan Berulang ({mistakeIntel.repeatedMistakesCount} Soal Gagal &ge; 2 Kali)
                 </h4>
-                <span className="text-[10px] font-bold px-2 py-0.2 rounded-full bg-purple-200 text-purple-800">
-                  Prioritas Utama
+                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-purple-200 text-purple-800">
+                  Prioritas
                 </span>
               </div>
-              <p className="text-xs text-secondary max-w-2xl leading-relaxed">
-                Soal-soal ini mengalami kegagalan berulang. Disarankan untuk membedah konsep dan mencoba ulang dengan mode blind-answer.
+              <p className="text-xs text-secondary mt-0.5 leading-relaxed">
+                Soal-soal ini mengalami kegagalan berulang. Disarankan untuk membedah konsep dan mencoba drill blind-answer.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={() => {
-                const repeatedItems = mistakes.filter((m) => (m.wrong_count || 1) >= 2 && !m.is_resolved);
-                handleStartBatchRemedial(repeatedItems.length > 0 ? repeatedItems : undefined);
-              }}
-              className="px-4 py-2 bg-purple-600 text-white font-bold text-xs rounded-xl hover:bg-purple-700 transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
-            >
-              <span className="material-symbols-outlined text-sm">target</span>
-              <span>Drill Soal Berulang ({mistakeIntel.repeatedMistakesCount})</span>
-            </button>
-          </div>
+          <button
+            onClick={() => {
+              const repeatedItems = mistakes.filter((m) => (m.wrong_count || 1) >= 2 && !m.is_resolved);
+              handleStartBatchRemedial(repeatedItems.length > 0 ? repeatedItems : undefined);
+            }}
+            className="btn-primary bg-purple-700 hover:bg-purple-800 border-purple-800 text-white text-xs py-2 px-3.5 shrink-0"
+          >
+            <span className="material-symbols-outlined text-[16px]">target</span>
+            <span>Drill Soal Berulang ({mistakeIntel.repeatedMistakesCount})</span>
+          </button>
         </div>
       )}
 
-      {/* Filter and Search Bar */}
-      <div className="card-util p-4 bg-surface-container-lowest rounded-2xl border border-surface-border flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 shadow-sm">
-        {/* Category Buttons */}
-        <div className="flex flex-wrap items-center gap-1.5">
+      {/* ── DESKTOP FILTER BAR (Visible on md+) ── */}
+      <div className="hidden md:flex card-academic p-3.5 bg-surface-container-lowest items-center justify-between gap-3">
+        {/* Category Pills */}
+        <div className="flex items-center gap-1">
           {['ALL', 'TWK', 'TIU', 'TKP', 'SKB'].map((cat) => (
             <button
               key={cat}
               onClick={() => setFilterCategory(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer ${
                 filterCategory === cat
                   ? 'bg-primary text-on-primary'
-                  : 'border border-surface-border bg-surface-container-low text-secondary hover:bg-surface-container'
+                  : 'bg-surface-container-low text-secondary hover:bg-surface-container border border-surface-border'
               }`}
             >
               {cat === 'ALL' ? 'Semua Kategori' : cat}
@@ -293,22 +312,22 @@ export const MistakeBank: React.FC = () => {
           ))}
         </div>
 
-        {/* Status, Reason & Subtopic Filters + Search */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* Dropdowns + Search */}
+        <div className="flex items-center gap-2 flex-1 justify-end max-w-2xl">
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value as any)}
-            className="px-2.5 py-1.5 border border-surface-border rounded-lg text-xs bg-surface-bright text-on-surface"
+            className="px-2.5 py-1.5 border border-surface-border rounded-md text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary"
           >
             <option value="ALL">Semua Status</option>
-            <option value="UNRESOLVED">Perlu Drill (Belum Tuntas)</option>
-            <option value="RESOLVED">Tuntas (Telah Dikuasai)</option>
+            <option value="UNRESOLVED">Perlu Drill</option>
+            <option value="RESOLVED">Tuntas</option>
           </select>
 
           <select
             value={filterReason}
             onChange={(e) => setFilterReason(e.target.value)}
-            className="px-2.5 py-1.5 border border-surface-border rounded-lg text-xs bg-surface-bright text-on-surface"
+            className="px-2.5 py-1.5 border border-surface-border rounded-md text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary"
           >
             <option value="ALL">Semua Penyebab</option>
             <option value="MISREAD">Salah Baca / Kurang Teliti</option>
@@ -323,7 +342,7 @@ export const MistakeBank: React.FC = () => {
             <select
               value={filterSubtopic}
               onChange={(e) => setFilterSubtopic(e.target.value)}
-              className="px-2.5 py-1.5 border border-surface-border rounded-lg text-xs bg-surface-bright text-on-surface max-w-[140px]"
+              className="px-2.5 py-1.5 border border-surface-border rounded-md text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary max-w-[150px]"
             >
               <option value="ALL">Semua Subtopik</option>
               {availableSubtopics.map((st) => (
@@ -332,23 +351,195 @@ export const MistakeBank: React.FC = () => {
             </select>
           )}
 
-          <div className="relative flex-1 min-w-[180px]">
-            <span className="material-symbols-outlined absolute left-2.5 top-2 text-secondary text-[16px]">
+          <div className="relative min-w-[160px]">
+            <span className="material-symbols-outlined absolute left-2.5 top-1.5 text-secondary text-[16px]">
               search
             </span>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari subtopik / catatan..."
-              className="w-full pl-8 pr-3 py-1.5 border border-surface-border rounded-lg text-xs bg-surface-bright text-on-surface focus:outline-none focus:border-primary"
+              placeholder="Cari soal..."
+              className="w-full pl-8 pr-3 py-1.5 border border-surface-border rounded-md text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary"
             />
           </div>
         </div>
       </div>
 
-      {/* Mistake Items Table */}
-      <div className="card-util bg-surface-container-lowest rounded-2xl border border-surface-border overflow-hidden shadow-sm">
+      {/* ── MOBILE FILTER BAR (Visible on mobile < md) ── */}
+      <div className="md:hidden space-y-2">
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowMobileFilterDrawer(true)}
+            className="flex-1 btn-secondary py-2 px-3 text-xs flex items-center justify-between"
+          >
+            <div className="flex items-center gap-2">
+              <span className="material-symbols-outlined text-[18px]">tune</span>
+              <span className="font-bold">Filter & Urutkan</span>
+            </div>
+            {activeFilterCount > 0 && (
+              <span className="px-1.5 py-0.2 rounded-full bg-primary text-on-primary text-[10px] font-bold font-data-mono">
+                {activeFilterCount}
+              </span>
+            )}
+          </button>
+
+          {activeFilterCount > 0 && (
+            <button
+              onClick={resetFilters}
+              className="btn-ghost py-2 px-2 text-xs text-status-danger"
+              title="Reset Filter"
+            >
+              Reset
+            </button>
+          )}
+        </div>
+
+        {/* Active Filter Chips on Mobile */}
+        {activeFilterCount > 0 && (
+          <div className="flex flex-wrap gap-1.5 text-[11px]">
+            {filterCategory !== 'ALL' && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container border border-surface-border text-on-surface font-semibold">
+                Kategori: {filterCategory}
+                <button onClick={() => setFilterCategory('ALL')} className="text-secondary hover:text-on-surface">×</button>
+              </span>
+            )}
+            {filterStatus !== 'ALL' && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container border border-surface-border text-on-surface font-semibold">
+                Status: {filterStatus === 'UNRESOLVED' ? 'Perlu Drill' : 'Tuntas'}
+                <button onClick={() => setFilterStatus('ALL')} className="text-secondary hover:text-on-surface">×</button>
+              </span>
+            )}
+            {filterReason !== 'ALL' && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container border border-surface-border text-on-surface font-semibold">
+                Penyebab: {filterReason}
+                <button onClick={() => setFilterReason('ALL')} className="text-secondary hover:text-on-surface">×</button>
+              </span>
+            )}
+            {searchQuery && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container border border-surface-border text-on-surface font-semibold">
+                Cari: "{searchQuery}"
+                <button onClick={() => setSearchQuery('')} className="text-secondary hover:text-on-surface">×</button>
+              </span>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* ── MOBILE FILTER DRAWER / BOTTOM SHEET MODAL ── */}
+      {showMobileFilterDrawer && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4">
+          <div className="bg-surface-container-lowest border-t sm:border border-surface-border rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom-5">
+            <div className="flex items-center justify-between border-b border-surface-border pb-3">
+              <h3 className="font-headline-md text-base font-bold text-on-surface">
+                Filter Mistake Bank
+              </h3>
+              <button
+                onClick={() => setShowMobileFilterDrawer(false)}
+                className="text-secondary hover:text-on-surface p-1"
+              >
+                <span className="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
+
+            <div className="space-y-3.5 text-xs">
+              <div>
+                <label className="block font-bold text-on-surface mb-1">Cari Soal / Konsep</label>
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Cari teks soal atau catatan..."
+                  className="w-full px-3 py-2 border border-surface-border rounded-md bg-surface-container-lowest text-on-surface"
+                />
+              </div>
+
+              <div>
+                <label className="block font-bold text-on-surface mb-1">Kategori Subtes</label>
+                <div className="grid grid-cols-5 gap-1.5">
+                  {['ALL', 'TWK', 'TIU', 'TKP', 'SKB'].map((cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => setFilterCategory(cat)}
+                      className={`py-1.5 rounded-md font-bold text-center border ${
+                        filterCategory === cat
+                          ? 'bg-primary text-on-primary border-primary'
+                          : 'bg-surface-container-low text-secondary border-surface-border'
+                      }`}
+                    >
+                      {cat === 'ALL' ? 'Semua' : cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-bold text-on-surface mb-1">Status Remedial</label>
+                <select
+                  value={filterStatus}
+                  onChange={(e) => setFilterStatus(e.target.value as any)}
+                  className="w-full px-3 py-2 border border-surface-border rounded-md bg-surface-container-lowest text-on-surface"
+                >
+                  <option value="ALL">Semua Status</option>
+                  <option value="UNRESOLVED">Perlu Drill (Belum Tuntas)</option>
+                  <option value="RESOLVED">Tuntas (Telah Dikuasai)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block font-bold text-on-surface mb-1">Penyebab Kesalahan</label>
+                <select
+                  value={filterReason}
+                  onChange={(e) => setFilterReason(e.target.value)}
+                  className="w-full px-3 py-2 border border-surface-border rounded-md bg-surface-container-lowest text-on-surface"
+                >
+                  <option value="ALL">Semua Penyebab</option>
+                  <option value="MISREAD">Salah Baca / Kurang Teliti</option>
+                  <option value="CONCEPT_GAP">Belum Paham Konsep</option>
+                  <option value="TIME_PRESSURE">Kehabisan Waktu</option>
+                  <option value="CALCULATION_ERROR">Salah Hitung</option>
+                  <option value="CARELESS">Terburu-buru</option>
+                  <option value="OTHER">Lainnya</option>
+                </select>
+              </div>
+
+              {availableSubtopics.length > 0 && (
+                <div>
+                  <label className="block font-bold text-on-surface mb-1">Subtopik</label>
+                  <select
+                    value={filterSubtopic}
+                    onChange={(e) => setFilterSubtopic(e.target.value)}
+                    className="w-full px-3 py-2 border border-surface-border rounded-md bg-surface-container-lowest text-on-surface"
+                  >
+                    <option value="ALL">Semua Subtopik</option>
+                    {availableSubtopics.map((st) => (
+                      <option key={st} value={st}>{st}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+
+            <div className="flex gap-2 pt-2 border-t border-surface-border">
+              <button
+                onClick={resetFilters}
+                className="btn-secondary flex-1 py-2.5"
+              >
+                Reset
+              </button>
+              <button
+                onClick={() => setShowMobileFilterDrawer(false)}
+                className="btn-primary flex-1 py-2.5"
+              >
+                Terapkan Filter
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── QUESTION LIST (DESKTOP TABLE & MOBILE CARD VIEW) ── */}
+      <div className="card-academic bg-surface-container-lowest overflow-hidden">
         {filteredMistakes.length === 0 ? (
           <div className="p-12 text-center space-y-3">
             <span className="material-symbols-outlined text-4xl text-secondary">sentiment_satisfied</span>
@@ -360,139 +551,232 @@ export const MistakeBank: React.FC = () => {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="table-util w-full text-xs">
-              <thead>
-                <tr>
-                  <th className="w-16">Kategori</th>
-                  <th>Subtopik / Butir Soal &amp; Catatan</th>
-                  <th className="w-36">Penyebab Kesalahan</th>
-                  <th className="text-center w-20">Salah</th>
-                  <th className="w-36">Jawaban Terakhir</th>
-                  <th className="w-28 text-center">Status</th>
-                  <th className="text-right w-44">Aksi Remedial</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredMistakes.map((item) => {
-                  const q = item.question;
-                  if (!q) return null;
-                  const isKeyRevealed = revealedKeyIds.has(item.id);
-                  const reasonMeta = item.mistake_reason ? MISTAKE_REASON_LABELS[item.mistake_reason] : null;
-                  const priority = calculateMistakePriorityScore(item);
-                  const isRepeated = (item.wrong_count || 1) >= 2;
+          <>
+            {/* Desktop Table View (md+) */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="table-util w-full text-xs">
+                <thead>
+                  <tr>
+                    <th className="w-16">Kategori</th>
+                    <th>Subtopik / Butir Soal &amp; Catatan</th>
+                    <th className="w-36">Penyebab Kesalahan</th>
+                    <th className="text-center w-20">Salah</th>
+                    <th className="w-36">Jawaban Terakhir</th>
+                    <th className="w-28 text-center">Status</th>
+                    <th className="text-right w-44">Aksi Remedial</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredMistakes.map((item) => {
+                    const q = item.question;
+                    if (!q) return null;
+                    const isKeyRevealed = revealedKeyIds.has(item.id);
+                    const priority = calculateMistakePriorityScore(item);
+                    const isRepeated = (item.wrong_count || 1) >= 2;
 
-                  return (
-                    <tr key={item.id} className="hover:bg-surface-container-low/50 transition-colors">
-                      <td>
-                        <span className="font-label-caps text-[10px] font-bold px-2 py-0.5 rounded border border-surface-border bg-surface-container-low">
+                    return (
+                      <tr key={item.id} className="hover:bg-surface-container-low/40 transition-colors">
+                        <td>
+                          <span className="font-label-caps text-[10px] font-bold px-2 py-0.5 rounded border border-surface-border bg-surface-container-low">
+                            {q.category}
+                          </span>
+                        </td>
+                        <td>
+                          <div className="flex items-center gap-1.5 mb-0.5">
+                            <p className="font-semibold text-xs text-on-surface">
+                              {q.subtopic || 'Umum'}
+                            </p>
+                            {isRepeated && (
+                              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-purple-100 text-purple-700 border border-purple-200">
+                                Berulang {item.wrong_count}x
+                              </span>
+                            )}
+                            {priority >= 50 && (
+                              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-rose-50 text-status-danger border border-rose-200">
+                                P{priority}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-secondary line-clamp-2">
+                            {q.text}
+                          </p>
+                          {item.notes && (
+                            <div className="mt-1 flex items-center gap-1 text-[11px] text-accent font-medium">
+                              <span className="material-symbols-outlined text-[14px]">edit_note</span>
+                              <span className="italic line-clamp-1">{item.notes}</span>
+                            </div>
+                          )}
+                        </td>
+                        <td>
+                          <select
+                            value={item.mistake_reason || ''}
+                            onChange={(e) => handleChangeReason(item, e.target.value as MistakeReason)}
+                            className="px-2 py-1 text-[11px] border border-surface-border rounded-md bg-surface-container-low text-on-surface font-medium focus:outline-none focus:border-primary"
+                          >
+                            <option value="">Pilih Penyebab...</option>
+                            <option value="MISREAD">Salah Baca / Kurang Teliti</option>
+                            <option value="CONCEPT_GAP">Belum Paham Konsep</option>
+                            <option value="TIME_PRESSURE">Kehabisan Waktu</option>
+                            <option value="CALCULATION_ERROR">Salah Hitung</option>
+                            <option value="CARELESS">Terburu-buru</option>
+                            <option value="OTHER">Lainnya</option>
+                          </select>
+                        </td>
+                        <td className="text-center font-data-mono font-bold text-status-danger">
+                          {item.wrong_count}x
+                        </td>
+                        <td className="text-xs font-data-mono">
+                          <div>
+                            <span>Dipilih: <b className="text-status-danger">{item.last_user_answer || '-'}</b></span>
+                          </div>
+                          <div className="mt-0.5">
+                            {isKeyRevealed ? (
+                              <span>Kunci: <b className="text-status-success">{q.correct_answer}</b></span>
+                            ) : (
+                              <button
+                                onClick={() => toggleKeyReveal(item.id)}
+                                className="text-[10px] text-accent hover:underline font-sans cursor-pointer"
+                              >
+                                [Buka Kunci]
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                        <td className="text-center">
+                          <button
+                            onClick={() => handleToggleResolved(item)}
+                            className={`text-[10px] font-bold px-2 py-0.5 rounded-sm cursor-pointer transition-all border ${
+                              item.is_resolved
+                                ? 'bg-emerald-50 text-status-success border-emerald-300 hover:bg-emerald-100'
+                                : 'bg-rose-50 text-status-danger border-rose-300 hover:bg-rose-100'
+                            }`}
+                            title="Klik untuk ubah status"
+                          >
+                            {item.is_resolved ? '✓ Tuntas' : 'Perlu Drill'}
+                          </button>
+                        </td>
+                        <td className="text-right">
+                          <div className="flex items-center justify-end gap-1.5">
+                            <button
+                              onClick={() => handleOpenNoteEditor(item)}
+                              className="p-1 border border-surface-border rounded-md text-secondary hover:text-on-surface hover:bg-surface-container cursor-pointer"
+                              title="Tulis Catatan / Key Takeaway"
+                            >
+                              <span className="material-symbols-outlined text-[16px]">edit_note</span>
+                            </button>
+                            <button
+                              onClick={() => setViewDiscussionItem(item)}
+                              className="btn-secondary py-1 px-2.5 text-xs"
+                              title="Lihat Pembahasan"
+                            >
+                              Pembahasan
+                            </button>
+                            <button
+                              onClick={() => handleStartSingleDrill(item)}
+                              className="btn-primary py-1 px-3 text-xs"
+                            >
+                              Drill
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile Card View (< md) */}
+            <div className="md:hidden divide-y divide-surface-border">
+              {filteredMistakes.map((item) => {
+                const q = item.question;
+                if (!q) return null;
+                const isKeyRevealed = revealedKeyIds.has(item.id);
+                const priority = calculateMistakePriorityScore(item);
+                const isRepeated = (item.wrong_count || 1) >= 2;
+
+                return (
+                  <div key={item.id} className="p-4 space-y-3">
+                    {/* Header */}
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-label-caps text-[10px] font-bold px-1.5 py-0.2 rounded border border-surface-border bg-surface-container-low">
                           {q.category}
                         </span>
-                      </td>
-                      <td>
-                        <div className="flex items-center gap-1.5 mb-0.5">
-                          <p className="font-semibold text-xs text-on-surface">
-                            {q.subtopic || 'Umum'}
-                          </p>
-                          {isRepeated && (
-                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-purple-100 text-purple-700 border border-purple-200">
-                              Berulang {item.wrong_count}x
-                            </span>
-                          )}
-                          {priority >= 50 && (
-                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-red-100 text-status-danger border border-red-200">
-                              P{priority}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-secondary line-clamp-2">
-                          {q.text}
-                        </p>
-                        {item.notes && (
-                          <div className="mt-1 flex items-center gap-1 text-[11px] text-primary font-medium">
-                            <span className="material-symbols-outlined text-[14px]">edit_note</span>
-                            <span className="italic line-clamp-1">{item.notes}</span>
-                          </div>
+                        <span className="text-xs font-bold text-on-surface truncate">
+                          {q.subtopic || 'Umum'}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        {isRepeated && (
+                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-purple-100 text-purple-700">
+                            {item.wrong_count}x Salah
+                          </span>
                         )}
-                      </td>
-                      <td>
-                        <select
-                          value={item.mistake_reason || ''}
-                          onChange={(e) => handleChangeReason(item, e.target.value as MistakeReason)}
-                          className="px-2 py-1 text-[11px] border border-surface-border rounded-lg bg-surface-container-low text-on-surface font-medium focus:outline-none focus:border-primary"
-                        >
-                          <option value="">Pilih Penyebab...</option>
-                          <option value="MISREAD">Salah Baca / Kurang Teliti</option>
-                          <option value="CONCEPT_GAP">Belum Paham Konsep</option>
-                          <option value="TIME_PRESSURE">Kehabisan Waktu</option>
-                          <option value="CALCULATION_ERROR">Salah Hitung</option>
-                          <option value="CARELESS">Terburu-buru</option>
-                          <option value="OTHER">Lainnya</option>
-                        </select>
-                      </td>
-                      <td className="text-center font-data-mono font-bold text-status-danger">
-                        {item.wrong_count}x
-                      </td>
-                      <td className="text-xs font-data-mono">
-                        <div>
-                          <span>Dipilih: <b className="text-status-danger">{item.last_user_answer || '-'}</b></span>
-                        </div>
-                        <div className="mt-0.5">
-                          {isKeyRevealed ? (
-                            <span>Kunci: <b className="text-status-success">{q.correct_answer}</b></span>
-                          ) : (
-                            <button
-                              onClick={() => toggleKeyReveal(item.id)}
-                              className="text-[10px] text-primary hover:underline font-sans cursor-pointer"
-                            >
-                              [Buka Kunci]
-                            </button>
-                          )}
-                        </div>
-                      </td>
-                      <td className="text-center">
                         <button
                           onClick={() => handleToggleResolved(item)}
-                          className={`text-[10px] font-bold px-2.5 py-1 rounded-full cursor-pointer transition-all border ${
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-sm border ${
                             item.is_resolved
-                              ? 'bg-green-100 text-status-success border-green-300 hover:bg-green-200'
-                              : 'bg-red-100 text-status-danger border-red-300 hover:bg-red-200'
+                              ? 'bg-emerald-50 text-status-success border-emerald-300'
+                              : 'bg-rose-50 text-status-danger border-rose-300'
                           }`}
-                          title="Klik untuk ubah status"
                         >
                           {item.is_resolved ? '✓ Tuntas' : 'Perlu Drill'}
                         </button>
-                      </td>
-                      <td className="text-right">
-                        <div className="flex items-center justify-end gap-1.5">
-                          <button
-                            onClick={() => handleOpenNoteEditor(item)}
-                            className="p-1 border border-surface-border rounded-lg text-secondary hover:text-on-surface hover:bg-surface-container cursor-pointer"
-                            title="Tulis Catatan / Key Takeaway"
-                          >
-                            <span className="material-symbols-outlined text-[16px]">edit_note</span>
-                          </button>
-                          <button
-                            onClick={() => setViewDiscussionItem(item)}
-                            className="px-2.5 py-1 border border-surface-border rounded-lg text-xs text-secondary hover:text-on-surface hover:bg-surface-container cursor-pointer"
-                            title="Lihat Pembahasan"
-                          >
-                            Pembahasan
-                          </button>
-                          <button
-                            onClick={() => handleStartSingleDrill(item)}
-                            className="px-3 py-1 bg-primary text-on-primary rounded-lg text-xs font-bold hover:bg-surface-tint cursor-pointer"
-                          >
-                            Drill
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                      </div>
+                    </div>
+
+                    {/* Question snippet */}
+                    <p className="text-xs text-secondary leading-relaxed line-clamp-3">
+                      {q.text}
+                    </p>
+
+                    {/* Answer snapshot */}
+                    <div className="p-2.5 bg-surface-container-low/60 rounded-md text-xs flex items-center justify-between font-data-mono">
+                      <span>Dipilih: <b className="text-status-danger">{item.last_user_answer || '-'}</b></span>
+                      {isKeyRevealed ? (
+                        <span>Kunci: <b className="text-status-success">{q.correct_answer}</b></span>
+                      ) : (
+                        <button
+                          onClick={() => toggleKeyReveal(item.id)}
+                          className="text-[11px] text-accent font-sans font-bold hover:underline"
+                        >
+                          Lihat Kunci
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex items-center justify-between gap-2 pt-1">
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          onClick={() => handleOpenNoteEditor(item)}
+                          className="btn-secondary py-1.5 px-2.5 text-xs"
+                          title="Catatan"
+                        >
+                          <span className="material-symbols-outlined text-[15px]">edit_note</span>
+                          <span>{item.notes ? 'Catatan (1)' : 'Catatan'}</span>
+                        </button>
+                        <button
+                          onClick={() => setViewDiscussionItem(item)}
+                          className="btn-secondary py-1.5 px-2.5 text-xs"
+                        >
+                          Pembahasan
+                        </button>
+                      </div>
+
+                      <button
+                        onClick={() => handleStartSingleDrill(item)}
+                        className="btn-primary py-1.5 px-4 text-xs font-bold"
+                      >
+                        Drill
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </>
         )}
       </div>
 

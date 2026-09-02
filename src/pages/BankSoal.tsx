@@ -155,7 +155,7 @@ export const BankSoal: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-surface-border pb-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="font-label-caps text-[10px] font-bold px-2 py-0.5 rounded border uppercase text-secondary bg-surface-container-low border-surface-border">
+            <span className="font-label-caps text-[10px] font-bold px-2 py-0.5 rounded-sm border uppercase text-secondary bg-surface-container border-surface-border">
               Repository Soal & Pembahasan
             </span>
             <span className="text-xs text-secondary font-data-mono">
@@ -163,21 +163,17 @@ export const BankSoal: React.FC = () => {
             </span>
           </div>
           <h2 className="font-display-lg text-2xl md:text-3xl font-bold text-on-surface">
-            Bank Soal & Manajemen Paket
+            Bank Soal & Paket
           </h2>
-          <p className="font-body-md text-secondary text-sm">
+          <p className="font-body-md text-secondary text-xs sm:text-sm">
             Tinjau dan kelola seluruh butir soal simulasi CAT serta regulasi kearsipan
           </p>
         </div>
 
         {/* Authenticated Role Status & Import Button */}
-        <div className="flex flex-wrap items-center gap-3">
-          <div className={`px-3 py-1.5 rounded border text-xs font-bold flex items-center gap-1.5 ${
-            userRole === 'ADMIN'
-              ? 'bg-primary text-on-primary border-primary shadow-sm'
-              : 'bg-surface-container-low text-on-surface border-surface-border'
-          }`}>
-            <span className="material-symbols-outlined text-[16px]">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="px-3 py-1.5 rounded-md border text-xs font-bold flex items-center gap-1.5 bg-surface-container text-on-surface border-surface-border">
+            <span className="material-symbols-outlined text-[16px] text-primary">
               {userRole === 'ADMIN' ? 'admin_panel_settings' : 'school'}
             </span>
             <span>{userRole === 'ADMIN' ? 'Akses: Administrator' : 'Akses: Peserta'}</span>
@@ -186,7 +182,7 @@ export const BankSoal: React.FC = () => {
           {userRole === 'ADMIN' && (
             <button
               onClick={() => navigate('/import')}
-              className="px-4 py-2 bg-primary text-on-primary font-bold text-xs rounded hover:bg-surface-tint flex items-center gap-1.5 shadow-sm"
+              className="btn-primary py-1.5 px-3.5 text-xs"
             >
               <span className="material-symbols-outlined text-[16px]">upload_file</span>
               <span>Import JSON</span>
@@ -197,12 +193,12 @@ export const BankSoal: React.FC = () => {
 
       {/* Package Selector Cards & Details */}
       {packages.length === 0 ? (
-        <div className="card-util p-12 text-center bg-surface-container-lowest space-y-4 max-w-xl mx-auto border-2 border-dashed border-surface-border my-6">
-          <div className="w-16 h-16 rounded-2xl bg-surface-container text-secondary mx-auto flex items-center justify-center text-3xl">
+        <div className="card-academic p-12 text-center bg-surface-container-lowest space-y-4 max-w-xl mx-auto border-dashed my-6">
+          <div className="w-14 h-14 rounded-md bg-surface-container text-secondary mx-auto flex items-center justify-center text-2xl">
             📚
           </div>
           <div className="space-y-1">
-            <h3 className="font-headline-md text-lg font-bold text-on-surface">
+            <h3 className="font-headline-md text-base font-bold text-on-surface">
               Belum Ada Paket Soal Tersimpan
             </h3>
             <p className="text-xs text-secondary max-w-md mx-auto leading-relaxed">
@@ -212,9 +208,9 @@ export const BankSoal: React.FC = () => {
           {userRole === 'ADMIN' && (
             <button
               onClick={() => navigate('/import')}
-              className="px-5 py-2.5 bg-primary text-on-primary font-bold text-xs rounded hover:bg-surface-tint inline-flex items-center gap-2 shadow-md cursor-pointer"
+              className="btn-primary py-2 px-4 text-xs"
             >
-              <span className="material-symbols-outlined text-[18px]">upload_file</span>
+              <span className="material-symbols-outlined text-[16px]">upload_file</span>
               <span>Import JSON Soal Sekarang</span>
             </button>
           )}
@@ -223,32 +219,32 @@ export const BankSoal: React.FC = () => {
         <>
           {/* ── PERSONALIZED CONTENT DISCOVERY BANNER ── */}
           {recommendedRankings.length > 0 && (
-            <div className="card-util p-5 bg-surface-container-lowest rounded-2xl border border-surface-border shadow-sm space-y-3">
-              <div className="flex items-center justify-between border-b border-surface-border pb-2.5">
+            <div className="card-academic p-4 bg-surface-container-lowest space-y-3">
+              <div className="flex items-center justify-between border-b border-surface-border pb-2">
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-primary text-xl">auto_awesome</span>
-                  <h3 className="font-headline-sm text-sm font-bold text-on-surface uppercase tracking-wider font-label-caps">
-                    REKOMENDASI PAKET SOAL TERPILIH UNTUK ANDA
+                  <span className="material-symbols-outlined text-primary text-lg">auto_awesome</span>
+                  <h3 className="font-headline-sm text-xs md:text-sm font-bold text-on-surface uppercase tracking-wider font-label-caps">
+                    REKOMENDASI PAKET SOAL UNTUK ANDA
                   </h3>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                  Deterministic Ranking
+                <span className="text-[10px] font-bold px-2 py-0.2 rounded bg-surface-container text-secondary font-data-mono">
+                  Adaptive Ranking
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {recommendedRankings.slice(0, 3).map((rec) => (
                   <div
                     key={rec.package.id}
                     onClick={() => setSelectedPkgId(rec.package.id)}
-                    className={`p-3.5 border rounded-xl cursor-pointer transition-all ${
+                    className={`p-3.5 rounded-md cursor-pointer transition-colors border ${
                       selectedPkgId === rec.package.id
-                        ? 'border-primary bg-primary/5 shadow-sm'
-                        : 'border-surface-border bg-surface-container-low hover:border-primary/50'
+                        ? 'border-primary bg-surface-container-low shadow-sm'
+                        : 'border-surface-border bg-surface-container-lowest hover:bg-surface-container-low/60'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[9px] font-bold px-2 py-0.5 rounded uppercase bg-primary text-on-primary">
+                      <span className="text-[9px] font-bold px-1.5 py-0.2 rounded uppercase bg-primary text-on-primary">
                         {rec.badgeLabel}
                       </span>
                       <span className="text-[10px] font-data-mono font-bold text-secondary">
@@ -268,16 +264,16 @@ export const BankSoal: React.FC = () => {
           )}
 
           {/* Discovery Filter Bar */}
-          <div className="card-util p-3.5 bg-surface-container-lowest border border-surface-border rounded-2xl flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shadow-sm">
-            <div className="flex flex-wrap items-center gap-1.5">
+          <div className="card-academic p-3 bg-surface-container-lowest flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-1">
               {(['ALL', 'SKD', 'SKB', 'DRILL'] as const).map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setFilterCategory(cat)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer ${
                     filterCategory === cat
-                      ? 'bg-primary text-on-primary shadow-sm'
-                      : 'border border-surface-border bg-surface-container-low text-secondary hover:bg-surface-container'
+                      ? 'bg-primary text-on-primary'
+                      : 'bg-surface-container-low text-secondary hover:bg-surface-container border border-surface-border'
                   }`}
                 >
                   {cat === 'ALL' ? 'Semua Paket' : cat === 'SKB' ? 'SKB Arsiparis' : cat}
@@ -286,7 +282,7 @@ export const BankSoal: React.FC = () => {
             </div>
 
             <div className="relative flex-1 min-w-[200px] max-w-md">
-              <span className="material-symbols-outlined absolute left-2.5 top-2 text-secondary text-[16px]">
+              <span className="material-symbols-outlined absolute left-2.5 top-1.5 text-secondary text-[16px]">
                 search
               </span>
               <input
@@ -294,12 +290,12 @@ export const BankSoal: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari nama paket simulasi..."
-                className="w-full pl-8 pr-3 py-1.5 border border-surface-border rounded-lg text-xs bg-surface-bright text-on-surface focus:outline-none focus:border-primary"
+                className="w-full pl-8 pr-3 py-1.5 border border-surface-border rounded-md text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {filteredPackages.map((pkg) => {
               const isSelected = pkg.id === selectedPkgId;
               const pkgCompleted = results.some((r) => r.package_id === pkg.id);
@@ -308,20 +304,20 @@ export const BankSoal: React.FC = () => {
                 <div
                   key={pkg.id}
                   onClick={() => setSelectedPkgId(pkg.id)}
-                  className={`card-util p-4 bg-surface-container-lowest rounded-2xl border cursor-pointer transition-all relative ${
+                  className={`card-academic p-4 bg-surface-container-lowest cursor-pointer transition-colors relative ${
                     isSelected
-                      ? 'border-primary ring-2 ring-primary/20 shadow-sm'
-                      : 'border-surface-border hover:border-slate-400'
+                      ? 'border-primary ring-1 ring-primary/40'
+                      : 'hover:border-slate-400'
                   }`}
                 >
                   <div className="flex justify-between items-start mb-2">
-                    <span className="font-label-caps text-[10px] font-bold px-2 py-0.5 bg-surface-container-low border border-surface-border rounded uppercase text-secondary">
+                    <span className="font-label-caps text-[10px] font-bold px-1.5 py-0.2 bg-surface-container border border-surface-border rounded uppercase text-secondary">
                       {pkg.category}
                     </span>
 
                     <div className="flex items-center gap-1.5">
                       {pkgCompleted && (
-                        <span className="text-[10px] font-bold text-status-success bg-green-50 border border-green-200 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+                        <span className="text-[10px] font-bold text-status-success bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 rounded flex items-center gap-0.5">
                           <span className="material-symbols-outlined text-[12px]">check</span>
                           <span>Dikerjakan</span>
                         </span>

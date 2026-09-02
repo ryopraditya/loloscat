@@ -122,11 +122,11 @@ export const Settings: React.FC = () => {
       </div>
 
       {/* SECTION 0: TEMA TAMPILAN / NIGHT MODE */}
-      <div className="card-util p-6 bg-surface-container-lowest space-y-4">
+      <div className="card-academic p-6 bg-surface-container-lowest space-y-4">
         <div className="flex items-center justify-between border-b border-surface-border pb-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
-              <span className="material-symbols-outlined text-[24px]">dark_mode</span>
+            <div className="w-10 h-10 rounded-md bg-surface-container text-primary flex items-center justify-center border border-surface-border">
+              <span className="material-symbols-outlined text-[22px]">dark_mode</span>
             </div>
             <div>
               <h3 className="font-headline-md text-base font-bold text-on-surface">
@@ -138,7 +138,7 @@ export const Settings: React.FC = () => {
             </div>
           </div>
 
-          <span className="text-xs font-bold text-secondary font-label-caps uppercase px-2.5 py-1 bg-surface-container-low border border-surface-border rounded">
+          <span className="text-xs font-bold text-secondary font-label-caps uppercase px-2.5 py-1 bg-surface-container border border-surface-border rounded">
             Aktif: {resolvedTheme === 'dark' ? 'Mode Malam 🌙' : 'Mode Terang ☀️'}
           </span>
         </div>
@@ -148,18 +148,18 @@ export const Settings: React.FC = () => {
           <button
             type="button"
             onClick={() => setTheme('light')}
-            className={`p-4 rounded border text-left flex items-start gap-3 transition-all ${
+            className={`p-3.5 rounded-md border text-left flex items-start gap-3 transition-colors cursor-pointer ${
               theme === 'light'
-                ? 'border-primary bg-surface-container-high ring-1 ring-primary shadow-sm'
-                : 'border-surface-border bg-surface-container-low hover:bg-surface-container'
+                ? 'border-primary bg-surface-container ring-1 ring-primary/40'
+                : 'border-surface-border bg-surface-container-lowest hover:bg-surface-container-low'
             }`}
           >
-            <span className="material-symbols-outlined text-2xl text-amber-500 shrink-0 mt-0.5">
+            <span className="material-symbols-outlined text-xl text-amber-500 shrink-0 mt-0.5">
               light_mode
             </span>
             <div>
               <span className="font-bold text-xs text-on-surface block">Mode Terang</span>
-              <span className="text-[11px] text-secondary">Tampilan bersih dengan kontras tinggi</span>
+              <span className="text-[11px] text-secondary">Tampilan bersih kontras tinggi</span>
             </div>
           </button>
 
@@ -167,18 +167,18 @@ export const Settings: React.FC = () => {
           <button
             type="button"
             onClick={() => setTheme('dark')}
-            className={`p-4 rounded border text-left flex items-start gap-3 transition-all ${
+            className={`p-3.5 rounded-md border text-left flex items-start gap-3 transition-colors cursor-pointer ${
               theme === 'dark'
-                ? 'border-primary bg-surface-container-high ring-1 ring-primary shadow-sm'
-                : 'border-surface-border bg-surface-container-low hover:bg-surface-container'
+                ? 'border-primary bg-surface-container ring-1 ring-primary/40'
+                : 'border-surface-border bg-surface-container-lowest hover:bg-surface-container-low'
             }`}
           >
-            <span className="material-symbols-outlined text-2xl text-blue-400 shrink-0 mt-0.5">
+            <span className="material-symbols-outlined text-xl text-blue-400 shrink-0 mt-0.5">
               dark_mode
             </span>
             <div>
-              <span className="font-bold text-xs text-on-surface block">Mode Malam / Gelap</span>
-              <span className="text-[11px] text-secondary">Ramah mata untuk belajar larut malam</span>
+              <span className="font-bold text-xs text-on-surface block">Mode Malam</span>
+              <span className="text-[11px] text-secondary">Ramah mata belajar larut malam</span>
             </div>
           </button>
 
@@ -186,33 +186,33 @@ export const Settings: React.FC = () => {
           <button
             type="button"
             onClick={() => setTheme('system')}
-            className={`p-4 rounded border text-left flex items-start gap-3 transition-all ${
+            className={`p-3.5 rounded-md border text-left flex items-start gap-3 transition-colors cursor-pointer ${
               theme === 'system'
-                ? 'border-primary bg-surface-container-high ring-1 ring-primary shadow-sm'
-                : 'border-surface-border bg-surface-container-low hover:bg-surface-container'
+                ? 'border-primary bg-surface-container ring-1 ring-primary/40'
+                : 'border-surface-border bg-surface-container-lowest hover:bg-surface-container-low'
             }`}
           >
-            <span className="material-symbols-outlined text-2xl text-slate-500 shrink-0 mt-0.5">
+            <span className="material-symbols-outlined text-xl text-slate-500 shrink-0 mt-0.5">
               desktop_windows
             </span>
             <div>
               <span className="font-bold text-xs text-on-surface block">Otomatis Sistem</span>
-              <span className="text-[11px] text-secondary">Menyesuaikan pengaturan OS perangkat</span>
+              <span className="text-[11px] text-secondary">Menyesuaikan pengaturan OS</span>
             </div>
           </button>
         </div>
       </div>
 
       {/* SECTION 1: INSFORGE BACKEND CONFIG */}
-      <div className="card-util p-6 bg-surface-container-lowest space-y-4">
+      <div className="card-academic p-6 bg-surface-container-lowest space-y-4">
         <div className="flex items-center justify-between border-b border-surface-border pb-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
-              <span className="material-symbols-outlined text-[24px]">database</span>
+            <div className="w-10 h-10 rounded-md bg-surface-container text-primary flex items-center justify-center border border-surface-border">
+              <span className="material-symbols-outlined text-[22px]">database</span>
             </div>
             <div>
               <h3 className="font-headline-md text-base font-bold text-on-surface">
-                Insforge Cloud (Auth, Database, & Storage)
+                Insforge Cloud (Auth, Database, &amp; Storage)
               </h3>
               <p className="text-xs text-secondary">
                 Backend-as-a-Service untuk sinkronisasi soal, nilai, dan aset gambar
@@ -233,7 +233,7 @@ export const Settings: React.FC = () => {
         </div>
 
         {saveSuccess && (
-          <div className="p-3 bg-green-50 text-status-success rounded text-xs border border-green-200 flex items-center gap-2">
+          <div className="p-3 bg-emerald-50 text-status-success rounded-md text-xs border border-emerald-200 flex items-center gap-2">
             <span className="material-symbols-outlined text-[18px]">check_circle</span>
             <span>Konfigurasi Insforge berhasil disimpan!</span>
           </div>
@@ -249,14 +249,14 @@ export const Settings: React.FC = () => {
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
               placeholder="https://your-project.insforge.app"
-              className="w-full px-3 py-2 border border-surface-border rounded text-xs bg-surface-bright text-on-surface focus:outline-none focus:border-primary font-data-mono"
+              className="w-full px-3 py-2 border border-surface-border rounded-md text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary font-data-mono"
             />
             <span className="text-[11px] text-secondary mt-0.5 block">
               Dapat diperoleh dari dashboard project Insforge Anda.
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold text-on-surface mb-1">
                 Insforge Anon / Public API Key
@@ -266,7 +266,7 @@ export const Settings: React.FC = () => {
                 value={anonKey}
                 onChange={(e) => setAnonKey(e.target.value)}
                 placeholder="eyJh..."
-                className="w-full px-3 py-2 border border-surface-border rounded text-xs bg-surface-bright text-on-surface focus:outline-none focus:border-primary font-data-mono"
+                className="w-full px-3 py-2 border border-surface-border rounded-md text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary font-data-mono"
               />
             </div>
 
@@ -279,7 +279,7 @@ export const Settings: React.FC = () => {
                 value={bucketName}
                 onChange={(e) => setBucketName(e.target.value)}
                 placeholder="exam-assets"
-                className="w-full px-3 py-2 border border-surface-border rounded text-xs bg-surface-bright text-on-surface focus:outline-none focus:border-primary font-data-mono"
+                className="w-full px-3 py-2 border border-surface-border rounded-md text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary font-data-mono"
               />
             </div>
           </div>
@@ -289,7 +289,7 @@ export const Settings: React.FC = () => {
               href="file:///d:/DEVELOPMENT/LolosCAT/insforge_schema.sql"
               target="_blank"
               rel="noreferrer"
-              className="text-xs text-primary font-bold hover:underline flex items-center gap-1"
+              className="text-xs text-accent font-bold hover:underline flex items-center gap-1"
             >
               <span className="material-symbols-outlined text-[16px]">description</span>
               <span>Buka Skrip DDL Database (insforge_schema.sql)</span>
@@ -297,7 +297,7 @@ export const Settings: React.FC = () => {
 
             <button
               type="submit"
-              className="px-5 py-2 bg-primary text-on-primary rounded font-bold text-xs hover:bg-surface-tint"
+              className="btn-primary py-2 px-4 text-xs font-bold"
             >
               Simpan Konfigurasi Insforge
             </button>

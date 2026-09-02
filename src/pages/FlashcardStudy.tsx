@@ -187,23 +187,23 @@ export const FlashcardStudy: React.FC = () => {
       </div>
 
       {/* FLASHCARD INTERACTIVE SURFACE */}
-      <div className="card-util p-6 md:p-10 bg-surface-container-lowest rounded-2xl border border-surface-border min-h-[380px] flex flex-col justify-between shadow-sm relative transition-all">
+      <div className="card-academic p-6 md:p-10 bg-surface-container-lowest min-h-[360px] flex flex-col justify-between relative transition-all">
         {/* Card Category / Tag */}
         <div className="flex justify-between items-center text-xs text-secondary border-b border-surface-border pb-3">
-          <span className="font-label-caps uppercase font-bold text-[10px] bg-surface-container-low px-2.5 py-0.5 rounded-md border border-surface-border">
+          <span className="font-label-caps uppercase font-bold text-[10px] bg-surface-container-low px-2.5 py-0.5 rounded-sm border border-surface-border text-on-surface">
             {currentCard.category || 'Regulasi Kearsipan'}
           </span>
           <span className="font-data-mono text-[11px]">
-            Mastery Level: <b className="text-on-surface">{currentCard.mastery_level}/5</b>
+            Tingkat Penguasaan: <b className="text-on-surface">{currentCard.mastery_level}/5</b>
           </span>
         </div>
 
         {/* Front / Back Content */}
-        <div className="my-auto py-6 text-center space-y-6">
+        <div className="my-auto py-6 text-center space-y-5">
           {/* Question / Front */}
           <div>
-            <span className="font-label-caps text-[11px] font-bold text-secondary uppercase tracking-widest block mb-2">
-              PERTANYAAN / PASAL
+            <span className="font-label-caps text-[10px] font-bold text-secondary uppercase tracking-widest block mb-2 font-data-mono">
+              PERTANYAAN / PASAL REGULASI
             </span>
             <p className="font-body-lg text-lg md:text-xl font-bold text-on-surface leading-relaxed max-w-xl mx-auto">
               {renderFrontContent(currentCard.front_text)}
@@ -212,17 +212,17 @@ export const FlashcardStudy: React.FC = () => {
 
           {/* Revealed Answer / Back */}
           {isRevealed && (
-            <div className="pt-6 border-t border-surface-border text-left space-y-3 animate-in fade-in slide-in-from-bottom-3 duration-200">
-              <span className="font-label-caps text-[11px] font-bold text-secondary uppercase tracking-widest block">
+            <div className="pt-5 border-t border-surface-border text-left space-y-3 animate-in fade-in slide-in-from-bottom-2 duration-150">
+              <span className="font-label-caps text-[10px] font-bold text-secondary uppercase tracking-widest block font-data-mono">
                 JAWABAN &amp; DEFINISI LENGKAP:
               </span>
-              <div className="font-body-md text-xs md:text-sm text-on-surface leading-relaxed bg-surface-container-low p-4 rounded-xl border border-surface-border font-medium">
+              <div className="font-body-md text-xs md:text-sm text-on-surface leading-relaxed bg-surface-container-low/50 p-4 rounded-md border border-surface-border font-medium">
                 <MarkdownRenderer content={currentCard.back_text} />
               </div>
 
               {currentCard.explanation && (
-                <div className="p-3 bg-blue-50 dark:bg-blue-950/30 text-blue-900 dark:text-blue-200 rounded-xl border border-blue-100 dark:border-blue-800 text-xs">
-                  <span className="font-bold block mb-0.5">Penjelasan Tambahan:</span>
+                <div className="p-3 bg-accent-soft text-on-surface rounded-md border border-accent/20 text-xs">
+                  <span className="font-bold block mb-0.5 text-accent text-[11px] font-label-caps uppercase">Penjelasan Tambahan:</span>
                   <MarkdownRenderer content={currentCard.explanation} />
                 </div>
               )}
@@ -233,42 +233,54 @@ export const FlashcardStudy: React.FC = () => {
         {/* Action Bottom */}
         <div className="pt-4 border-t border-surface-border">
           {!isRevealed ? (
-            <button
-              onClick={() => setIsRevealed(true)}
-              className="w-full py-3 bg-primary text-on-primary font-bold text-xs md:text-sm rounded-xl hover:bg-surface-tint transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
-            >
-              <span className="material-symbols-outlined text-[20px]">visibility</span>
-              <span>TAMPILKAN JAWABAN (Space)</span>
-            </button>
-          ) : (
             <div className="space-y-2">
-              <span className="text-[10px] font-label-caps text-secondary uppercase block text-center font-bold">
-                BAGAIMANA PENGUASAAN MEMORI ANDA? (Pencet 1, 2, atau 3)
+              <button
+                onClick={() => setIsRevealed(true)}
+                className="w-full btn-primary py-3 text-xs md:text-sm"
+              >
+                <span className="material-symbols-outlined text-[18px]">visibility</span>
+                <span>Tampilkan Jawaban</span>
+              </button>
+              <div className="text-center">
+                <span className="text-[11px] text-secondary font-data-mono">
+                  Pintasan: Tekan <kbd className="px-1.5 py-0.5 bg-surface-container border border-surface-border rounded text-[10px] font-bold text-on-surface">Space</kbd> untuk membalik kartu
+                </span>
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-2.5">
+              <span className="text-[10px] font-label-caps text-secondary uppercase block text-center font-bold font-data-mono">
+                BAGAIMANA PENGUASAAN ANDA? (Pilih 1, 2, atau 3)
               </span>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2.5">
                 <button
                   onClick={() => handleRate('SULIT')}
-                  className="py-2.5 px-3 border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/30 text-status-danger font-bold text-xs rounded-xl hover:bg-red-100 flex flex-col items-center gap-0.5 cursor-pointer"
+                  className="py-2.5 px-3 border border-rose-200 bg-rose-50 text-status-danger font-bold text-xs rounded-md hover:bg-rose-100 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5"
                 >
-                  <span>1. SULIT</span>
-                  <span className="text-[10px] font-normal font-data-mono">Ulangi 1 hari</span>
+                  <span>1. Lupa / Sulit</span>
+                  <span className="text-[10px] font-normal font-data-mono opacity-80">1 hari</span>
                 </button>
 
                 <button
                   onClick={() => handleRate('CUKUP')}
-                  className="py-2.5 px-3 border border-yellow-200 dark:border-yellow-800 bg-yellow-50 dark:bg-yellow-950/30 text-yellow-800 dark:text-yellow-200 font-bold text-xs rounded-xl hover:bg-yellow-100 flex flex-col items-center gap-0.5 cursor-pointer"
+                  className="py-2.5 px-3 border border-amber-200 bg-amber-50 text-amber-800 font-bold text-xs rounded-md hover:bg-amber-100 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5"
                 >
-                  <span>2. CUKUP</span>
-                  <span className="text-[10px] font-normal font-data-mono">Review {Math.max(2, currentCard.interval_days)} hari</span>
+                  <span>2. Sedang</span>
+                  <span className="text-[10px] font-normal font-data-mono opacity-80">{Math.max(2, currentCard.interval_days)} hari</span>
                 </button>
 
                 <button
                   onClick={() => handleRate('MUDAH')}
-                  className="py-2.5 px-3 border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-950/30 text-status-success font-bold text-xs rounded-xl hover:bg-green-100 flex flex-col items-center gap-0.5 cursor-pointer"
+                  className="py-2.5 px-3 border border-emerald-200 bg-emerald-50 text-status-success font-bold text-xs rounded-md hover:bg-emerald-100 flex flex-col items-center gap-0.5 cursor-pointer active:translate-y-0.5"
                 >
-                  <span>3. MUDAH</span>
-                  <span className="text-[10px] font-normal font-data-mono">Review {Math.max(4, Math.round(currentCard.interval_days * 2.5))} hari</span>
+                  <span>3. Mudah</span>
+                  <span className="text-[10px] font-normal font-data-mono opacity-80">{Math.max(4, Math.round(currentCard.interval_days * 2.5))} hari</span>
                 </button>
+              </div>
+              <div className="text-center">
+                <span className="text-[11px] text-secondary font-data-mono">
+                  Pintasan: <kbd className="px-1 py-0.2 bg-surface-container border border-surface-border rounded text-[10px] font-bold text-on-surface">1</kbd> Sulit · <kbd className="px-1 py-0.2 bg-surface-container border border-surface-border rounded text-[10px] font-bold text-on-surface">2</kbd> Sedang · <kbd className="px-1 py-0.2 bg-surface-container border border-surface-border rounded text-[10px] font-bold text-on-surface">3</kbd> Mudah
+                </span>
               </div>
             </div>
           )}

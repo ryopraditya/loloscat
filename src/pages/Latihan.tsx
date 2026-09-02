@@ -235,30 +235,30 @@ export const Latihan: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-surface-border pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-label-caps text-[10px] font-bold text-accent uppercase bg-accent/15 px-2.5 py-0.5 rounded border border-accent/30 tracking-wider">
-              RENCANA BELAJAR TERSTRUKTUR
+            <span className="font-label-caps text-[10px] font-bold text-accent uppercase bg-surface-container px-2 py-0.5 rounded-sm border border-surface-border tracking-wider">
+              SILABUS RESMI SANG TUTOR
             </span>
-            <span className="font-data-mono text-xs text-muted-text">Silabus Lengkap Sang Tutor CPNS</span>
+            <span className="font-data-mono text-xs text-secondary">Silabus Lengkap CPNS 2026</span>
           </div>
           <h2 className="font-display-lg text-2xl md:text-3xl font-bold text-on-surface mt-1">
-            Modul Belajar & Pathway Materi
+            Modul Belajar & Pathway
           </h2>
           <p className="font-body-md text-secondary text-xs sm:text-sm">
             Pantau progres penguasaan setiap bab secara bertahap, drill soal terarah, dan bedah konsep bersama AI Tutor
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => navigate('/import')}
-            className="px-3.5 py-2 bg-surface-container hover:bg-surface-container-high border border-surface-border text-on-surface font-semibold text-xs rounded-md flex items-center gap-1.5 transition-all"
+            className="btn-secondary py-2 px-3 text-xs"
           >
-            <span className="material-symbols-outlined text-[16px] text-accent">upload_file</span>
+            <span className="material-symbols-outlined text-[16px]">upload_file</span>
             <span>Import JSON</span>
           </button>
           <button
             onClick={() => navigate('/simulasi-cat')}
-            className="px-4 py-2 bg-accent hover:bg-accent-strong text-slate-950 font-bold text-xs rounded-md flex items-center gap-1.5 shadow-sm shadow-accent/20 transition-all"
+            className="btn-primary py-2 px-4 text-xs"
           >
             <span className="material-symbols-outlined text-[16px]">play_circle</span>
             <span>Simulasi Ujian</span>
@@ -268,7 +268,7 @@ export const Latihan: React.FC = () => {
 
       {/* Filter Tabs & Search Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {[
             { id: 'ALL', label: 'Semua Modul' },
             { id: 'TWK', label: 'Bagian I: TWK' },
@@ -279,10 +279,10 @@ export const Latihan: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-all ${
+              className={`px-3 py-1.5 text-xs font-bold rounded-md transition-colors cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-surface-container text-accent border-b-2 border-accent shadow-sm'
-                  : 'bg-surface-container-low text-muted-text hover:text-on-surface hover:bg-surface-container border border-surface-border'
+                  ? 'bg-primary text-on-primary'
+                  : 'bg-surface-container-low text-secondary hover:bg-surface-container border border-surface-border'
               }`}
             >
               {tab.label}
@@ -296,9 +296,9 @@ export const Latihan: React.FC = () => {
             placeholder="Cari sub-bab materi..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="px-3 py-1.5 pl-8 border border-surface-border rounded-md text-xs bg-surface-container-low text-on-surface focus:outline-none focus:border-accent w-full sm:w-60 transition-colors"
+            className="px-3 py-1.5 pl-8 border border-surface-border rounded-md text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary w-full sm:w-60 transition-colors"
           />
-          <span className="material-symbols-outlined absolute left-2.5 top-2 text-[16px] text-muted-text">
+          <span className="material-symbols-outlined absolute left-2.5 top-1.5 text-[16px] text-secondary">
             search
           </span>
         </div>
@@ -333,18 +333,18 @@ export const Latihan: React.FC = () => {
           return (
             <div key={chapter.id} className="space-y-3">
               {/* PROGRESSIVE STUDY CHAPTER HEADER */}
-              <div className="card-util p-5 bg-surface-container-lowest border border-surface-border space-y-4">
+              <div className="card-academic p-5 bg-surface-container-lowest space-y-4">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-label-caps text-[10px] font-bold tracking-widest text-accent uppercase bg-accent/15 px-2.5 py-0.5 rounded border border-accent/20">
+                      <span className="font-label-caps text-[10px] font-bold tracking-widest text-accent uppercase bg-surface-container px-2 py-0.5 rounded-sm border border-surface-border">
                         MODUL BELAJAR
                       </span>
-                      <span className="text-xs text-muted-text font-data-mono font-medium">
+                      <span className="text-xs text-secondary font-data-mono font-medium">
                         {chapter.part}
                       </span>
                     </div>
-                    <h3 className="font-headline-md text-lg md:text-xl font-bold text-on-surface mt-1">
+                    <h3 className="font-headline-md text-base md:text-lg font-bold text-on-surface mt-1">
                       {chapter.category} — {cleanTitle}
                     </h3>
                     <p className="text-xs text-secondary mt-0.5 max-w-2xl">
@@ -353,18 +353,18 @@ export const Latihan: React.FC = () => {
                   </div>
 
                   {/* Visual Progress Box */}
-                  <div className="flex items-center gap-4 bg-surface-container-low px-4 py-3 rounded-lg border border-surface-border shrink-0">
+                  <div className="flex items-center gap-4 bg-surface-container-low px-4 py-2.5 rounded-md border border-surface-border shrink-0">
                     <div className="text-right">
-                      <span className="font-label-caps text-[9px] text-muted-text uppercase tracking-wider block font-bold">
+                      <span className="font-label-caps text-[9px] text-secondary uppercase tracking-wider block font-bold">
                         PROGRES BAB
                       </span>
-                      <span className="font-data-mono text-xl font-bold text-accent">
+                      <span className="font-data-mono text-lg font-bold text-on-surface">
                         {overallChapterProgress}%
                       </span>
                     </div>
-                    <div className="w-24 sm:w-28 bg-surface-container-high h-2 rounded-full overflow-hidden">
+                    <div className="w-24 sm:w-28 bg-surface-container h-2 rounded-full overflow-hidden">
                       <div
-                        className="bg-accent h-full rounded-full transition-all duration-500"
+                        className="bg-primary h-full rounded-full transition-all duration-300"
                         style={{ width: `${overallChapterProgress}%` }}
                       />
                     </div>
@@ -372,56 +372,56 @@ export const Latihan: React.FC = () => {
                 </div>
 
                 {/* Summary State Counts Bar */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-surface-border text-xs">
-                  <span className="font-medium text-on-surface">
-                    <b>{filteredSubChapters.length}</b> Sub-bab
+                <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-surface-border text-xs">
+                  <span className="font-bold text-on-surface">
+                    {filteredSubChapters.length} Sub-bab
                   </span>
-                  <span className="text-muted-text">·</span>
-                  <span className="flex items-center gap-1.5 text-state-mastered font-medium">
-                    <span className="w-2 h-2 rounded-full bg-state-mastered" />
-                    <b>{masteredCount}</b> sudah dikuasai
+                  <span className="text-secondary">·</span>
+                  <span className="flex items-center gap-1.5 text-status-success font-medium">
+                    <span className="w-2 h-2 rounded-full bg-status-success" />
+                    <b>{masteredCount}</b> tuntas
                   </span>
-                  <span className="text-muted-text">·</span>
-                  <span className="flex items-center gap-1.5 text-state-in-progress font-medium">
-                    <span className="w-2 h-2 rounded-full bg-state-in-progress" />
-                    <b>{inProgressCount}</b> sedang dipelajari
+                  <span className="text-secondary">·</span>
+                  <span className="flex items-center gap-1.5 text-accent font-medium">
+                    <span className="w-2 h-2 rounded-full bg-accent" />
+                    <b>{inProgressCount}</b> berjalan
                   </span>
                   {needsReviewCount > 0 && (
                     <>
-                      <span className="text-muted-text">·</span>
-                      <span className="flex items-center gap-1.5 text-state-review font-medium">
-                        <span className="w-2 h-2 rounded-full bg-state-review" />
-                        <b>{needsReviewCount}</b> perlu diulang
+                      <span className="text-secondary">·</span>
+                      <span className="flex items-center gap-1.5 text-status-danger font-medium">
+                        <span className="w-2 h-2 rounded-full bg-status-danger" />
+                        <b>{needsReviewCount}</b> perlu review
                       </span>
                     </>
                   )}
-                  <span className="text-muted-text">·</span>
-                  <span className="flex items-center gap-1.5 text-muted-text font-medium">
-                    <span className="w-2 h-2 rounded-full bg-muted-text/50" />
-                    <b>{unstartedCount}</b> belum mulai
+                  <span className="text-secondary">·</span>
+                  <span className="flex items-center gap-1.5 text-secondary font-medium">
+                    <span className="w-2 h-2 rounded-full bg-surface-border" />
+                    <b>{unstartedCount}</b> belum
                   </span>
                 </div>
               </div>
 
               {/* Sub-chapters Pathway Cards */}
-              <div className="grid grid-cols-1 gap-3">
+              <div className="grid grid-cols-1 gap-2.5">
                 {filteredSubChapters.map((sc, idx) => {
                   const metrics = subMetricsList[idx];
 
                   return (
                     <div
                       key={sc.id}
-                      className="card-util p-4 sm:p-5 bg-surface-container-lowest hover:border-surface-border/90 transition-all duration-150 space-y-3.5"
+                      className="card-academic p-4 bg-surface-container-lowest hover:border-slate-400 transition-colors space-y-3"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                        <div className="space-y-1.5 flex-1">
+                        <div className="space-y-1 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
                             {/* Code Badge */}
-                            <span className="font-data-mono text-[11px] font-bold px-2 py-0.5 rounded bg-surface-container text-accent border border-surface-border">
+                            <span className="font-data-mono text-[11px] font-bold px-1.5 py-0.2 rounded bg-surface-container text-on-surface border border-surface-border">
                               {sc.code}
                             </span>
                             {sc.pageStart && (
-                              <span className="font-data-mono text-[10px] text-muted-text bg-surface-container-low px-1.5 py-0.5 rounded">
+                              <span className="font-data-mono text-[10px] text-secondary bg-surface-container-low px-1.5 py-0.2 rounded">
                                 Hal. {sc.pageStart}
                               </span>
                             )}
@@ -444,14 +444,14 @@ export const Latihan: React.FC = () => {
                             <span className="font-data-mono text-xs font-bold text-on-surface">
                               {metrics.progressPercentage}%
                             </span>
-                            <div className="w-16 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+                            <div className="w-16 bg-surface-container h-1.5 rounded-full overflow-hidden">
                               <div
                                 className={`h-full rounded-full transition-all duration-300 ${getProgressColor(metrics.status)}`}
                                 style={{ width: `${metrics.progressPercentage}%` }}
                               />
                             </div>
                           </div>
-                          <span className="text-[11px] text-muted-text font-data-mono">
+                          <span className="text-[11px] text-secondary font-data-mono">
                             {metrics.totalQuestions > 0 ? `${metrics.totalQuestions} Soal Tersedia` : 'Belum Ada Soal'}
                             {metrics.unresolvedMistakes > 0 && ` · ${metrics.unresolvedMistakes} salah`}
                           </span>
@@ -459,25 +459,25 @@ export const Latihan: React.FC = () => {
                       </div>
 
                       {/* Action Buttons: Clean Study Hierarchy */}
-                      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-surface-border">
-                        <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-surface-border">
+                        <div className="flex items-center gap-1.5">
                           {/* Secondary: Bedah AI */}
                           <button
                             onClick={() => handleConsultAI(sc)}
-                            className="px-3 py-1.5 bg-surface-container hover:bg-surface-container-high text-secondary hover:text-on-surface border border-surface-border text-xs font-medium rounded-md transition-all flex items-center gap-1.5"
+                            className="btn-secondary py-1 px-2.5 text-xs flex items-center gap-1"
                             title="Bedah materi dan konsep bab ini dengan AI Tutor"
                           >
-                            <span className="material-symbols-outlined text-[16px] text-accent">psychology</span>
+                            <span className="material-symbols-outlined text-[15px] text-primary">psychology</span>
                             <span>Bedah AI</span>
                           </button>
 
                           {/* Secondary: Import Soal */}
                           <button
                             onClick={() => handleImportForSubChapter(sc)}
-                            className="px-3 py-1.5 bg-surface-container hover:bg-surface-container-high text-muted-text hover:text-on-surface border border-surface-border text-xs font-medium rounded-md transition-all flex items-center gap-1.5"
+                            className="btn-ghost py-1 px-2 text-xs flex items-center gap-1 text-secondary"
                             title="Upload file JSON soal untuk bab ini"
                           >
-                            <span className="material-symbols-outlined text-[16px]">upload</span>
+                            <span className="material-symbols-outlined text-[15px]">upload</span>
                             <span>Import Soal</span>
                           </button>
                         </div>
@@ -485,10 +485,10 @@ export const Latihan: React.FC = () => {
                         {/* Primary Study Action: Lanjutkan / Mulai Latihan */}
                         <button
                           onClick={() => handleStartDrill(sc)}
-                          className="px-4 py-1.5 bg-accent hover:bg-accent-strong text-slate-950 font-bold text-xs rounded-md transition-all flex items-center gap-1.5 shadow-sm shadow-accent/20 group"
+                          className="btn-primary py-1 px-3.5 text-xs font-bold flex items-center gap-1"
                         >
-                          <span>{metrics.progressPercentage > 0 ? 'Lanjutkan Belajar' : 'Mulai Latihan'}</span>
-                          <span className="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 transition-transform">
+                          <span>{metrics.progressPercentage > 0 ? 'Lanjutkan Drill' : 'Mulai Drill'}</span>
+                          <span className="material-symbols-outlined text-[15px]">
                             arrow_forward
                           </span>
                         </button>

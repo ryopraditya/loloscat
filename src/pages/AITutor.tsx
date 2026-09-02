@@ -178,11 +178,11 @@ export const AITutor: React.FC = () => {
       </div>
 
       {/* ACTIVE CONTEXT BANNER */}
-      <div className="py-2.5 shrink-0 border-b border-surface-border">
+      <div className="py-2 shrink-0 border-b border-surface-border">
         {activeContextQuestion ? (
-          <div className="card-util p-3 bg-primary/5 border border-primary/20 rounded-xl flex items-center justify-between gap-3 shadow-sm">
-            <div className="flex items-center gap-2.5 overflow-hidden">
-              <span className="px-2 py-0.5 bg-primary text-on-primary font-bold text-[10px] rounded-md shrink-0 font-label-caps">
+          <div className="card-academic p-2.5 bg-surface-container-lowest flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 overflow-hidden">
+              <span className="px-2 py-0.5 bg-primary text-on-primary font-bold text-[10px] rounded-sm shrink-0 font-label-caps">
                 {activeContextQuestion.category}
               </span>
               <div className="truncate">
@@ -200,14 +200,14 @@ export const AITutor: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowContextModal(true)}
-                className="px-2.5 py-1 bg-surface-bright border border-surface-border rounded-lg text-xs font-bold text-primary hover:bg-primary/10 transition-colors cursor-pointer"
+                className="btn-secondary py-1 px-2.5 text-xs"
               >
                 Ganti Soal
               </button>
               <button
                 type="button"
                 onClick={() => setActiveContextQuestion(null)}
-                className="p-1 text-secondary hover:text-status-danger rounded-lg cursor-pointer"
+                className="p-1 text-secondary hover:text-status-danger rounded-md cursor-pointer"
                 title="Hapus Konteks"
               >
                 <span className="material-symbols-outlined text-[16px]">close</span>
@@ -215,12 +215,12 @@ export const AITutor: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="p-2.5 bg-surface-container-low border border-surface-border rounded-xl flex items-center justify-between text-xs text-secondary">
+          <div className="p-2.5 bg-surface-container-low border border-surface-border rounded-md flex items-center justify-between text-xs text-secondary">
             <span>Tidak ada konteks soal aktif (Mode Diskusi Bebas).</span>
             <button
               type="button"
               onClick={() => setShowContextModal(true)}
-              className="px-3 py-1 bg-primary text-on-primary font-bold text-xs rounded-lg hover:bg-surface-tint transition-colors cursor-pointer"
+              className="btn-primary py-1 px-3 text-xs"
             >
               + Pasang Konteks Soal
             </button>
@@ -229,10 +229,10 @@ export const AITutor: React.FC = () => {
       </div>
 
       {/* Quick Prompt Templates */}
-      <div className="py-2.5 flex flex-wrap gap-2 shrink-0 border-b border-surface-border text-xs">
+      <div className="py-2 flex flex-wrap gap-1.5 shrink-0 border-b border-surface-border text-xs">
         <button
           onClick={() => handleTemplateClick('explain')}
-          className="px-3 py-1.5 bg-surface-container-lowest border border-surface-border hover:border-primary rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
+          className="btn-secondary py-1.5 px-3 text-xs flex items-center gap-1.5 font-medium"
         >
           <span className="material-symbols-outlined text-[16px] text-primary">menu_book</span>
           <span>Jelaskan Soal</span>
@@ -240,23 +240,23 @@ export const AITutor: React.FC = () => {
 
         <button
           onClick={() => handleTemplateClick('tkp')}
-          className="px-3 py-1.5 bg-surface-container-lowest border border-surface-border hover:border-primary rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
+          className="btn-secondary py-1.5 px-3 text-xs flex items-center gap-1.5 font-medium"
         >
-          <span className="material-symbols-outlined text-[16px] text-exam-uncertain">stars</span>
+          <span className="material-symbols-outlined text-[16px] text-amber-600">stars</span>
           <span>Analisis Opsi TKP (1-5)</span>
         </button>
 
         <button
           onClick={() => handleTemplateClick('analogy')}
-          className="px-3 py-1.5 bg-surface-container-lowest border border-surface-border hover:border-primary rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
+          className="btn-secondary py-1.5 px-3 text-xs flex items-center gap-1.5 font-medium"
         >
-          <span className="material-symbols-outlined text-[16px] text-blue-600">lightbulb</span>
+          <span className="material-symbols-outlined text-[16px] text-accent">lightbulb</span>
           <span>Buat Analogi Sederhana</span>
         </button>
 
         <button
           onClick={() => handleTemplateClick('regulasi')}
-          className="px-3 py-1.5 bg-surface-container-lowest border border-surface-border hover:border-primary rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer font-medium"
+          className="btn-secondary py-1.5 px-3 text-xs flex items-center gap-1.5 font-medium"
         >
           <span className="material-symbols-outlined text-[16px] text-status-success">gavel</span>
           <span>Bedah Regulasi ANRI</span>

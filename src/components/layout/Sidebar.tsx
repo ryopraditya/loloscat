@@ -69,34 +69,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
 
         {/* Navigation Sections */}
         <nav className="flex-1 overflow-y-auto px-3 space-y-6">
-          {/* Group 1: STUDY & PRACTICE */}
+          {/* Group 1: BELAJAR & PERSIAPAN */}
           <div>
-            <div className="px-3 mb-1.5 text-[10px] font-bold text-muted-text uppercase tracking-widest font-label-caps">
-              STUDY & PRACTICE
+            <div className="px-3 mb-2 text-[10px] font-bold text-muted-text uppercase tracking-widest font-label-caps">
+              BELAJAR & PERSIAPAN
             </div>
             <div className="space-y-1">
               <NavLink to="/" end className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
                 {({ isActive }) => (
-                  <>
-                    <div className="flex items-center gap-3">
-                      <span className={getIconClass(isActive)}>dashboard</span>
-                      <span>Dashboard</span>
-                    </div>
-                  </>
-                )}
-              </NavLink>
-
-              <NavLink to="/duel" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
-                {({ isActive }) => (
-                  <>
-                    <div className="flex items-center gap-3">
-                      <span className={getIconClass(isActive)}>sports_esports</span>
-                      <span>Duel Arena</span>
-                    </div>
-                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-accent text-slate-950 font-data-mono shadow-sm">
-                      HOT
-                    </span>
-                  </>
+                  <div className="flex items-center gap-3">
+                    <span className={getIconClass(isActive)}>dashboard</span>
+                    <span>Dashboard</span>
+                  </div>
                 )}
               </NavLink>
 
@@ -107,7 +91,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                       <span className={getIconClass(isActive)}>menu_book</span>
                       <span>Modul Latihan</span>
                     </div>
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent/15 text-accent font-data-mono">
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent/10 text-accent font-data-mono">
                       Silabus
                     </span>
                   </>
@@ -122,7 +106,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                       <span>Mistake Bank</span>
                     </div>
                     {unresolvedMistakes > 0 && (
-                      <span className="px-1.5 py-0.2 text-[10px] font-data-mono font-bold bg-state-mistake/20 text-state-mistake rounded">
+                      <span className="px-1.5 py-0.5 text-[10px] font-data-mono font-bold bg-state-mistake/15 text-state-mistake rounded">
                         {unresolvedMistakes}
                       </span>
                     )}
@@ -138,7 +122,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                       <span>Flashcards SKB</span>
                     </div>
                     {dueFlashcards > 0 && (
-                      <span className="px-1.5 py-0.2 text-[10px] font-data-mono font-bold bg-state-review/20 text-state-review rounded">
+                      <span className="px-1.5 py-0.5 text-[10px] font-data-mono font-bold bg-state-review/15 text-state-review rounded">
                         {dueFlashcards} due
                       </span>
                     )}
@@ -148,10 +132,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
             </div>
           </div>
 
-          {/* Group 2: SIMULASI UJIAN */}
+          {/* Group 2: SIMULASI & EVALUASI */}
           <div>
-            <div className="px-3 mb-1.5 text-[10px] font-bold text-muted-text uppercase tracking-widest font-label-caps">
-              SIMULASI UJIAN &amp; RANKING
+            <div className="px-3 mb-2 text-[10px] font-bold text-muted-text uppercase tracking-widest font-label-caps">
+              SIMULASI & EVALUASI
             </div>
             <div className="space-y-1">
               <NavLink to="/simulasi-cat" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
@@ -161,10 +145,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                       <span className={getIconClass(isActive)}>timer</span>
                       <span>Simulasi CAT BKN</span>
                     </div>
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-data-mono">
+                    <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-data-mono">
                       110 Soal
                     </span>
                   </>
+                )}
+              </NavLink>
+
+              <NavLink to="/riwayat-ujian" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
+                {({ isActive }) => (
+                  <div className="flex items-center gap-3">
+                    <span className={getIconClass(isActive)}>history</span>
+                    <span>Riwayat & Evaluasi</span>
+                  </div>
                 )}
               </NavLink>
 
@@ -176,44 +169,70 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                   </div>
                 )}
               </NavLink>
+            </div>
+          </div>
 
-              <NavLink to="/riwayat-ujian" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
+          {/* Group 3: FITUR EKSTRA & AI */}
+          <div>
+            <div className="px-3 mb-2 text-[10px] font-bold text-muted-text uppercase tracking-widest font-label-caps">
+              FITUR EKSTRA & AI
+            </div>
+            <div className="space-y-1">
+              <NavLink to="/ai-tutor" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
+                {({ isActive }) => (
+                  <>
+                    <div className="flex items-center gap-3">
+                      <span className={getIconClass(isActive)}>auto_awesome</span>
+                      <span>AI Bedah Soal</span>
+                    </div>
+                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent/10 text-accent font-data-mono">
+                      BYOK
+                    </span>
+                  </>
+                )}
+              </NavLink>
+
+              <NavLink to="/duel" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
                 {({ isActive }) => (
                   <div className="flex items-center gap-3">
-                    <span className={getIconClass(isActive)}>history</span>
-                    <span>Riwayat &amp; Evaluasi</span>
+                    <span className={getIconClass(isActive)}>sports_esports</span>
+                    <span>Duel Arena 1v1</span>
+                  </div>
+                )}
+              </NavLink>
+
+              <NavLink to="/bank-soal" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
+                {({ isActive }) => (
+                  <div className="flex items-center gap-3">
+                    <span className={getIconClass(isActive)}>folder_open</span>
+                    <span>Bank Soal & Paket</span>
                   </div>
                 )}
               </NavLink>
             </div>
           </div>
 
-          {/* Group 3: BANK SOAL & KELOLA */}
+          {/* Group 4: PENGATURAN & ALAT */}
           <div>
-            <div className="px-3 mb-1.5 text-[10px] font-bold text-muted-text uppercase tracking-widest font-label-caps">
-              BANK SOAL &amp; ALAT
+            <div className="px-3 mb-2 text-[10px] font-bold text-muted-text uppercase tracking-widest font-label-caps">
+              PENGATURAN & ALAT
             </div>
             <div className="space-y-1">
-              <NavLink to="/bank-soal" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
+              <NavLink to="/settings" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
                 {({ isActive }) => (
                   <div className="flex items-center gap-3">
-                    <span className={getIconClass(isActive)}>inventory_2</span>
-                    <span>Bank Soal</span>
+                    <span className={getIconClass(isActive)}>settings</span>
+                    <span>Koneksi & Tema</span>
                   </div>
                 )}
               </NavLink>
 
               <NavLink to="/stitcher" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
                 {({ isActive }) => (
-                  <>
-                    <div className="flex items-center gap-3">
-                      <span className={getIconClass(isActive)}>photo_filter</span>
-                      <span>Image Stitcher</span>
-                    </div>
-                    <span className="text-[9px] font-bold px-1 py-0.2 rounded bg-surface-container-high text-secondary font-data-mono">
-                      WebP
-                    </span>
-                  </>
+                  <div className="flex items-center gap-3">
+                    <span className={getIconClass(isActive)}>photo_filter</span>
+                    <span>Image Stitcher</span>
+                  </div>
                 )}
               </NavLink>
 
@@ -223,7 +242,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                     <>
                       <div className="flex items-center gap-3">
                         <span className={getIconClass(isActive)}>upload_file</span>
-                        <span>Import JSON</span>
+                        <span>Import Soal</span>
                       </div>
                       <span className="text-[9px] font-bold px-1 py-0.2 rounded bg-primary text-on-primary font-data-mono">
                         ADMIN
@@ -234,58 +253,27 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
               )}
             </div>
           </div>
-
-          {/* Group 4: ASISTEN & SISTEM */}
-          <div>
-            <div className="px-3 mb-1.5 text-[10px] font-bold text-muted-text uppercase tracking-widest font-label-caps">
-              AI TUTOR & SISTEM
-            </div>
-            <div className="space-y-1">
-              <NavLink to="/ai-tutor" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
-                {({ isActive }) => (
-                  <>
-                    <div className="flex items-center gap-3">
-                      <span className={getIconClass(isActive)}>psychology</span>
-                      <span>AI Tutor Bedah Soal</span>
-                    </div>
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent/15 text-accent font-data-mono">
-                      BYOK
-                    </span>
-                  </>
-                )}
-              </NavLink>
-
-              <NavLink to="/settings" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
-                {({ isActive }) => (
-                  <div className="flex items-center gap-3">
-                    <span className={getIconClass(isActive)}>settings</span>
-                    <span>Koneksi & Tema</span>
-                  </div>
-                )}
-              </NavLink>
-            </div>
-          </div>
         </nav>
 
-        {/* Footer / Connection Badge */}
+        {/* Footer / Cloud Status */}
         <div className="px-3 pt-3 border-t border-surface-border mt-auto">
-          <div className="p-2.5 bg-surface-container-low border border-surface-border rounded-lg flex items-center justify-between">
+          <div className="p-2.5 bg-surface-container-low border border-surface-border rounded-md flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div
                 className={`w-2 h-2 rounded-full ${
-                  insforgeConfig.isConnected ? 'bg-state-mastered shadow-sm shadow-state-mastered/50 animate-pulse' : 'bg-state-review'
+                  insforgeConfig.isConnected ? 'bg-state-mastered shadow-xs shadow-state-mastered/50' : 'bg-state-review'
                 }`}
               />
               <div className="text-[11px] leading-tight">
                 <span className="font-semibold block text-on-surface">
-                  {insforgeConfig.isConnected ? 'Insforge Cloud' : 'Local Offline'}
+                  {insforgeConfig.isConnected ? 'Tersinkron Cloud' : 'Penyimpanan Lokal'}
                 </span>
                 <span className="text-muted-text text-[10px]">
-                  {insforgeConfig.isConnected ? 'PostgreSQL Active' : 'Browser Storage'}
+                  {insforgeConfig.isConnected ? 'Data Aman Terenkripsi' : 'Mode Offline Aktif'}
                 </span>
               </div>
             </div>
-            <NavLink to="/settings" className="text-muted-text hover:text-accent">
+            <NavLink to="/settings" className="text-muted-text hover:text-accent p-1" title="Pengaturan Koneksi">
               <span className="material-symbols-outlined text-[16px]">tune</span>
             </NavLink>
           </div>
