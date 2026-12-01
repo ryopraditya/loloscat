@@ -41,3 +41,9 @@ testsprite_tests/tmp/config.json
 # IDE
 .idea/
 
+# Firebase CLI cache & logs
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+
+
