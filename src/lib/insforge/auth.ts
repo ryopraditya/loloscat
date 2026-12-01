@@ -1,6 +1,13 @@
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  signOut as firebaseSignOut,
+} from 'firebase/auth';
+import { doc, setDoc } from 'firebase/firestore';
 import { UserProfile, UserRole } from '../../types';
-import { STORAGE_KEYS, safeSetItem, safeRemoveItem, getLocal, setLocal } from './storageAdapter';
-import { getClient } from './client';
+import { STORAGE_KEYS, safeRemoveItem, getLocal, setLocal } from './storageAdapter';
+import { firebaseAuth, firestoreDb, stripUndefined } from '../firebase';
 
 export const ADMIN_EMAIL = 'ryopraditya1001@gmail.com';
 
@@ -19,32 +26,49 @@ export function resolveUserRole(email?: string): UserRole {
   return email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase() ? 'ADMIN' : 'PESERTA';
 }
 
+async function syncUserDocToFirestore(profile: UserProfile): Promise<void> {
+  if (!firestoreDb || !firebaseAuth?.currentUser) return;
+  try {
+    await setDoc(
+      doc(firestoreDb, 'users', firebaseAuth.currentUser.uid),
+      stripUndefined({
+        id: firebaseAuth.currentUser.uid,
+        email: profile.email,
+        name: profile.name || profile.email.split('@')[0],
+        role: profile.role === 'ADMIN' && profile.email.toLowerCase() === ADMIN_EMAIL.toLowerCase() ? 'ADMIN' : 'PESERTA',
+        target_score: profile.target_score || 550,
+        updated_at: new Date().toISOString(),
+      }),
+      { merge: true }
+    );
+  } catch (err) {
+    console.warn('Firestore user profile sync warning:', err);
+  }
+}
+
 export async function authSignUp(email: string, password: string, name?: string) {
   const role = resolveUserRole(email);
-  const client = getClient();
-  if (client) {
+  if (firebaseAuth) {
     try {
-      const { data, error } = await client.auth.signUp({
-        email,
-        password,
-        name: name || email.split('@')[0],
-      });
-      if (error) throw error;
-      if (data?.user) {
-        const profile: UserProfile = {
-          id: data.user.id,
-          email: data.user.email,
-          name: name || data.user.name,
-          role,
-          target_score: 550,
-          created_at: new Date().toISOString(),
-        };
-        setLocal(STORAGE_KEYS.USER, profile);
-        setUserRole(role);
-        return { user: profile, error: null };
+      const cred = await createUserWithEmailAndPassword(firebaseAuth, email, password);
+      const displayName = name || email.split('@')[0];
+      if (displayName) {
+        await updateProfile(cred.user, { displayName }).catch(() => {});
       }
+      const profile: UserProfile = {
+        id: cred.user.uid,
+        email: cred.user.email || email,
+        name: displayName,
+        role,
+        target_score: 550,
+        created_at: new Date().toISOString(),
+      };
+      setLocal(STORAGE_KEYS.USER, profile);
+      setUserRole(role);
+      await syncUserDocToFirestore(profile);
+      return { user: profile, error: null };
     } catch (err: any) {
-      console.warn('Insforge remote authSignUp error, falling back to local auth:', err?.message || err);
+      console.warn('Firebase authSignUp error, falling back to local auth:', err?.message || err);
     }
   }
 
@@ -64,29 +88,23 @@ export async function authSignUp(email: string, password: string, name?: string)
 
 export async function authSignIn(email: string, password: string) {
   const role = resolveUserRole(email);
-  const client = getClient();
-  if (client) {
+  if (firebaseAuth) {
     try {
-      const { data, error } = await client.auth.signInWithPassword({
-        email,
-        password,
-      });
-      if (error) throw error;
-      if (data?.user) {
-        const profile: UserProfile = {
-          id: data.user.id,
-          email: data.user.email,
-          name: data.user.name || email.split('@')[0],
-          role,
-          target_score: 550,
-          created_at: new Date().toISOString(),
-        };
-        setLocal(STORAGE_KEYS.USER, profile);
-        setUserRole(role);
-        return { user: profile, error: null };
-      }
+      const cred = await signInWithEmailAndPassword(firebaseAuth, email, password);
+      const profile: UserProfile = {
+        id: cred.user.uid,
+        email: cred.user.email || email,
+        name: cred.user.displayName || email.split('@')[0],
+        role,
+        target_score: 550,
+        created_at: new Date().toISOString(),
+      };
+      setLocal(STORAGE_KEYS.USER, profile);
+      setUserRole(role);
+      await syncUserDocToFirestore(profile);
+      return { user: profile, error: null };
     } catch (err: any) {
-      console.warn('Insforge remote authSignIn error, falling back to local auth:', err?.message || err);
+      console.warn('Firebase authSignIn error, falling back to local auth:', err?.message || err);
     }
   }
 
@@ -161,12 +179,11 @@ export async function authSignInWithGoogleProfile(payload: {
     id: cleanEmail === ADMIN_EMAIL.toLowerCase() ? 'usr-admin-ryo' : 'usr-google-' + Math.random().toString(36).substring(2, 9),
     email: cleanEmail,
     name: payload.name?.trim() || (cleanEmail === ADMIN_EMAIL.toLowerCase() ? 'Ryo Praditya (Administrator)' : cleanEmail.split('@')[0]),
-    role: role,
+    role,
     target_score: payload.target_score || 550,
     created_at: new Date().toISOString(),
   };
 
-  // Persist into registered users list
   const registeredUsers = getLocal<UserProfile[]>('loloscat_registered_users', []);
   const existingIdx = registeredUsers.findIndex((u) => u.email.toLowerCase() === cleanEmail);
   if (existingIdx >= 0) {
@@ -176,7 +193,6 @@ export async function authSignInWithGoogleProfile(payload: {
   }
   setLocal('loloscat_registered_users', registeredUsers);
 
-  // Set active session
   setLocal(STORAGE_KEYS.USER, profile);
   setUserRole(role);
 
@@ -184,9 +200,25 @@ export async function authSignInWithGoogleProfile(payload: {
 }
 
 export async function checkActiveSession(): Promise<UserProfile | null> {
-  const stored = getLocal<UserProfile | null>(STORAGE_KEYS.USER, null as any);
+  if (firebaseAuth?.currentUser?.email) {
+    const fbUser = firebaseAuth.currentUser;
+    const role = resolveUserRole(fbUser.email);
+    const profile: UserProfile = {
+      id: fbUser.uid,
+      email: fbUser.email,
+      name: fbUser.displayName || fbUser.email.split('@')[0],
+      role,
+      target_score: 550,
+    };
+    setLocal(STORAGE_KEYS.USER, profile);
+    setUserRole(role);
+    return profile;
+  }
+
+  const stored = getLocal<UserProfile | null>(STORAGE_KEYS.USER, null as unknown as UserProfile);
   if (stored && stored.email) {
     const role = resolveUserRole(stored.email);
+    setUserRole(role);
     return {
       ...stored,
       role,
@@ -196,15 +228,14 @@ export async function checkActiveSession(): Promise<UserProfile | null> {
 }
 
 export async function authSignOut() {
-  const client = getClient();
-  if (client && client.auth) {
+  if (firebaseAuth) {
     try {
       await Promise.race([
-        client.auth.signOut(),
+        firebaseSignOut(firebaseAuth),
         new Promise((resolve) => setTimeout(resolve, 800)),
       ]);
-    } catch (e) {
-      // ignore network errors on signOut
+    } catch {
+      // ignore signOut errors
     }
   }
   safeRemoveItem(STORAGE_KEYS.USER);
@@ -212,7 +243,7 @@ export async function authSignOut() {
 }
 
 export function getCurrentUser(): UserProfile | null {
-  const stored = getLocal<UserProfile | null>(STORAGE_KEYS.USER, null as any);
+  const stored = getLocal<UserProfile | null>(STORAGE_KEYS.USER, null as unknown as UserProfile);
   if (!stored) return null;
   const role = resolveUserRole(stored.email);
   return {

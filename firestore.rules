@@ -1,0 +1,610 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — LolosCAT (Firebase Project: cpns-ai-learning)
+// ===============================================================
+//
+// 1. Collection: users/{userId}
+//    Document ID: Firebase Auth UID (userId)
+//    Fields:
+//      - id: string (optional, must equal userId if present, immutable, <= 128 chars)
+//      - email: string (required, valid email, <= 254 chars)
+//      - name: string (optional, 1..100 chars)
+//      - role: string (optional, 'PESERTA' or 'ADMIN'; non-admins cannot set/escalate to 'ADMIN')
+//      - target_score: number (optional, 0..1000)
+//      - created_at: timestamp | ISO-8601 string (optional, immutable once set)
+//      - updated_at: timestamp | ISO-8601 string (optional)
+//
+// 2. Collection: question_packages/{packageId}
+//    Document ID: packageId
+//    Fields:
+//      - id: string (optional, immutable if set, <= 128 chars)
+//      - user_id: string (required, owner Auth UID, immutable on update for non-admins, <= 128 chars)
+//      - title: string (required, 1..255 chars)
+//      - category: string (required, in ['SKD','SKB_ARSIPARIS','DRILL','CUSTOM','TRYOUT','TWK','TIU','TKP'])
+//      - description: string (optional, <= 2000 chars)
+//      - total_questions: int (optional, 0..500)
+//      - time_limit_minutes: int (optional, 1..600)
+//      - passing_grade_twk: int (optional, 0..500)
+//      - passing_grade_tiu: int (optional, 0..500)
+//      - passing_grade_tkp: int (optional, 0..500)
+//      - is_public: bool (optional)
+//      - questions: list (optional, <= 200 items, for embedded packages)
+//      - created_at: timestamp | ISO-8601 string (optional, immutable once set)
+//      - updated_at: timestamp | ISO-8601 string (optional)
+//
+//    Subcollection: question_packages/{packageId}/questions/{questionId}
+//    Fields:
+//      - id: string (optional, <= 128 chars)
+//      - package_id: string (optional, must equal packageId if present, <= 128 chars)
+//      - question_number: int (optional, 1..500)
+//      - category: string (required, in ['TWK','TIU','TKP','SKB'])
+//      - subtopic: string (optional, <= 150 chars)
+//      - text: string (required, 1..5000 chars)
+//      - image_url: string | null (optional, valid http(s) URL, <= 1000 chars)
+//      - options: list (required, 2..10 items)
+//      - correct_answer: string (required, 1..10 chars)
+//      - discussion_text: string (optional, <= 10000 chars)
+//      - discussion_image_url: string | null (optional, valid http(s) URL, <= 1000 chars)
+//      - tags: list (optional, <= 20 items)
+//      - created_at: timestamp | ISO-8601 string (optional, immutable once set)
+//
+// 3. Collection: exam_results/{resultId}
+//    Document ID: resultId
+//    Fields:
+//      - id: string (optional, <= 128 chars)
+//      - user_id: string (required, owner Auth UID, immutable on update, <= 128 chars)
+//      - package_id: string (optional, <= 128 chars)
+//      - package_title: string (optional, <= 255 chars)
+//      - category: string (optional, in ['SKD','SKB_ARSIPARIS','DRILL','CUSTOM','TRYOUT','TWK','TIU','TKP'])
+//      - total_score: number (required, 0..600)
+//      - score_twk: number (required, 0..300)
+//      - score_tiu: number (required, 0..300)
+//      - score_tkp: number (required, 0..300)
+//      - is_passed: bool (required)
+//      - breakdown: map (optional, <= 20 keys)
+//      - user_answers: map (optional, <= 250 keys)
+//      - uncertain_answers: map (optional, <= 250 keys)
+//      - time_spent_seconds: number (required, 0..86400)
+//      - total_questions: int (optional, 0..500)
+//      - correct_count: int (optional, 0..500)
+//      - wrong_count: int (optional, 0..500)
+//      - completed_at: timestamp | ISO-8601 string (optional)
+//      - created_at: timestamp | ISO-8601 string (optional, immutable once set)
+//
+// 4. Collection: mistake_bank/{mistakeId}
+//    Document ID: mistakeId
+//    Fields:
+//      - id: string (optional, <= 128 chars)
+//      - user_id: string (required, owner Auth UID, immutable on update, <= 128 chars)
+//      - question_id: string (required, 1..128 chars, immutable on update)
+//      - wrong_count: int (required, 1..10000)
+//      - last_user_answer: string (optional, <= 10 chars)
+//      - is_resolved: bool (required)
+//      - last_attempt_at: timestamp | ISO-8601 string (optional)
+//      - created_at: timestamp | ISO-8601 string (optional, immutable once set)
+//      - resolved_at: timestamp | ISO-8601 string | null (optional)
+//      - notes: string (optional, <= 2000 chars)
+//      - mistake_reason: string (optional, in ['MISREAD','CONCEPT_GAP','TIME_PRESSURE','CALCULATION_ERROR','CARELESS','OTHER'])
+//      - question: map (optional, <= 20 keys)
+//
+// 5. Collection: flashcard_decks/{deckId}
+//    Document ID: deckId
+//    Fields:
+//      - id: string (optional, <= 128 chars)
+//      - user_id: string (required, owner Auth UID, immutable on update for non-admins, <= 128 chars)
+//      - title: string (required, 1..255 chars)
+//      - category: string (optional, <= 100 chars)
+//      - description: string (optional, <= 2000 chars)
+//      - regulation_ref: string (optional, <= 150 chars)
+//      - total_cards: int (optional, 0..1000)
+//      - card_count: int (optional, 0..1000)
+//      - mastery_percentage: number (required, 0..100)
+//      - is_public: bool (optional)
+//      - cards: list (optional, <= 500 items)
+//      - created_at: timestamp | ISO-8601 string (optional, immutable once set)
+//
+//    Subcollection: flashcard_decks/{deckId}/cards/{cardId}
+//    Fields:
+//      - id: string (optional, <= 128 chars)
+//      - deck_id: string (required, must equal deckId, immutable on update, <= 128 chars)
+//      - front_text: string (required, 1..2000 chars)
+//      - back_text: string (required, 1..5000 chars)
+//      - explanation: string (optional, <= 5000 chars)
+//      - category: string (optional, <= 100 chars)
+//      - mastery_level: int (required, 0..5)
+//      - interval_days: int (required, 0..36500)
+//      - ease_factor: number (required, 1.0..5.0)
+//      - repetitions: int (required, 0..10000)
+//      - last_reviewed_at: timestamp | ISO-8601 string | null (optional)
+//      - next_review_at: timestamp | ISO-8601 string (required)
+//      - created_at: timestamp | ISO-8601 string (optional, immutable once set)
+//
+// 6. Collection: leaderboard_entries/{entryId}
+//    Document ID: entryId
+//    Fields (Publicly readable; NO PII such as email/phone permitted):
+//      - id: string (optional, <= 128 chars)
+//      - user_id: string (required, owner Auth UID, immutable on update, <= 128 chars)
+//      - user_name: string (required, 1..100 chars)
+//      - user_avatar: string (optional, <= 500 chars)
+//      - user_role: string (optional, 'PESERTA' or 'ADMIN'; non-admins cannot set 'ADMIN')
+//      - package_id: string (optional, <= 128 chars)
+//      - package_title: string (required, 1..255 chars)
+//      - category: string (required, in ['SKD','SKB_ARSIPARIS','DRILL','CUSTOM','TRYOUT','TWK','TIU','TKP'])
+//      - score_twk: number (required, 0..300)
+//      - score_tiu: number (required, 0..300)
+//      - score_tkp: number (required, 0..300)
+//      - total_score: number (required, 0..600)
+//      - is_passed: bool (required)
+//      - time_spent_seconds: number (required, 0..86400)
+//      - completed_at: timestamp | ISO-8601 string (required)
+//      - rank: int (optional, 1..100000)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Authority derived strictly from Firebase Auth token claims / verified bootstrap admin email
+    function isAdmin() {
+      return isAuthenticated() &&
+             (request.auth.token.role == 'ADMIN' ||
+              (request.auth.token.email == 'ryopraditya1001@gmail.com' &&
+               request.auth.token.email_verified == true));
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && resource.data.user_id == request.auth.uid;
+    }
+
+    // Verify user_id matches authenticated user on create
+    function uidUnchanged() {
+      return isAuthenticated() &&
+             'user_id' in request.resource.data &&
+             request.resource.data.user_id == request.auth.uid;
+    }
+
+    // Ensure user_id is not modified on update
+    function uidNotModified() {
+      return 'user_id' in request.resource.data &&
+             request.resource.data.user_id == resource.data.user_id;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(field, minLen, maxLen) {
+      return !(field in request.resource.data) ||
+             isValidString(request.resource.data[field], minLen, maxLen);
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() >= 3 &&
+             email.size() <= 254 &&
+             email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    function isValidUrl(url) {
+      return url is string &&
+             url.size() <= 1000 &&
+             (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
+    function isValidOptionalUrlOrNull(field) {
+      return !(field in request.resource.data) ||
+             request.resource.data[field] == null ||
+             request.resource.data[field] == '' ||
+             isValidUrl(request.resource.data[field]);
+    }
+
+    function isValidDateString(dateStr) {
+      return dateStr is string &&
+             dateStr.size() <= 40 &&
+             dateStr.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.*Z?$");
+    }
+
+    function isValidTimestampOrDate(val) {
+      return val is timestamp || isValidDateString(val);
+    }
+
+    function isValidOptionalDate(field) {
+      return !(field in request.resource.data) ||
+             isValidTimestampOrDate(request.resource.data[field]);
+    }
+
+    function isValidOptionalDateOrNull(field) {
+      return !(field in request.resource.data) ||
+             request.resource.data[field] == null ||
+             isValidTimestampOrDate(request.resource.data[field]);
+    }
+
+    function isImmutableIfPresent(field) {
+      return !(field in resource.data) ||
+             ((field in request.resource.data) && request.resource.data[field] == resource.data[field]);
+    }
+
+    function isValidIntRange(val, minVal, maxVal) {
+      return val is int && val >= minVal && val <= maxVal;
+    }
+
+    function isValidNumberRange(val, minVal, maxVal) {
+      return val is number && val >= minVal && val <= maxVal;
+    }
+
+    function isValidExamCategory(cat) {
+      return cat in ['SKD', 'SKB_ARSIPARIS', 'DRILL', 'CUSTOM', 'TRYOUT', 'TWK', 'TIU', 'TKP'];
+    }
+
+    function isValidQuestionCategory(cat) {
+      return cat in ['TWK', 'TIU', 'TKP', 'SKB'];
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data, userId) {
+      return hasOnlyAllowedFields([
+               'id', 'email', 'name', 'role', 'target_score', 'created_at', 'updated_at'
+             ]) &&
+             hasRequiredFields(['email']) &&
+             (!('id' in data) || (isValidString(data.id, 1, 128) && data.id == userId)) &&
+             isValidEmail(data.email) &&
+             isValidOptionalString('name', 1, 100) &&
+             (!('role' in data) || data.role in ['PESERTA', 'ADMIN']) &&
+             (!('target_score' in data) || isValidNumberRange(data.target_score, 0, 1000)) &&
+             isValidOptionalDate('created_at') &&
+             isValidOptionalDate('updated_at');
+    }
+
+    function isValidQuestionPackage(data) {
+      return hasOnlyAllowedFields([
+               'id', 'user_id', 'title', 'category', 'description',
+               'total_questions', 'time_limit_minutes',
+               'passing_grade_twk', 'passing_grade_tiu', 'passing_grade_tkp',
+               'is_public', 'questions', 'created_at', 'updated_at'
+             ]) &&
+             hasRequiredFields(['user_id', 'title', 'category']) &&
+             isValidString(data.user_id, 1, 128) &&
+             (!('id' in data) || isValidString(data.id, 1, 128)) &&
+             isValidString(data.title, 1, 255) &&
+             isValidExamCategory(data.category) &&
+             isValidOptionalString('description', 0, 2000) &&
+             (!('total_questions' in data) || isValidIntRange(data.total_questions, 0, 500)) &&
+             (!('time_limit_minutes' in data) || isValidIntRange(data.time_limit_minutes, 1, 600)) &&
+             (!('passing_grade_twk' in data) || isValidIntRange(data.passing_grade_twk, 0, 500)) &&
+             (!('passing_grade_tiu' in data) || isValidIntRange(data.passing_grade_tiu, 0, 500)) &&
+             (!('passing_grade_tkp' in data) || isValidIntRange(data.passing_grade_tkp, 0, 500)) &&
+             (!('is_public' in data) || data.is_public is bool) &&
+             (!('questions' in data) || (data.questions is list && data.questions.size() <= 200)) &&
+             isValidOptionalDate('created_at') &&
+             isValidOptionalDate('updated_at');
+    }
+
+    function isValidQuestion(data, packageId) {
+      return hasOnlyAllowedFields([
+               'id', 'package_id', 'question_number', 'category', 'subtopic',
+               'text', 'image_url', 'options', 'correct_answer',
+               'discussion_text', 'discussion_image_url', 'tags', 'created_at'
+             ]) &&
+             hasRequiredFields(['category', 'text', 'options', 'correct_answer']) &&
+             (!('id' in data) || isValidString(data.id, 1, 128)) &&
+             (!('package_id' in data) || (isValidString(data.package_id, 1, 128) && data.package_id == packageId)) &&
+             (!('question_number' in data) || isValidIntRange(data.question_number, 1, 500)) &&
+             isValidQuestionCategory(data.category) &&
+             isValidOptionalString('subtopic', 0, 150) &&
+             isValidString(data.text, 1, 5000) &&
+             isValidOptionalUrlOrNull('image_url') &&
+             data.options is list && data.options.size() >= 2 && data.options.size() <= 10 &&
+             isValidString(data.correct_answer, 1, 10) &&
+             isValidOptionalString('discussion_text', 0, 10000) &&
+             isValidOptionalUrlOrNull('discussion_image_url') &&
+             (!('tags' in data) || (data.tags is list && data.tags.size() <= 20)) &&
+             isValidOptionalDate('created_at');
+    }
+
+    function isValidExamResult(data) {
+      return hasOnlyAllowedFields([
+               'id', 'user_id', 'package_id', 'package_title', 'category',
+               'total_score', 'score_twk', 'score_tiu', 'score_tkp', 'is_passed',
+               'breakdown', 'user_answers', 'uncertain_answers',
+               'time_spent_seconds', 'total_questions', 'correct_count', 'wrong_count',
+               'completed_at', 'created_at'
+             ]) &&
+             hasRequiredFields([
+               'user_id', 'total_score', 'score_twk', 'score_tiu', 'score_tkp',
+               'is_passed', 'time_spent_seconds'
+             ]) &&
+             (!('id' in data) || isValidString(data.id, 1, 128)) &&
+             isValidString(data.user_id, 1, 128) &&
+             isValidOptionalString('package_id', 1, 128) &&
+             isValidOptionalString('package_title', 1, 255) &&
+             (!('category' in data) || isValidExamCategory(data.category)) &&
+             isValidNumberRange(data.total_score, 0, 600) &&
+             isValidNumberRange(data.score_twk, 0, 300) &&
+             isValidNumberRange(data.score_tiu, 0, 300) &&
+             isValidNumberRange(data.score_tkp, 0, 300) &&
+             data.is_passed is bool &&
+             (!('breakdown' in data) || (data.breakdown is map && data.breakdown.keys().size() <= 20)) &&
+             (!('user_answers' in data) || (data.user_answers is map && data.user_answers.keys().size() <= 250)) &&
+             (!('uncertain_answers' in data) || (data.uncertain_answers is map && data.uncertain_answers.keys().size() <= 250)) &&
+             isValidNumberRange(data.time_spent_seconds, 0, 86400) &&
+             (!('total_questions' in data) || isValidIntRange(data.total_questions, 0, 500)) &&
+             (!('correct_count' in data) || isValidIntRange(data.correct_count, 0, 500)) &&
+             (!('wrong_count' in data) || isValidIntRange(data.wrong_count, 0, 500)) &&
+             isValidOptionalDate('completed_at') &&
+             isValidOptionalDate('created_at');
+    }
+
+    function isValidMistakeItem(data) {
+      return hasOnlyAllowedFields([
+               'id', 'user_id', 'question_id', 'wrong_count', 'last_user_answer',
+               'is_resolved', 'last_attempt_at', 'created_at', 'resolved_at',
+               'notes', 'mistake_reason', 'question'
+             ]) &&
+             hasRequiredFields(['user_id', 'question_id', 'wrong_count', 'is_resolved']) &&
+             (!('id' in data) || isValidString(data.id, 1, 128)) &&
+             isValidString(data.user_id, 1, 128) &&
+             isValidString(data.question_id, 1, 128) &&
+             isValidIntRange(data.wrong_count, 1, 10000) &&
+             isValidOptionalString('last_user_answer', 0, 10) &&
+             data.is_resolved is bool &&
+             isValidOptionalDate('last_attempt_at') &&
+             isValidOptionalDate('created_at') &&
+             isValidOptionalDateOrNull('resolved_at') &&
+             isValidOptionalString('notes', 0, 2000) &&
+             (!('mistake_reason' in data) ||
+              data.mistake_reason in ['MISREAD', 'CONCEPT_GAP', 'TIME_PRESSURE', 'CALCULATION_ERROR', 'CARELESS', 'OTHER']) &&
+             (!('question' in data) || (data.question is map && data.question.keys().size() <= 20));
+    }
+
+    function isValidFlashcardDeck(data) {
+      return hasOnlyAllowedFields([
+               'id', 'user_id', 'title', 'category', 'description',
+               'regulation_ref', 'total_cards', 'card_count',
+               'mastery_percentage', 'is_public', 'cards', 'created_at'
+             ]) &&
+             hasRequiredFields(['user_id', 'title', 'mastery_percentage']) &&
+             (!('id' in data) || isValidString(data.id, 1, 128)) &&
+             isValidString(data.user_id, 1, 128) &&
+             isValidString(data.title, 1, 255) &&
+             isValidOptionalString('category', 0, 100) &&
+             isValidOptionalString('description', 0, 2000) &&
+             isValidOptionalString('regulation_ref', 0, 150) &&
+             (!('total_cards' in data) || isValidIntRange(data.total_cards, 0, 1000)) &&
+             (!('card_count' in data) || isValidIntRange(data.card_count, 0, 1000)) &&
+             isValidNumberRange(data.mastery_percentage, 0, 100) &&
+             (!('is_public' in data) || data.is_public is bool) &&
+             (!('cards' in data) || (data.cards is list && data.cards.size() <= 500)) &&
+             isValidOptionalDate('created_at');
+    }
+
+    function isValidFlashcard(data, deckId) {
+      return hasOnlyAllowedFields([
+               'id', 'deck_id', 'front_text', 'back_text', 'explanation',
+               'category', 'mastery_level', 'interval_days', 'ease_factor',
+               'repetitions', 'last_reviewed_at', 'next_review_at', 'created_at'
+             ]) &&
+             hasRequiredFields([
+               'deck_id', 'front_text', 'back_text', 'mastery_level',
+               'interval_days', 'ease_factor', 'repetitions', 'next_review_at'
+             ]) &&
+             (!('id' in data) || isValidString(data.id, 1, 128)) &&
+             isValidString(data.deck_id, 1, 128) &&
+             data.deck_id == deckId &&
+             isValidString(data.front_text, 1, 2000) &&
+             isValidString(data.back_text, 1, 5000) &&
+             isValidOptionalString('explanation', 0, 5000) &&
+             isValidOptionalString('category', 0, 100) &&
+             isValidIntRange(data.mastery_level, 0, 5) &&
+             isValidIntRange(data.interval_days, 0, 36500) &&
+             isValidNumberRange(data.ease_factor, 1.0, 5.0) &&
+             isValidIntRange(data.repetitions, 0, 10000) &&
+             isValidOptionalDateOrNull('last_reviewed_at') &&
+             isValidTimestampOrDate(data.next_review_at) &&
+             isValidOptionalDate('created_at');
+    }
+
+    function isValidLeaderboardEntry(data) {
+      return hasOnlyAllowedFields([
+               'id', 'user_id', 'user_name', 'user_avatar', 'user_role',
+               'package_id', 'package_title', 'category',
+               'score_twk', 'score_tiu', 'score_tkp', 'total_score',
+               'is_passed', 'time_spent_seconds', 'completed_at', 'rank'
+             ]) &&
+             hasRequiredFields([
+               'user_id', 'user_name', 'package_title', 'category',
+               'score_twk', 'score_tiu', 'score_tkp', 'total_score',
+               'is_passed', 'time_spent_seconds', 'completed_at'
+             ]) &&
+             (!('id' in data) || isValidString(data.id, 1, 128)) &&
+             isValidString(data.user_id, 1, 128) &&
+             isValidString(data.user_name, 1, 100) &&
+             isValidOptionalString('user_avatar', 0, 500) &&
+             (!('user_role' in data) || data.user_role in ['PESERTA', 'ADMIN']) &&
+             isValidOptionalString('package_id', 1, 128) &&
+             isValidString(data.package_title, 1, 255) &&
+             isValidExamCategory(data.category) &&
+             isValidNumberRange(data.score_twk, 0, 300) &&
+             isValidNumberRange(data.score_tiu, 0, 300) &&
+             isValidNumberRange(data.score_tkp, 0, 300) &&
+             isValidNumberRange(data.total_score, 0, 600) &&
+             data.is_passed is bool &&
+             isValidNumberRange(data.time_spent_seconds, 0, 86400) &&
+             isValidTimestampOrDate(data.completed_at) &&
+             (!('rank' in data) || isValidIntRange(data.rank, 1, 100000));
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. Users (Private PII — owner-only access, role escalation blocked)
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) &&
+                       isValidUser(request.resource.data, userId) &&
+                       (!('role' in request.resource.data) ||
+                        request.resource.data.role == 'PESERTA' ||
+                        isAdmin());
+      allow update: if isOwner(userId) &&
+                       isValidUser(request.resource.data, userId) &&
+                       isImmutableIfPresent('id') &&
+                       isImmutableIfPresent('created_at') &&
+                       ((!('role' in request.resource.data) && !('role' in resource.data)) ||
+                        (request.resource.data.role == 'PESERTA' && !('role' in resource.data)) ||
+                        (('role' in resource.data) && request.resource.data.role == resource.data.role) ||
+                        isAdmin());
+      allow delete: if isOwner(userId);
+    }
+
+    // 2. Question Packages & Questions Subcollection
+    match /question_packages/{packageId} {
+      allow read: if resource.data.is_public == true || isAuthenticated();
+      allow create: if isAuthenticated() &&
+                       isValidQuestionPackage(request.resource.data) &&
+                       (uidUnchanged() || isAdmin());
+      allow update: if isAuthenticated() &&
+                       isValidQuestionPackage(request.resource.data) &&
+                       (isDocOwner() || isAdmin()) &&
+                       (uidNotModified() || isAdmin()) &&
+                       isImmutableIfPresent('id') &&
+                       isImmutableIfPresent('created_at');
+      allow delete: if isAuthenticated() && (isDocOwner() || isAdmin());
+
+      match /questions/{questionId} {
+        allow read: if isAuthenticated() ||
+                       (exists(/databases/$(database)/documents/question_packages/$(packageId)) &&
+                        get(/databases/$(database)/documents/question_packages/$(packageId)).data.is_public == true);
+        allow create: if isAuthenticated() &&
+                         exists(/databases/$(database)/documents/question_packages/$(packageId)) &&
+                         (get(/databases/$(database)/documents/question_packages/$(packageId)).data.user_id == request.auth.uid || isAdmin()) &&
+                         isValidQuestion(request.resource.data, packageId);
+        allow update: if isAuthenticated() &&
+                         exists(/databases/$(database)/documents/question_packages/$(packageId)) &&
+                         (get(/databases/$(database)/documents/question_packages/$(packageId)).data.user_id == request.auth.uid || isAdmin()) &&
+                         isValidQuestion(request.resource.data, packageId) &&
+                         isImmutableIfPresent('id') &&
+                         isImmutableIfPresent('package_id') &&
+                         isImmutableIfPresent('created_at');
+        allow delete: if isAuthenticated() &&
+                         exists(/databases/$(database)/documents/question_packages/$(packageId)) &&
+                         (get(/databases/$(database)/documents/question_packages/$(packageId)).data.user_id == request.auth.uid || isAdmin());
+      }
+    }
+
+    // 3. Exam Results (Owner read/write + Admin read)
+    match /exam_results/{resultId} {
+      allow read: if isAuthenticated() && (isDocOwner() || isAdmin());
+      allow create: if isAuthenticated() &&
+                       uidUnchanged() &&
+                       isValidExamResult(request.resource.data);
+      allow update: if isAuthenticated() &&
+                       isDocOwner() &&
+                       uidNotModified() &&
+                       isValidExamResult(request.resource.data) &&
+                       isImmutableIfPresent('id') &&
+                       isImmutableIfPresent('created_at');
+      allow delete: if isAuthenticated() && isDocOwner();
+    }
+
+    // 4. Mistake Bank (Strictly owner-only)
+    match /mistake_bank/{mistakeId} {
+      allow read: if isDocOwner();
+      allow create: if isAuthenticated() &&
+                       uidUnchanged() &&
+                       isValidMistakeItem(request.resource.data);
+      allow update: if isDocOwner() &&
+                       uidNotModified() &&
+                       isValidMistakeItem(request.resource.data) &&
+                       isImmutableIfPresent('id') &&
+                       request.resource.data.question_id == resource.data.question_id &&
+                       isImmutableIfPresent('created_at');
+      allow delete: if isDocOwner();
+    }
+
+    // 5. Flashcard Decks & Optional Cards Subcollection
+    match /flashcard_decks/{deckId} {
+      allow read: if isAuthenticated() &&
+                     (isDocOwner() || resource.data.is_public == true);
+      allow create: if isAuthenticated() &&
+                       isValidFlashcardDeck(request.resource.data) &&
+                       (uidUnchanged() || isAdmin());
+      allow update: if isAuthenticated() &&
+                       isValidFlashcardDeck(request.resource.data) &&
+                       (isDocOwner() || isAdmin()) &&
+                       (uidNotModified() || isAdmin()) &&
+                       isImmutableIfPresent('id') &&
+                       isImmutableIfPresent('created_at');
+      allow delete: if isAuthenticated() && (isDocOwner() || isAdmin());
+
+      match /cards/{cardId} {
+        allow read: if isAuthenticated() &&
+                       exists(/databases/$(database)/documents/flashcard_decks/$(deckId)) &&
+                       (get(/databases/$(database)/documents/flashcard_decks/$(deckId)).data.user_id == request.auth.uid ||
+                        get(/databases/$(database)/documents/flashcard_decks/$(deckId)).data.is_public == true);
+        allow create: if isAuthenticated() &&
+                         exists(/databases/$(database)/documents/flashcard_decks/$(deckId)) &&
+                         (get(/databases/$(database)/documents/flashcard_decks/$(deckId)).data.user_id == request.auth.uid || isAdmin()) &&
+                         isValidFlashcard(request.resource.data, deckId);
+        allow update: if isAuthenticated() &&
+                         exists(/databases/$(database)/documents/flashcard_decks/$(deckId)) &&
+                         (get(/databases/$(database)/documents/flashcard_decks/$(deckId)).data.user_id == request.auth.uid || isAdmin()) &&
+                         isValidFlashcard(request.resource.data, deckId) &&
+                         isImmutableIfPresent('id') &&
+                         isImmutableIfPresent('created_at');
+        allow delete: if isAuthenticated() &&
+                         exists(/databases/$(database)/documents/flashcard_decks/$(deckId)) &&
+                         (get(/databases/$(database)/documents/flashcard_decks/$(deckId)).data.user_id == request.auth.uid || isAdmin());
+      }
+    }
+
+    // 6. Leaderboard Entries (Public read, owner write with score & role validation)
+    match /leaderboard_entries/{entryId} {
+      allow read: if true;
+      allow create: if isAuthenticated() &&
+                       uidUnchanged() &&
+                       isValidLeaderboardEntry(request.resource.data) &&
+                       (!('user_role' in request.resource.data) ||
+                        request.resource.data.user_role == 'PESERTA' ||
+                        isAdmin());
+      allow update: if isAuthenticated() &&
+                       isDocOwner() &&
+                       uidNotModified() &&
+                       isValidLeaderboardEntry(request.resource.data) &&
+                       isImmutableIfPresent('id') &&
+                       (!('user_role' in request.resource.data) ||
+                        request.resource.data.user_role == 'PESERTA' ||
+                        (('user_role' in resource.data) && request.resource.data.user_role == resource.data.user_role) ||
+                        isAdmin());
+      allow delete: if isAuthenticated() && (isDocOwner() || isAdmin());
+    }
+
+    // 7. Default Deny All Other Collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,28 +1,23 @@
-import { getStoredConfig, getClient } from './client';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+import { firebaseStorage, firebaseAuth } from '../firebase';
 
 export async function uploadImageToStorage(
   fileOrBlob: Blob | File,
   fileName: string
 ): Promise<{ url: string; key: string; error: string | null }> {
-  const config = getStoredConfig();
-  const bucketName = config.bucketName || 'exam-assets';
-  const client = getClient();
-
-  if (client) {
+  if (firebaseStorage && firebaseAuth?.currentUser) {
     try {
-      const sanitizedName = `uploads/${Date.now()}_${fileName.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
-      const { data, error } = await client.storage
-        .from(bucketName)
-        .upload(sanitizedName, fileOrBlob);
-
-      if (error) throw error;
+      const sanitizedName = `uploads/${firebaseAuth.currentUser.uid}/${Date.now()}_${fileName.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+      const storageRef = ref(firebaseStorage, sanitizedName);
+      await uploadBytes(storageRef, fileOrBlob);
+      const url = await getDownloadURL(storageRef);
       return {
-        url: data?.url || URL.createObjectURL(fileOrBlob),
-        key: data?.key || sanitizedName,
+        url,
+        key: sanitizedName,
         error: null,
       };
-    } catch (err: any) {
-      console.warn('Insforge Storage upload error, creating object URL fallback:', err);
+    } catch (err) {
+      console.warn('Firebase Storage upload error, creating local DataURL fallback:', err);
     }
   }
 
