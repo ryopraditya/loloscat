@@ -1,0 +1,119 @@
+{
+  "generated_at": "2026-12-01T17:22:33.162Z",
+  "sources": [
+    "ref_json/soal_twk_lengkap.json",
+    "ref_json/soal_tkp_lengkap.json",
+    "ref_json/drill_1.json",
+    "seed_insforge.sql"
+  ],
+  "total_raw": 254,
+  "duplicates_removed": 2,
+  "total_exported": 252,
+  "files": [
+    {
+      "file": "skb_arsiparis.json",
+      "exam_type": "SKB_ARSIPARIS",
+      "category": "SKB",
+      "sub_topic": "kearsipan",
+      "count": 11
+    },
+    {
+      "file": "skd_tiu_numerik_deret.json",
+      "exam_type": "SKD",
+      "category": "TIU",
+      "sub_topic": "numerik_deret",
+      "count": 2
+    },
+    {
+      "file": "skd_tiu_numerik_soal_cerita.json",
+      "exam_type": "SKD",
+      "category": "TIU",
+      "sub_topic": "numerik_soal_cerita",
+      "count": 1
+    },
+    {
+      "file": "skd_tiu_verbal_silogisme.json",
+      "exam_type": "SKD",
+      "category": "TIU",
+      "sub_topic": "verbal_silogisme",
+      "count": 1
+    },
+    {
+      "file": "skd_tkp_anti_radikalisme.json",
+      "exam_type": "SKD",
+      "category": "TKP",
+      "sub_topic": "anti_radikalisme",
+      "count": 15
+    },
+    {
+      "file": "skd_tkp_jejaring_kerja.json",
+      "exam_type": "SKD",
+      "category": "TKP",
+      "sub_topic": "jejaring_kerja",
+      "count": 16
+    },
+    {
+      "file": "skd_tkp_pelayanan_publik.json",
+      "exam_type": "SKD",
+      "category": "TKP",
+      "sub_topic": "pelayanan_publik",
+      "count": 16
+    },
+    {
+      "file": "skd_tkp_profesionalisme.json",
+      "exam_type": "SKD",
+      "category": "TKP",
+      "sub_topic": "profesionalisme",
+      "count": 16
+    },
+    {
+      "file": "skd_tkp_sosial_budaya.json",
+      "exam_type": "SKD",
+      "category": "TKP",
+      "sub_topic": "sosial_budaya",
+      "count": 15
+    },
+    {
+      "file": "skd_tkp_tik.json",
+      "exam_type": "SKD",
+      "category": "TKP",
+      "sub_topic": "tik",
+      "count": 16
+    },
+    {
+      "file": "skd_twk_bahasa_negara.json",
+      "exam_type": "SKD",
+      "category": "TWK",
+      "sub_topic": "bahasa_negara",
+      "count": 20
+    },
+    {
+      "file": "skd_twk_bela_negara.json",
+      "exam_type": "SKD",
+      "category": "TWK",
+      "sub_topic": "bela_negara",
+      "count": 30
+    },
+    {
+      "file": "skd_twk_integritas.json",
+      "exam_type": "SKD",
+      "category": "TWK",
+      "sub_topic": "integritas",
+      "count": 30
+    },
+    {
+      "file": "skd_twk_nasionalisme.json",
+      "exam_type": "SKD",
+      "category": "TWK",
+      "sub_topic": "nasionalisme",
+      "count": 29
+    },
+    {
+      "file": "skd_twk_pilar_negara.json",
+      "exam_type": "SKD",
+      "category": "TWK",
+      "sub_topic": "pilar_negara",
+      "count": 34
+    }
+  ]
+}

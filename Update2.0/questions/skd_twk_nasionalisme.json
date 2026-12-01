@@ -1,0 +1,1022 @@
+{
+  "exam_type": "SKD",
+  "category": "TWK",
+  "sub_topic": "nasionalisme",
+  "questions": [
+    {
+      "id": "twk-nas-001",
+      "question": "Salah satu contoh nilai persatuan Indonesia adalah bahwa semangat kebangsaan diarahkan pada perlindungan segenap bangsa dan seluruh tumpah darah Indonesia yang senasib sepenanggungan dalam bingkai NKRI. Bukti bahwa nilai tersebut digali dari budaya bangsa Indonesia adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Perjuangan kemerdekaan dilakukan oleh semua rakyat Indonesia",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Sikap patriotisme dan nasionalisme sudah tumbuh sejak penjajahan",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Semangat rela berkorban untuk kemerdekaan bangsa Indonesia",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Kerelaan bergabung menjadi bangsa Indonesia yang merdeka",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Kuatnya rasa persatuan dalam memperjuangkan kemerdekaan Indonesia",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Bukti bahwa nilai persatuan digali dari budaya bangsa adalah sikap patriotisme dan nasionalisme yang sudah mengakar dan tumbuh sejak masa perjuangan melawan penjajahan (fase Sumpah Pemuda).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-002",
+      "question": "Peristiwa pada 28 Oktober 1928 merupakan tonggak penting dalam sejarah lahirnya bangsa Indonesia. Para pemuda dari berbagai suku dan daerah berkumpul untuk mengikrarkan sumpah yang dikenal dengan Sumpah Pemuda. Bercermin dari peristiwa sejarah tersebut, yang tidak termasuk ke dalam nilai nasionalisme yang dapat digali dan diamalkan oleh generasi penerus bangsa adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Kepedulian generasi muda terhadap nasib bangsa",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Keberanian melawan kolonialisme",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Mengorbankan semangat kesukuan dan kedaerahan dalam berjuang",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Menunjukan eksistensi generasi muda Indonesia saat itu kepada pihak kolonial",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Semangat kebersamaan untuk berjuang",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Pilihan D bukan merupakan nilai luhur nasionalisme yang digali untuk diamalkan, melainkan sekadar fakta historis eksistensi peran pemuda pada masa itu.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-003",
+      "question": "Sebagai negara yang memiliki karateristik multikultural, Indonesia rentan terhadap isu-isu eksklusivisme, intoleransi beragama, serta diskriminasi ras/etnis. Perbedaan makin tajam sehingga rentan menimbulkan permusuhan dalam masyarakat. Apa peran nasionalisme yang paling tepat untuk menghadapinya?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menghadiri berbagai forum lintas agama dan etnis dalam masyarakat",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Mengenal berbagai ragam budaya dalam masyarakat",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Menerapkan nilai-nilai Pancasila dalam sikap hidup sehari-hari",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Aktif melakukan kegiatan sosial agar memiliki jiwa sosial",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Bersikap objektif dan tidak terlibat dalam masalah politik",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Menerapkan nilai-nilai Pancasila dalam kehidupan sehari-hari merupakan peran nasionalisme yang paling komprehensif untuk meredam konflik multikultural dan menjaga persatuan dalam keberagaman.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-004",
+      "question": "UUD NRI 1945 pasal 22E ayat 1 menyebutkan bahwa pemilu dilaksanakan secara langsung, umum, bebas, rahasia, jujur dan adil setiap lima tahun sekali. Dari pernyataan pasal tersebut, perilaku yang mencerminkan sikap nasionalisme adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Budi menggunakan hak pilihnya dalam pemilukada karena kewajiban sebagai warga Negara",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Arman menggunakan hak dalam pemilukada karena ada keluarganya yang mencalonkan diri",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Dadang memaksa keluarga dan tetangganya agar memilih pasangan tertentu dalam pemilukada",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Tuti menggunakan hak pilihnya dalam pemilu karena mendapat tugas dari sekolahnya",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Marlena menggunakan hak pilih atas dasar hati nurani dan program kerja partai politik",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Menggunakan hak pilih secara bebas berdasarkan hati nurani serta rasionalitas program kerja merupakan wujud kesadaran nasionalisme dan pengamalan Pasal 22E ayat 1 UUD 1945.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-005",
+      "question": "UUD NRI 1945 pasal 28J ayat 1 menyebutkan bahwa setiap orang wajib menghormati hak asasi manusia orang lain dalam tertib kehidupan bermasyarakat, berbangsa, dan bernegara. Dari bunyi pasal tersebut, perilaku yang mencerminkan sikap kesadaran nasionalisme adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menuntut hak terlebih dahulu agar dapat melaksanakan kewajiban secara baik",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Melaksanakan kewajiban dengan harapan akan mendapatkan hak yang sesuai",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Menyadari bahwa di dalam hak orang ada kewajiban kita yang harus dilaksanakan",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menyadari bahwa setiap orang mempunyai kemampuan memaksakan hak dan kewajiban",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Menghafal tentang rumusan hak asasi manusia untuk menambahkan pengetahuan",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Kesadaran bahwa hak asasi seseorang dibatasi oleh kewajiban untuk menghormati hak asasi orang lain mencerminkan sikap warga negara yang menjunjung tinggi UUD 1945 dan persatuan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-006",
+      "question": "Perbedaan pandangan antar golongan agama (Islam) dan nasionalis dalam perumusan Pancasila sebagai dasar Negara di Sidang BPUPKI menunjukkan bahwa perbedaan pandangan merupakan hal biasa dan wajar terjadi dalam memutuskan sesuatu. Proses yang terjadi pada masa perumusan dan penetapan UUD 1945 di sidang BPUPKI menunjukkan bahwa...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Golongan Islam adalah golongan mayoritas yang pendapatnya harus diakomodasi",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Merumuskan dasar Negara bukan hal mudah dalam mendirikan sebuah Negara berdaulat",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Perbedaan pandangan seringkali memunculkan pertentangan dan rentan konflik horizontal",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Sidang BPUPKI mengakomodasi perbedaan kepentingan dan pandangan anggota sidang",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pancasila merupakan hasil kesepakatan bersama antara dua golongan yang berbeda pandangan",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Proses perumusan dasar negara menunjukkan bahwa Pancasila merupakan konsensus luhur dan kesepakatan bersama antara berbagai golongan pemikiran (Islam dan Nasionalis) demi persatuan bangsa.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-007",
+      "question": "Penggunaan berita bohong di masa kampanye pemilu presiden dan wakil presiden tahun 2019 telah membelah kesatuan bangsa yang memiliki keragaman latar belakang. Sebagai seorang warga negara Indonesia yang memiliki literasi teknologi dan informasi tinggi upaya yang tepat untuk menghentikan berita bohong tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Membuat konten informasi tandingan",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Membiarkan berita bohong tersimpan dalam telepon pintar",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Mempermalukan penyebaran berita bohong di depan masyarakat",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Menghentikan penyebaran berita bohong mulai dari diri sendiri",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Mengkritisi pemerintah agar memperketat penggunaan media social",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Bagi warga yang memiliki literasi teknologi tinggi, tindakan proaktif dan nyata yang berdampak luas adalah membuat dan menyebarkan konten positif/edukatif tandingan untuk mengimbangi dan meluruskan hoaks.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-008",
+      "question": "Salah satu pergerakan untuk mencapai kemerdekaan diwarnai oleh lahirnya Sarekat Dagang Islam yang didirikan oleh Haji Samanhudi di Solo pada 1911. Gerakan ini berusaha membangun kekuatan serta persatuan bangsa melalui penguatan dalam bidang...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Ekonomi melalui perlindungan pengusaha lokal agar mampu bersaing dengan pengusaha non lokal",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Kebudayaan melalui pengembangan keseniaan daerah agar mampu mengharumkan nama baik Indonesia",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Pendidikan melalui pengajaran serta menjadi pemantik persatuan dan kesatuan bangsa Indonesia",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Keagamaan yang memobilitasi gerakan rakyat dengan dasar keyakinan pada nilai-nilai Ketuhanan",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Politik melalui pengembangan kebijakan yang berpihak masyarakat lokal dibanding masyarakat non lokal",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Sarekat Dagang Islam didirikan oleh H. Samanhudi untuk memperkuat ekonomi pribumi (khususnya pedagang batik lokal Solo) agar mampu bersaing menghadapi dominasi pedagang non-lokal.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-009",
+      "question": "Mendengarkan musik adalah bagian dari HAM. Seorang anak muda memutar musik kesukaannya secara keras hingga mengganggu tetangganya yang sedang istirahat. Pemuda tersebut telah mendapat teguran, tetapi menolak dengan alasan HAM. Tindakan pemuda ini bertentangan dengan pelestarian nilai Pancasila karena...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Pemenuhan HAM tidak boleh mengganggu HAM orang lain",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mengganggu selera musik orang lain yang berbeda",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Hak asasi merupakan kebebasan individu yang mutlak",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Memilih musik merupakan bagian dari hak setiap orang",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Tidak sesuai dengan selera musik orang lain",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pelaksanaan HAM dalam Pancasila (Sila ke-2) menganut prinsip bahwa kebebasan individu dibatasi oleh hak dan kenyamanan orang lain serta ketertiban umum.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-010",
+      "question": "Di lingkungan yang multikultural sering terdengar perbincangan yang diwarnai logat khas daerah masing-masing. Pemaknaan atas peristiwa tersebut dalam kerangka Bhinneka Tunggal Ika adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Tiap-tiap budaya memiliki kekayaan berbahasa yang diapresiasi",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Keragaman logat perbincangan menjadi kekayaan untuk saling memahami",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Perlu logat bahasa standar agar Indonesia menjadi satu aksi berbahasa",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Perbincangan yang menjadi cerminan multikultural tersebut bisa menjadi aset nasional",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Lingkungan multikultural rentan praktik perundungan karena ada yang dianggap orang kampung",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Keragaman logat daerah merupakan kekayaan budaya bangsa yang harus dimaknai sebagai media untuk saling menghargai dan saling memahami dalam bingkai kebhinekaan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-011",
+      "question": "Indonesia dianugerahi kekayaan yang tidak hanya terbatas pada alam tetapi juga keragaman budaya, suku, bahkan agama oleh sang pencipta. Dalam kerangka mempertahankan anugerah budaya tersebut, perilaku yang dapat dilakukan oleh warga Negara Indonesia adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menghormati budaya yang ada di masyarakat dengan segala kelebihan dan kekurangannya",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Membuang jauh-jauh tradisi yang sudah tidak relevan dengan perkembangan zaman",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Menyukai budaya luar negeri yang baik-baik untuk diterapkan dan dilakukan di Indonesia",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Meyakini bahwa budaya sendiri paling benar sehingga tidak perlu budaya orang lain",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Fokus terhadap teknologi dan meninggalkan budaya yang tidak mau menerima teknologi",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Sikap warga negara yang tepat untuk merawat anugerah budaya adalah saling menghormati dan melestarikan budaya bangsa dengan segala kekhasannya.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-012",
+      "question": "Hubungan antara India dan Pakistan sering mengalami gangguan karena persoalan perbatasan di Kashmir. Sejalan dengan politik luar negeri Indonesia, peran apakah yang dapat dilakukan oleh pemerintah Indonesia?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memihak kepada salah satu pihak yang dianggap pada posisi yang benar",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Membiarkan hal itu terjadi karena menyangkut hubungan bilateral kedua negara",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Aktif mendorong untuk dapat dicapainya solusi damai di antara kedua negara",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Meminta kepada PBB untuk turun tangan menyelesaikan persoalan tersebut",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Memberi sanksi kepada kedua negara karena mengganggu stabilitas wilayah",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Sesuai politik luar negeri bebas aktif dan komitmen ketertiban dunia, Indonesia dapat mendorong organisasi internasional (PBB) serta berperan aktif mendorong tercapainya resolusi konflik secara damai.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-013",
+      "question": "Perhatikan perilaku berikut ini!\n1. Menyontek pada saat ujian untuk meraih prestasi.\n2. Membuat berita bohong di media sosial agar terkenal.\n3. Mengunggah ujaran kebencian karena sering mendapat perundungan.\n4. Memberikan informasi palsu karena mendapatkan tekanan.\n5. Mengajak anak-anak untuk menjadi pekerja paruh waktu.\n\nBerdasarkan perilaku di atas, tindakan yang bertentangan dengan nilai harkat dan martabat kemanusiaan dalam Pancasila ditunjukkan oleh nomor...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "1 dan 2",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "2 dan 3",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "3 dan 4",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "2 dan 5",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "4 dan 5",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Nomor 3 (ujaran kebencian/perundungan) dan nomor 4 (menekan seseorang menyebarkan info palsu) secara langsung melanggar harkat dan martabat kemanusiaan pada Sila Ke-2.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-014",
+      "question": "Keterbatasan akses internet untuk para siswa belajar dari rumah selama pandemi telah mendorong seluruh lapisan masyarakat membantu ketersediaan jaringan internet. Hal itu bertujuan agar penyediaan jaringan internet memenuhi tujuan pembelajaran. Langkah tepat untuk mencegah penyalahgunaan akses internet adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Melatih guru-guru menggunakan gawai berbasis internet",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Meningkatkan fasilitas pembelajaran berbasis internet di semua sekolah",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Sosialisasi tentang bahaya dan manfaat penggunaan internet",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Membimbing para orang tua siswa mengawasi penggunaan internet",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Menguatkan pemahaman literasi digital bagi masyarakat",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Langkah preventif paling tepat dan langsung dalam mencegah penyalahgunaan gawai/internet bagi siswa di rumah adalah peran orang tua melalui bimbingan dan pengawasan aktif.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-015",
+      "question": "Meskipun berbeda etnis dan agama, masyarakat sukses mengadakan festival budaya tingkat desa dan mendapatkan respon positif dari warga dan pengunjung pada umumnya. Kegiatan tersebut merefleksikan bahwa...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Keberagaman menjadi penghambat untuk memupuk kebersamaan",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Siksp saling mempercayai (mutual trust) dapat mendorong persatuan",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Perbedaan bukanlah penghalang untuk memupuk persatuan dalam masyarakat",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Kerja sama yang terjalin dengan perbedaan hanya bersifat temporal",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Persatuan dalam kebergaman merupakan hal yang sulit untuk diwujudkan",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Keberhasilan festival lintas etnis membuktikan bahwa adanya rasa saling mempercayai (mutual trust) dan keterbukaan antarwarga mampu memperkokoh persatuan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-016",
+      "question": "Sikap fanatik yang berlebihan dalam beragama dapat mengancam kerukunan dalam masyarakat. Fanatik yang berlebihan akan menganggap pemeluk agama lain sebagai musuh. Sikap tersebut tidak sesuai dengan Pancasila karena...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengarah pada eksklusivisme agama",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Rendahnya rasa hormat pada keagamaan",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Fanatisme yang buta bisa berdampak buruk",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Tidak mencerminkan ketakwaan kepada Tuhan",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Kerukunan beragama harus dijaga",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Fanatisme sempit bertentangan dengan Pancasila karena memicu eksklusivisme agama yang mengancam toleransi dan persatuan bangsa.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-017",
+      "question": "Dalam kehidupan masyarakat yang diwarnai keanekaragaman, konflik yang terjadi karena persoalan pribadi kadang-kadang sengaja dibawa untuk membangun persepsi seolah-olah terjadi yang bernuansa SARA. Oleh karena itu, sikap apakah yang perlu dimiliki setiap warga negara?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menanggapi setiap konflik dengan pengamatan yang lebih cermat",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Memberikan respons dengan cepat atas terjadinya setiap konflik",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Mencari penjelasan dari media massa atas konflik yang terjadi",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Menyerahkan penyelesaian setiap konflik pada penegak hukum",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Membiarkan terjadinya konflik sebagai bagian dari dinamika sosial",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Menanggapi konflik secara cermat dan objektif membuat warga tidak mudah terprovokasi oleh isu SARA yang sengaja dimanipulasi dari masalah personal.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-018",
+      "question": "Adanya kasus pemaksaan suatu ajaran agama terhadap orang lain sangat tidak dibenarkan. Selain bertentangan dengan nilai-nilai Pancasila sehingga diperlukan rasa saling menghormati terhadap agama keyakinan orang lain. Berikut yang menjadi alasan diperlukannya sikap saling menghormati antarpemeluk agama adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Dapat menyamakan agama yang berbeda",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Menghilangkan segala perbedaan yang ada",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Mempererat hubungan antarwarga",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Memperkuat persatuan dan menghindari konflik",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Menghindari konflik dan menyatukan agama",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Saling menghormati antarpemeluk agama menjadi fondasi penting untuk memperkokoh persatuan nasional dan menghindari terjadinya konflik horizontal.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-019",
+      "question": "Sidang pertama PPKI pada tanggal 18 Agustus 1945 menghasilkan beberapa putusan, yaitu mengesahkan UUD 1945, memilih presiden dan wakil presiden, serta menetapkan Komite Nasional Indonesia Pusat. Peristiwa tersebut menunjukan nilai nasionalisme, yakni...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Patriotisme semangat perjuangan",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Rela berkorban demi bangsa dan negara",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Mengutamakan kepentingan bangsa dan negara",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Toleransi antarsuku bangsa, agama, dan daerah",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Kemandirian sebagai suatu negara",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Keputusan cepat dan mufakat para pendiri bangsa pada sidang PPKI mencerminkan nilai nasionalisme dengan selalu mengutamakan kepentingan bangsa dan negara di atas kepentingan pribadi/golongan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-020",
+      "question": "Bangsa Indonesia memiliki karateristik keberagaman budaya, etnis, agama, adat istiadat, dan bahasa yang tersebar dari Sabang sampai Merauke. Perilaku yang sesuai dengan upaya menjaga kebhinekaan dalam bingkai persatuan kesatuan untuk menghadapi karateristik tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menggunakan bahasa dari daerah masing-masing",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Bangga menggunakan pakaian-pakaian adat dari daerahnya",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Menghormati adat istiadat budaya masyarakat di daerah",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menghindari kerja sama dengan orang lain yang berbeda etnis",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Bersikap sopan terhadap orang lain yang berasal dari daerah yang sama",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Sikap saling menghormati keragaman adat dan budaya nusantara merupakan wujud nyata menjaga kebhinekaan dalam persatuan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-021",
+      "question": "Berikut ini adalah nilai-nilai Pancasila:\n1. Toleransi\n2. Kerja sama\n3. Musyawarah\n4. Patuh, dan\n5. Disiplin\n\nManakah nilai-nilai yang sesuai dengan Sila Keempat Pancasila?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "1, 2, dan 3",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "1, 2, dan 4",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "2, 3, dan 4",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "2, 3, dan 5",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "3, 4, dan 5",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Sila ke-4 memuat nilai musyawarah (mufakat), patuh (menjalankan hasil keputusan mufakat), dan disiplin (taat pada kesepakatan bersama).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-022",
+      "question": "Berikut ini adalah nilai-nilai Pancasila:\n1. Keadilan\n2. Persatuan\n3. Tidak diskriminatif\n4. Kesatuan\n5. Kerja sama\n\nManakah nilai-nilai yang merupakan penerapan Sila Ketiga Pancasila?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "1, 2, dan 3",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "2, 3, dan 4",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "2, 3, dan 5",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "1, 4, dan 5",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "3, 4, dan 5",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Sila ke-3 (Persatuan Indonesia) mencakup nilai persatuan, perlakuan tidak diskriminatif dalam bingkai kebhinekaan, dan kesatuan bangsa.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-023",
+      "question": "Kongres Pemuda Indonesia pada tahun 1928 menghasilkan kesepakatan persatuan, satu tanah air, bangsa, dan bahasa. Manifestasi persatuan merupakan refleksi dari...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Persatuan yang dibangun pemuda adalah untuk menghadapi tantangan global",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Kesadaran dan loyalitas tertinggi diletakkan kepada bangsa dan negara",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Kelompok-kelompok sosial di wilayah nusantara harus dikendalikan",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Prinsip menekan individu untuk membangun kebersamaan",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Mereka dilahirkan di tanah air sama dan bersatu",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Manifestasi persatuan Sumpah Pemuda merefleksikan kesadaran bahwa loyalitas dan kepentingan tertinggi diletakkan pada bangsa dan negara di atas kepentingan kedaerahan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-024",
+      "question": "Di bawah ini adalah salah satu contoh perilaku sebagai perwujudan sikap nasionalisme warga negara dalam UUD Negara RI tahun 1945:",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Membantu pihak kepolisian untuk menangkap dan menghakimi pencuri yang tertangkap",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Menjadi distributor hasil pertanian untuk pedagang dalam rangka meningkatkan kesejahteraan",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Mencoba bertahan hidup di ibu kota dengan mengamen di bus kota dan perempatan jalan",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Mengembangkan dan mempromosikan budaya daerah sehingga daerah itu dikenal di kancah nasional dan internasional",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Ikut aktif menjadi anggota kelompok seni budaya yang telah dirintis oleh keluarga karena hal itu menjadi sumber kehidupan satu-satunya",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Sesuai Pasal 32 ayat 1 UUD 1945, mengembangkan dan mempromosikan kebudayaan daerah merupakan wujud nasionalisme dalam memajukan kebudayaan nasional.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-025",
+      "question": "Perhatikan nilai-nilai Pancasila di bawah ini!\n1. Mengembangkan rasa cinta kepada tanah air dan bangsa\n2. Bangsa Indonesia merasa dirinya sebagai bagian dari seluruh umat manusia\n3. Tidak menggunakan hak milik untuk hal-hal yang bersifat pemborosan dan gaya hidup mewah\n4. Tidak menggunakan hak milik untuk yang bertentangan dengan atau merugikan kepentingan umum\n5. Memelihara ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial\n\nPernyataan di atas yang menunjukan perwujudan sikap nasionalisme adalah nomor...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "1 dan 3",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "2 dan 4",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "3 dan 5",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "1 dan 5",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "3 dan 4",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Nomor 1 dan 5 merupakan butir-butir langsung pengamalan Sila ke-3 (Persatuan Indonesia) yang mencerminkan rasa cinta tanah air dan komitmen perdamaian.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-026",
+      "question": "Thailand dan Kamboja terlibat konflik perebutan kuil kuno Preah Vihear karena sama-sama mengklaim berada di bawah wilayahnya. Konflik tersebut tidak baik bagi masa depan ASEAN. Apa peran Indonesia dalam penyelesaian konflik di atas?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengirimkan bantuan TNI untuk menjaga keamanan di wilayah yang menjadi konflik",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Melaporkan ke mahkamah internasional untuk melakukan penyelidikan atas konflik antara Thailand dan Kamboja",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Sebagai mediator yang berperan mempertemukan, memfasilitasi, dan memberikan rekomendasi bagi kedua negara untuk menyelesaikan konflik",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Mengusulkan agar sementara waktu kedua negara meninggalkan daerah konflik untuk menghindari terjadinya konflik bersenjata sampai ada putusan PBB",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Mengusulkan pembentukan forum lintas negara untuk melakukan penyelidikan dan pemeriksaan konflik perbatasan Thailand dan Kamboja",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Indonesia berperan aktif sebagai mediator damai (melalui Menlu RI Marty Natalegawa) untuk memfasilitasi dialog dan diplomasi damai bagi kedua negara.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-027",
+      "question": "UUD NRI 1945 mengandung ketentuan yang memberikan kebebasan dalam menjalankan ibadah sesuai dengan agama dan kepercayaan masing-masing. Contoh perilaku yang mencerminkannya adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mempelajari ajaran agama masing-masing dengan baik agar tidak timbul kesalahan dalam mempelajarinya",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Berpedoman pada ajaran agama masing-masing sebagai sikap hidup agar tidak menimbulkan dosa",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Menghormati dan memberikan kesempatan bagi orang lain untuk melaksanakan ibadahnya",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menjunjung tinggi ajaran agama masing-masing karena ajaran tersebut paling benar dibandingkan dengan yang lain",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Memprotes pendirian tempat ibadah agama lain karena dianggap tidak banyak pengikutnya",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Menghormati dan memberikan keleluasaan bagi umat beragama lain untuk beribadah merupakan implementasi Pasal 29 ayat 2 dan Pasal 28E UUD 1945.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-028",
+      "question": "Pemanfaatan media sosial sebagai wahana untuk berbagi informasi bagi anggota yang beragam merupakan hal yang tak terbantahkan pada era kemajuan teknologi informasi dan komunikasi saat ini. Dalam konteks ini, sikap yang paling tepat adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Lebih teliti dan berhati-hati dalam menyebarluaskan berita atau informasi kepada orang lain",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menoleransi tindakan anggota yang sering menyinggung isu SARA",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Mengembangkan sikap saling curiga di antara sesama anggota media sosial",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Berprasangka buruk terhadap sesama anggota media sosial tersebut",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Menoleransi tindakan anggota lain yang tidak sesuai dengan aturan",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Sikap kritis, teliti, dan menyaring informasi sebelum membagikannya (saring sebelum sharing) merupakan sikap bijak berteknologi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-029",
+      "question": "Pada suatu hari di tempat ibadah diadakan kegiatan ceramah yang mendatangkan pembicara tokoh agama. Pembicara menyampaikan pro dan kontra ideologi Pancasila apabila ditinjau dari ajaran agama. Berdasarkan cerita tersebut respon manakah yang paling tepat yang sesuai dengan konsep kebhinekaan untuk menghadapi tindakan di atas?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminta penyelenggara menghentikan acara karena membahayakan eksistensi NKRI berdasarkan Pancasila",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Membiarkan acara tetap berlangsung karena setiap orang bebas berpendapat",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Melakukan dialog dan mengedepankan musyawarah yang bersifat konvergen guna mencari keselarasan pemahaman",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Melaporkan penceramah ke aparat kepolisian atas tuduhan ujaran kebencian",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Membuat petisi penolakan terhadap seluruh kegiatan keagamaan serupa",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Prinsip kebhinekaan konvergen mengedepankan pendekatan dialogis dan musyawarah untuk mencari titik temu dan keselarasan nilai agama dan Pancasila.",
+      "difficulty": "medium"
+    }
+  ]
+}

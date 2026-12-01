@@ -1,0 +1,1197 @@
+{
+  "exam_type": "SKD",
+  "category": "TWK",
+  "sub_topic": "pilar_negara",
+  "questions": [
+    {
+      "id": "twk-pil-001",
+      "question": "Menurut ketentuan UUD Negara Republik Indonesia Tahun 1945 sebagai wujud paham konstitusionalisme, dinyatakan bahwa MPR terdiri atas anggota DPR dan anggota DPD yang dipilih melalui pemilihan umum. MPR berwenang mengubah dan menetapkan UUD, serta MPR melantik Presiden dan Wakil Presiden. Berdasarkan ketentuan tersebut, MPR pada dasarnya...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Berkedudukan lebih tinggi dari DPR dan DPD",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Mempunyai kekuasaan tertinggi yang melebihi UUD",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Merupakan pemegang kedaulatan rakyat hasil pemilu",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Berkedudukan lebih tinggi dari Presiden dan Wakil Presiden",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Merupakan representasi sistem parlemen bikameral",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Pasca-amandemen UUD 1945, MPR terdiri atas anggota DPR dan anggota DPD yang mencerminkan sistem parlemen dua kamar (bikameral).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-002",
+      "question": "Lembaga kepresidenan dalam sistem pemerintahan di Indonesia diatur dengan jelas dalam UUD NKRI 1945. Keberadaan Lembaga itu sangat penting sehingga perlu diatur dalam konstitusi karena...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Pemerintahan di Indonesia tidak akan berjalan dengan efektif jika tidak ada presiden",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Untuk menyesuaikan dengan demokrasi Pancasila yang dianut oleh Indonesia",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Indonesia menganut sistem presidensial murni sehingga Lembaga kepresidenan harus ada",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Untuk melaksanakan kebijakan perlu ada eksekutor dalam suatu sistem pemerintahan",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Dalam sistem trias politica perlu ada lembaga yang melaksanakan kekuatan eksekutif",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pengaturan lembaga kepresidenan dalam UUD 1945 adalah perwujudan sistem pemerintahan konstitusional berdasarkan Demokrasi Pancasila yang membatasi kekuasaan agar tidak absolut.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-003",
+      "question": "Keanggotaan MPR dari unsur daerah baik masa orde lama, orde baru, dan reformasi diakomodasi dalam UUD 1945 sebelum dan sesudah amandemen. Namun terdapat perbedaan dalam hal berikut, yaitu...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sebelum amandemen UUD 1945 anggota MPR dari utusan daerah ditunjuk dan diangkat oleh pemerintah daerah",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Sebelum amandemen UUD 1945 anggota MPR dari utusan daerah tidak bertanggung jawab kepada daerah yang diwakilinya",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Sebelum amandemen UUD 1945 anggota MPR dari utusan daerah tidak memiliki hak untuk mengajukan Undang-Undang",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Setelah amandemen UUD 1945 anggota MPR utusan daerah dipilih langsung oleh rakyat melalui pemilu",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Setelah amandemen UUD 1945 anggota MPR dari utusan daerah memiliki kesetaraan anggota sebagai anggota MPR",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Sesuai Pasal 22C ayat (1) UUD 1945 pasca-amandemen, anggota DPD (utusan daerah) dipilih langsung oleh rakyat dari setiap provinsi melalui pemilihan umum secara demokratis.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-004",
+      "question": "MPR, DPR, presiden, BPK, MA, MK, dalam melaksanakan kekuasaannya dibatasi menurut konstitusi UUD RI 1945. Manakah dari pilihan di bawah ini yang menunjukkan bukti praktik ketatanegaraan tersebut merupakan penerapan paham konstitusionalisme dalam NKRI?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Kekuasaan negara yang terpisah satu dengan yang lain sama sekali tidak berhubungan",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Mewujudkan kekuasaan negara yang sederajat dan saling mengontrol satu sama lain",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Presiden menjalankan fungsi sebagai pemegang kekuasaan negara secara penuh",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Para pejabat legislatif menjalankan tugas sesuai kebijakan organisasi politiknya",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Rakyat sebagai pemegang kedaulatan berwenang mengatur pemerintah",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Paham konstitusionalisme membagi kekuasaan lembaga-lembaga negara secara sejajar dengan mekanisme saling mengawasi dan mengimbangi (checks and balances).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-005",
+      "question": "Sistem konstitusional dalam penyelenggaraan kekuasaan negara bersandar pada kedaulatan rakyat yang menggambarkan check and balance serta pertanggungjawaban kekuasaan. Prinsip kedaulatan rakyat menurut paham konstitusional penting diterapkan di negara hukum karena...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Jaminan kekuasaan tertinggi Negara pada DPR",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Sebagai jaminan pemenuhan hak-hak warga Negara oleh pemerintah",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Untuk membatasi kewenangan pemerintah dalam mengatur warga Negara",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menjamin kebebasan hak warga Negara dalam kehidupan bermasyarakat",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Dasar bagi pemerintah untuk mendapatkan hak kedaulatan tertinggi dari rakyat",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Kedaulatan rakyat dalam konstitusionalisme berfungsi sebagai pembatas kekuasaan pemerintah agar kekuasaan tidak digunakan sewenang-wenang dan tetap tunduk pada hukum.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-006",
+      "question": "Calon presiden/wakil presiden yang telah terpilih melalui pemilihan presiden secara langsung oleh KPU ditetapkan sebagai calon presiden/wakil presiden terpilih. Wewenang MPR dalam kaitan dengan penetapan KPU tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Melantik presiden dan/atau wakil presiden",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Meminta pertanggungjawaban presiden/wakil presiden",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Mengesahkan ketetapan KPU tentang pemilu presiden",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Memberi pertimbangan kepada KPU tentang pemilu presiden",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Ikut dalam pembahasan hasil pemilu presiden bersama KPU",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Berdasarkan Pasal 3 ayat 2 UUD 1945, wewenang MPR setelah presiden dan wakil presiden terpilih ditetapkan oleh KPU adalah melantik Presiden dan/atau Wakil Presiden.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-007",
+      "question": "Semua peraturan perundang-undangan harus mengacu pada norma-norma yang diatur dalam UUD NRI 1945. Jika dianggap bertentangan, sebuah undang-undang dapat diuji ke MK. Dengan demikian kedudukan UUD NRI 1945 dalam sistem hukum Indonesia merupakan...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Konstitusi tertulis tertinggi",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Sumber hukum tertinggi",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Dasar penyusunan UU",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Norma dasar tertinggi",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Sumber dari segala sumber hukum",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Berdasarkan UU No. 12 Tahun 2011, UUD NRI 1945 merupakan hukum dasar tertinggi yang menjadi dasar penyusunan seluruh peraturan perundang-undangan di Indonesia.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-008",
+      "question": "Kementerian Agama yang mempunyai tugas menyelenggarakan urusan pemerintahan di bidang agama untuk membantu presiden. Manakah dari pilihan di bawah ini yang menunjukkan bukti praktik ketatanegaraan tersebut merupakan penerapan paham konstitusionalisme dalam NKRI?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sebagai wujud pertanggungjawaban presiden dalam melingungi rakyat",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Perwujudan sistem demokrasi yang mengatur bidang keagamaan tertentu",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Menjamin hak-hak warga dalam melaksanakan aktivitas keagamaan",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Perwujudan kewenangan presiden mengatur urusan agama warga negaranya",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Menjamin kekuasaan pemerintah membatasi warga negaranya dalam beribadah",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Kementerian Agama merupakan perangkat eksekutif yang dibentuk untuk menjalankan kewenangan presiden dalam memfasilitasi dan mengelola urusan keagamaan sesuai amanat konstitusi (Pasal 28E & 29).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-009",
+      "question": "Rumusan Pancasila sebagai dasar Negara secara yuridis formal terdapat dalam Pembukaan UUD 1945 alinea IV dengan alasan adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Terdapat susunan sila-sila pancasila sebagai dasar Negara",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Termuat juga hakikat tujuan Negara",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Prinsip dasar penyelenggaraan Negara",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Cara mencapai tujuan Negara melalui hukum dasar",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Penegasan tentang perjuangan pergerakan kemerdekaan",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Secara yuridis formal, Pembukaan UUD 1945 Alinea IV memuat landasan hukum fundamental penyelenggaraan negara dan pedoman dasar perwujudan tujuan negara melalui hukum dasar.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-010",
+      "question": "Salah satu lembaga Negara yang diatur setelah amandemen UUD 1945 adalah DPD. Salah satu alasan DPD dibentuk adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Penguatan pelaksanaan otonomi daerah",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Penyeimbang pelaksanaan fungsi legislasi DPR",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Penerapan fungsi check and balance di parlemen",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Percepatan pembangunan ekonomi di daerah",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Penyerapan aspirasi rakyat di daerah",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Gagasan dasar pembentukan Dewan Perwakilan Daerah (DPD) adalah mengakomodasi dan memperjuangkan aspirasi serta kepentingan daerah dalam pembuatan kebijakan di tingkat pusat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-011",
+      "question": "Pemilihan umum merupakan salah satu bidang yang diatur dalam UUD RI 1945 pasal 22E. Alasan pentingnya pemilihan umum diatur dalam konstitusi adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Pelaksanaan pemilihan umum akan menghasilkan pemimpin yang kredibel",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Proses demokrasi merupakan proses panjang dan perlu diatur dengan jelas",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Pemilihan umum merupakan cerminan Indonesia sebagai Negara demokrasi",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Demokrasi langsung harus tercermin dalam pelaksanaan pemilu",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pemilihan umum merupakan agenda demokrasi yang memerlukan biaya besar",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pemilu merupakan sarana kedaulatan rakyat yang periodik dan fundamental dalam ketatanegaraan sehingga tata cara, asas (LUBER JURDIL), dan periodesasinya harus berpijak pada hukum dasar (konstitusi).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-012",
+      "question": "Pemilihan kepala daerah sebagai representasi demokrasi yang terjadi di daerah perlu diatur pelaksanaannya dalam sebuah peraturan perundang-undangan. Berikut ini merupakan salah satu dampak yang terjadi jika para legislator tidak memperhatikan UUD 1945 dalam menyusun perundang-undangan tentang pemilihan kepala daerah yaitu...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Kepala daerah akan diuntungkan dengan adanya kelonggaran aturan dalam pilkada",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Pelaksanaan pemilihan kepala daerah tidak dapat berjalan dengan demokratis dan adil",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Terjadinya konflik yang berkelanjutan antarpendukung kepala daerah dalam pilkada",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Legislator menjadi pihak pertama yang harus bertanggung jawab jika terjadinya konflik",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pemilihan kepala daerah dapat berjalan demokratis karena sesuai keinginan legislator",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Jika undang-undang tidak mengacu pada Pasal 18 ayat 4 UUD 1945 (kepala daerah dipilih secara demokratis), maka pelaksanaan pilkada dapat kehilangan esensi keadilan dan demokrasi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-013",
+      "question": "Tahun 1960, karena DPR tidak menyetujui rancangan anggaran pendapatan dan belanja Negara yang diajukan oleh pemerintah, presiden membubarkan DPR hasil pemilu 1955 dan kemudian membentuk DPR Gotong Royong (DPR GR). Jika dibandingkan dengan ketentuan UUD NRI 1945 perubahan, hubungan presiden dengan DPR adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Presiden dapat membubarkan DPR",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Presiden tidak dapat membubarkan DPR",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Presiden bertanggung jawab kepada DPR",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "DPR dapat meminta pertanggung jawaban presiden",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Presiden dan DPR saling mengawasi",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Berdasarkan Pasal 7C UUD 1945 hasil amandemen, 'Presiden tidak dapat membekukan dan/atau membubarkan Dewan Perwakilan Rakyat'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-014",
+      "question": "Dengan alasan telah terjadinya kekosongan hukum, DPR mengajukan RUU yang didukung oleh dua fraksi dalam DPR. Dari segi yuridis apabila RUU tersebut lolos dan menjadi undang-undang, konsekuensinya adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Batal demi hukum karena secara politis sebenarnya tingkat dukungan kecil",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Sah asal kedua fraksi pendukung tersebut merupakan dua fraksi terbesar di DPR",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Sah asal melalui pembahasan dan melibatkan unsur pemerintah sesuai dengan ketentuan",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Sah asal agenda tersebut sudah ada di dalam program legislasi nasional pada tahun itu",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Tidak ada konsekuensi yuridis, kecuali rakyat yang menggugatnya secara masif",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Berdasarkan Pasal 20 ayat 2 UUD 1945, setiap RUU dibahas oleh DPR dan Presiden untuk mendapatkan persetujuan bersama agar sah menjadi undang-undang.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-015",
+      "question": "Nilai Ketuhanan menjiwai pembentukan UU oleh presiden dan DPR sehingga UU yang dihasilkan memperhatikan aspek-aspek spiritualitas. Bukti bahwa Pancasila merupakan dasar Negara adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Setiap UU dimulai dengan rahmat Tuhan yang Maha Esa",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Setiap UU yang dibentuk dimulai dengan konsiderans Ketuhanan",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Nilai Ketuhanan disertakan dalam proses pembahasan RUU",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Pembahasan RUU dikedepankan asas musyawarah mufakat",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "UU yang dihasilkan untuk kepentingan semua lapisan masyarakat",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Setiap peraturan perundang-undangan di Indonesia selalu mencantumkan frasa 'DENGAN RAHMAT TUHAN YANG MAHA ESA' dalam konsiderans pembukaannya sebagai bukti Pancasila menjiwai seluruh hukum nasional.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-016",
+      "question": "Sebagaimana diatur dalam pasal 13 UUD 1945, presiden dalam mengangkat duta atau menerima duta Negara lain harus memperhatikan pertimbangan DPR. Hal tersebut dimaksudkan agar...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Pengangkatan duta dan penerimaan duta Negara lain sudah mendapat persetujuan DPR",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Presiden dapat mempertimbangkan usulan calon yang disampaikan oleh DPR sebagai duta di Negara lain",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Tidak ada penolakan dari DPR terhadap calon duta yang diangkat oleh presiden",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Dapat saling berkoordinasi dan bekerja sama antara presiden dan DPR dalam kegiatan eksekutif",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Dapat saling mengawasi dan mengimbangi dalam pelaksanaan tugas-tugas kenegaraan",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Pertimbangan DPR dalam pengangkatan dan penerimaan duta (Pasal 13 ayat 2 & 3 UUD 1945) bertujuan menerapkan prinsip checks and balances atas hak prerogatif presiden.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-017",
+      "question": "Dalam sidang PPKI disepakati siapa yang berhak menjadi warga negara Indonesia yang tertulis dalam pasal 26 ayat (1) dan (2). Tidak hanya bangsa Indonesia asli, bangsa lain yang disahkan UU juga berhak menjadi warga negara. Bagaimana nilai persatuan tergambar pada perumusan hal tersebut?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Bangsa yang diakomodasi sebagai warga terbatas pada yang ikut berjuang pada periode kemerdekaan",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Perumus UUD 1945 memikirkan secara seksama untuk melibatkan seluruh komponen perjuangan",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Pasal mengenai warga negara dibahas dalam tataran hukum internasional",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Persyaratan menjadi warga negara ditetapkan dengan UU",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Persatuan diantara orang Indonesia asli bersifat fundamental pada perumusan tersebut",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Perumusan Pasal 26 UUD 1945 merangkul seluruh kelompok dan etnis peranakan yang telah bersama-sama berjuang dan bersepakat mendirikan negara Indonesia.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-018",
+      "question": "Fungsi kehakiman di era orde baru menurut UUD NRI 1945 terletak pada Mahkamah Agung (MA). Selanjutnya fungsi kehakiman di era reformasi terbagi dengan Mahkamah Konstitusi (MK) yang memiliki kewenangan dalam hal...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Pengujian materi UU atas UUD",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Pembubaran organisasi kemasyarakatan",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Pemberian grasi kepada terpidana",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Uji materi peraturan perundangan dibawah UU terhadap UU",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Seleksi calon hakim agung di MA",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Berdasarkan Pasal 24C ayat 1 UUD 1945, salah satu wewenang utama Mahkamah Konstitusi adalah menguji Undang-Undang terhadap Undang-Undang Dasar (judicial review).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-019",
+      "question": "Perubahan UUD negara RI tahun 1945 dalam pasal 24 ayat 1 dimaksudkan untuk mempertegas bahwa tugas kekuasaan kehakiman dalam sistem ketatanegaraan Indonesia, yakni untuk...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyelenggarakan peradilan yang cepat dan tidak berbelit-belit bagi para pencari keadilan di masyarakat",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Menyelenggarakan peradilan yang berpihak pada masyarakat kelas bawah atau kecil dengan biaya yang murah",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Menjadikan lembaga pengadilan yang kuat dan mandiri yang tidak dapat dicampuri oleh kekuatan atau kekuasaan lainnya",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Menyelenggarakan peradilan yang merdeka dan bebas dari intervensi pihak manapun guna menegakkan hukum dan keadilan",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Menjadikan Lembaga yudikatif yang kuat dalam menyelenggarakan peradilan di Indonesia yang mengutamakan kepentingan masyarakat kecil",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Pasal 24 ayat 1 UUD 1945 menegaskan: 'Kekuasaan kehakiman merupakan kekuasaan yang merdeka untuk menyelenggarakan peradilan guna menegakkan hukum dan keadilan'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-020",
+      "question": "Apabila Dewan Perwakilan Rakyat (DPR) tidak mengagendakan dalam masa persidangan berikutnya terhadap Peraturan Pemerintah Pengganti Undang-Undang (Perppu) yang dikeluarkan Presiden, berikut ini salah satu konsekuensinya...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Dewan Perwakilan Rakyat dianggap tidak sejalan dengan pemerintah",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Peraturan Pemerintah Pengganti Undang-Undang tersebut cacat hukum",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Presiden harus mencabut Peraturan Pemerintah Pengganti Undang-Undang tersebut",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Secara yuridis tidak masalah karena otomatis akan menjadi Undang-Undang",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Presiden tidak harus mengajukan pada masa persidangan dewan berikutnya",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Sesuai Pasal 22 ayat 3 UUD 1945, jika Perppu tidak mendapat persetujuan DPR pada masa persidangan berikutnya, maka Perppu tersebut harus dicabut oleh Presiden.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-021",
+      "question": "Warga negara dan penduduk merupakan salah satu aspek penting yang diatur dalam UUD Negara RI Tahun 1945 pasal 26. Alasan pentingnya perihal warga negara dan penduduk diatur dalam konstitusi adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Agar jelas kedudukan, hak, dan kewajiban dalam kehidupan berbangsa dan bernegara",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Seringkali terjadi perbedaan persepsi di masyarakat antara penduduk dan warga negara",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Kedudukan warga negara dan penduduk menjadi lebih jelas dalam kehidupan berbangsa",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Warga negara dan penduduk memiliki hak dan kewajiban yang berbeda dalam kehidupan bernegara",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Agar tidak terjadi saling klaim hak dan kewajiban antara warga negara dan penduduk",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Status kewarganegaraan dan kependudukan diatur dalam konstitusi untuk memberikan kepastian hukum mengenai kedudukan, hak-hak asasi, serta kewajiban konstitusional setiap individu.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-022",
+      "question": "Sejak zaman dahulu, bangsa Indonesia dikenal sebagai masyarakat yang majemuk karena terdiri atas berbagai agama, suku, bahasa dan budaya tetapi merupakan satu kesatuan. Hal ini tercermin dalam semboyan Bhineka Tunggal Ika yang artinya berbeda-beda tetapi tetap satu. Dalam masyarakat Indonesia yang beragam, selain memberikan dampak positif, tersimpan dampak negatif pula. Berikut merupakan sisi positif memaknai keberagaman dalam Bhineka Tunggal Ika yaitu...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memperkuat keinginan mencapai cita-cita bersama",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Memicu timbulnya sifat menonjolkan kedaerahan",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Memperkuat kondisi instabilitas keamanan",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Menimbulkan persaingan antarkelompok",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Mendorong distabilitas sosial ekonomi",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Sisi positif semboyan Bhinneka Tunggal Ika adalah menyatukan keberagaman menjadi kekuatan sinergi untuk memperkokoh persatuan dalam mencapai cita-cita nasional.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-023",
+      "question": "Sebelum amandemen UUD 1945 tidak dikenal lembaga negara yang mempunyai wewenang menjaga dan menegakkan kehormatan, keluhuran martabat serta perilaku hakim. Setelah amandemen UUD 1945 pasal 24B mengatur tentang Komisi Yudisial (KY). Salah satu alasan KY dibentuk adalah sebagai...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Penasehat hakim",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Fasilitator hakim",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Mitra hakim",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Pengawas hakim",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Penilai hakim",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Komisi Yudisial dibentuk berdasarkan Pasal 24B UUD 1945 sebagai lembaga independen yang berfungsi mengawasi etika dan menjaga keluhuran martabat para hakim.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-024",
+      "question": "Berdasarkan amandemen UUD Negara RI Tahun 1945 pasal 3, Majelis Permusyawaratan Rakyat (MPR) sebagai lembaga tinggi negara memiliki kewenangan untuk...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengangkat presiden dan/atau wakil presiden",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Mengubah dan menetapkan UUD Negara RI 1945",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Memilih presiden dan/atau wakil presiden",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Membubarkan partai politik",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Memberhentikan presiden dan/atau wakil presiden",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Berdasarkan Pasal 3 ayat 1 UUD 1945, MPR berwenang mengubah dan menetapkan Undang-Undang Dasar.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-025",
+      "question": "Dalam pelaksanaan musyawarah untuk membahas kegiatan pembangunan, sangat penting dimiliki sikap saling menghargai (mutual respect) sebagai perwujudan nilai Pancasila. Dalam kaitan tersebut, tercermin aktualisasi Pancasila sebagai dasar negara, dengan bukti salah satunya adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Adanya dominasi mayoritas dalam kegiatan musyawarah",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Mendahulukan kepentingan bersama di atas kepentingan pribadi",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Menghindari keputusan yang menguntungkan semua pihak",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Sikap saling menghargai di antara peserta musyawarah",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Adanya keseimbangan antara hak dan kewajiban",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Saling menghargai antarpendapat dalam musyawarah adalah bentuk pengamalan Sila ke-4 Pancasila demi tercapainya mufakat tanpa pemaksaan kehendak.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-026",
+      "question": "Pendidikan dan Kebudayaan merupakan salah satu bidang penting yang diatur dalam UUD Negara RI Tahun 1945 pasal 31. Alasan pentingnya bidang Pendidikan dan Kebudayaan diatur dalam konstitusi adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Pendidikan menjadi pilar utama terlaksananya pembangunan di Indonesia menuju negara maju",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Kebudayaan di Indonesia sangat beragam dan harus dikelola agar berkembang dan maju",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Pendidikan dan kebudayaan memegang peran penting dalam membangun peradaban suatu negara",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Tanpa campur tangan negara maka Pendidikan dan Kebudayaan akan maju di bidang tertentu saja",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Kemajuan peradaban suatu negara sangat ditentukan oleh perkembangan teknologi Pendidikan",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Pendidikan dan kebudayaan merupakan pilar pembangun peradaban bangsa dan sarana mencerdaskan kehidupan bangsa sebagaimana diamanatkan Pasal 31 UUD 1945.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-027",
+      "question": "Koreksi terhadap pelaksanaan Pancasila dan UUD 1945 pada masa pemerintahan Presiden Soekarno oleh rezim Orde Baru ditandai dengan upaya...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Pengaturan pelaksanaan Pancasila dan UUD 1945",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Pelaksanaan Pancasila dan UUD 1945 secara teratur",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Pelaksanaan Pancasila dan UUD 1945 secara konstitusional",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Pelaksanaan Pancasila dan UUD 1945 secara luar biasa",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pelaksanaan Pancasila dan UUD 1945 secara murni dan konsekuen",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Visi politik Orde Baru saat awal berdirinya adalah bertekad melaksanakan Pancasila dan UUD 1945 secara murni dan konsekuen.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-028",
+      "question": "Pernyataan 'Dewan Perwakilan Rakyat (DPR) memegang kekuasaan membentuk Undang-Undang' pada Pasal 20 ayat (1), mengandung pengertian bahwa...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Indonesia mengandung paham kedaulatan hukum dan rakyat",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Indonesia merupakan negara yang menganut demokrasi",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Kekuasaan legislatif dilaksanakan secara murni dan konsisten",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "DPR mencerminkan masyarakat di parlemen",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pembentukan Undang-Undang harus disetujui rakyat melalui DPR",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Pasal 20 ayat 1 UUD 1945 mengembalikan kekuasaan legislasi utama kepada lembaga perwakilan rakyat (DPR) sebagai pemegang mandat kekuasaan legislatif.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-029",
+      "question": "Implementasi nilai-nilai ke-Bhinneka Tunggal Ika-an warga negara harus tercermin pada...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Pola pikir dan pola sikap bagaimana harus bisa memperkokoh persatuan dan kesatuan dalam bingkai NKRI",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Pola pikir, pola sikap, dan pola tindak yang senantiasa mendahulukan kepentingan bangsa daripada kepentingan pribadi",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Pola pikir dan pola tindak yang sangat menghindari perbedaan-perbedaan yang ada dalam kelompok masyarakat tertentu",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Pola pikir dan pola sikap agar senantiasa dapat menghilangkan sikap fanatisme yang sempit dalam kehidupan sehari-hari",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pola pikir dan pola tindak bagaimana agar masyarakat bisa hidup aman dan damai dalam bingkai NKRI",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Implementasi Bhinneka Tunggal Ika tercermin secara utuh dalam pola pikir, pola sikap, dan pola tindak yang senantiasa mengutamakan persatuan dan kepentingan bangsa di atas kepentingan pribadi/golongan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-030",
+      "question": "Sikap seorang aparatur sipil negara yang selalu mendahulukan musyawarah untuk mencapai mufakat dalam setiap pengambilan keputusan kelompok kerja mencerminkan pengamalan Pancasila sila ke...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sila ke-1",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Sila ke-2",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Sila ke-3",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Sila ke-4",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Sila ke-5",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Prinsip mengutamakan musyawarah untuk mufakat serta menghargai pendapat bersama merupakan butir pengamalan Sila ke-4 Pancasila (Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-031",
+      "question": "Menurut Pasal 14 ayat (1) UUD NRI Tahun 1945 setelah amandemen, Presiden memberikan grasi dan rehabilitasi dengan memperhatikan pertimbangan dari...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Dewan Perwakilan Rakyat (DPR)",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Mahkamah Konstitusi (MK)",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Mahkamah Agung (MA)",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Komisi Yudisial (KY)",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Kejaksaan Agung",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Pasal 14 UUD 1945: Ayat (1) Presiden memberi grasi dan rehabilitasi dengan memperhatikan pertimbangan Mahkamah Agung (MA). Ayat (2) Presiden memberi amnesti dan abolisi dengan memperhatikan pertimbangan DPR.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-032",
+      "question": "Semboyan 'Bhinneka Tunggal Ika' pertama kali dipetik dari karya sastra Kakawin Sutasoma yang ditulis pada masa Kerajaan Majapahit oleh...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mpu Sedah",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Mpu Tantular",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Mpu Prapanca",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Mpu Panuluh",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Mpu Gandring",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Frasa 'Bhinneka Tunggal Ika tan hana dharma mangrwa' berasal dari kitab Kakawin Sutasoma karangan Mpu Tantular pada masa pemerintahan Raja Hayam Wuruk di Kerajaan Majapahit abad ke-14.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-033",
+      "question": "Perhatikan pernyataan berikut mengenai kedudukan Pancasila sebagai sumber dari segala sumber hukum negara:\n\n1. Semua peraturan perundang-undangan harus bersumber dan tidak boleh bertentangan dengan Pancasila.\n2. Pancasila menjadi dasar yuridis formal yang langsung mengikat tanpa perlu dijabarkan dalam undang-undang.\n3. Nilai-nilai Pancasila dijabarkan dalam UUD NRI Tahun 1945, Ketetapan MPR, dan undang-undang lainnya.\n4. Pancasila hanya berfungsi sebagai pedoman moral bagi penyelenggara negara, bukan pedoman hukum tertulis.\n\nBerdasarkan pernyataan di atas, manakah yang paling tepat mencerminkan implementasi kedudukan Pancasila menurut UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "1 dan 2",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "1 dan 3",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "2 dan 4",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "3 dan 4",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "1, 3, dan 4",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Menurut Pasal 2 UU No. 12 Tahun 2011, Pancasila merupakan sumber segala sumber hukum negara. Penempatan Pancasila sebagai sumber dari segala sumber hukum negara adalah sesuai dengan Pembukaan UUD NRI Tahun 1945. Oleh karena itu, setiap materi muatan peraturan perundang-undangan tidak boleh bertentangan dengan nilai-nilai Pancasila (Pernyataan 1) dan dijabarkan ke dalam UUD 1945 serta peraturan perundang-undangan turunannya (Pernyataan 3).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-pil-034",
+      "question": "Dalam sistem ketatanegaraan Indonesia pasca amandemen UUD 1945, Mahkamah Konstitusi (MK) memiliki kewenangan menguji undang-undang terhadap UUD. Jika suatu norma undang-undang dibatalkan oleh MK, maka sifat putusan tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Erga omnes dan mengikat sejak diucapkan dalam sidang terbuka untuk umum",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Inter partes dan hanya berlaku bagi para pemohon",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Berlaku surut (retroaktif) sejak undang-undang tersebut diundangkan",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Memerlukan persetujuan DPR dan Presiden sebelum berkekuatan hukum",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Dapat diajukan upaya banding ke Mahkamah Agung",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Putusan Mahkamah Konstitusi bersifat final and binding serta memiliki kekuatan mengikat umum (erga omnes), yang berlaku sejak selesai diucapkan dalam sidang pleno terbuka untuk umum (Pasal 47 UU MK).",
+      "difficulty": "medium"
+    }
+  ]
+}

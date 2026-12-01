@@ -151,7 +151,7 @@ export const AITutor: React.FC = () => {
   };
 
   return (
-    <div className="p-4 md:p-container-padding max-w-4xl mx-auto flex flex-col h-[calc(100vh-4rem)]">
+    <div className="p-4 md:p-container-padding max-w-4xl mx-auto flex flex-col h-[calc(100vh-74px)]">
       {/* Header Bar */}
       <div className="flex items-center justify-between border-b border-surface-border pb-3 shrink-0">
         <div>

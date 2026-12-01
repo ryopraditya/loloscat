@@ -4,76 +4,75 @@
 
 @layer base {
   :root {
-    /* Academic Light: Clean · Paper · Academic · Bright */
-    --color-surface: #F8F9FA;
-    --color-surface-dim: #E9ECEF;
+    /* RekrutmenCPNS Sky-Blue Light Theme */
+    --color-surface: #F4FAFF;
+    --color-surface-dim: #EAF5FF;
     --color-surface-bright: #FFFFFF;
     --color-surface-container-lowest: #FFFFFF;
-    --color-surface-container-low: #F1F3F5;
-    --color-surface-container: #E9ECEF;
-    --color-surface-container-high: #DEE2E6;
-    --color-surface-container-highest: #CED4DA;
-    --color-on-surface: #0F172A;
-    --color-on-surface-variant: #334155;
-    --color-secondary: #475569;
-    --color-muted-text: #94A3B8;
-    --color-surface-border: #E2E8F0;
-    --color-primary: #0F172A;
+    --color-surface-container-low: #F7FBFF;
+    --color-surface-container: #EAF5FF;
+    --color-surface-container-high: #D6EBFF;
+    --color-surface-container-highest: #B5DBFF;
+    --color-on-surface: #12304D;
+    --color-on-surface-variant: #34526E;
+    --color-secondary: #56708A;
+    --color-muted-text: #8FA5BB;
+    --color-surface-border: #DCEAF6;
+    --color-primary: #1F84E0;
     --color-on-primary: #FFFFFF;
-    --color-accent: #0D9488;
-    --color-accent-strong: #0F766E;
-    --color-accent-surface: #F0FDFA;
-    --color-surface-tint: #334155;
+    --color-accent: #1F84E0;
+    --color-accent-strong: #166BBA;
+    --color-accent-surface: #EAF5FF;
+    --color-surface-tint: #166BBA;
 
-    --color-state-neutral: #64748B;
-    --color-state-neutral-bg: #F1F5F9;
-    --color-state-in-progress: #0D9488;
-    --color-state-in-progress-bg: #CCFBF1;
-    --color-state-mastered: #059669;
-    --color-state-mastered-bg: #D1FAE5;
-    --color-state-review: #D97706;
-    --color-state-review-bg: #FEF3C7;
-    --color-state-mistake: #DC2626;
-    --color-state-mistake-bg: #FEE2E2;
+    --color-state-neutral: #56708A;
+    --color-state-neutral-bg: #EAF5FF;
+    --color-state-in-progress: #1F84E0;
+    --color-state-in-progress-bg: #D6EBFF;
+    --color-state-mastered: #18A57A;
+    --color-state-mastered-bg: #E2F6EF;
+    --color-state-review: #D98200;
+    --color-state-review-bg: #FFF4E0;
+    --color-state-mistake: #D64550;
+    --color-state-mistake-bg: #FDECEE;
   }
 
   .dark {
-    /* Study Dark: Focus · Calm · Late-Night Study (Soft Charcoal, not terminal black) */
-    --color-surface: #0F1115;
-    --color-surface-dim: #0A0C0E;
-    --color-surface-bright: #171A20;
-    --color-surface-container-lowest: #171A20;
-    --color-surface-container-low: #14171D;
-    --color-surface-container: #1D2128;
-    --color-surface-container-high: #242932;
-    --color-surface-container-highest: #2D343F;
-    --color-on-surface: #F2F4F7;
-    --color-on-surface-variant: #CBD5E1;
-    --color-secondary: #94A3B8;
-    --color-muted-text: #64748B;
-    --color-surface-border: #2A3038;
-    --color-primary: #5DD6C0;
-    --color-on-primary: #0F1115;
-    --color-accent: #5DD6C0;
-    --color-accent-strong: #21B8A5;
-    --color-accent-surface: rgba(93, 214, 192, 0.12);
-    --color-surface-tint: #21B8A5;
+    /* Midnight Sky Dark Theme */
+    --color-surface: #0B1624;
+    --color-surface-dim: #08101A;
+    --color-surface-bright: #14263C;
+    --color-surface-container-lowest: #112136;
+    --color-surface-container-low: #152840;
+    --color-surface-container: #1A314D;
+    --color-surface-container-high: #213C5E;
+    --color-surface-container-highest: #2A4B73;
+    --color-on-surface: #F0F6FC;
+    --color-on-surface-variant: #CBD9E8;
+    --color-secondary: #9CB4CC;
+    --color-muted-text: #6E88A3;
+    --color-surface-border: #233E5F;
+    --color-primary: #3A9BF0;
+    --color-on-primary: #FFFFFF;
+    --color-accent: #5BB4FF;
+    --color-accent-strong: #1F84E0;
+    --color-accent-surface: rgba(58, 155, 240, 0.14);
+    --color-surface-tint: #1F84E0;
 
-    /* Semantic Learning States */
-    --color-state-neutral: #64748B;
-    --color-state-neutral-bg: rgba(100, 116, 139, 0.18);
-    --color-state-in-progress: #5DD6C0;
-    --color-state-in-progress-bg: rgba(93, 214, 192, 0.15);
+    --color-state-neutral: #9CB4CC;
+    --color-state-neutral-bg: rgba(156, 180, 204, 0.14);
+    --color-state-in-progress: #5BB4FF;
+    --color-state-in-progress-bg: rgba(91, 180, 255, 0.16);
     --color-state-mastered: #34D399;
-    --color-state-mastered-bg: rgba(52, 211, 153, 0.15);
-    --color-state-review: #FBBF24;
-    --color-state-review-bg: rgba(251, 191, 36, 0.15);
+    --color-state-mastered-bg: rgba(24, 165, 122, 0.18);
+    --color-state-review: #FFB547;
+    --color-state-review-bg: rgba(255, 181, 71, 0.16);
     --color-state-mistake: #F87171;
-    --color-state-mistake-bg: rgba(248, 113, 113, 0.15);
+    --color-state-mistake-bg: rgba(214, 69, 80, 0.18);
   }
 
   body {
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background-color: var(--color-surface);
     color: var(--color-on-surface);
     transition: background-color 0.15s ease, color 0.15s ease;
@@ -81,64 +80,81 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     color: var(--color-on-surface);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 }
 
 @layer components {
-  /* Academic Card Container */
+  /* Sky-Blue Rounded Card Container */
   .card-util,
   .card-academic {
     background-color: var(--color-surface-container-lowest);
     border: 1px solid var(--color-surface-border);
-    border-radius: 14px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(31, 132, 224, 0.06), 0 1px 3px rgba(18, 48, 77, 0.04);
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
-  /* Tactile Buttons */
+  /* Sky-Blue Primary & Secondary Buttons */
   .btn-primary {
-    @apply bg-primary text-on-primary font-bold text-xs md:text-sm rounded-md px-4 py-2.5 transition-all inline-flex items-center justify-center gap-2 border border-primary active:translate-y-0.5 active:shadow-none shadow-tactile-sm cursor-pointer disabled:opacity-50 disabled:pointer-events-none;
+    @apply bg-primary text-on-primary font-semibold text-xs md:text-sm rounded-xl px-5 py-2.5 transition-all inline-flex items-center justify-center gap-2 border border-primary hover:bg-accent-strong hover:border-accent-strong shadow-tactile-sm active:translate-y-0.5 cursor-pointer disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-secondary {
-    @apply bg-surface-container-lowest text-on-surface font-semibold text-xs md:text-sm rounded-md px-4 py-2.5 transition-all inline-flex items-center justify-center gap-2 border border-surface-border hover:bg-surface-container-low hover:border-slate-400 active:translate-y-0.5 cursor-pointer disabled:opacity-50 disabled:pointer-events-none;
+    @apply bg-surface-container-lowest text-on-surface font-semibold text-xs md:text-sm rounded-xl px-4 py-2.5 transition-all inline-flex items-center justify-center gap-2 border border-surface-border hover:bg-surface-container hover:border-sky-brand/40 active:translate-y-0.5 cursor-pointer disabled:opacity-50 disabled:pointer-events-none;
   }
 
   .btn-ghost {
-    @apply bg-transparent text-secondary hover:text-on-surface hover:bg-surface-container-low font-medium text-xs md:text-sm rounded-md px-3 py-2 transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50;
+    @apply bg-transparent text-secondary hover:text-accent-strong hover:bg-surface-container font-medium text-xs md:text-sm rounded-xl px-3 py-2 transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50;
   }
 
-  /* Academic Badge */
+  /* Sky Pill Badge */
   .badge-academic {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-[11px] font-bold font-data-mono uppercase tracking-wider border;
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border;
   }
+
+  /* Hero Background matching rekrutmencpns.id/tryout */
+  .hero-sky-bg {
+    background:
+      radial-gradient(640px 420px at 88% 12%, rgba(58, 155, 240, 0.18), transparent 70%),
+      linear-gradient(180deg, #EAF5FF 0%, #F4FAFF 100%);
+  }
+
+  .dark .hero-sky-bg {
+    background:
+      radial-gradient(640px 420px at 88% 12%, rgba(58, 155, 240, 0.16), transparent 70%),
+      linear-gradient(180deg, #0E1D31 0%, #0B1624 100%);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Table styles for high info density */
 .table-util th {
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: var(--color-on-surface);
-  border-bottom: 2px solid var(--color-surface-border);
-  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-surface-border);
+  padding: 12px 16px;
   text-align: left;
   background-color: var(--color-surface-container-low);
 }
 
 .table-util td {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 13px;
   border-bottom: 1px solid var(--color-surface-border);
-  padding: 12px 14px;
+  padding: 13px 16px;
   color: var(--color-on-surface-variant);
 }
 
 .table-util tr:hover {
-  background-color: var(--color-surface-container);
+  background-color: var(--color-surface-container-low);
 }
 
 /* Custom scrollbars */
@@ -153,7 +169,7 @@
 
 ::-webkit-scrollbar-thumb {
   background: var(--color-surface-border);
-  border-radius: 3px;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {

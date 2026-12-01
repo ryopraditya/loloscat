@@ -1,0 +1,567 @@
+{
+  "exam_type": "SKD",
+  "category": "TKP",
+  "sub_topic": "tik",
+  "questions": [
+    {
+      "id": "tkp-tik-001",
+      "question": "Derry menyadari bahwa ia mudah lupa. Ia seringkali melewatkan jadwal kegiatan rapat organisasi. Ia disarankan untuk menggunakan aplikasi pengingat di telepon genggamnya. Sikap Derry adalah....",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mulai mencoba menggunakan aplikasi pengingat ketika ia merasa kegiatannya sedang sangat padat.",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Menggunakan aplikasi pengingat untuk membantunya mengatur waktu dalam mengikuti kegiatan orginasasi.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menggali pemanfaatan aplikasi pengingat untuk membantu mengatur kegiatan seluruh tim di organisasinya.",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Merasa lebih nyaman untuk mulai merapikan catatan kegiatan hariannya di buku agenda mingguan.",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Menggunakan fitur-fitur pada aplikasi pengingat agar ia dapat merinci setiap kegiatannya dengan lebih baik.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Derry langsung mengadopsi dan memanfaatkan aplikasi pengingat digital pada ponselnya untuk membenahi manajemen waktu dan agenda kerjanya.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-002",
+      "question": "Siska adalah seorang ibu rumah tangga. Dalam kesehariannya, banyak keperluan rumah tangga yang menuntut ia bertransaksi di bank. Petugas bank menyarankan Siska menggunakan aplikasi perbankan berbasis daring. Namun, Siska tidak terbiasa. Sikap Siska ialah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mempelajari penggunaan aplikasi perbankan berbasis daring untuk memudahkannya dalam bertransaksi kebutuhan sehari-hari",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menunda memasang aplikasi perbankan berbasis daring di ponselnya sampai ia yakin ia bisa menggunakannya",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Mencari tahu tentang berbagai aplikasi perbankan berbasis daring yang bisa ia manfaatkan untuk memenuhi kebutuhan sehari-hari",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Mencoba cari tahu tentang manfaat menggunakan aplikasi perbankan berbasis daring atas saran suaminya",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mencoba memasang aplikasi perbankan berbasis daring diponselnya sesuai dengan saran petugas bank yang sedang berpameran di mal",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Siska terbuka dan proaktif belajar menggunakan aplikasi mobile banking daring guna mempermudah efisiensi transaksi keuangannya.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-003",
+      "question": "Di sekolah Friska mulai diajarkan cara membuat video blog untuk mata pelajaran seni drama. Video blog itu untuk menyebarluaskan kreasi para siswa. Friska terkendala karena belum memiliki kamera yang memadai untuk membuat video blog. Sikap Friska yaitu...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Meyakini bahwa dengan video blog akan memudahkan dirinya untuk mempromosikan hasil kreasinya.",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Merasa bahwa membuat video blog mengharuskannya mengeluarkan banyak biaya untuk membeli kamera.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menyetujui bahwa melalui video blog akan meningkatkan motivasi dan ide rekan-rekan di kelas untuk berkreasi.",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Merasa antusias karena reputasi sekolah dalam hal seni drama akan semakin meningkat karena publikasi daring.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Menganggap media publikasi hasil kreasi siswa masih dapat dilakukan dengan pemberitaan di media cetak.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Friska bersikap positif terhadap integrasi teknologi media baru dalam pembelajaran karena mampu memacu ide dan daya kreasi bersama.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-004",
+      "question": "Seorang guru mengenalkan program berbasis daring pembelajaran jarak jauh yang pertemuan belajar-mengajarnya tidak harus selalu di kelas. Penggunaan program ini memerlukan ketelitian agar tugas yang dikirimkan tidak tertukar. Randi sebagai ketua kelas sebaiknya...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminta kepada guru tersebut untuk diajari lebih lanjut mengenai program yang dapat diterapkan untuk semua mata pelajaran",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Bertanya kepada satu guru mengenai cara penggunaan program agar bisa dimanfaatkan untuk menyelesaikan tugas kelompoknya.",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mempelajari program tersebut setelah teman-teman yang lain sudah memahaminya dan apabila dirasa memerlukan program tersebut.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Membaca tutorial penggunaan program tersebut agar dapat memudahkan penyelesaian tugas-tugas sekolahnya",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Mempelajari program tersebut hanya pada beberapa mata pelajaran yang memang memerlukan kecanggihan teknologi.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Randi memiliki inisiatif belajar mandiri dengan membaca tutorial dan panduan sistem e-learning agar terampil menggunakannya tanpa kesalahan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-005",
+      "question": "Untuk mendapat menarik investor, Gaby sebagai sekretaris pimpinan perusahaan diminta untuk membuat presentasi program terbaru. Namun program tersebut memiliki lebih banyak fitur dan berbeda dengan program presentasi sebelumnya. Sikap Gaby ialah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mempelajari program presentasi tersebut agar dapat membantu rekan-rekan kerja membuat presentasi kepada investor",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Meminta staff TI membuatkan presentasi dengan program presentasi tersebut menggunakan materi yang ada",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menguasai program presentasi tersebut agar dapat menggunakannya pada kegiatan yang lain di tempat pimpinan melakukan presentasi",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Mencari tahu cara menggunakan program presentasi terbaru agar dapat menyelesaikan tugas sesuai dengan yang diminta",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Untuk saat ini tetap menggunakan program presentasi yang sudah dikuasainya untuk menampilkan materi presentasi yang diminta",
+          "score": 1
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Gaby cepat tanggap mencari tahu dan mempelajari fitur aplikasi presentasi terbaru agar materi yang dihasilkan memikat calon investor.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-006",
+      "question": "Perusahaan tempat Rodi bekerja adalah wilayah rawan gempa. Bulan ini baru saja terjadi gempa sehingga pimpinan menugasi Rodi untuk mencari teknologi deteksi dini gempa. Disisi lain, Rodi masih memiliki banyak tugas yang belum diselesaikannya. Sikap Rodi adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mencari informasi tentang teknologi deteksi dini dengan mengacu pada berbagai perusahaan yang sudah menerapkannya",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Mulai mencari informasi-informasi tentang teknologi deteksi dini yang menarik minatnya di internet",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Mulai mencari informasi tentang teknologi deteksi dini karena menurut rekan-rekannya teknologi tersebut diperlukan perusahaan",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Mulai mencari informasi tentang teknologi deteksi dini agar kinerjanya dapat dinilai baik oleh pimpinan perusahaan",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mulai mencari cara untuk mengantisipasi gempa tanpa perlu memasang teknologi deteksi dini di perusahaannya",
+          "score": 1
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Rodi memanfaatkan internet untuk mengeksplorasi inovasi teknologi peringatan dini gempa bumi guna memenuhi kebutuhan keselamatan perusahaannya.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-007",
+      "question": "Seorang kepala bagian mengistruksikan agar setiap unit kerja di perusahaan memiliki perangkat lunak masing-masing untuk meningkatkan kinerja. Sebagai kepala bagian administrasi. Rihana sebaliknya....",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mempelajari perangkat lunak yang digunakan perusahaan sebagi upaya untuk menyamakan kualitas pekerja",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Menggunakan perangkat lunak tersebut untuk menyelesaikan tugasnya agar agar lebih cepat dan akurat",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mempelajari cara kerja perangkat lunak di unit kerjanya agar dapat meningkatkan hasil kinerja semua anggota tim",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Berusaha mempelajari dan menggunakan perangkat lunak tersebut walaupun memerlukan waktu yang lebih lama",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Masih tetap menggunakan cara manual dalam menyelesaikan tugas kerjanya sehari-hari",
+          "score": 1
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Rihana mendalami alur kerja sistem perangkat lunak unitnya agar dapat membimbing anggotanya meningkatkan efisiensi dan akurasi administrasi tim.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-008",
+      "question": "Beni sebagai kepala analisis transaksi keuangan merasa kesulitan untuk memantau penggalangan dana yang dilakukan beberapa yayasan melalui akun virtual. Ia juga kesulitan mengidentifikasi tindakan pencucian uang melalui penggalangan dana. Beni sebaiknya....",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menugasi beberapa staf untuk mendatangi yayasan yang dimaksud untuk diminta keterangan menggenai penggalangan dana tersebut",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mengandalkan progam berbasi daring yang ia miliki untuk melacak aliran dana ke berbagai akun virtual yayasan",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Mencari informasi mengenai program atau metode yang dapat digunakan dengan akurat untuk melacak aliran dana tersebut",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Bekerja sama dengan Bank Pusat untuk memantau aliran dana di akun virtual yang dimiliki oleh yayasan",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mengistruksikan beberapa staf teknologi informasi untuk mengembangkan metode pelacakan dana di akun virtual",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Beni melakukan riset dan benchmarking mengenai perangkat lunak/metode analitik mutakhir untuk melacak transaksi virtual secara akurat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-009",
+      "question": "Bonar baru pulang dari proyek dan harus melakukan pendaftaran susulan untuk autentifikasi sidik jari. Pendaftaran sidik jari harus dilakukan di gedung pusat yang berjarak jauh. Meskipun autentifikasi sidik jari diaktifkan, kehadiran tertulis tetap dilakukan. Sikap Bonar adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memanfaatkan pencatatan kehadiran tertulis sampai atasan langsung memerintahkan secara personal untuk mendaftarkan diri",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Memanfaatkan pencatatan kehadiran tertulis selama autentifikasi penggunanan sidik jari belum mendesak untuk digunakan di divisinya",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Memanfaatkan pencatatan kehadiran tertulis yang sudah ada agar waktu kerjanya tidak terbuang hanya untuk pendaftaran sidik jari",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Memanfaatkan pencatatan kehadiran tertulis dan segera mengurus pendaftaran diri untuk memudahkan pencatatan bagi perusahaan",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Memanfaatkan pencatatan kehadiran tertulis sambil merencanakan waktu luang yang bisa disediakan untuk mendaftarkan diri",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Bonar tertib terhadap sistem digital perusahaan dengan segera mengurus registrasi biometrik sidik jari sembari menggunakan presensi sementara.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-010",
+      "question": "Sebagai staf keuangan Andi sudah terbiasa membuat laporan keuangan secara manual. Minggu lalu kepala bagian keuangan meminta Andi untuk membuat laporan keuangan dengan menggunakan aplikasi akuntansi yang belum pernah ia operasikan sebelumnya. Sikap Andi adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminta arahan penggunaan aplikasi kepada rekan kinerja yang sudah pernah mengoperasikannya",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Merasa bahwa aplikasi tersebut dapat membantu ketika ia membaut laporan yang kompleks saja",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menambah pengetahuan ke depannya terkait aplikasi-aplikasi yang dapat mendukung pembuatan laporan keuangannya",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Meminta rekan kerja yang sudah terbiasa mengoperasikan aplikasi tersebut untuk membuat laporan kerjanya",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mencari tahu alternatif aplikasi yang digunakan oleh rekan lain dalam membuat laporan keuangan",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Andi mengambil langkah taktis cepat dengan meminta bimbingan dan tutorial dari rekan kerja yang sudah menguasai software akuntansi tersebut.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-011",
+      "question": "Supaya dapat mengikuti perkembangan TI terkini, kantor menetapkan bahwa beberapa pekerjaan dilakukan menggunakan aplikasi terbaru. Sebagai pegawai di kantor tersebut, apa yang Rio lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Melakukan pekerjaan dengan cara lama karena merasa tidak memiliki kendala apa pun",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Karena sudah ditetapkan kantor, Rio berupaya mempelajari hal-hal dasar dari aplikasi terbaru itu",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mencoba program aplikasi lain yang mendukung pekerjaan sesuai dengan saran rekan lain yang sudah berpengalaman",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Memperbarui perangkat digital agar semakin berpengalaman dalam mengoperasikan aplikasi terbaru",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Mengeksplorasi pengembangan aplikasi terbaru dan aplikasi lain yang akan mendukung performa kerja",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Rio secara antusias mengeksplorasi fitur-fitur aplikasi terbaru serta software penunjang lainnya guna mendongkrak performa kerja.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-012",
+      "question": "Bonita menjadi bendahara untuk mengelola dana yang harus disalurkan ke daerah-daerah di seluruh Indonesia yang membutuhkan bantuan. Bonita harus cermat dan efisien dalam melaksanakan tugasnya. Bagaimana Bonita harus bertindak?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menggunakan aplikasi terkini untuk menyelesaikan pekerjaan di semua lini",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menggunakan aplikasi yang telah modern untuk membantu pekerjaan ketika berada dalam sebuah tim",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Mencoba mempelajari aplikasi pencatatan keuangan yang lebih modern",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mengeksplorasi beberapa perangkat yang sudah populer di kalangan bendahara",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mencukupkan diri untuk mencatat setiap anggaran keluar masuk dengan cara seperti biasanya",
+          "score": 1
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Bonita memanfaatkan ekosistem aplikasi keuangan digital terkini di semua lini pengelolaan dana agar penyaluran bantuan terdata akurat, transparan, dan cepat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-013",
+      "question": "Fitri diterima sebagai pegawai pemerintah. Fitri sangat bersemangat dan mulai merekam aktivitasnya. Suatu hari secara tidak sengaja dokumen rahasia terekam dan terunggah di akun media sosialnya. Fitri mendapatkan teguran atas hal ini. Apa sebaiknya yang Fitri lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Tidak perlu dibesar-besarkan karena hal seperti itu kadang terjadi dan orang lain pun tidak berkepentingan atas unggahan tersebut",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Memilah dalam menggunakan media sosial karena dapat menjadi ancaman bagi Fitri maupun institusi tempat Fitri bekerja",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Berhenti merekam dan mengunggah aktivitas pekerjaan di media sosial karena ternyata merugikan diri sendiri",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menjadikan pengalamannya itu sebagai pelajaran bagi rekan kerja untuk tidak sembarang merekam di tempat kerja",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Lebih berhati-hati mengunggah informasi dan mengajak institusi untuk membuat kebijakan mengenai unggah kegiatan di kantor",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Fitri berlapang dada menerima konsekuensi dan menjadikan peristiwa kelalaian tersebut sebagai pembelajaran penting bersama agar menjaga etika dan kerahasiaan data kantor di media sosial.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-014",
+      "question": "Divisi personalia mendapatkan hak khusus untuk mengakses seluruh data karyawan tanpa terkecuali. Hal itu menyebabkan perlambatan akses pada sistem untuk divisi lain pada saat sedang bekerja. Bagaimana sikap Dini sebagai kepala divisi personalia?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengingatkan para staf personalia untuk bekerja dengan batas waktu tertentu agar divisi lain tetap bisa bekerja dengan optimal",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Memberikan saran kepada pimpinan untuk membuatkan sistem baru yang tidak menghambat kinerja divisi lain",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Menggunakan akses khusus tersebut untuk mencari informasi sebanyak-banyaknya mengenai data diri karyawan",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menghentikan penggunaan perangkat tersebut pada siang hari karena sistem di komputer pribadi menjadi sangat lambat",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menghentikan pemakaian akses perangkat tersebut jika terdapat indikasi melambatnya kinerja divisi personalia",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Dini mengatur jadwal dan pembatasan durasi penggunaan bandwith sistem bagi staf personalia agar operasional sistem divisi lain tidak terhambat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-015",
+      "question": "Tim anda mendapatkan fasilitas kata kunci dari kantor untuk mengakses dokumen kantor yang diperlukan. Anda memegang seluruh daftar kunci tersebut. Rekan anda berniat meminjam salah satu kata kunci. Apa yang akan anda lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Merasa perlu mengganti kata kunci agar tidak ada data rekan yang bocor",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Merasa aman membagi salah satu kata kunci kepada rekan tersebut",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Memberikan kata kunci milik rekan yang lain agar data diri sendiri aman",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menyampaikan kepada rekan kerja bahwa kata kunci tersebut bersifat rahasia",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Menyiapkan enskripsi tambahan untuk mencegah kebocoran daftar kata kunci",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Tegas menegakkan SOP keamanan siber dengan menjaga kerahasiaan kata kunci (password/credentials) dan menolak peminjaman tanpa otorisasi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-016",
+      "question": "Instansi Anda baru saja memberlakukan sistem kearsipan elektronik (aplikasi SRIKANDI) secara penuh dan menonaktifkan sistem buku agenda manual. Beberapa pegawai senior mengeluh kesulitan dan meminta Anda menginput data mereka secara manual. Tindakan Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengabaikan keluhan mereka karena sudah ada instruksi resmi pimpinan.",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Membantu menginputkan seluruh berkas mereka setiap hari agar target instansi tidak terhambat.",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Membuatkan panduan ringkas visual serta meluangkan waktu untuk mendampingi mereka berlatih mengoperasikan sistem hingga terbiasa mandiri.",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menyarankan pimpinan untuk kembali ke sistem manual khusus pegawai senior.",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Melaporkan rekan senior tersebut kepada atasan atas ketidakmampuan beradaptasi.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Opsi C berbobot skor 5: Menunjukkan integritas adaptasi teknologi, empati sosial budaya, kemampuan mentoring tim kerja, dan mendorong kemandirian digital organisasi jangka panjang.",
+      "difficulty": "medium"
+    }
+  ]
+}

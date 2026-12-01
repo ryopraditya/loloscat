@@ -1,0 +1,567 @@
+{
+  "exam_type": "SKD",
+  "category": "TKP",
+  "sub_topic": "pelayanan_publik",
+  "questions": [
+    {
+      "id": "tkp-pel-001",
+      "question": "Saat Dedi sedang membantu pelanggan yang sedang kebingungan di hadapan mesin pencetakan nomor antrean, seorang bapak menanyakan arah toilet yang letaknya berada di area belakang kantor pelayanan kepadanya. Apa yang perlu dilakukan oleh Dedi ?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminta bapak itu untuk mencari sendiri toilet di area belakang kantor",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Meminta maaf kepada bapak tersebut karena tidak bisa memenuhi permintaannya",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menyelesaiakan pemberian nomor antrean, lalu mengantar bapak tersebut ke lokasi toilet",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Meminta agar bapak tersebut mendatangi petugas pemberi informasi di bagian lobi kantor",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Meminta rekannya untuk menunjukkan arah toilet ke bapak tersebut",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Dedi menunjukkan orientasi pelayanan prima dengan menuntaskan bantuan pemberian nomor antrean terlebih dahulu, lalu mengantarkan warga yang membutuhkan arah toilet.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-002",
+      "question": "Ada seorang pasien di klinik tempat Ratri melakukan praktik. Pada saat diperiksa, pasien mengatakan bahwa ia sebenarnya langganan dokter Edi, kolega Ratri. Karena dokter Edi keluar kota, sementara ia berobat kepada Ratri. Padahal mereka telah bersepakat tidak akan saling mengambill alih langganan. Tindakan Ratri kepada pasien sebaiknya...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memberikan saran tindak lanjut, meskipun pasien meneruskan pengobatan ke tempat lain",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menghubungi Dokter Edi dan menginformasikan bahwa ada langganannya yang harus ditangani",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Memprioritaskan pasien yang sudah menjadi langganannya",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Memberikan penanganan seperlunya karena telah membuat kesepakatan",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengingat dampak yang ditimbulkan, penangan diberikan dengan hati-hati dan sejelas-jelasnya",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Ratri bertindak profesional dan menjaga etika kolegialitas dengan mengabari serta berkoordinasi dengan Dokter Edi terkait penanganan pasien darurat tersebut.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-003",
+      "question": "Caca bekerja sebagai petugas kebersihan ruangan suatu hotel. Seorang tamu menegurnya karena handuk yang digunakan saat mandi berbau tidak enak padahal sudah dicuci oleh binatu. Apa yang sebaiknya dilakukan Caca?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Segera melaporkan keluhan tersebut kepada atasan agar mengecek kembali kebersihan handuk",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Meminta maaf atas ketidaknyamanan yang dialami dan akan segera menindaklanjuti",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Mendengarkan tegurannya dengan seksama sambil tersenyum",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menawarkan untuk mengganti dengan handuk baru dan wangi",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mendengarkan tegurannya lalu mendiamkannya karena merasa bukan tanggung jawabnya",
+          "score": 1
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Caca menunjukkan empati dan sikap tanggap pelayanan dengan meminta maaf dengan tulus atas ketidaknyamanan tamu serta langsung menindaklanjuti keluhan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-004",
+      "question": "Tiana diharuskan mengikuti lomba yang akan diadakan fakultas, tetapi Tiana tidak bisa memenuhi permintaan tersebut karena bertepatan dengan rapat tahunan mahasiswa. Apa yang sebaiknya Tiana lakukan ?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memindahakan waktu rapat setelah perlombaan selesai",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Mengatakan akan mengikuti lomba ilmiah jika rapat sudah selesai",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Menjelaskan dengan baik bahwa waktu lomba bersamaan dengan rapat",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mengikuti lomba ilmiah demi kepentingan kampus terlebih dahulu baru mengikuti rapat tahunan",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Menegaskan bahwa tidak bisa mengikuti lomba karena bertepatan dengan rapat tahunan",
+          "score": 1
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Tiana mendahulukan tugas representasi institusi kampus dalam lomba ilmiah, kemudian menyusul menghadiri agenda rapat tahunan mahasiswa.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-005",
+      "question": "Tetangga Bagas mengetahui bahwa ia bekerja di perusahaan listrik, sehingga mereka selalu memprotesnya saat listrik padam. Padahal tugas Bagas tidak berhubungan langsung dengan listrik, bahkan listrik rumah Bagas juga sebenarnya ikut padam. Bagaimana sebaiknya Bagas menanggapi tetangganya ?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengatakan bahwa pekerjaannya tidak ada hubungannya dengan padamnya listrik",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Menhubungi bagian pelayanan pelanggan agar segera menindaklanjuti kondisi tersebut",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Meminta menunggu karena pasti ada teknisi yang akan memperbaikai kondisi tersebut",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Mencari tahu penyebabnya, sehingga dapat membantu perusahaan untuk mencegah kejadian serupa",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Meminta maaf atas kondisi tersebut dan menampung protes tetangga untuk disampaikan ke perusahaan",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Bagas menjaga citra positif institusi tempatnya bekerja dengan berempati, meminta maaf atas ketidaknyamanan warga, serta menampung aspirasi keluhan untuk diteruskan ke unit teknis.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-006",
+      "question": "Sebagai ketua acara kemahasiswaan, seorang dosen memberikan teguran keras kepada Riana karena hiburan di acara tersebut dianggap kurang sesuai dengan nilai budaya Indonesia. Teguran tersebut diberikan di depan umum sehingga banyak orang yang melihat. Apa yang perlu dilakukan Riana?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyakinkan dosen bahwa ia dapat mempertangungjawabkan dan memperbaiki acara tersebut",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Meminta maaf dan menjanjikan akan mencatat masukan tersebut sebagai evaluasi",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Diam dan menerima teguran yang diberikan kepadanya",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menyangkal teguran dosen karena dipermalukan di depan banyak orang",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Meminta agar bisa membicarkan hal tersebut ditempat lain yang lebih tenang",
+          "score": 1
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Riana bersikap dewasa dan rendah hati dengan menyampaikan permohonan maaf serta menjadikan teguran dosen sebagai catatan evaluasi penting bagi perbaikan ke depan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-007",
+      "question": "Setelah seorang penyewa kostum meninggalkan tempat, Anggi yang pada saat itu bertugas baru tahu bahwa baju yang dikembalikan dalam keadaan rusak. Persewaan tersebut punya aturan bahwa petugas yang lengah harus mengganti kerugiannya. Padahal Anggi sedang kesulitan keuangan. Apa tindakan yang sebaiknya dilakukan Anggi?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menuntut penyewa untuk bertanggungjawab dan membayar biaya perbaikan kerusakan",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menjelaskan kepada penyewa bahwa Anggi harus menanggung kerugian dengan uang pribadinya",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menjelaskan kronologi peristiwa kepada atasan dan memohon pemakluman",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menawarkan kemungkinan alternatif solusi kepada penyewa agar kerugian yang ia tanggung tidak terlalu besar",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Meminta maaf atas kekurang jeliannnya dalam mengecek baju yang dikembalikan dan berharap penyewa mengerti",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Anggi bersikap transparan dan bertanggung jawab dengan menjelaskan kronologi secara jujur kepada atasan untuk mencari kebijakan penyelesaian terbaik.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-008",
+      "question": "Ketika Arya sedang terburu-buru menyelesaikan laporan. Seorang rekannya meminta tolong untuk diantar ke dokter karena sakit lambung sehingga tidak bisa berjalan. Apa yang sebaiknya dilakukan Arya?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Minta maaf karena sedang sibuk sehingga tidak bisa mengantar ke dokter",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mencarikan orang yang bisa membantu mengantarkan rekannya ke dokter terdekat",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Meminta kepada atasan untuk menunda pengumpulan tugas karena ada situasi mendesak dengan kerja",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Meminta rekannya untuk menunggu sebentar dengan suara keras",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mencari cara tercepat untuk bisa segera mengantarkan rekan tersebut ke dokter sambil menghubungi rumah sakit",
+          "score": 4
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Arya cepat tanggap dengan mencarikan bantuan orang/rekan lain untuk mengantar korban sakit ke dokter sehingga keselamatan rekan terjamin dan laporan kantor tetap tuntas tepat waktu.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-009",
+      "question": "Sebagai pembimbing tesis, Tina mengingatkan Heru untuk menggunakan sumber acuan yang kredibel. Heru tidak menanggapi masukan Tina karena sudah malas dan ingin cepat sidang. Apa yang sebaiknya Tina lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memikirkan alasan dibalik ketidakbersediaan Heru untuk melakukan mencari sumber acuan",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Tidak peduli dengan tanggapan Heru karena sebagai dosen sudah mengingatkan",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Memberi jawaban yang tepat, lalu menanyakan pemahaman Heru",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Menanggapi secara serius tanggapan Heru dan mencari cara untuk mengubah pikiran Heru",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Mendengarkan dan memikirkan tanggapan Heru",
+          "score": 2
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Sebagai dosen pembimbing berintegritas, Tina mengambil langkah persuasif dan mendalam untuk membimbing serta mengubah pola pikir mahasiswa agar mutu akademik tesis tetap berkualitas.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-010",
+      "question": "Cahaya sedang berada di ruangan dosen dan bersiap untuk mengajar, lalu masuklah orang tua mahasiswa ingin bertemu dengan ketua program studi untuk membicarakan kemajuan anaknya selama studi, tetapi ketua prodi sedang tidak ada di ruangan. Apa yang sebaiknya Cahaya lakukan ?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mempersilahkan orang tua siswa tersebut untuk duduk",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Mengatakan pada orang tua tersebut tidak tahu keberadaan ketua prodi",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menanyakan kepada pegawai keberadaan ketua prodi lalu menginfokan kepada orang tua",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Mengarahkan orang tua mahasiswa untuk bertanya kepada pegawai",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menanyakan keperluan orang tua tersebut sambil menghubungi ketua prodi",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Cahaya memberikan pelayanan yang ramah dan solutif dengan menanyakan keperluan tamu sembari berinisiatif menghubungi ketua prodi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-011",
+      "question": "Ridwan seorang petugas maskapai penerbangan di pintu keberangkatan, melihat bapak tua bersama anak muda yang nampak bingung dan hendak bertanya kepadanya. Namun, saat itu sudah waktunya Ridwan memeriksa dokumen penumpang yang akan masuk ke pesawat. Apa yang sebaiknya Ridwan lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminta anak muda tersebut untuk bertanya kepada petugas informasi",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Meminta teman untuk mengulang informasi dengan keras agar mereka dengar",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menanyakan kebutuhan mereka sambil memeriksa dokumen penumpang",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menawarkan bantuan untuk mengatasi masalah mereka",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Membantu memenuhi kebutuhannya sampai mereka nyaman",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Ridwan sigap dan berkemampuan multitasking dalam melayani: tetap fokus menjalankan SOP pengecekan boarding dokumen penumpang sembari menyapa dan menanyakan kebutuhan calon penumpang yang kebingungan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-012",
+      "question": "Kartika bertugas memberi stempel pada setumpuk dokumen. Saat menyerahkan dokumen kepada pimpinan, ternyata ada satu halaman yang belum distempel sedangkan dokumen harus segera dikirim. Apa yang dilakukan Kartika?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyisipkan dokumen yang belum distempel di tengah tumpukan",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Memperbaiki sambil memeriksa kelengkapan dokumen",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mengambil stempel dan segera melengkapi yang kurang",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Merasa khawatir karena hal ini bisa menimbulkan masalah",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menyampaikan kekhawatiran pada pimpinan dengan sopan",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Kartika segera mengambil tindakan konkret dan cepat dengan mengambil cap stempel untuk menyempurnakan dokumen tanpa membuang waktu.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-013",
+      "question": "Atasan Rusmi secara mendadak memintanya untuk lembur. Rusmi sudah berjanji kepada anaknya untuk pulang cepat. Saat lembur akan dimulai, atasan tiba-tiba harus rapat dan meminta Rusmi menunggunya untuk membahas pekerjaan yang harus diselesaikan. Apa yang sebaiknya dilakukan Rusmi?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Ia meminta atasan menjelaskan secara singkat tentang tugas tersebut lalu segera mengerjakannya.",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Ia menjelaskan dengan sopan bahwa ia tidak bisa menunggu terlalu lama karena sudah berjanji kepada anaknya",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Ia menjelaskan bahwa tidak bisa menunggu lama karena harus segera pulang",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Ia mencari-cari alasan lebih kuat untuk bisa segera pulang tanpa menunggu atasan lebih lama lagi",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Ia menawarkan untuk mengerjakan tugas yang diminta terlebih dahulu sambil menunggu atasan",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Rusmi mengambil inisiatif proaktif dengan mencicil tugas yang bisa diselesaikan mandiri terlebih dahulu, sehingga pekerjaan lembur lebih cepat selesai dan ia bisa segera pulang menemui anak.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-014",
+      "question": "Haris mendapat pesan melalui telepon genggam berisi cacian terhadap instansi tempat Haris bekerja karena dianggap terlalu komersial dan memiliki pelayanan yang buruk. Padahal Haris sedang mengerjakan tugasnya di bagian keuangan dan harus segera melaporkan tugas itu. Apa yang sebaiknya dilakukan Haris?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Membalas pesan tersebut dengan keras karena tidak sopan dan mengganggu konsentrasi kerjanya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menghapus pesan tersebut karena membuat kesal dan segera fokus pada tugas utama",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menyampaikan keluhan kepada bagian terkait dengan tidak menunjukan pesan kasar tersebut",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Membalas pesan tersebut untuk berterima kasih karena sudah menghubunginya",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Membalas pesan dengan sopan dan mengajak pengirim untuk berdiskusi langsung dengan bagian pengaduan",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Haris merespons pesan secara etis dan profesional dengan tetap sopan, lalu mengarahkan pihak pengirim ke unit layanan pengaduan resmi instansi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-015",
+      "question": "Tina bekerja di gerai makanan. Hari ini Tina berencana segera pulang ke rumah sebelum hujan semakin deras. Ketika Tina sedang bersiap-siap menutup gerai, seorang pelanggan datang dan duduk di tempat yang disediakan. Apa yang dilakukan Tina?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Melayani pelanggan dengan ramah karena bagaimanapun pelanggan adalah raja",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Melayani pelanggan dengan kurang bersemangat karena ia tidak bisa segara pulang",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Melayani dengan sopan dan menawarkan menu makanan yang masih tersedia",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Mendekati pelanggan ketika ia memanggil Tina untuk memesan makanan",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Melayani dengan ramah dan segera memberikan daftar menu sebelum diminta",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Tina tetap menyambut pelanggan dengan sopan dan ramah serta menginformasikan menu makanan yang masih tersedia menjelang tutup gerai.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-016",
+      "question": "Anda bertugas di unit kearsipan instansi pemerintah. Seorang pimpinan dari unit kerja lain meminta dokumen berkas rahasia tanpa membawa surat izin atau memo resmi dari atasan berwenang dengan alasan sangat mendesak untuk rapat koordinasi kabinet 15 menit lagi. Sikap Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menolak mentah-mentah dan meminta pejabat tersebut kembali setelah melengkapi administrasi surat izin.",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Langsung menyerahkan dokumen tersebut karena pimpinan tersebut adalah pejabat senior yang Anda hormati.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menghubungi atasan langsung Anda untuk meminta izin darurat secara lisan sambil segera mempersiapkan format tanda terima peminjaman sementara.",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menyerahkan salinan dokumen saja tanpa menyerahkan dokumen asli untuk menjaga keamanan.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Meminta rekan kerja lain yang memutuskan agar Anda tidak memikul tanggung jawab jika terjadi masalah.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Opsi C berbobot nilai 5 karena menunjukkan integritas pada SOP kerahasiaan arsip, responsif terhadap situasi darurat kedinasan, berkonsultasi secara hierarkis, dan tetap menjaga akuntabilitas administratif.",
+      "difficulty": "medium"
+    }
+  ]
+}

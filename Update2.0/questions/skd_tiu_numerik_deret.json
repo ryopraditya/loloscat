@@ -1,0 +1,77 @@
+{
+  "exam_type": "SKD",
+  "category": "TIU",
+  "sub_topic": "numerik_deret",
+  "questions": [
+    {
+      "id": "tiu-der-001",
+      "question": "Tentukan huruf berikutnya dari pola deret huruf berikut:\n\nB, D, G, K, P, ...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "T",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "U",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "V",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "W",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "X",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Konversi huruf ke angka posisi alfabet: B(2), D(4), G(7), K(11), P(16).\nPola selisih: +2, +3, +4, +5, +6.\n16 + 6 = 22. Huruf ke-22 dalam alfabet adalah V.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-der-002",
+      "question": "Tentukan angka berikutnya dalam barisan deret berikut:\n\n3, 5, 9, 17, 33, 65, ...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "127",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "129",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "131",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "133",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "135",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pola selisih: +2, +4, +8, +16, +32, maka selisih berikutnya adalah +64. Angka berikutnya: 65 + 64 = 129.",
+      "difficulty": "medium"
+    }
+  ]
+}

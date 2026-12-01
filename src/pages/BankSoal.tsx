@@ -5,6 +5,7 @@ import { QuestionPackage, Question, QuestionOption, ExamCategory, QuestionCatego
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { auditQuestionPackageQuality, validateLatexSyntax } from '../lib/questionQuality';
 import { rankRecommendedPackages } from '../lib/contentDiscovery';
+import { generateRandomTryoutPackage, getLocalBankSummary } from '../lib/localQuestionBank';
 
 export const BankSoal: React.FC = () => {
   const { 
@@ -15,6 +16,7 @@ export const BankSoal: React.FC = () => {
     setActivePackage, 
     userRole, 
     setUserRole,
+    importPackage,
     updatePackage,
     deletePackage,
     updateQuestion,
@@ -22,6 +24,28 @@ export const BankSoal: React.FC = () => {
     createQuestion,
   } = useApp();
   const navigate = useNavigate();
+
+  const localSummary = useMemo(() => getLocalBankSummary(), []);
+  const [isImportingLocal, setIsImportingLocal] = useState(false);
+
+  const handleLaunchLocalRandom = (mode: 'SKD' | 'SKB_ARSIPARIS') => {
+    const generated = generateRandomTryoutPackage(mode);
+    setActivePackage(generated);
+    navigate('/simulasi-cat');
+  };
+
+  const handleSaveLocalToPackages = async (mode: 'SKD' | 'SKB_ARSIPARIS') => {
+    if (isImportingLocal) return;
+    setIsImportingLocal(true);
+    try {
+      const generated = generateRandomTryoutPackage(mode);
+      const { id: _id, questions: qs = [], ...meta } = generated;
+      const saved = await importPackage(meta, qs);
+      setSelectedPkgId(saved.id);
+    } finally {
+      setIsImportingLocal(false);
+    }
+  };
 
   const [selectedPkgId, setSelectedPkgId] = useState<string>(packages[0]?.id || '');
   const [filterCategory, setFilterCategory] = useState<'ALL' | 'SKD' | 'SKB' | 'DRILL'>('ALL');
@@ -191,29 +215,86 @@ export const BankSoal: React.FC = () => {
         </div>
       </div>
 
+      {/* Local JSON Bank Quick Banner */}
+      <div className="card-academic p-5 bg-gradient-to-r from-[#EAF5FF] via-surface-container-lowest to-surface-container-lowest dark:from-[#152840] border border-surface-border flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <span className="px-2.5 py-0.5 rounded-full bg-sky-brand text-white text-[11px] font-bold">
+              Bank Lokal Siap Pakai
+            </span>
+            <span className="text-xs font-semibold text-secondary tabular-nums">
+              {localSummary.total} Soal ({localSummary.byCategory.TWK} TWK · {localSummary.byCategory.TIU} TIU · {localSummary.byCategory.TKP} TKP · {localSummary.byCategory.SKB} SKB)
+            </span>
+          </div>
+          <h3 className="text-base font-bold text-on-surface">
+            Rakit Paket Try Out Acak dari Bank Soal JSON Lokal
+          </h3>
+          <p className="text-xs text-secondary">
+            Langsung kerjakan simulasi acak atau simpan sebagai paket permanen ke daftar Bank Soal Anda.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => handleLaunchLocalRandom('SKD')}
+            className="btn-primary py-2 px-4 text-xs"
+          >
+            <span className="material-symbols-outlined text-[16px]">shuffle</span>
+            <span>Mulai Try Out Acak SKD</span>
+          </button>
+          <button
+            type="button"
+            disabled={isImportingLocal}
+            onClick={() => handleSaveLocalToPackages('SKD')}
+            className="btn-secondary py-2 px-3.5 text-xs"
+          >
+            <span className="material-symbols-outlined text-[16px] text-sky-brand">bookmark_add</span>
+            <span>{isImportingLocal ? 'Menyimpan...' : 'Simpan Paket SKD'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleLaunchLocalRandom('SKB_ARSIPARIS')}
+            className="btn-secondary py-2 px-3.5 text-xs"
+          >
+            <span>Drill SKB ({localSummary.byCategory.SKB})</span>
+          </button>
+        </div>
+      </div>
+
       {/* Package Selector Cards & Details */}
       {packages.length === 0 ? (
-        <div className="card-academic p-12 text-center bg-surface-container-lowest space-y-4 max-w-xl mx-auto border-dashed my-6">
-          <div className="w-14 h-14 rounded-md bg-surface-container text-secondary mx-auto flex items-center justify-center text-2xl">
-            📚
+        <div className="card-academic p-10 text-center bg-surface-container-lowest space-y-4 max-w-xl mx-auto border-dashed my-4">
+          <div className="w-14 h-14 rounded-2xl bg-surface-container text-sky-brand mx-auto flex items-center justify-center">
+            <span className="material-symbols-outlined text-3xl">library_books</span>
           </div>
           <div className="space-y-1">
-            <h3 className="font-headline-md text-base font-bold text-on-surface">
-              Belum Ada Paket Soal Tersimpan
+            <h3 className="text-base font-bold text-on-surface">
+              Belum Ada Paket Tersimpan di Daftar Pribadi
             </h3>
             <p className="text-xs text-secondary max-w-md mx-auto leading-relaxed">
-              Database bank soal saat ini bersih. {userRole === 'ADMIN' ? 'Silakan import file JSON paket soal Anda untuk mulai menyusun simulasi CAT.' : 'Silakan hubungi Administrator untuk mengimpor paket soal ke dalam sistem.'}
+              Klik <b>Simpan Paket SKD</b> di atas untuk menyimpan paket acak dari {localSummary.total} soal lokal, atau import file JSON baru.
             </p>
           </div>
-          {userRole === 'ADMIN' && (
+          <div className="flex flex-wrap justify-center gap-2.5">
             <button
-              onClick={() => navigate('/import')}
+              type="button"
+              disabled={isImportingLocal}
+              onClick={() => handleSaveLocalToPackages('SKD')}
               className="btn-primary py-2 px-4 text-xs"
             >
-              <span className="material-symbols-outlined text-[16px]">upload_file</span>
-              <span>Import JSON Soal Sekarang</span>
+              <span>Simpan Paket SKD Lokal</span>
             </button>
-          )}
+            {userRole === 'ADMIN' && (
+              <button
+                onClick={() => navigate('/import')}
+                className="btn-secondary py-2 px-4 text-xs"
+              >
+                <span className="material-symbols-outlined text-[16px]">upload_file</span>
+                <span>Import JSON Baru</span>
+              </button>
+            )}
+          </div>
         </div>
       ) : (
         <>

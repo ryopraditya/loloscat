@@ -142,7 +142,7 @@ export const Leaderboard: React.FC = () => {
                 navigate('/simulasi-cat');
               }
             }}
-            className="px-4 py-2 bg-accent hover:bg-accent-strong text-slate-950 font-bold text-xs rounded transition-all flex items-center gap-1.5 shadow-sm shadow-accent/20 cursor-pointer"
+            className="btn-primary py-2 px-4 text-xs"
           >
             <span className="material-symbols-outlined text-[16px]">play_arrow</span>
             <span>Ikuti Simulasi CAT</span>
@@ -154,7 +154,7 @@ export const Leaderboard: React.FC = () => {
       {currentUserEntry && (
         <div className="card-util p-4 bg-gradient-to-r from-accent/10 via-surface-container-low to-surface-container-lowest border-l-4 border-l-accent flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-accent text-slate-950 font-black text-sm flex items-center justify-center shadow-sm">
+            <div className="w-10 h-10 rounded-full bg-accent text-white font-black text-sm flex items-center justify-center shadow-sm">
               #{currentUserEntry.rank || '-'}
             </div>
             <div>

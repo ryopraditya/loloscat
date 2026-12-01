@@ -13,54 +13,58 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
   const { insforgeConfig } = useAuth();
 
   const unresolvedMistakes = mistakes.filter((m) => !m.is_resolved).length;
-  const dueFlashcards = decks.reduce((acc, d) => acc + (d.cards?.filter(c => new Date(c.next_review_at) <= new Date()).length || 0), 0);
+  const dueFlashcards = decks.reduce(
+    (acc, d) => acc + (d.cards?.filter((c) => new Date(c.next_review_at) <= new Date()).length || 0),
+    0
+  );
 
   const getNavLinkClass = (isActive: boolean) =>
-    `group relative flex items-center justify-between px-3.5 py-2.5 rounded-md text-xs sm:text-sm font-medium transition-all duration-150 ${
+    `group relative flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-150 ${
       isActive
-        ? 'bg-surface-container text-on-surface font-semibold shadow-sm border-l-2 border-accent pl-3'
-        : 'text-secondary hover:bg-surface-container/60 hover:text-on-surface pl-3.5'
+        ? 'bg-surface-container text-accent-strong font-semibold shadow-subtle'
+        : 'text-secondary hover:bg-surface-container-low hover:text-on-surface'
     }`;
 
   const getIconClass = (isActive: boolean) =>
     `material-symbols-outlined text-[20px] transition-colors ${
-      isActive ? 'text-accent' : 'text-muted-text group-hover:text-on-surface'
+      isActive ? 'text-sky-brand' : 'text-muted-text group-hover:text-on-surface'
     }`;
 
   return (
     <>
-      {/* Mobile Backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-[#12304D]/40 backdrop-blur-xs z-40"
           onClick={onClose}
         />
       )}
 
       <aside
-        className={`fixed left-0 top-0 h-screen w-sidebar-width border-r border-surface-border bg-surface-container-lowest flex flex-col py-5 z-50 transition-transform duration-200 lg:translate-x-0 ${
+        className={`fixed left-0 top-0 h-screen w-sidebar-width border-r border-surface-border bg-surface-container-lowest flex flex-col py-5 z-50 shadow-ticket transition-transform duration-200 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand Header */}
-        <div className="px-5 mb-6 flex items-center justify-between">
+        <div className="px-5 mb-5 flex items-center justify-between border-b border-surface-border pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-accent text-slate-950 flex items-center justify-center font-bold shadow-md shadow-accent/20">
-              <span className="material-symbols-outlined text-[22px]">psychology</span>
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#5BB4FF] to-[#1F84E0] text-white flex items-center justify-center font-bold shadow-tactile-sm">
+              <span className="material-symbols-outlined text-[20px]">school</span>
             </div>
             <div>
-              <h1 className="font-display-lg text-[18px] leading-tight font-bold text-on-surface tracking-tight">
-                LolosCAT
+              <h1 className="text-[17px] leading-tight font-bold text-on-surface tracking-tight">
+                Lolos<span className="text-sky-brand">CAT</span>
               </h1>
-              <p className="font-body-sm text-[11px] text-muted-text">
-                Study Workspace · CPNS
+              <p className="text-[11px] text-muted-text">
+                Workspace CPNS 2026
               </p>
             </div>
           </div>
           {onClose && (
             <button
+              type="button"
               onClick={onClose}
-              className="lg:hidden text-muted-text hover:text-on-surface p-1"
+              className="text-muted-text hover:text-on-surface hover:bg-surface-container p-1.5 rounded-lg cursor-pointer"
+              aria-label="Tutup menu"
             >
               <span className="material-symbols-outlined text-[20px]">close</span>
             </button>
@@ -68,18 +72,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
         </div>
 
         {/* Navigation Sections */}
-        <nav className="flex-1 overflow-y-auto px-3 space-y-6">
-          {/* Group 1: BELAJAR & PERSIAPAN */}
+        <nav className="flex-1 overflow-y-auto px-3 space-y-5">
+          {/* Group 1 */}
           <div>
-            <div className="px-3 mb-2 text-[10px] font-bold text-muted-text uppercase tracking-widest font-label-caps">
-              BELAJAR & PERSIAPAN
+            <div className="px-3 mb-2 text-[10px] font-bold text-muted-text uppercase tracking-widest">
+              BELAJAR &amp; PERSIAPAN
             </div>
             <div className="space-y-1">
               <NavLink to="/" end className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
                 {({ isActive }) => (
                   <div className="flex items-center gap-3">
                     <span className={getIconClass(isActive)}>dashboard</span>
-                    <span>Dashboard</span>
+                    <span>Beranda Try Out</span>
                   </div>
                 )}
               </NavLink>
@@ -91,7 +95,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                       <span className={getIconClass(isActive)}>menu_book</span>
                       <span>Modul Latihan</span>
                     </div>
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent/10 text-accent font-data-mono">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-tiu-soft text-sky-brand-dark">
                       Silabus
                     </span>
                   </>
@@ -106,7 +110,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                       <span>Mistake Bank</span>
                     </div>
                     {unresolvedMistakes > 0 && (
-                      <span className="px-1.5 py-0.5 text-[10px] font-data-mono font-bold bg-state-mistake/15 text-state-mistake rounded">
+                      <span className="px-2 py-0.5 text-[10px] font-bold bg-twk-soft text-twk rounded-full tabular-nums">
                         {unresolvedMistakes}
                       </span>
                     )}
@@ -122,7 +126,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                       <span>Flashcards SKB</span>
                     </div>
                     {dueFlashcards > 0 && (
-                      <span className="px-1.5 py-0.5 text-[10px] font-data-mono font-bold bg-state-review/15 text-state-review rounded">
+                      <span className="px-2 py-0.5 text-[10px] font-bold bg-sun-soft text-[#5A3A00] rounded-full tabular-nums">
                         {dueFlashcards} due
                       </span>
                     )}
@@ -132,10 +136,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
             </div>
           </div>
 
-          {/* Group 2: SIMULASI & EVALUASI */}
+          {/* Group 2 */}
           <div>
-            <div className="px-3 mb-2 text-[10px] font-bold text-muted-text uppercase tracking-widest font-label-caps">
-              SIMULASI & EVALUASI
+            <div className="px-3 mb-2 text-[10px] font-bold text-muted-text uppercase tracking-widest">
+              SIMULASI &amp; EVALUASI
             </div>
             <div className="space-y-1">
               <NavLink to="/simulasi-cat" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
@@ -145,8 +149,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                       <span className={getIconClass(isActive)}>timer</span>
                       <span>Simulasi CAT BKN</span>
                     </div>
-                    <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-data-mono">
-                      110 Soal
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sun text-[#5A3A00]">
+                      CAT
                     </span>
                   </>
                 )}
@@ -156,7 +160,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                 {({ isActive }) => (
                   <div className="flex items-center gap-3">
                     <span className={getIconClass(isActive)}>history</span>
-                    <span>Riwayat & Evaluasi</span>
+                    <span>Riwayat &amp; Evaluasi</span>
                   </div>
                 )}
               </NavLink>
@@ -172,10 +176,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
             </div>
           </div>
 
-          {/* Group 3: FITUR EKSTRA & AI */}
+          {/* Group 3 */}
           <div>
-            <div className="px-3 mb-2 text-[10px] font-bold text-muted-text uppercase tracking-widest font-label-caps">
-              FITUR EKSTRA & AI
+            <div className="px-3 mb-2 text-[10px] font-bold text-muted-text uppercase tracking-widest">
+              FITUR EKSTRA &amp; AI
             </div>
             <div className="space-y-1">
               <NavLink to="/ai-tutor" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
@@ -185,7 +189,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                       <span className={getIconClass(isActive)}>auto_awesome</span>
                       <span>AI Bedah Soal</span>
                     </div>
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-accent/10 text-accent font-data-mono">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-tiu-soft text-sky-brand-dark">
                       BYOK
                     </span>
                   </>
@@ -205,24 +209,24 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                 {({ isActive }) => (
                   <div className="flex items-center gap-3">
                     <span className={getIconClass(isActive)}>folder_open</span>
-                    <span>Bank Soal & Paket</span>
+                    <span>Bank Soal &amp; Paket</span>
                   </div>
                 )}
               </NavLink>
             </div>
           </div>
 
-          {/* Group 4: PENGATURAN & ALAT */}
+          {/* Group 4 */}
           <div>
-            <div className="px-3 mb-2 text-[10px] font-bold text-muted-text uppercase tracking-widest font-label-caps">
-              PENGATURAN & ALAT
+            <div className="px-3 mb-2 text-[10px] font-bold text-muted-text uppercase tracking-widest">
+              PENGATURAN &amp; ALAT
             </div>
             <div className="space-y-1">
               <NavLink to="/settings" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
                 {({ isActive }) => (
                   <div className="flex items-center gap-3">
                     <span className={getIconClass(isActive)}>settings</span>
-                    <span>Koneksi & Tema</span>
+                    <span>Koneksi &amp; Tema</span>
                   </div>
                 )}
               </NavLink>
@@ -244,7 +248,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                         <span className={getIconClass(isActive)}>upload_file</span>
                         <span>Import Soal</span>
                       </div>
-                      <span className="text-[9px] font-bold px-1 py-0.2 rounded bg-primary text-on-primary font-data-mono">
+                      <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-primary text-on-primary">
                         ADMIN
                       </span>
                     </>
@@ -257,11 +261,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
 
         {/* Footer / Cloud Status */}
         <div className="px-3 pt-3 border-t border-surface-border mt-auto">
-          <div className="p-2.5 bg-surface-container-low border border-surface-border rounded-md flex items-center justify-between">
-            <div className="flex items-center gap-2">
+          <div className="p-3 bg-surface-container-low border border-surface-border rounded-xl flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
               <div
-                className={`w-2 h-2 rounded-full ${
-                  insforgeConfig.isConnected ? 'bg-state-mastered shadow-xs shadow-state-mastered/50' : 'bg-state-review'
+                className={`w-2.5 h-2.5 rounded-full ${
+                  insforgeConfig.isConnected ? 'bg-tkp' : 'bg-sun'
                 }`}
               />
               <div className="text-[11px] leading-tight">
@@ -269,11 +273,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                   {insforgeConfig.isConnected ? 'Tersinkron Cloud' : 'Penyimpanan Lokal'}
                 </span>
                 <span className="text-muted-text text-[10px]">
-                  {insforgeConfig.isConnected ? 'Data Aman Terenkripsi' : 'Mode Offline Aktif'}
+                  {insforgeConfig.isConnected ? 'Data Aman Terenkripsi' : 'Bank Soal Offline Siap'}
                 </span>
               </div>
             </div>
-            <NavLink to="/settings" className="text-muted-text hover:text-accent p-1" title="Pengaturan Koneksi">
+            <NavLink to="/settings" onClick={onClose} className="text-muted-text hover:text-sky-brand p-1" title="Pengaturan Koneksi">
               <span className="material-symbols-outlined text-[16px]">tune</span>
             </NavLink>
           </div>

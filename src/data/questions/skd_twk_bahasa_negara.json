@@ -1,0 +1,707 @@
+{
+  "exam_type": "SKD",
+  "category": "TWK",
+  "sub_topic": "bahasa_negara",
+  "questions": [
+    {
+      "id": "twk-bhs-001",
+      "question": "Pemberian vaksin atau imunisasi secara luas, diakui sebagai salah satu intervensi kesehatan yang paling berhasil dan efektif di dunia untuk mencegah kecacatan dan kematian.\n\nPerbaikan ejaan yang salah dalam kalimat tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "vaksin seharusnya vaksinasi",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "tanda koma (,) setelah kata luas dihilangkan",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "intervensi seharusnya interfensi",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "di dunia seharusnya didunia",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "setelah dunia diberi tanda koma (,)",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Tanda koma (,) tidak boleh memisahkan subjek ('Pemberian vaksin atau imunisasi secara luas') dengan predikat ('diakui'). Maka tanda koma setelah kata 'luas' harus dihilangkan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-002",
+      "question": "Gabungan Perusahaan Karet Indonesia (Gapkindo) menyatakan bahwa sebaiknya karet tidak hanya digunakan untuk pembuatan aspal, tetapi pemerintah perlu mendorong kegunaan karet untuk kebutuhan lain seperti pembuatan bantalan rel, konblok, atau bantalan di dermaga.\n\nPerbaikan kata bentukan yang salah pada kalimat tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "digunakan seharusnya berguna",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "bantalan seharusnya bantal",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "pembuatan seharusnya membuat",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "mendorong seharusnya didorong",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "kegunaan seharusnya penggunaan",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Untuk membentuk kesejajaran/paralelisme bentuk dalam kalimat majemuk ('...tidak hanya digunakan untuk membuat aspal, tetapi pemerintah perlu mendorong...'), kata 'pembuatan' (nomina) harus diperbaiki menjadi 'membuat' (verba).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-003",
+      "question": "Menteri juga meminta mahasiswa melakukan pendidikan dan pengajaran bagi siswa sekolah dasar (SD) yang pada masa pandemi wabah mengalami kesulitan belajar secara daring, karena keterbatasan akses pada teknologi.\n\nPerbaikan ejaan yang salah dalam kalimat tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "sekolah dasar seharusnya Sekolah Dasar",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "sekolah dasar (SD) seharusnya SD (sekolah dasar)",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "pandemi seharusnya dicetak miring",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "setelah daring tidak ada koma (,)",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "teknologi seharusnya tekhnologi",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Tanda koma tidak digunakan sebelum konjungsi 'karena' jika anak kalimat perluasan berada setelah induk kalimat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-004",
+      "question": "Ketua Komite Ekonomi dan Industri Nasional (KEIN) mengemukakan bahwa ikut serta badan usaha hanyalah sebatas membuat, mengelola, dan merawat sistemnya, sedangkan mekanisme kerja yang berhubungan dengan data harus dilakukan oleh pemerintah untuk mengantisipasi bocornya data tersebut.\n\nPerbaikan kata bentukan yang salah pada kalimat tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "membuat seharusnya membuatkan",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "ikut serta seharusnya keikutsertaan",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "berhubungan seharusnya berhubung",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "mengemukakan seharusnya dikemukakan",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "bocornya seharusnya dibocorkannya",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Frasa 'ikut serta' berfungsi sebagai subjek klausa, sehingga harus dibendakan (nominalisasi) menjadi kata bentukan yang baku yaitu 'keikutsertaan'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-005",
+      "question": "Terdapat beberapa masalah yang dikhawatirkan muncul sebagai akibat dari perkembangan dunia digital saat ini. Salah satu permasalahan tersebut adalah hilangnya rasa kedekatan hubungan dengan sesama. Interaksi tatap muka digantikan dengan interaksi jarak jauh melalui perantara gawai. Oleh karena itu muncul kesenjangan hubungan antara orangtua dan anak, antarsaudara, atau dengan orang lain. Hal tersebut perlu diwaspadai karena dunia digital sangat bebas, luas, dan tanpa batas.\n\nIde pokok paragraf adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Banyak masalah yang muncul karena perkembangan dunia digital",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Anak dapat mengalami masalah perkembangan karena dunia digital",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Dunia digital dapat berpengaruh pada pola interaksi antarmanusia",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Anak-anak zaman sekarang sangat terbantu teknologi dan internet",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pengaruh teknologi dan internet sangat bebas, luas dan tanpa batas",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Kalimat utama paragraf deduktif ini terletak di awal kalimat, yaitu mengenai timbulnya berbagai masalah akibat pesatnya perkembangan dunia digital.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-006",
+      "question": "Cermati kalimat berikut!\nTenaga kerja dalam usaha tani memiliki karateristik yang berbeda dengan tenaga kerja di bidang usaha lain, yakni keperluan akan tenaga kerja dalam usaha tani tidak kontinyu dan tidak merata, penyerapan tenaga kerja dalam usaha tani sangat terbatas, tidak mudah distandarkan, dirasionalkan, dispesifikasikan, beraneka ragam coraknya, dan kadang kala dipisahkan satu sama lain.\n\nPerbaikan ejaan yang salah dalam kalimat tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Tidak perlu tanda koma (,) sebelum yakni",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Kata kontinyu seharusnya kontinu",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Kata distandarkan seharusnya distandardkan",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Kata beraneka ragam seharusnya beraneka-ragam",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Tidak perlu tanda koma (,) sebelum kata dan",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Berdasarkan KBBI, bentuk serapan baku dari 'kontinyu' adalah 'kontinu'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-007",
+      "question": "Cermati kalimat berikut!\nPengembangan industri komponen kapal dalam negeri tidak terlepas dari berbagai kendala, mulai kuantitas dan kualitas produk yang dihasilkan, produksi berdasarkan pada pesanan hingga persaingan dengan produk impor sehingga peran pemerintah menjadi sangat vital dalam menyelesaikan hal ini.\n\nPerbaikan kata bentukan yang salah pada kalimat tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "pengembangan seharusnya perkembangan",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "terlepas seharusnya lepas",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "pesanan seharusnya pesan",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "peran seharusnya peranan",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "menyelesaikan seharusnya diselesaikannya",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Kata bentukan yang tepat dalam konteks kalimat tersebut adalah 'perkembangan' (kondisi berkembangnya industri) bukan 'pengembangan' (proses aktif mengembangkan oleh pihak tertentu).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-008",
+      "question": "Cermati paragraf berikut!\nMudik lebaran telah menjadi tradisi di seluruh penjuru Nusantara. Meskipun para perantau sudah puluhan tahun berdomisili dan bekerja di luar kota, luar pulau, atau luar negeri, sebagian besar orang memandang mudik lebaran ke kampung halaman sebagai momentum yang selalu ditunggu-tunggu. Hal ini terjadi karena tradisi mudik lebaran memiliki multimakna bagi masyarakat yang tidak hanya pada aspek tradisi dan budaya, tetapi juga aspek kehidupan sosial dan ekonomi. Pemaknaan dan pemanfaatan momentum lebaran menjadi kesempatan untuk pemberdayaan ekonomi masyarakat lokal.\n\nIde pokok paragraf tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Tradisi mudik lebaran",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Pentingnya mudik lebaran",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Momentum mudik lebaran",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Aspek budaya mudik lebaran",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Manfaat mudik lebaran",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Ide pokok teks tersebut membahas tentang fenomena 'Tradisi mudik lebaran' yang mengakar kuat di tengah masyarakat Indonesia sebagaimana dinyatakan dalam kalimat utama di awal paragraf.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-009",
+      "question": "Cermati kalimat berikut!\nPemerintah Daerah Kabupaten Sleman menyiapkan tempat pengungsian untuk mengevakuasi kelompok rentan, seperti: ibu hamil dan menyusui, warga lanjut usia, anak-anak difabel, dan warga yang sakit.\n\nPerbaikan ejaan yang salah dalam kalimat tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "huruf d dan k pada 'Pemerintah Daerah Kabupaten' seharusnya kecil",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "mengevakuasi seharusnya mengefakuasi",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "tanda koma (,) setelah kata rentan dihilangkan",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "tanda titik dua (:) setelah kata seperti dihilangkan",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "anak-anak seharusnya anak anak",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Tanda titik dua (:) tidak digunakan jika perincian didahului oleh kata pengantar seperti 'seperti', 'yaitu', 'antara lain', atau 'misalnya'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-010",
+      "question": "Cermati kalimat berikut!\nIparnya, selain pekerjaannya pada sebuah perusahaan penerbit yang sudah tersohor, juga penulis terkemuka buku anak-anak yang mengusung tema cerita sekitar dunia binatang dan alam.\n\nPerbaikan kata bentukan yang salah pada kalimat tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "pekerjaannya seharusnya bekerja",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "penerbit seharusnya penerbitan",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "tersohor seharusnya tersohorkan",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "terkemuka seharusnya keterkemukaan",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "mengusung seharusnya berusung",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Kata 'pekerjaannya' (nomina) tidak sejajar dengan predikat klausa keterangan; perbaikan yang tepat adalah 'bekerja' (verba): 'selain bekerja pada sebuah perusahaan penerbit...'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-011",
+      "question": "Cermati kutipan cerpen berikut!\nAku mungkin saja akan terbangun kesiangan seandainya subuh itu tidak terjadi perang di depan rumahku. Ayah menarik tubuh dari atas ranjang dan menjatuhkannya ke lantai rumah. Dalam kantuk aku mendengar suara senjata meletus tak henti-henti.\nAyah mengimpit tubuhku. Ibu melata di sampingku. Tak henti-henti suara ibu berdoa. Ayah mengucapkan sesuatu dengan amat pelan.\nAku mengerti bahwa telah terjadi perang. Suara letusan senjata itu sudah tidak asing lagi bagiku. Entah sudah beberapa kali pula aku terjebak dalam suasana perang antara tentara dan pemberontak. Terakhir, di saat aku pulang sekolah, saat itu tiba-tiba saja puluhan orang berhadap-hadapan di tengah sawah dekat jalan sekolah. Aku pun begitu cepat melata seperti ular. Menundukan kepala serendah mungkin. Itu kulakukan karena ayah selalu menyuruhku jika aku terjebak dalam perang.\n\nNilai sosial dalam kutipan cerpen tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Perjuangan seorang ayah melindungi keluarganya",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Suasana perang yang penuh ketegangan dan keharuan",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Perang hanya menyebabkan ketakutan bagi rakyat",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Setiap orang harus mampu mempertahankan hidup",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Setiap orang harus mampu mengatasi permasalahnnya",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Nilai sosial dalam karya sastra mencakup hubungan kepedulian antarmanusia/keluarga, yang tercermin jelas dari perjuangan dan perlindungan tulus seorang ayah kepada anaknya saat bahaya perang.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-012",
+      "question": "Cermati teks berikut!\nDi Hari Bumi, kita dapat melihat bagaimana planet biru berubah dalam 20 tahun terakhir. Hal itu dapat disaksikan melalui video singkat yang dibuat Badan Antariksa AS (NASA) dengan menggunakan citra satelit Sensor Tampilan Lapangan Luas (SeaWiFS). NASA meyakini bahwa perubahan lanskap bumi akan memberikan pemahaman bagi manusia bahwa planet biru yang kita tinggali ini hidup. Bumi bernafas setiap hari. Ia berubah setiap pergantian musim dan bisa menanggapi matahari, angin, arus laut, dan juga suhu. Melalui SeaWiFS, para ilmuwan tidak hanya mendapat gambaran menakjubkan tentang bumi dari luar angkasa, tetapi juga membantu memantau kesehatan tanaman, hutan, dan laut di seluruh dunia. Tidak hanya itu, studi ini juga menjawab pertanyaan penting mengenai bagaimana ekosistem merespons perubahan iklim yang diakibatkan interaksi manusia dengan daratan secara global.\n\nSimpulan teks tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "NASA membuat video tentang perubahan bumi",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Bumi mengalami perubahan dalam dua dasawarsa",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Keadaan bumi saat ini dapat dilihat dari luar angkasa",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Bumi setiap hari melakukan pernapasan dan berubah",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Perubahan bumi merupakan tanggapan atas berbagai hal",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Simpulan pokok teks merangkum gagasan utama bahwa bumi mengalami transformasi lanskap dan perubahan iklim yang signifikan dalam kurun waktu dua dasawarsa (20 tahun).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-013",
+      "question": "Cermati paragraf berikut!\n(1) Saat ini memakai kimono bagi yang berhijab tidak lagi menjadi masalah. (2) Hal itu disebabkan sudah terdapat toko yang menyewakan kimono untuk para hijabers. (3) Seperti yang dilansir dari WorldofBuzz, Yumeyakata adalah sebuah toko penyewaan kimono yang melayani pelanggan asing. (4) Adanya toko ini telah banyak memperoleh pujian sebab memproduksi kimono dengan adanya jilbab yang diserasikan dengan pakaian kimono. (5) Toko Yumeyakata sendiri berlokasi di Shimogyoku, Manjujicho, Kyoto-shi, Kyoto Jepang.\n\nKalimat utama paragraf tersebut terdapat pada kalimat nomor...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "(1)",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "(2)",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "(3)",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "(4)",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "(5)",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Kalimat (1) merupakan kalimat utama (gagasan pokok), sedangkan kalimat (2) sampai (5) adalah kalimat penjelas yang menguraikan alasan dan contoh keberadaan toko penyewaan kimono tersebut.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-014",
+      "question": "Cermati paragraf berikut!\n(1) Saat ini petani terus meningkatkan diri agar budidaya kopi kian baik dan lestari. (2) Mereka berusaha sangat keras sekali mencapai budidaya seratus persen organik. (3) Baik pupuk organik maupun hamanya tanpa zat kimia. (4) Inilah tantangan sekaligus peluang besar. (5) Para petani tidaklah asing dengan pupuk organik karena umumnya mereka juga memelihara sapi dan kambing. (6) Daripada dibuang atau ditebar di ladang, kotorannya akan difermentasi sehingga menjadi pupuk organik cair.\n\nKalimat tidak efektif dalam paragraf tersebut adalah kalimat nomor...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "(2)",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "(3)",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "(4)",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "(5)",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "(6)",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Kalimat nomor (2) memuat pleonasme/pemborosan kata melalui frasa 'sangat keras sekali'. Seharusnya dipilih salah satu: 'sangat keras' atau 'keras sekali'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-015",
+      "question": "Cermati kutipan cerpen berikut!\nSri sedang berpindah tempat mengikuti suaminya yang diplomat itu. Sri mulai mengerti kelakuan suaminya yang lekas marah, keras, lagi egois. Pertengkaran pun sering terjadi. Sri yang semula seorang wanita yang lembut dan penurut akhirnya menjadi wanita yang keras dan pembantah. Sri dan suaminya hendak berlibur ke Prancis. Charles memutuskan bahwa mereka akan berangkat dari Jepang. Setelah sampai di Saigon, mereka berpisah. Dari sana Charles melepas istri dan anaknya dengan sebuah kapal ke Marseille. Charles hendak singgah dulu ke India.\n\nNilai moral dalam kutipan cerpen di atas adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Perubahan tabiat dan ketidakharmonisan",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Masalah yang dihadapi keluarga pejabat",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Ketundukan perempuan terhadap laki-laki",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Istri yang tertinggal di tengah perjalanan",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Perlunya memperhitungkan setiap perjalanan jauh",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Nilai moral berkaitan dengan budi pekerti dan dinamika watak, yang tergambar dari pengaruh watak keras pasangan yang merusak keharmonisan hingga mengubah tabiat istri.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-016",
+      "question": "Cermati kutipan cerpen berikut!\nKetua majelis hakim mengetokkan palunya tiga kali. Persidangan dimulai.\n'Apakah benar nama Anda Sances?'\n'Benar,' jawabku.\n'Apakah benar Anda yang menggelapkan dana perusahaan?'\n'Benar'\n'Mengapa?'\n'Saya Khilaf'.\n'Alasan klasik! Jawab sejujurnya!'\nAku kemudian bercerita panjang lebar. Sejak latar belakang hingga proses penggelapan dana, kesalahanku kuobral habis. Tak ada yang kututupi. Mereka akhirnya tenang setelah aku mengobral kesalahanku yang jauh lebih besar. Bahkan mereka bertepuk tangan ketika aku bercerita bahwa aku sebenarnya hanya wayang. Dalangnya adalah bosku. Majelis hakim dan para pengunjung pun terlihat puas. Beberapa polisi yang memandangku dengan serius tampak mengangguk-angguk.\n\nNilai moral dalam kutipan tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengingkari kesalahan",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Pengakuan penuh risiko",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Pengutamaan kejujuran",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menyesali kesalahan",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Kesadaran bertobat",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Kutipan cerpen menunjukkan nilai moral mengutamakan kejujuran dan keberanian mengungkap kebenaran di muka pengadilan tanpa ada yang ditutup-tutupi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-017",
+      "question": "Cermati kalimat berikut!\nAlam mempunyai ciri tersendiri untuk melawan pemburuan liar sehingga gajah mulai beradaptasi dengan melahirkan anak-anak tanpa gading.\n\nKata bentukan yang salah dalam kalimat tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mempunyai",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Tersendiri",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Pemburuan",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Beradaptasi",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Melahirkan",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Kata bentukan yang baku untuk menyatakan aktivitas atau perbuatan memburu hewan secara ilegal adalah 'perburuan', bukan 'pemburuan'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-018",
+      "question": "Cermati kalimat berikut!\nCiri-ciri peradaban Hindu terlihat jelas dari fisik candi Gebang yang cenderung tinggi, ramping, berbentuk bujur sangkar seluas 27,6 meter persegi dengan dinding polos tanpa relief atau hiasan ukir-ukiran yang dibangun pada masa Dinasti Sanjaya.\n\nKesalahan ejaan dalam kalimat tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "peradaban Hindu",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "candi Gebang",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "27,6 meter persegi",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "dibangun pada",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "ukir-ukiran",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Nama geografi atau bangunan bersejarah yang diikuti nama diri harus diawali huruf kapital, sehingga penulisan yang benar adalah 'Candi Gebang'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-019",
+      "question": "Cermati kalimat berikut!\nDampak penggunaan gawai secara berlebihan pada anak bermacam-macam, seperti penurunan motivasi belajar, berkurangnya komunikasi di antara anggota keluarga, berkurangnya aktivitas fisik pada anak, dan masuknya informasi yang tidak layak dikonsumsi oleh anak.\n\nKata bentukan yang salah dalam kalimat tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "penggunaan",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "berlebihan",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "penurunan",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "berkurangnya",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "masuknya",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Untuk mewujudkan keparalelan bentuk frasa verba berimbuhan ber-/-nya ('berkurangnya', 'masuknya'), kata bentukan yang sejajar adalah 'turunnya' (atau menjaga keselarasan kelas kata dalam rincian).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-020",
+      "question": "Cermati kalimat berikut!\nPredikat sebagai Pulau Energi Bersih sangat mungkin terwujud bagi pulau Bali mengingat kondisi geografisnya yang mendukung, antara lain sudah menjadi tujuan wisatawan dunia, sudah memiliki infra struktur memadai, dan sejak Februari 2016 sudah ditetapkan sebagai Pusat Keunggulan (Center of Excellence) Energi Bersih Dunia.\n\nPerbaikan kesalahan penulisan ejaan dalam kalimat di atas adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "penulisan 'Pulau Energi Bersih' diganti menjadi 'pulau Energi Bersih'",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "penulisan 'pulau Bali' diganti menjadi 'Pulau Bali'",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "penulisan 'infra struktur' diganti menjadi 'infrastruktur'",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "penulisan 'Februari' diganti menjadi 'Pebruari'",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "penulisan 'Center of Excellence' tidak dicetak miring",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Unsur terikat 'infra-' harus ditulis serangkai dengan kata dasarnya, sehingga penulisan baku yang benar adalah 'infrastruktur'.",
+      "difficulty": "medium"
+    }
+  ]
+}

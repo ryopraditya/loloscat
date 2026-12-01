@@ -1,0 +1,532 @@
+{
+  "exam_type": "SKD",
+  "category": "TKP",
+  "sub_topic": "sosial_budaya",
+  "questions": [
+    {
+      "id": "tkp-sos-001",
+      "question": "Fahrul berasal dari suku tertinggal yang saat ini kuliah di kota besar. Ia ikut himpunan mahasiswa yang anggotanya beragam latar belakang. Ia sering salah memahami instruksi sehingga kinerjanya rendah. Apa yang seharusnya dilakukan Fadli sebagai ketua?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mendiskusikan dengan anggota lain mengenai cara membantu fahrul agar cepat memahami instruksi.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mengumpulkan informasi mengenai budaya Fahrul agar tidak lagi terjadi kesalahan memahami instruksi",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Menuntut fahrul untuk berkinerja seperti anggota lain agar tujuan organisasi tercapai",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Bertanya kepada salah satu teman yang mengenal Fahrul mengenai budaya Fahrul di daerah",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Meminta Fahrul menceritakan budayanya agar menemukan cara tepat untuk menyampaikan instruksi",
+          "score": 2
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Fadli memimpin forum musyawarah pengurus untuk mendiskusikan metode pendampingan yang tepat dan bersahabat agar Fahrul dapat beradaptasi dan memahami instruksi dengan baik.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-002",
+      "question": "Di kantor tampak ada dominasi karyawan yang berasal dari satu suku tertentu. Salah satu dari rekan kerja memiliki sifat buruk. Ia merupakan salah satu bagian dari suku tersebut. Bagaimana sikap anda?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memahami bahwa sifat buruk seorang karyawan bersifat pribadi yang tidak dipengaruhi oleh faktor suku",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Mengingatkan rekan kerja lain untuk bersikap objektif dan menghormati siapa pun dari suku apa pun",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menilai bahwa sifat buruk itu hanya dimiliki karyawan itu saja, tidak pada semua karyawan dari suku tersebut",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menjauhi semua karyawan yang berasal dari suku tersebut karena sifat buruk itu hasil dari internalisasi budaya suku",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Mencari informasi kekhasan nilai positif dari suku tersebut dan memahami mengapa terjadi dominasi karyawan dari suku tersebut",
+          "score": 4
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Mengingatkan seluruh rekan kerja untuk selalu bersikap objektif, tidak menggeneralisasi stereotipe negatif, dan saling menghormati keberagaman suku bangsa.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-003",
+      "question": "Saat anda melakukan kegiatan kuliah lapangan di desa selama dua bulan, beberapa warga mengeluhkan mengenai kebiasaan anda dan teman-teman yang sering rapat dan berbincang dengan rekan lokasi sampai larut malam. Apa yang seharusnya anda lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengingatkan teman anda dan tidak berbincang hingga larut malam",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Apabila sedang berkumpul dengan teman dibatasi tidak sampai larut malam",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Berusaha untuk membiasakan diri dengan membatasi jam berkumpul",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menanyakan apa yang membuat perilaku mereka dikeluhkan oleh warga",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Tetap melakukannya karena keluhan warga merupakan hal yang wajar dan biasa",
+          "score": 1
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Menghormati norma dan kearifan lokal masyarakat setempat dengan mengingatkan teman-teman agar mematuhi jam istirahat dan tidak berkumpul hingga larut malam.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-004",
+      "question": "Teguh ditolak oleh Amin dan Leo ketika ditunjuk sebagai ketua kelompok penelitian karena ia berasal dari daerah. Budi tidak ingin mengecewakan Amin dan Leo, tetapi juga ingin menghargai kemampuan Teguh walaupun merupakan orang daerah. Apa yang sebaiknya dilakukan oleh Budi?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menerima Teguh jika yang lain setuju atas penunjukan Teguh sebagai ketua kelompok penelitian",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Mengusulkan agar Teguh diberikan kesempatan untuk menjadi ketua kelompok penelitian",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Menyetujui pandangan Amin tentang Teguh sebagai orang daerah",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Meminta Amin mengenali kemampuan Teguh sebelumnya",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mengajak semua teman-teman kelompok untuk menghargai Teguh sebagai orang daerah",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Budi mempromosikan nilai toleransi dan kesetaraan dengan mengajak seluruh rekan kelompok mengikis diskriminasi kedaerahan serta menghargai kompetensi individu.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-005",
+      "question": "Ali adalah karyawan yang tingkat kehadirannya rendah pada bulan tertentu sehingga mengganggu kinerjanya. Sebagai pimpinan Ali, Aldo mendapatkan informasi bahwa Ali sering izin karena merayakan ritual keagamaanya yang banyak. Apa yang harus dilakukan Aldo ?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Tidak memberikan izin kepada Ali untuk melakukan ritual keagaamannya karena menganggu kinerjanya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mencari informasi mengenai ritual-ritual keagaaman sesuai dengan agama yang dianut oleh Ali",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menggali informasi dari Ali mengenai ritual-ritual keagaaman yang harus dilakukannya",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menjelaskan tentang aturan kerja dan berdiskusi dengan Ali tentang cara untuk menyesuaikan diri antara bekerja dan beribadah",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Berusaha berdiskusi dengan Ali dan karyawan lain tentang aturan kehadiran yang disesuaikan dengan kebutuhan beribadah",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Aldo mengedepankan pendekatan dialogis dan solutif dengan menjelaskan SOP instansi sembari mencari titik temu penyesuaian jadwal ibadah dan kinerja.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-006",
+      "question": "Angga berada dalam satu kelas dengan Billy yang berasal dari Amerika. Ia merasa terganggu karena Billy sering memakai kaus dan celana pendek di kelas. Namun, Angga sadar bahwa ia adalah pendamping mahasiswa asing yang bertugas mengenalkan Billy kepada teman-temannya. Apa yang seharusnya dilakukan Angga?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Duduk berdekatan dengan Billy ketika terpaksa",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Menjauhi Billy dan tidak mau berteman dengannya",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menemani Billy dan perlahan mengajarinya tentang budaya setempat",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Bertegur sapa sewajarnya tanpa basa basi",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Memberi tahu Billy bahwa caranya berpakaian tidak sesuai dengan norma setempat.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Sebagai mentor/pendamping, Angga menjalankan perannya dengan mendampingi Billy secara bersahabat dan mengedukasinya secara bertahap tentang tata krama dan etika berbusana di kampus.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-007",
+      "question": "Afif sering bercanda dengan orang lain termasuk rekan kerja yang senior. Sikap Afif membuat beberapa rekan yang lebih senior menganggapnya tidak sopan sehingga mengganggu komunikasi kerja dengan rekan senior. Yang dapat dilakukan Dimas sebagai rekan kerja Afif adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Tidak mengambil tindakan apapun karena hal tersebut merupakan urusan pribadi Afif",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Meminta sahabat dekat Afif memberitahunya agar lebih berhati-hati saat berkomunikasi",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menjelaskan pada rekan kerja yang lain bahwa Afif memang orang yang ramah dan riang",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Memberitahu Afif dan rekan kerja yang lain agar saling memahami dan menerima satu dengan yang lain",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Memberi pengertian pada rekan kerja yang lain agar mau mengerti bahwa Afif tidak berniat menyinggung mereka",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Dimas menjembatani perbedaan generasi (*cross-generational*) dengan memberi masukan konstruktif ke Afif sekaligus membangun pemahaman saling menghargai antarrekan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-008",
+      "question": "Fuad memimpin proyek pembangunan double track kereta api yang melintasi desa Tempuran. Tiga bulan proyek mangkrak dan diprotes warga karena proyek ini melintasi masjid keramat asal-usul Desa Tempuran. Hal yang dapat dilakuan Fuad adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Segera melanjutkan proyek karena sudah terlambat dari jadwal yang direncanakan",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mengajak anak buahnya dan warga desa untuk bermusyawarah",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Memerintahkan anak buahnya untuk menghormati mesjid keramat itu",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Memerintahkan anak buahnya untuk menghentikan sementara proyek",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Bertanya kepada warga tentang alasan protes warga tersebut",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Fuad mengutamakan musyawarah mufakat bersama tokoh masyarakat dan warga desa untuk mencari solusi rekayasa jalur atau relokasi yang menghormati nilai historis-religius warga.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-009",
+      "question": "Bona adalah anak disabilitas di sebuah perguruan tinggi. Dosen menunjuknya menjadi ketua kelompok dalam proyek mata kuliah. Rudi adalah anggota kelompok Bona. Teman-teman tidak nyaman dan meragukan kemampuan Bona dan ingin menggantinya. Jika saya menjadi Rudi, yang saya lakukan ...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Bersedia untuk bekerja sama dalam tugas kelompok serta mempelajari cara Bona bekerja dan memimpin kelompok",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Menyakinkan kepada teman-teman bahwa Bona bisa menjadi ketua Tim dan mengajak untuk mengikuti arahan Bona",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Setuju dengan anggota kelompok bahwa sebaiknnya mengganti Bona karena memiliki keterbatasan",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menerima keputusan dosen untuk menjadikan Bona sebagi ketua kelompok karena semua bisa menjadi ketua",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menyampaikan kepada Bona bahwa dia mendukungnya menjadi ketua kelompok",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Rudi secara suportif meyakinkan teman-teman sekelas dan mendorong kerja sama yang solid tanpa memandang rendah penyandang disabilitas.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-010",
+      "question": "Junianto dipromosikan menjadi manager pemasaran, ia meminta masukan kepada semua karyawan untuk meningkatkan kerja sama. Kondisi sekarang sebagian anak buahnya memiliki kesamaan budaya dengan dirinya. Hal ini kadang menjadi kecemburuan karyawan dengan latar belakang yang berbeda, Junianto sebaiknya....",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Lebih mendekatkan diri pada kelompok yang mau memunculkan ide yang relevan dengan dirinya",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Mengabaikan usulan kelompok yang berlatar belakang berbeda dengannya",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menerima usulan dan bekerja sama dengan siapa saja untuk mencapai kemajuan perusahaan",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Hanya memprioritaskan usulan dari kelompok yang memiliki kesamaan dengannya",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Berusaha menghargai perbedaan yang ada selama usulannya positif bagi perkembangan perusahaan",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Junianto bersikap netral, adil, dan merangkul seluruh aspirasi karyawan dari beragam latar belakang tanpa membeda-bedakan kesamaan suku/budaya.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-011",
+      "question": "Untuk mengurangi biaya operasional yang tinggi. Andre mencari tenaga kerja setempat untuk menjaga stand pameran produk perusahaan. Namun Andre tidak memiliki banyak teman di daerah tersebut sehingga kesulitan mencari tenaga kerja yang tepat. Hal yang harus dilakukan Andre adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mencari masyarakat setempat hanya pada keadaan terpaksa",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Membuat pengumuan untuk mendapatkan orang yang cocok bekerja dengannya",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Membuat pengumuan lewat sosial media dan menerima siapapun bersedia membantu",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Meminta bantuan teman untuk mencarikan dan memberi peluang bagi semua yang mau membantu",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Mengusulkan penambahan anggaran karena sulit bekerja sama dengan orang di luar perusahaan",
+          "score": 1
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Andre memanfaatkan jaringan relasinya untuk membuka kesempatan kerja yang adil bagi pemuda/warga lokal di daerah pameran.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-012",
+      "question": "Anda memiliki sebuah toko Batik yang terus mengalami peningkatan pemesanan sehingga Anda berencana mencari perajin baru yang produknya dapat Anda jual. Setelah mencari, Anda menemukan sebuah UKM Batik yang 80% perajinnya merupakan penyandang disabilitas. Yang akan Anda lakukan adalah ...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Melihat terlebih dahulu kualitas produk yang dihasilkan sebelum memutuskan",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Mencoba sekali untuk menjual produk mereka di toko untuk mengecek respon konsumen",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Mengajak pengusaha lain untuk mengambil produk dari UKM tersebut karena kualitasnya tetap terjamin",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Mencari perajin lain yang bukan penyandang disabilitas karena tuntutan pesanan yang tinggi",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Menjual produk tanpa ada rasa ragu karena kualitas terjamin",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Mendukung kemandirian UMKM perajin disabilitas dengan bermitra dan memasarkan karyanya secara percaya diri dan bermartabat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-013",
+      "question": "Markus melihat seorang teman baru di kontrakan serta jarang bergaul. Ia menggunakan pakaian tradisional, banyak teman kontrakan yang merasa aneh dengan pakaian tersebut. Hal yang akan dilakukan oleh Markus adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menebak dalam pikiran dari mana asal teman tersebut",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Bertanya keteman yang lain, darimana asal teman tersebut",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Mewajibkan Markus berpakaian sesuai tradisi kota ini",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Mendatangi teman tersebut serta menanyakan latar belakangnya",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengajak ke kamar serta membicarakan berbagai hal tentang pengalamannya",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Markus menunjukkan keramahan dan kehangatan sosial dengan menyambut penghuni baru, mengajaknya berdialog, dan mendengarkan pengalaman budayanya.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-014",
+      "question": "PT. Andalan kantor cabang Bali tidak memberlakukan jam beribadah khusus di hari Jumat. Minggu lalu Ahmad staf pindahan, meminta waktu shalat Jumat. Beberapa staf protes karena pada jam sibuk melayani konsumen. Made sebagai kepala cabang....",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mendiamkan saja protes tersebut, menganggapnya tidak penting",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mengajak diskusi semua karyawan untuk memberi toleransi perihal ibadah",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mengatakan pada karyawan lain bahwa perusahaan akan memberi toleransi untuk ibadah",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Meminta manager operasionalnya memberi tahu ke karyawan lain yang protes",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menjelaskan kepada karyawan lain tentang kondisi dan kebutuhan Ahmad",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Made sebagai pimpinan menegaskan kebijakan toleransi hak beribadah bagi seluruh pegawai sembari mengatur sistem pembagian giliran tugas layanan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-015",
+      "question": "\"Ah masa begitu saja lama sekali, tanpa bilang permisi\", celetuk Mona sambil memalingkan muka ketika Rifda sedang memberikan presentasi proyek baru di depan tim kerja. Rifda yang mudah gugup semakin berkeringat ketika pembicaraannya dipotong. Arman sebagai ketua TIM sebaiknya....",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengajak Mona untuk memahami kekurangan Rifda",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Membiarkan karena Mona hanya bermaksud memotivasi Rifda",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menenangkan Rifda dan bertanya apakah dia baik-baik saja",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Meminta Mona untuk tidak menyela presentasi Rifda",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Mengingatkan Mona untuk terbiasa dengan situasi seperti ini",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Sebagai ketua tim, Arman bertindak tegas dan adil dengan menegur interupsi yang tidak sopan agar jalannya presentasi tetap kondusif dan saling menghargai.",
+      "difficulty": "medium"
+    }
+  ]
+}

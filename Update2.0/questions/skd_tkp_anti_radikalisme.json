@@ -1,0 +1,532 @@
+{
+  "exam_type": "SKD",
+  "category": "TKP",
+  "sub_topic": "anti_radikalisme",
+  "questions": [
+    {
+      "id": "tkp-rad-001",
+      "question": "Anwar dan Sanusi adalah dua warga masyarakat yang tinggal di desa yang letaknya berdampingan. Kedua orang tersebut menjadi provokator setiap terjadinya tawuran antardesa yang berbeda tersebut. Tawuran antardesa tersebut menimbulkan kerugian, baik harta maupun nyawa. Andaikan anda tinggal di salah satu desa tersebut, apa yang anda lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya merasa menyelesaikan masalah tawuran antarwarga harus dimulai dari keinginan warga",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya berpikir mediasi perlu dilakukan dalam masalah ini",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Meminta ketua lingkungan untuk melibatkan unsur masyarakat untuk menjaga keamanan dan stabilitas lingkungan",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Tidak bosan mengingatkan Anwar dan Sanusi mengenai pentingnya perdamaian antarwarga",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Aktif membantu perangkat lingkungan untuk menyosialisasikan cara-cara penyelesaian persoalan tawuran antarwarga kepada semua pihak.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Berperan aktif bersama aparatur lingkungan dan tokoh masyarakat dalam mengedukasi serta menyosialisasikan langkah resolusi konflik damai guna mencegah tawuran antardesa.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-002",
+      "question": "Andi adalah ketua OSIS. Pada tahun ajaran ini sekolah mendapat giliran sebagai tuan rumah kegiatan pertukaran pelajar. Banyak perilaku yang berbeda dari murid-murid tersebut. Beberapa di antaranya dirasakan mengganggu dirinya dan juga teman-temannya. Hal yang Andi lakukan adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Tidak perlu memperdulikan karakter murid-murid tersebut karena pertukaran pelajar hanya sementara",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mengajak bicara salah satu murid tersebut untuk sekedar dapat memahami karakter murid-murid tersebut",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menghubungi guru sekolah untuk mendapatkan kejelasan mengenai karakter murid-murid tersebut",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Bersama teman-teman melakukan pendekatan agar didapat pemahaman yang utuh mengenai mereka",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Membangun dialog dengan beberapa dari mereka agar dapat memahami karakter yang ada",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Andi bersama jajaran OSIS berinisiatif melakukan pendekatan ramah dan inklusif kepada siswa pertukaran agar terjalin rasa saling memahami dan toleransi antardaerah.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-003",
+      "question": "Luki adalah warga baru di lingkungan anda. Ia sering bertengkar dengan warga sekitar yang dianggapnya tidak satu kepercayaannya dengannya. Luki adalah teman masa kecil anda. Sebagai teman, yang anda lakukan adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mendukung pendirian Luki bahwa hal itu adalah kebebasan setiap orang dalam bergaul",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Membiarkan sikap Luki tersebut asal ia berjanji tidak bertengkar dengan warga lainnya",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mencari hal terkait sikap Luki sebagai bahan untuk mencari solusi permasalahan",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Meminta bantuan dari pihak keluarga dan orang dekat Luki agar Luki berhenti memusuhi warga lain",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengajak Luki untuk berdialog dengan melibatkan warga di lingkungan tempat tinggalnya agar mereka hidup harmonis.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Mengambil pendekatan dialogis dan mediasi persuasif antara Luki dan tetangga sekitar guna menanamkan pentingnya toleransi antarumat beragama.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-004",
+      "question": "Bombom adalah salah satu pemimpin ormas keagamaan di kampus, tetapi pemikirannya cenderung radikal sehingga membuat organisasinya dicap ekstrim. Sebelumnya organisasi tersebut sangat terkenal dengan kesantunan dan cinta damai sehingga sebagian anggota memikirkan cara untuk menyelamatkan organisasi ini. Sebagai anggota, apa yang anda lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengajak beberapa teman yang berkomitmen melakukan tindakan penyelamatan organisasi dan penyusunan program",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Menyusun strategi untuk membuat berbagai kegiatan organisasi yang mempertahankan nilai-nilai cinta damai.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Memiliki keinginan untuk mempertahankan kegiatan organisasi yang selalu menjunjung tinggi kehidupan yang cinta damai.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Memahami adanya ketidakseimbangan dalam organisasi, tetapi belum memiliki program yang sesuai.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Belum merasakan akibat langsung yang negative dilakukan oleh Bombom sehingga bersikap netral saja.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Menginisiasi program-program strategis internal bernafaskan nilai moderasi, toleransi, dan cinta damai guna mengimbangi serta meluruskan narasi radikal.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-005",
+      "question": "Karena diusung oleh beberapa partai koalisinya, Pak Ruslan berhasil terpilih menjadi kepala daerah di kotanya. Ia memiliki visi mewujudkan kota yang menjunjung kota yang cinta damai. Namun, sebagian masyarakat meragukan kemampuannya untuk memimpin warga yang sangat heterogen. Apa yang harus dilakukan Pak Ruslan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Meyakinkan bahwa perdamaian akan tercipta jika masyarakat mayoritas yang memilihnya dapat tetap solid mendukung.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Memahami pentingnya perwujudan nilai cinta damai dalam masyarakat di kotanya.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Memilih keinginan untuk membuat kebijakan yang mengutamakan nilai-nilai cinta damai dalam kehidupan bermasyarakat.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Melakukan Tindakan untuk mewujudkan kota yang masyarakatnya menjunjung tinggi suasana cinta damai.",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Menyusun program kota yang cinta damai dan mempersentasekan di hadapan aparat pemda untuk mendapat umpan balik.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Pak Ruslan membuktikan kepemimpinannya melalui tindakan nyata dan kebijakan inklusif yang merajut kerukunan lintas etnis, suku, dan agama di kotanya.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-006",
+      "question": "Desti seorang warga baru yang tinggal di suatu lingkungan masyarakat. Disana terdapat kelompok tertentu yang sering mengadakan pesta yang menggunakan musik dengan suara keras. Apa yang sebaiknya dilakukan Desti sebagai seorang warga baru?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Berdiam diri seakan-akan tidak terjadi apa-apa.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Bertanya kepada ketua RT setempat terkait situasi tersebut.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Berdiskusi dengan tetangga lain mengenai situasi di lingkungan tersebut",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Menjelaskan kepada kelompok tersebut untuk bisa mengormati warga di sekitarnya.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Memberikan pengertian bahwa tindakan kelompok tersebut dapat mengganggu kenyamanan warga",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Sebagai warga baru, Desti mengedepankan etika struktural bertetangga dengan berkoordinasi dan meminta arahan kepada Ketua RT sebagai pengurus wilayah setempat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-007",
+      "question": "Suroso merupakan seorang tokoh pemuda di daerahnya. Saat ini Suroso diangkat menjadi ketua paguyuban dengan cakupan wilayah lebih luas dan memiliki kebiasaan-kebiasaan yang berbeda. Apa yang harus dilakukan oleh Suroso?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memberikan contoh bahwa kebiasaan baru dan kebiasaan lama dapat berjalan harmonis.",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Mengedepankan kebiasaan lama karena budaya lama lebih baik.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menerima kebiasaan baru tanpa harus menghilangkan kebiasaan lama.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Mengembangkan kebiasaan lama agar dapat berjalan dengan kebiasaan baru.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menganjurkan dan mengajak masyarakat agar dapat menyinergikan kebiasaan-kebiasaan tersebut secara harmonis.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Suroso merangkul keberagaman tradisi warga dengan mengajak seluruh lapisan menyinergikan tradisi lama dan kearifan baru secara rukun dan damai.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-008",
+      "question": "Ada kebijakan baru tentang penghapusan uang lembur yang menimbulkan keresahan di kalangan pegawai. Rekan-rekan sekantor mengajak anda untuk bergabung dalam aksi damai untuk memprotes kebijakan tersebut. Anda selama ini dikenal sebagai pegawai yang patuh aturan dan jarang memprotes suatu kebijakan. Bagaimana sikap anda?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya akan ikut kegiatan tersebut untuk menjaga kekompakan.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Saya akan pelajari terlebih dahulu akibat apa yang ditimbulkan jika saya ikut",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Saya akan dukung mereka untuk melakukannya, tetapi sebisa mungkin saya tidak ikut aksi damai",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Saya akan mengingatkan kepada peserta aksi untuk berhati-hati dan tidak berperilaku anarkis",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Saya akan berdiskusi dengan para penggerak aksi dan memersuasi mereka untuk membuka forum dengar pendapat saja.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Mengarahkan penyampaian aspirasi secara konstitusional dan elegan melalui forum dengar pendapat/audiensi resmi dengan pimpinan tanpa aksi demonstrasi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-009",
+      "question": "Mira baru saja membaca berita di koran mengenai berkurangnya pasokan bahan baku di kantornya karena aksi demo yang terjadi sebulan belakangan ini. Ia memiliki tanggung jawab untuk menyelesaikan pesanan yang waktunya tinggal seminggu. Ia sebenarnya ragu dengan kebenaran berita tersebut. Apa yang dapat dilakukan Mira?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mencari informasi apa yang akurat serta berusaha menenangkan masyarakat melalui media social yang dimiliki.",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Menyiapkan diri atas kemungkinan terburuk yang terjadi dengan memberi tahu kepada pemesan.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Mencari sumber berita lain untuk melakukan pengecekan kebenaran.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Memikirkan ulang apakah informasi tersebut relevan atau tidak.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Meyakini kebenaran berita tersebut dan membatalkan semua pesanan yang masuk.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Mira bersikap profesional dengan mengantisipasi risiko rantai pasok secara transparan dan menginformasikan status pesanan kepada pelanggan secara jujur.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-010",
+      "question": "Seorang anggota organisasi keagamaan yang anda ketuai mengisi ceramah yang disiarkan secara langsung. Dalam ceramahnya ia menyisipkan humor yang kemudian menjadi viral karena dianggap melecehkan suatu agama tertentu. Rekan anda dihujat, bahkan diancam dipolisikan. Bagaimana sikap anda?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memikirkan bagaimana caranya agar polemik ini bisa diselesaikan secara damai dan rekan saya tetap dapat mengklarifikasi maksud ucapannya kepada khalayak",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Meminta panitia acara untuk menghapus jejak digital rekaman langsung tersebut dari internet agar kegaduhan dapat segera mereda",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mendorong rekan saya untuk meminta maaf dan mengklarifikasi maksud perkataannya melalui media sosial agar dapat dilihat oleh banyak orang",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Mencoba sejumlah cara untuk mengendalikan situasi seperti meminta panitia menghapus unggahan media sosialnya",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Memfasilitasi rekan saya untuk melakukan klarifikasi dan meminta maaf, apabila perlu bertemu langsung dengan pihak-pihak yang dirugikan.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Sebagai ketua organisasi, memfasilitasi tabayyun, klarifikasi resmi, serta pertemuan permintaan maaf secara langsung dan terbuka demi memulihkan perdamaian dan kerukunan umat beragama.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-011",
+      "question": "Anda mendapatkan informasi bahwa akan ada kelangkaan bahan kebutuhan pokok sampai beberapa minggu ke depan. Ketika mendengar berita tersebut, apa yang akan anda lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Tetap tenang karena yakin bahwa pemerintah akan mengantisipasi hal ini",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menyebarluaskan informasi tersebut lewat media sosial yang anda miliki",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Langsung memborong bahan kebutuhan yang akan langka tersebut",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Membuat status di media sosial untuk membantu mencegah kepanikan massal",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Intensif mengikuti prediksi para ahli di laman-laman resmi milik pemerintah atau media massa.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Menunjukkan ketenangan publik (*panic buying prevention*), tidak mudah terhasut rumor krisis, serta menaruh kepercayaan pada langkah antisipasi pemerintah.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-012",
+      "question": "Zarin adalah seorang direktur di sebuah perusahaan ternama. Suatu hari tanpa sengaja, ia mengetahui ada pegawainya yang meninggalkan pabriknya pada jam kerja. Apa yang seharusnya dilakukan oleh Zarin?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memecat langsung karyawan tersebut karena secara jelas tidak disiplin dalam bekerja",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Sangat paham apa yang akan dilakukan karena dirinya adalah lulusan terbaik di universitanya",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Meyakinkan semua pegawai bahwa perusahaan akan berperilaku bijak dan adil sesuai dengan aturan yang berlaku",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Berpikir keras untuk dapat menyelesaikan persoalan ini dengan sebijak dan seadil mungkin sesuai dengan aturan",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Memikirkan cara yang ampuh agar dapat menyelesaikan persoalan ini dengan bijak dan adil sesuai dengan aturan yang berlaku",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Zarin menegakkan wibawa hukum ketenagakerjaan perusahaan secara adil, proporsional, dan transparan sesuai tata tertib yang berlaku tanpa tindakan sepihak.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-013",
+      "question": "Doni adalah warga baru di lingkungan tempat tinggalnya. Ia mendapati bahwa lingkungan tempat tinggalnya sangat majemuk. Apa yang akan dilakukan Doni atas situasi tersebut?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Melakukan aktivitas seperti biasa dengan tidak memedulikan lingkungannya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mengenal dan bergaul dengan warga dari berbagai latar belakang",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Melakukan diskusi dengan tetangga lain mengenai situasi di lingkungan tersebut",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Berupaya menerima setiap perbedaan yang ada di lingkungan tempat tinggalnya",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Belajar memahami setiap perbedaan yang ada di sekitar tempat tinggalnya.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Doni aktif berbaur dan membuka forum silaturahmi dengan warga sekitar guna mengenal dinamika serta merawat kerukunan di tengah keberagaman.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-014",
+      "question": "Salah seorang tetangga anda terpapar penyakit yang dinyatakan sebagai pandemi. Ketua RT mengumumkan hal tersebut dan meminta pendapat warga mengenai tindakan pencegahan yang harus dilakukan. Apa yang akan anda lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Diam saja, lebih baik tetap menjaga kesehatan diri dan keluarga",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Bertanya kondisi pasien pada ketua RT tanpa memberikan bantuam yang dibutuhkan",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mengusulkan tindak lanjut penanganan yang tepat bagi pasien",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Diam saja dan menerima apa pun keputusan warga dan ketua RT",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Bertanya kepada ketua RT tentang kondisi pasien melalui aplikasi obrolan (chat)",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Menghindari kepanikan dan stigmatisasi massal serta menghormati kesepakatan satgas penanganan warga dan instruksi ketua RT.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-015",
+      "question": "Ketika menghadiri kegiatan keagamaan, tanpa disengaja Meri mendengar pembicaraan oknum yang ingin menghentikan kegiatan keagamaan tersebut di luar gedung karena dianggap berbeda dan tidak baik. Apa yang sebaiknya dilakukan Meri?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Meri tetap menjalankan upacara keagamaan selama oknum tersebut tidak mengganggu jalannya upacara keagamaan",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Meri menghampiri dan mencoba untuk mendengarkan alasan penghentian tersebut",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Memberi penjelasan bahwa upacara keagamaan tersebut merupakan kegiatan yang tidak dapat disalahkan",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Meri mengajak dan memberi penjelasan bahwa kegiatan keagamaan tersebut tidak melanggar aturan",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Meri menerima anggapan dan tindakan tanpa menyalahkan oknum tersebut",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Mengedepankan komunikasi yang tenang, tidak terprovokasi, dan mendengarkan duduk perkara secara kepala dingin untuk mencegah eskalasi konflik intoleransi.",
+      "difficulty": "medium"
+    }
+  ]
+}

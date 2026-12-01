@@ -1,194 +1,331 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useApp } from '../../context/AppContext';
 import { useTheme } from '../../context/ThemeContext';
 import { AuthModal } from '../AuthModal';
-import { useNavigate } from 'react-router-dom';
 
 interface HeaderProps {
   onToggleMobileMenu: () => void;
-  title?: string;
-  badge?: string;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu, title, badge }) => {
+export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
   const { user, signOut } = useAuth();
-  const { activePackage, userRole } = useApp();
+  const { userRole, mistakes, decks } = useApp();
   const { theme, resolvedTheme, toggleTheme } = useTheme();
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
+  const moreMenuRef = useRef<HTMLDivElement>(null);
+  const userMenuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const unresolvedMistakes = mistakes.filter((m) => !m.is_resolved).length;
+  const dueFlashcards = decks.reduce(
+    (acc, d) => acc + (d.cards?.filter((c) => new Date(c.next_review_at) <= new Date()).length || 0),
+    0
+  );
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (moreMenuRef.current && !moreMenuRef.current.contains(e.target as Node)) {
+        setShowMoreMenu(false);
+      }
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+        setShowUserMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
+
+  useEffect(() => {
+    setShowMoreMenu(false);
+    setShowUserMenu(false);
+  }, [location.pathname]);
+
+  const navPillClass = (isActive: boolean) =>
+    `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13.5px] font-medium transition-all ${
+      isActive
+        ? 'bg-surface-container text-accent-strong font-semibold'
+        : 'text-secondary hover:text-on-surface hover:bg-surface-container/60'
+    }`;
+
+  const extraRoutes = [
+    {
+      to: '/mistake-bank',
+      icon: 'assignment_late',
+      label: 'Mistake Bank',
+      desc: 'Review soal yang masih keliru',
+      badge: unresolvedMistakes > 0 ? `${unresolvedMistakes}` : undefined,
+      badgeTone: 'bg-twk-soft text-twk',
+    },
+    {
+      to: '/flashcards',
+      icon: 'style',
+      label: 'Flashcards SKB',
+      desc: 'Hafalan regulasi & materi',
+      badge: dueFlashcards > 0 ? `${dueFlashcards} due` : undefined,
+      badgeTone: 'bg-sun-soft text-[#5A3A00]',
+    },
+    {
+      to: '/ai-tutor',
+      icon: 'auto_awesome',
+      label: 'AI Bedah Soal',
+      desc: 'Pembahasan interaktif BYOK',
+      badge: 'AI',
+      badgeTone: 'bg-tiu-soft text-sky-brand-dark',
+    },
+    {
+      to: '/duel',
+      icon: 'sports_esports',
+      label: 'Duel Arena 1v1',
+      desc: 'Tanding cepat realtime',
+    },
+    {
+      to: '/leaderboard',
+      icon: 'leaderboard',
+      label: 'Leaderboard CAT',
+      desc: 'Peringkat skor nasional',
+    },
+    {
+      to: '/stitcher',
+      icon: 'photo_filter',
+      label: 'Image Stitcher',
+      desc: 'Gabungkan foto soal buku',
+    },
+    {
+      to: '/settings',
+      icon: 'settings',
+      label: 'Koneksi & Tema',
+      desc: 'Cloud InsForge & preferensi',
+    },
+    ...(userRole === 'ADMIN'
+      ? [
+          {
+            to: '/import',
+            icon: 'upload_file',
+            label: 'Import Soal',
+            desc: 'Unggah JSON / CSV bank soal',
+            badge: 'ADMIN',
+            badgeTone: 'bg-primary text-on-primary',
+          },
+        ]
+      : []),
+  ];
+
+  const isExtraActive = extraRoutes.some((r) => location.pathname.startsWith(r.to));
 
   return (
     <>
-      <header className="flex justify-between items-center h-16 px-container-padding border-b border-surface-border bg-surface shrink-0 z-20 transition-colors duration-150">
-        {/* Left Side: Mobile toggle + Page Title / Target */}
-        <div className="flex items-center gap-4">
-          <button
-            onClick={onToggleMobileMenu}
-            className="lg:hidden text-on-surface p-1 hover:bg-surface-container rounded"
-          >
-            <span className="material-symbols-outlined">menu</span>
-          </button>
-          
-          <div>
-            {title ? (
-              <h2 className="font-headline-sm text-[16px] md:text-[18px] font-bold text-on-surface flex items-center gap-2">
-                {title}
-                {badge && (
-                  <span className="text-[11px] px-2 py-0.5 font-normal bg-surface-container-high text-on-surface rounded border border-surface-border font-label-caps uppercase">
-                    {badge}
-                  </span>
-                )}
-              </h2>
-            ) : (
-              <div className="hidden sm:flex items-center gap-3">
-                <span className="font-label-caps text-[10px] text-muted-text uppercase tracking-wider font-bold">
-                  TARGET SKD
-                </span>
-                <span className="font-data-mono font-bold text-[14px] text-accent bg-surface-container px-2.5 py-0.5 border border-surface-border rounded-md">
-                  472 / 550
-                </span>
-                <span className="text-muted-text text-xs hidden md:inline">· Formasi Arsiparis Ahli Pertama</span>
+      <header className="sticky top-0 z-30 h-[74px] w-full bg-surface/90 backdrop-blur-md border-b border-surface-border transition-colors duration-150">
+        <div className="max-w-[1160px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+          {/* Left: Drawer Button + Brand */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={onToggleMobileMenu}
+              className="p-2 rounded-xl border border-surface-border bg-surface-container-lowest text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
+              aria-label="Buka menu navigasi"
+              title="Menu Lengkap"
+            >
+              <span className="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+
+            <Link to="/" className="flex items-center gap-2.5 group">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#5BB4FF] to-[#1F84E0] text-white flex items-center justify-center shadow-tactile-sm">
+                <span className="material-symbols-outlined text-[21px]">school</span>
               </div>
-            )}
-          </div>
-        </div>
-
-        {/* Right Side: Active Package info, Role badge, Night Mode toggle, AI button, and Profile */}
-        <div className="flex items-center gap-2">
-          {/* Account Role Badge */}
-          <div
-            className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold border ${
-              userRole === 'ADMIN'
-                ? 'bg-accent/15 text-accent border-accent/30 shadow-sm'
-                : 'bg-surface-container text-muted-text border-surface-border'
-            }`}
-            title={userRole === 'ADMIN' ? 'Akun Administrator (Hak Penuh)' : 'Akun Peserta (Simulasi & Latihan)'}
-          >
-            <span className="material-symbols-outlined text-[15px]">
-              {userRole === 'ADMIN' ? 'admin_panel_settings' : 'school'}
-            </span>
-            <span>{userRole === 'ADMIN' ? 'Admin' : 'Peserta'}</span>
+              <div className="leading-none">
+                <span className="font-bold text-[17px] tracking-tight text-on-surface block">
+                  Lolos<span className="text-sky-brand">CAT</span>
+                </span>
+                <span className="text-[10.5px] font-medium text-muted-text hidden sm:block">
+                  Try Out CPNS 2026
+                </span>
+              </div>
+            </Link>
           </div>
 
-          {activePackage && (
-            <span className="hidden xl:inline-block font-body-sm text-[13px] text-on-surface font-semibold bg-surface-container-low px-3 py-1 border border-surface-border rounded truncate max-w-xs">
-              {activePackage.title}
-            </span>
-          )}
+          {/* Center: Inline Nav Pills (Desktop) */}
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Navigasi Utama">
+            <NavLink to="/" end className={({ isActive }) => navPillClass(isActive)}>
+              Beranda
+            </NavLink>
 
-          {/* Night Mode / Theme Toggle Button */}
-          <button
-            onClick={toggleTheme}
-            className="p-2 text-secondary hover:text-on-surface hover:bg-surface-container rounded-md transition-all flex items-center justify-center cursor-pointer"
-            title={`Tema: ${theme === 'system' ? 'Sistem (' + resolvedTheme + ')' : theme === 'dark' ? 'Mode Malam Aktif' : 'Mode Terang Aktif'}`}
-            aria-label="Ganti Tema"
-          >
-            {resolvedTheme === 'dark' ? (
-              <span className="material-symbols-outlined text-[20px] text-amber-400">
-                dark_mode
+            <NavLink to="/simulasi-cat" className={({ isActive }) => navPillClass(isActive)}>
+              <span>Try Out</span>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sun text-[#5A3A00] leading-none">
+                CAT
               </span>
-            ) : (
-              <span className="material-symbols-outlined text-[20px] text-slate-700">
-                light_mode
-              </span>
-            )}
-          </button>
+            </NavLink>
 
-          <button
-            onClick={() => navigate('/ai-tutor')}
-            className="p-2 text-secondary hover:text-on-surface hover:bg-surface-container rounded-md transition-colors cursor-pointer"
-            title="Buka AI Tutor Bedah Soal"
-          >
-            <span className="material-symbols-outlined text-[20px]">auto_awesome</span>
-          </button>
+            <NavLink to="/latihan" className={({ isActive }) => navPillClass(isActive)}>
+              Latihan
+            </NavLink>
 
-          <button
-            onClick={() => navigate('/settings')}
-            className="p-2 text-secondary hover:text-on-surface hover:bg-surface-container rounded-md transition-colors cursor-pointer"
-            title="Pengaturan & Cloud"
-          >
-            <span className="material-symbols-outlined text-[20px]">settings</span>
-          </button>
+            <NavLink to="/bank-soal" className={({ isActive }) => navPillClass(isActive)}>
+              Bank Soal
+            </NavLink>
 
-          {/* User Profile / Login Button */}
-          <div className="relative">
-            {user ? (
+            <NavLink to="/riwayat-ujian" className={({ isActive }) => navPillClass(isActive)}>
+              Riwayat
+            </NavLink>
+
+            {/* Dropdown Fitur Lain */}
+            <div className="relative" ref={moreMenuRef}>
               <button
-                onClick={() => setShowUserMenu(!showUserMenu)}
-                className="flex items-center gap-2 p-1 rounded-md hover:bg-surface-container transition-colors cursor-pointer"
+                type="button"
+                onClick={() => setShowMoreMenu((prev) => !prev)}
+                className={navPillClass(isExtraActive || showMoreMenu) + ' cursor-pointer'}
               >
-                <div className="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs border border-surface-border">
-                  {user.name ? user.name[0].toUpperCase() : 'U'}
-                </div>
-                <span className="material-symbols-outlined text-[18px] text-secondary">
-                  expand_more
+                <span>Fitur Lain</span>
+                <span className="material-symbols-outlined text-[17px]">
+                  {showMoreMenu ? 'expand_less' : 'expand_more'}
                 </span>
               </button>
-            ) : (
-              <button
-                onClick={() => navigate('/login')}
-                className="btn-primary py-1.5 px-3 text-xs"
-              >
-                <span className="material-symbols-outlined text-[16px]">login</span>
-                <span>Masuk</span>
-              </button>
-            )}
 
-            {/* Dropdown Menu */}
-            {showUserMenu && user && (
-              <div
-                className="absolute right-0 mt-2 w-64 bg-surface-container-lowest border border-surface-border rounded-lg shadow-lg py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
-                onClick={() => setShowUserMenu(false)}
-              >
-                <div className="px-4 py-2 border-b border-surface-border space-y-1">
-                  <div className="flex items-center justify-between">
-                    <p className="font-semibold text-sm text-on-surface truncate">{user.name || 'Pengguna'}</p>
-                    <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded font-label-caps uppercase ${
-                      userRole === 'ADMIN' ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-secondary'
-                    }`}>
-                      {userRole}
-                    </span>
+              {showMoreMenu && (
+                <div className="absolute left-0 mt-2 w-72 bg-surface-container-lowest border border-surface-border rounded-2xl shadow-ticket p-2 z-50">
+                  {extraRoutes.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      className={({ isActive }) =>
+                        `flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl transition-colors ${
+                          isActive
+                            ? 'bg-surface-container text-accent-strong'
+                            : 'hover:bg-surface-container-low text-on-surface'
+                        }`
+                      }
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="w-8 h-8 rounded-lg bg-surface-container text-sky-brand flex items-center justify-center shrink-0">
+                          <span className="material-symbols-outlined text-[18px]">{item.icon}</span>
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-[13px] font-semibold truncate">{item.label}</p>
+                          <p className="text-[11px] text-secondary truncate">{item.desc}</p>
+                        </div>
+                      </div>
+                      {item.badge && (
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${item.badgeTone}`}>
+                          {item.badge}
+                        </span>
+                      )}
+                    </NavLink>
+                  ))}
+                </div>
+              )}
+            </div>
+          </nav>
+
+          {/* Right: Theme Toggle, Auth, CTA */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="p-2 rounded-xl border border-surface-border bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer"
+              title={`Tema: ${theme === 'system' ? 'Sistem (' + resolvedTheme + ')' : theme === 'dark' ? 'Mode Malam' : 'Mode Terang'}`}
+              aria-label="Ganti Tema"
+            >
+              <span className="material-symbols-outlined text-[19px]">
+                {resolvedTheme === 'dark' ? 'light_mode' : 'dark_mode'}
+              </span>
+            </button>
+
+            <div className="relative" ref={userMenuRef}>
+              {user ? (
+                <button
+                  type="button"
+                  onClick={() => setShowUserMenu((prev) => !prev)}
+                  className="flex items-center gap-2 pl-1.5 pr-2.5 py-1.5 rounded-xl border border-surface-border bg-surface-container-lowest hover:bg-surface-container transition-colors cursor-pointer"
+                >
+                  <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#5BB4FF] to-[#1F84E0] text-white flex items-center justify-center font-bold text-xs">
+                    {user.name ? user.name[0].toUpperCase() : 'U'}
                   </div>
-                  <p className="text-xs text-secondary truncate">{user.email}</p>
+                  <span className="hidden sm:inline text-xs font-semibold text-on-surface max-w-[90px] truncate">
+                    {user.name?.split(' ')[0] || 'Peserta'}
+                  </span>
+                  <span className="material-symbols-outlined text-[16px] text-secondary">
+                    expand_more
+                  </span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => navigate('/login')}
+                  className="btn-secondary py-2 px-3.5 text-[13px]"
+                >
+                  Masuk
+                </button>
+              )}
+
+              {showUserMenu && user && (
+                <div className="absolute right-0 mt-2 w-64 bg-surface-container-lowest border border-surface-border rounded-2xl shadow-ticket py-2 z-50">
+                  <div className="px-4 py-2.5 border-b border-surface-border space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-semibold text-sm text-on-surface truncate">{user.name || 'Pengguna'}</p>
+                      <span
+                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${
+                          userRole === 'ADMIN'
+                            ? 'bg-primary text-on-primary'
+                            : 'bg-surface-container text-accent-strong'
+                        }`}
+                      >
+                        {userRole}
+                      </span>
+                    </div>
+                    <p className="text-xs text-secondary truncate">{user.email}</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => navigate('/settings')}
+                    className="w-full text-left px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container flex items-center gap-2.5 cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[18px] text-sky-brand">settings</span>
+                    <span>Koneksi Database &amp; AI</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await signOut();
+                      navigate('/login', { replace: true });
+                    }}
+                    className="w-full text-left px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container flex items-center gap-2.5 cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[18px] text-sky-brand">sync_alt</span>
+                    <span>Ganti Akun</span>
+                  </button>
+
+                  <div className="border-t border-surface-border my-1" />
+
+                  <button
+                    type="button"
+                    onClick={() => signOut()}
+                    className="w-full text-left px-4 py-2.5 text-sm text-status-danger hover:bg-twk-soft flex items-center gap-2.5 cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">logout</span>
+                    <span>Keluar Akun</span>
+                  </button>
                 </div>
+              )}
+            </div>
 
-                <button
-                  onClick={() => navigate('/settings')}
-                  className="w-full text-left px-4 py-2 text-sm text-on-surface hover:bg-surface-container flex items-center gap-2"
-                >
-                  <span className="material-symbols-outlined text-[18px]">settings</span>
-                  <span>Koneksi Database & AI</span>
-                </button>
-
-                <button
-                  onClick={async () => {
-                    await signOut();
-                    navigate('/', { replace: true });
-                  }}
-                  className="w-full text-left px-4 py-2 text-sm text-on-surface hover:bg-surface-container flex items-center gap-2"
-                >
-                  <span className="material-symbols-outlined text-[18px]">sync_alt</span>
-                  <span>Ganti Akun / Login Lain</span>
-                </button>
-
-                <div className="border-t border-surface-border my-1"></div>
-
-                <button
-                  onClick={() => signOut()}
-                  className="w-full text-left px-4 py-2 text-sm text-error hover:bg-error-container/30 flex items-center gap-2"
-                >
-                  <span className="material-symbols-outlined text-[18px]">logout</span>
-                  <span>Keluar Akun</span>
-                </button>
-              </div>
-            )}
+            <button
+              type="button"
+              onClick={() => navigate('/simulasi-cat')}
+              className="btn-primary py-2 px-4 text-[13px] hidden sm:inline-flex"
+            >
+              <span>Mulai Try Out</span>
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Auth Modal */}
       {showAuthModal && <AuthModal onClose={() => setShowAuthModal(false)} />}
     </>
   );

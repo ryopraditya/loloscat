@@ -1,0 +1,567 @@
+{
+  "exam_type": "SKD",
+  "category": "TKP",
+  "sub_topic": "jejaring_kerja",
+  "questions": [
+    {
+      "id": "tkp-jej-001",
+      "question": "Sinta memiliki keahlian menata dan mendekorasi ruang untuk kegiatan pesta. Teman-temannya yang menjadi panitia PENSI di sekolah kesulitan mendekorasi ruangan. Mereka ingin menyewa ahli dekor, tetapi biayanya tidak cukup. Sinta sendiri tidak tergabung dalam kepanitiaan. Apa yang sebaiknya dilakukan Sinta?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminjamkan buku tentang teknik dekorasi agar dipelajari sendiri oleh panitia.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Membantu panitia mendekorasi ruangan sampai ruangan siap digunakan.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Membantu mendekorasi ruangan karena guru pasti akan bangga dengan dirinya.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Membantu panitia untuk mendekorasi ruangan karena diperintahkan oleh guru.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mengajak teman-teman lain untuk membantu mendekorasi ruangan.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Sinta dengan tulus dan sukarela memberikan kontribusi keahliannya untuk membantu kepanitiaan sekolah hingga dekorasi tuntas.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-002",
+      "question": "Dea membaca informasi lomba menulis di surat kabar. Sahabatnya yang benama Lintang juga memilik hobi menulis. Akan tetapi, jika sahabatnya mengirimkan naskah tulisan, hal itu akan memperkecil kesempatannya untuk menang karena sahabatnya lebih baik dalam hal menulis. Dea sebaiknya...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Hanya akan memberikan informasi ketika sahabatnya menanyakannya",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Mengajak Lintang untuk mengirimkan naskah dan bertukar tulisan untuk mengevaluasi kelemahan dalam penulisan",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Memberikan informasi mengenai lomba agar sahabatnya juga dapat mengikutinya",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Menyimpan informasi tersebut agar ia memiliki peluang menang lebih tinggi",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Meminta Lintang untuk mencari informasi yang lebih lengkap mengenai lomba di surat kabar yang ia tunjukkan",
+          "score": 3
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Dea mengedepankan semangat persahabatan dan kolaborasi suportif dengan mengajak sahabatnya bertukar tulisan guna saling mengevaluasi dan berkembang bersama.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-003",
+      "question": "Andi mendapatkan tugas untuk menjadi ketua dalam acara panggung gembira di kampungnya. Dia membutuhkan berbagai perlengkapan dengan biaya yang besar. Sementara itu, dana yang dimiliki tidak mencukupi. Oleh karena itu, sebaiknya Andi...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Berusaha secara mandiri menyelesaikan tugas sebaik mungkin dan tidak perlu meminta pertimbangan warga lainnya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Melaksanakan tugas dengan membelanjakan dana seadanya tanpa banyak bertanya",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Merencanakan pertemuan dengan warga jika tidak menemukan solusi mengenai pendanaan acara",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Membangun dialog dengan warga secara intensif untuk mendapatkan cara menambah dana",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Menceritakan permasalahan kekurangan dana kepada warga agar warga mengerti kesulitannya",
+          "score": 3
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Andi membangun komunikasi dan kemitraan intensif dengan warga untuk bermusyawarah mencari alternatif penggalangan dana.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-004",
+      "question": "Pada saat pemilihan, Pak Sabar terpilih menjadi ketua RT. Pak Sabar ingin menolak karena dia sangat sibuk dengan pekerjaan di kantornya, tetapi warga tetap menghendaki Pak Sabar menjadi ketua RT. Menghadapi situasi tersebut, Pak Sabar sebaiknya...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Berpikir bahwa para tetangga telah memaksakan kehendak kepada Pak Sabar unntuk menjadi ketua RT",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Menunjukkan sikap yang tidak bersahabat kepada para tetangga yang telah memilihnya menjadi ketua RT",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Memberikan alasan kesibukan dalam pekerjaan untuk membatalkan putusan warga memilihnya menjadi ketua RT",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Meyakiknkan diri untuk menjalankan dengan sebaik-baiknya hasil putusan pemilihan ketua RT yang telah disepakati warga",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menerima proses demokrasi yang ada dan aktif meyakinkan warga bahwa mereka bisa mencapai tujuan bersama",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Pak Sabar menghargai kepercayaan warga secara demokratis dan memotivasi seluruh warga untuk bersama-sama bergotong royong mencapai kemajuan lingkungan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-005",
+      "question": "Rian bercita-cita menjadi musisi profesional. Orang tua Rian mendukung anaknya dengan membelikan alat musik dan menyediakan studio untuk latihan. Walaupun demikian, Rian tetap merasa kesulitan mengembangkan bakat karena selama ini ia berlatih musik sendirian. Sebaiknya Rian...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Terbuka pada ajakan orang lain jika ada yang mengajaknya berlatih bersama",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Menawari teman dan tetangganya untuk berlatih musik di studio yang ia miliki",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mengundang teman-temannya untuk berlatih bersama dengan imbalan tertentu",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mencari alternatif cara yang bisa dilakukan untuk mengembangkan kemampuannya bermain musik",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Membentuk grup band yang secara rutin berlatih untuk mengembangkan bakat bermusik yang dimiliki.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Rian berinisiatif membangun jejaring relasi dengan membentuk grup musik bersama rekan-rekannya agar kemampuan bermusiknya terasah secara kolektif.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-006",
+      "question": "Perayaan ulang tahun sekolah Edo direncanakan meriah dengan mengundang artis ibu kota. Namun, keterbatasan dana menjadi hambatan yang tidak bisa dihindari. Sebagai ketua panitia perayaan ulang tahun sekolah, Edo sebaiknya...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menjalankan tugasnya dengan mencari tambahan dana semaksimal mungkin walaupun tidak dibantu oleh para anggotanya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Aktif membangun kerja sama dengan pihak-pihak yang selama ini belum pernah dilibatkan dalam penggalangan dana",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Menerima tawaran bantuan bila ada pihak yang menawarkan bantuan untuk pelaksanaan perayaan ulang tahun sekolah",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menggerakkan semua panitia dalam menggalang dana dari para donator, baik donator yang lama maupun yang baru",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Aktif menghubungi donator-donatur yang sebelumnya berperan serta dalam setiap kegiatan sekolah diadakan",
+          "score": 3
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Edo menggerakkan seluruh anggota panitia untuk memperluas jangkauan kerja sama sponsorship kepada donatur lama maupun mitra baru secara terorganisir.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-007",
+      "question": "Sekolah Farhan akan mengadakan acara perkemahan di lokasi yang telah diputuskan dalam rapat guru. Farhan merasa tidak nyaman dengan lokasi tersebut. Untuk menghadapi hal itu, sebaiknya Farhan berpikir bahwa...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyetujui lokasi hasil keputusan rapat mungkin akan lebih baik baginya.",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Acara kemah bisa dilaksanakan untuk kebersamaan walaupun kurang nyaman dengan lokasi yang telah ditetapkan.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Perkemahan bisa dilaksanakan jika diadakan rapat dengar pendapat antara guru dan murid tentang penentuan lokasi",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Dia tidak perlu berpartisipasi dalam kegiatan perkemahan karena memang tidak wajib.",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Keikutsertaan semua pihak menjadi faktor utama untuk membangun kebersamaan.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Farhan memandang pentingnya komunikasi dua arah dan ruang musyawarah yang partisipatif antara pihak sekolah dan siswa demi kesuksesan bersama.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-008",
+      "question": "Antik mengikuti kompetisi hibah penulisan buku. Salah satu syarat yang harus dipenuhi adalah menyediakan dua reviewer eksternal. Antik merasa kesulitan mendapatkan reviewer karena salah satu kawan yang telah dihubungi menyatakan tidak sanggup. Langkah yang sebaiknya Antik lakukan adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menghubungi rekan yang lain yang mungkin bisa membantu setelah ada surat teguran dari penyandang dana hibah",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Mengundurkan diri dari kompetisi hibah penulisan buku daripada kesulitan saat mengerjakan",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Bercerita pada kawan lain tentang kesulitannya tanpa mengharapkan bantuan untuk mendapatkan reviewer",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menghubungi rekan dan meminta kesediaanya menjadi reviewer",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Ketika mendekati tenggat (deadline), ia akan meminta rekannya untuk membantu mencari reviewer",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Antik tidak menyerah dan proaktif memanfaatkan relasi profesionalnya untuk segera menghubungi kolega lain yang kompeten sebagai reviewer.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-009",
+      "question": "Hannan yang sudah berpengalaman bekerja selama 4 tahun di bagian keuangan baru saja diterima kerja di perusahaan properti. Meskipun perusahaannya cukup bagus, Hannan melihat banyak kelemahan di manajemen keuangannya. Dengan pengalaman kerjanya tindakan Hannan adalah....",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Berbagi pengalaman agar berguna bagi perbaikan manajemen keuangan",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Mau berbagi keuangan jika memang permasalahnnya cukup genting saja",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menyampaikan pengalamannya dalam pemecahan masalah keuangan jika diminta oleh atasan",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Secara aktif menawarkan diri berbagi pengalaman agar sistem dan kerja sama di keuangan lebih solid",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Tidak sok tahu dengan masalah yang ada, cukup melaksanakan tugas yang diberikan",
+          "score": 1
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Hannan proaktif berkontribusi positif dengan membagikan keahliannya agar terbangun sistem kerja sama tim keuangan yang lebih solid dan akuntabel.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-010",
+      "question": "Sekolah inklusi X menjajaki kerjasama dengan Fakultas Psikologi X untuk pelatihan guru inklusi. Sekolah memilih fakultas tersebut karena reputasinya. Namun fakultas psikologi perlu keseriusan sekolah yang mau mengikuti program pelatihan. Sikap pengelola inklusi fakultas adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memandang bahwa kerja sama dengan sekolah inklusi memungkinkan untuk dilakukan jika ada kesepakatan bidang kerjasamanya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menganggap bahwa kerja sama tersebut akan memberikan dampak negatif jika sekolah inklusi tidak serius menjalankannya",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Memandang kerja sama dengan sekolah inklusi sebagai faktor utama untuk para dosen di fakultas tersebut menerapkan dan mengembangkan ilmu inklusi di sekolah",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Memandang kerja sama dengan sekolah inklusi merupakan hal yang penting mengingat sebagai pengabdian masyarakat dari fakultas",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Memandang bahwa jika ada keseungguhan dari sekolah inklusi, fakultas dapat membina kerjasama yang sinergis",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Melihat kerja sama kelembagaan sebagai peluang strategis yang saling menguntungkan (simbiosis mutualisme) untuk hilirisasi dan penerapan keilmuan dosen di lapangan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-011",
+      "question": "Fakultas Peternakan mengembangkan usaha penjualan produk olahan ternak. Kardiman, selaku direktur dalam unit usaha ini, ingin melibatkan mahasiswa dalam program ini. Pengumuman telah dibuat, tetapi tidak ada mahasiswa yang mendaftar diri. Apa langkah yang seharusnya diambil Kardiman?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengubah strategi perekrutan dan berkoordinasi dengan Ketua unit mahasiswa agar terlibat dalam kegiatan ini",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mempromosikan program di setiap kegiatan mahasiswa",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Mewajibkan mahasiswa membeli produk yang ada",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menunggu secara pasif kehadiran mahasiswa untuk mendaftarkan diri",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Mengubah strategi agar mahasiswa tertarik terlibat dalam kegiatan ini",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Kardiman mengevaluasi pendekatan dengan menggandeng pimpinan organisasi kemahasiswaan untuk menjalin kemitraan rekrutmen yang efektif.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-012",
+      "question": "Garin adalah seorang yang gemar mengumpulkan informasi terkait pekerjaan. Tidak ada prosedur yang tidak diketahuinya. Dia mengetahui banyak informasi penting yang bisa memudahkan pekerjaan banyak orang. Bagaimana sebaiknya sikap Garin?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memberikan informasi kepada rekannya untuk membantu permasalahan-permasalahan mereka hingga teratasi",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Aktif membantu orang-orang dengan informasi yang dimiliki untuk membangun jejaring kerja sama yang luas",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menyimpan informasi itu untuk dirinya sendiri agar hanya dirinya yang dapat melakukan banyak hal",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Memberikan informasi yang sekiranya dibutuhkan oleh rekan-rekannya tetapi seperlunya saja",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Tidak berkeberatan untuk memberikan informasi kepada rekannya, tetapi sebaiknya hanya bila diminta",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Garin memanfaatkan pengetahuan dan wawasannya secara aktif untuk membantu sesama sekaligus memperluas jaringan relasi kolaboratif.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-013",
+      "question": "Wati baru saja mutasi naik jabatan setelah lama menduduki posisi supervisor. Saat ini ada beberapa supervisor baru di tempat kerjanya. Salah satu dari supervisor baru tersebut adalah teman lama yang dikenal sering membuat masalah dalam pekerjaan. Apa yang Wati lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memberikan arahan pada supervisor baru karena merupakan kewajibannya",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Membagi pengalaman jika supervisor baru mengubah sikapnya menjadi lebih baik",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menghindari memberikan arahan tugas pada supervisor baru dengan alasan bukan tugasnya",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Memberikan contoh bagaimana mengarahkan supervisor baru agar perusahaan lebih maju",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Membantu supervisor baru secara sukarela agar dapat bertugas dengan baik",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Wati bersikap suportif dan profesional tanpa prasangka dengan sukarela mendampingi dan membina para supervisor baru demi kemajuan perusahaan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-014",
+      "question": "Sebagai manajer pemasaran, Merry dipromosikan menjadi wakil direktur karena menunjukan loyalitas dan kemampuan. Namun, ada manajer lain yang keberatan karena merasa lebih berpengalaman dan berprestasi daripada Merry. Karena itu dia merasa lebih berhak dipromosikan. Jika anda sebagai Merry, yang anda lakukan adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menerima promosi yang ada dan menunjukan berbagai kelemahan manajer yang mengajukan keberatan",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Melihat keberatan manajer lain sebagai bentuk iri hati yang tidak produktif bagi perusahaan",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mengerjakan perintah dari pimpinan dalam segala situasi dan kondisi demi kemajuan karier saya",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Tetap patuh menjalankan amanah yang diberikan dan menyerahkan keberatan yang ada kepada pihak yang berwewenang",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menerima promosi yang ada sebagai jalan untuk mengembangkan kerja sama yang sinergis dengan semua manajer",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Merry merangkul seluruh manajer dan menjadikannya momentum kepemimpinan untuk membangun ekosistem kerja sama yang sinergis dan harmonis.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-015",
+      "question": "Burhan adalah penyuplai daging ayam kampung untuk beberapa restoran. Burhan kesulitan memenuhi meningkatnya jumlah permintaan daging ayam kampung karena sulitnya mencari pekerja yang terampil. Apa yang sebaiknya dilakukan Burhan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Turun langsung ke tempat usahanya untuk mengerjakan berbagai pekerjaan yang tidak lagi sanggup dikerjakan oleh para pekerjannya",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Aktif membangun hubungan dengan siapa saja untuk mencari peluang-peluang kerja sama yang meringankan beban usahanya",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Menerima bila ada tawaran kerja sama yang dapat membantunya meringankan permasalahan supply-demand dalam usahanya",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mencari peluang-peluang kerja sama yang dapat membantu meringankan permasalahan usahanya ke pihak-pihak yang telah dikenal",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Aktif membangun hubungan dengan siapa saja sekaligus memperkuat hubungan yang telah ada untuk menemukan berbagai peluang kerja sama",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Burhan memperluas kemitraan baru sekaligus memperkokoh jaringan peternak/mitra kerja yang telah ada guna mengatasi kendala rantai pasok usaha.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-016",
+      "question": "Terjadi perbedaan pendapat yang cukup sengit antara Unit Kearsipan dan Unit Keuangan mengenai penentuan jangka simpan (retensi) berkas bukti transaksi anggaran sebelum dimusnahkan. Selaku arsiparis penilai, sikap Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Membiarkan kedua pihak berdebat sampai salah satu pihak mengalah sendiri.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Memfasilitasi forum diskusi bersama dengan merujuk pada pedoman JRA Keuangan dan peraturan BPK/Kemenkeu sebagai acuan objektif penetapan retensi.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Mengikuti sepenuhnya kemauan Unit Keuangan karena mereka yang memiliki dokumen.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Memaksakan kehendak Unit Kearsipan tanpa mempertimbangkan kebutuhan audit keuangan.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Menyerahkan seluruh keputusan kepada atasan tanpa memberikan telaah regulasi.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Opsi B berbobot skor 5: Menunjukkan kompetensi problem solving berbasis regulasi, kepemimpinan kolaboratif, serta kemampuan mediasi profesional tanpa ego sektoral.",
+      "difficulty": "medium"
+    }
+  ]
+}

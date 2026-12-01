@@ -1,0 +1,567 @@
+{
+  "exam_type": "SKD",
+  "category": "TKP",
+  "sub_topic": "profesionalisme",
+  "questions": [
+    {
+      "id": "tkp-pro-001",
+      "question": "Sebagai sosok yang disegani dan dapat diandalkan, Hasan terpilih sebagai ketua karang taruna di desanya. Setelah resmi menjabat, ia bertugas membuat susunan pengurus baru dalam waktu sebulan. Tindakan Hasan adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "meminta arahan dari ketua sebelumnya, kemudian mendiskusikan dengan anggota secara terbuka",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "menyusun kepengurusan bersama dengan teman-teman dekatnya karena sudah saling terbiasa bersama-sama",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "membebaskan kepada siapa pun yang berminat menjadi pengurus untuk bergabung pada periode kepengurusan tahun ini",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "memberikan kesempatan secara terbuka, kemudian melalui aklamasi memilih pengurus lainnya sesuai dengan kemampuan masing-masing",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "memberikan kesempatan yang sama bagi setiap anggota yang hendak mencalonkan diri, kemudian pemilihan dilakukan secara musyawarah mufakat",
+          "score": 4
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Hasan terpilih menjadi seorang pemimpin. Setelah resmi menjabat, Hasan bertugas membuat susunan pengurus baru. Hasan memilih anggotanya sesuai dengan kapasitas dan kemampuan masing-masing secara objektif, bukan karena hubungan kedekatan pribadi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-002",
+      "question": "Anik adalah karyawan yang bertugas melayani keperluan masyarakat di kantor kelurahan. Suatu hari, anak bungsunya sakit dan harus segera dibawa ke rumah sakit. Pada saat yang bersamaan, masih ada tugas penting yang harus ia selesaikan pada hari tersebut. Apa yang sebaiknya Anik lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengerjakan satu per satu tugas yang harus diselesaikan pada hari itu sebisanya, sekalipun hati tidak tenang.",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Memilah tugas kantor yang dapat ia bawa pulang dan menyelesaikannya di rumah.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Memilah pekerjaan yang harus ia selesaikan pada hari itu dan yang dapat diteruskan keesokan hari, lalu menuntaskannya.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Meminta pertolongan keluarga dekat untuk mengawasi anak dan meminta bantuan kolega untuk bersama-sama menyelesaikan pekerjaan.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengerjakan tugas secepat mungkin agar dapat segera pulang dan mengantar anak ke rumah sakit.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Anik diperhadapkan dua masalah penting: tugas kantor dan anak sakit. Tuntaskan pekerjaan di kantor sesegera dan seoptimal mungkin, lalu meminta izin pulang untuk menyelesaikan urusan darurat keluarga.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-003",
+      "question": "Salma sebagai ketua kelompok sedang memimpin jalannya pertemuan untuk membahas tugas dari dosen yang harus dikumpulkan satu minggu dari sekarang. Salah satu anggota kelompok tidak hadir pada saat itu, yang dilakukan Salma adalah....",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengerjakan tugas dengan apa adanya sesuai kemampuan setiap anggota kelompok",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Mengerjakan tugas sesuai dengan suasana hati anggota kelompok",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Tetap melakukan diskusi kelompok dan pengerjaan tugas tanpa menunggu anggota yang tidak hadir",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Mengonfirmasi alasan ketidakhadiran anggota kelompok",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Membagi tugas setiap anggota kelompok dengan tetap secara aktif menghubungi teman yang tidak hadir",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Sebagai ketua kelompok, segera tuntaskan pekerjaan dengan membaginya secara proporsional ke seluruh anggota dan tetap aktif berkoordinasi dengan anggota yang tidak hadir.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-004",
+      "question": "Bobi adalah karyawan tetap di bagian humas. Pada hari Sabtu dan Minggu ia bekerja sebagai jurnalis. Suatu saat ia mendapatkan tugas untuk menulis tiga berita dengan batas waktu saat hari kerja. Apa yang perlu dilakukan oleh Bobi?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menulis berita sampai selesai meski mengorbankan waktu kerjanya sebagai karyawan",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menulis berita yang disukai saja supaya dapat mencapai target maksimal",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Merencanakan tema berita dan mencari bahan dengan tetap mengelola waktu",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menulis topik berita yang ringan, tetapi tetap menarik agar lebih mudah dikerjakan",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Fokus menyelesaikan tugas berita tepat waktu dengan mencari ide dari media sosial",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Bobi harus mampu merencanakan dan mengelola waktunya dengan baik agar tugas sampingan dapat diselesaikan tanpa mengorbankan tanggung jawab pekerjaan utamanya sebagai karyawan humas.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-005",
+      "question": "Yudi bekerja sebagai staf customer service pada perusahaan di bidang jasa yang mengutamakan kepuasan pelanggan. Dalam beberapa bulan terakhir ditemukan keluhan dari para pelanggan terkait dengan waktu pelayanan yang menjadi lambat. Apa yang sebaiknya dilakukan Yudi?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Berupaya untuk menjawab satu persatu keluhan pelanggan yang datang dengan penuh kesabaran",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Tetap melanjutkan pelayanan seperti biasanya karena menyadari bahwa tidak semua pelanggan bisa dipuaskan",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Memperbaiki layanan jasa untuk pelanggan yang mengeluh agar tidak sampai tersiar di media sosial",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Membuat survei kepuasan pelanggan dan datanya dapat digunakan untuk meningkatkan kualitas layanan secara konsisten",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Secara berkala, minimal sebulan sekali melakukan evaluasi kinerja karyawan untuk mengoptimalkan kepuasan pelanggan",
+          "score": 2
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Sebagai staf frontliner/CS (bukan pimpinan), peran langsung Yudi adalah memberikan pelayanan prima dengan merespons setiap keluhan pelanggan secara sabar, ramah, dan penuh tanggung jawab.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-006",
+      "question": "Seminggu lagi akan ada kunjungan dari wali kota. Fatima sebagai anggota OSIS diminta untuk membantu guru menyiapkan beberapa acara sambutan, padahal Fatima juga sedang menyiapkan acara hari Kartini. Tindakan Fatima adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "berdiskusi pada guru sehingga bisa berimprovisasi jika ada perubahan di lapangan",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "membantu guru menyiapkan acara sambutan sesuai dengan kemampuannya",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "membagi tugas dengan anggota lain dan menyiapkan rencana alternatif untuk kedua agenda yang ada",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "membuat rencana kegiatan saat tamu datang dan menyiapkan kunjungan ke beberapa tempat yang ada di lingkungan sekolah",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "membuat daftar keperluan yang harus disiapkan saat acara penyambutan dan kegiatan peringatan hari Kartini",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Fatima membagi tugas secara efektif bersama anggota lain serta menyusun rencana alternatif agar kedua agenda organisasi dapat berjalan sukses dan tuntas.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-007",
+      "question": "Sejak kepala kantor berganti, Amrizal sering habis waktunya hanya untuk memeriksa barang keluar-masuk. Sementara itu, ia merasa tidak terlalu ahli di bidang tersebut. Amrizal sebaiknya...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Belajar dari pengalaman sekaligus mencari referensi daring mengenai cara efektif memantau pergerakan barang",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Mempelajari prosedur standar keluar-masuk barang dengan lebih baik demi peningkatan kualitas kerja.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Tetap mengerjakan sesuai penugasan kantor sekalipun tidak dapat menjamin kualitas hasilnya",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menerima hal tersebut sebagai tugasnya dan mencoba selalu tuntas melakukan apa yang diperintahkan",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Memprioritaskan penyelesaian pemeriksaan barang untuk barang-barang tertentu yang berharga tinggi",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Sebagai pegawai profesional, Amrizal berinisiatif mempelajari standar operasional prosedur (SOP) keluar-masuk barang agar dapat meningkatkan kompetensi dan kualitas hasil kerjanya.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-008",
+      "question": "Maya sudah mengajukan surat cuti untuk minggu depan, tetapi Kepala Sekolah mengingatkan bahwa ada beberapa tugas yang harus diselesaikan bulan ini. Apa yang harus saya lakukan jika saya sebagai Maya?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sambil mengambil cuti, saya mengerjakan tugas tersebut.",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Saya petakan tugas-tugas yang harus diselesaikan sebelum dan sesudah cuti.",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Saya susun strategi penyelesaian sehingga semua tugas bisa selesai.",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Saya kerjakan tugas setelah cuti selesai.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Saya tetap cuti karena sudah menjadi hak saya.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Maya menyusun strategi manajemen kerja yang efektif sehingga seluruh tanggung jawab tugas dapat dituntaskan sebelum masa cuti dimulai tanpa menunda kewajiban.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-009",
+      "question": "Mia ditugasi membuat rencana 17 Agustus di lingkungan RT dan acara tersebut harus berbeda dari tahun-tahun sebelumnya. Apa yang seharusnya dilakukan Mia?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengerjakan dan memutuskan sendiri rencana acara tersebut agar dapat berjalan dengan baik.",
+          "score": 4
+        },
+        {
+          "key": "B",
+          "text": "Mengidentifikasi kebutuhan yang akan diperlukan dalam acara tersebut.",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Mempelajari acara tahun sebelumnya dan membuat ulang rencana tahun ini.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menggunakan bentuk kegiatan tahun sebelumnya dengan mengubah beberapa hal.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Membuat tim yang terdiri atas anak-anak muda dan mendorong setiap orang memberikan ide.",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Mia membentuk tim kerja kepemudaan dan mendorong *brainstorming* ide-ide baru yang inovatif dan segar agar acara 17 Agustus lebih bervariasi dan meriah.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-010",
+      "question": "Ratna merupakan kapten tim futsal putri yang dimiliki karang taruna yang sore ini akan mengikuti turnamen tingkat kota. Namun, adik Ratna meminta untuk diantarkan ke dokter karena sakit perut, padahal Ratna harus segera berangkat ke lokasi pertandingan. Apakah yang dilakukan Ratna?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Meninggalkan adiknya untuk berangkat mengikuti turnamen.",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Mengantar adiknya ke rumah sakit tanpa memberi tahu teman satu timnya.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Mencari kerabat yang bersedia mengantarkan adiknya supaya dia bisa berkonsentrasi pada pertandingan.",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menelpon manajer tim dan menceritakan kondisinya untuk mencari solusi alternatif.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Pergi ke rumah sakit dengan tergesa-gesa kemudian langsung ke arena pertandingan.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Ratna mencari solusi taktis dengan meminta bantuan kerabat untuk mengantar adik ke dokter sehingga kedua urusan penting teratasi dan ia tetap dapat memimpin tim futsal secara profesional.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-011",
+      "question": "Haris mendapat surat peringatan karena sering terlambat datang ke kantor. Untuk memperbaiki kedisiplinan Haris, atasan memberikan tugas tambahan yang harus diselesaikan setiap harinya. Tindakan Haris selanjutnya adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengerjakan tugas tambahan dulu agar tidak terkena surat peringatan lagi",
+          "score": 3
+        },
+        {
+          "key": "B",
+          "text": "Membuat daftar kerja harian dan tambahan serta menyelesaikan sesuai prioritas",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mengabaikan tugas tambahan, tetapi tetap mengerjakan tugas sehari-hari",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Mengerjakan pekerjaan tambahan pada saat waktu luang",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menyadari kesalahan, melakukan tugas tambahan, dan mengoptimalkan jam kerja",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Haris menunjukkan kedewasaan dan profesionalisme dengan mengakui kesalahan, menerima sanksi tugas tambahan secara bertanggung jawab, dan mengoptimalkan jam kerja kantor.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-012",
+      "question": "Purnomo merupakan kepala bagian produksi. Setiap hari pesanan makanan meningkat, tetapi belum ditunjang dengan tenaga kerja dan cara kerja bagian produksi yang memadai. Akibatnya produksi sering terlambat memenuhi pesanan. Apa yang perlu dilakukan Purnomo?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Tetap bekerja seperti biasanya dengan target jumlah yang sama",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menambah jam kerja dan manambah SDM harian",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Mengubah cara kerja yang tidak efisien dan mengantinya dengan yang baru",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Mengajak staf produksi untuk memberikan masukan guna mempercepat produksi",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Mengamati cara kerja bagian produksi yang kurang efektif",
+          "score": 2
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Sebagai kepala bagian produksi, Purnomo harus mengambil langkah strategis dengan mengevaluasi dan merombak alur kerja yang tidak efisien menjadi metode kerja baru yang lebih produktif.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-013",
+      "question": "Direksi meminta Randy untuk memimpin langsung tim pembuka pasar di komunitas elite. Sementara itu, Randy sedang sibuk menyelesaikan rencana detail kegiatan promosi produk baru untuk kalangan menengah ke atas. Apa yang sebaiknya Randy lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminta staf khusus untuk menyelesaikan rencana promosi, sementara ia fokus merekrut anggota tim pembuka pasar",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menyelenggarakan pelatihan intensif untuk membangun kapasitas kerja tim secara khusus sebelum mulai bekerja di lapangan",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Melatih tim agar paham dan mampu mencapai target kerja sesuai dengan proposal yang ia buat",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Membangun komunikasi yang dapat memberikan evaluasi capaian nyata setiap anggota tim yang di bawah tanggung jawabnya",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menjadwalkan evaluasi berkala capaian kerja tim berdasarkan kemampuan dan jadwal kerja",
+          "score": 1
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Randy sigap merespons instruksi direksi dengan mendelegasikan penyelesaian rencana promosi kepada staf khusus yang kompeten agar ia dapat fokus memimpin tim baru.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-014",
+      "question": "Hari ini anda ditugasi untuk menggantikan atasan menghadiri seminar. Sementara itu, pada saat yang sama ada surat penawaran yang harus dikirimkan kepada klien. Apa yang anda lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengikuti seminar sambil membuat surat penawaran untuk klien",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Membuat surat penawaran untuk klien apa adanya karena waktu mendesak",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Berkoordinasi dengan tim agar menyusun surat penawaran dan menghadiri seminar",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Membuat surat penawaran secara teliti dan menyerahkannya kepada klien secepatnya",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Mengelola waktu dengan baik untuk menyelesaikan laporan dan mengikuti seminar",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Melaksanakan mandat atasan untuk menghadiri seminar sembari berkoordinasi solid dengan tim kerja untuk menyelesaikan dan mengirim surat penawaran klien.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-015",
+      "question": "Eli, kepala program studi sedang membuat rencana strategis lima tahunan prodi yang dipimpinannya. Rencana strategis tersebut harus segera dikumpulkan ke fakultas 2 minggu lagi, sedangkan tugas manajemen Eli yang lain juga menumpuk. Apa yang akan Eli lakukan?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memetakan rencana jangka pendek sampai dengan jangka panjang dengan baik tentang rencana kegiatan.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Merencanakan untuk membuat prioritas pengerjaan tugas sesuai dengan kondisi yang ada di lapangan.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Melakukan kolaborasi dengan tim agar mendapatkan pertimbangan yang banyak tentang isi rencana",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Mengerjakan sesuai dengan kebutuhan program studi berdasarkan pada rencana yang lalu",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Melakukan perencanaan terhadap kegiatan yang akan dilakukan oleh Eli dengan dibantu oleh tim",
+          "score": 4
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Eli melakukan kolaborasi aktif dengan tim dosen/staf untuk menyusun rencana strategis agar mendapatkan masukan komprehensif dan selesai tepat waktu.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-016",
+      "question": "Seorang pihak ketiga yang sedang mengurus pencarian arsip warkah tanah lama di depo arsip memberikan amplop berisi uang transport sebagai tanda terima kasih karena berkasnya berhasil ditemukan cepat. Sikap Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menerimanya karena menganggap itu bentuk apresiasi sukarela dan tidak meminta.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menolak secara sopan dan tegas dengan menjelaskan bahwa penemuan berkas adalah kewajiban standar layanan yang bebas biaya tambahan.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menerima amplop tersebut lalu mendonasikannya ke kas masjid kantor.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menolak di depan umum namun meminta ditransfer langsung secara pribadi.",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Menolak dan memarahi pihak ketiga tersebut karena dianggap menghina integritas.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Opsi B berbobot skor 5: Integritas tinggi dan anti-gratifikasi, menolak dengan santun tanpa arogansi, serta memberikan edukasi standar integritas pelayanan publik.",
+      "difficulty": "medium"
+    }
+  ]
+}
