@@ -156,8 +156,20 @@ CREATE TABLE IF NOT EXISTS public.leaderboard_entries (
     total_score INTEGER NOT NULL DEFAULT 0,
     is_passed BOOLEAN NOT NULL DEFAULT false,
     time_spent_seconds INTEGER NOT NULL DEFAULT 0,
-    completed_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
+    completed_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now()),
+    anticheat_verified BOOLEAN NOT NULL DEFAULT true,
+    integrity_score INTEGER NOT NULL DEFAULT 100,
+    tab_switch_count INTEGER NOT NULL DEFAULT 0,
+    fullscreen_exit_count INTEGER NOT NULL DEFAULT 0,
+    pause_count INTEGER NOT NULL DEFAULT 0
 );
+
+ALTER TABLE public.leaderboard_entries
+    ADD COLUMN IF NOT EXISTS anticheat_verified BOOLEAN NOT NULL DEFAULT true,
+    ADD COLUMN IF NOT EXISTS integrity_score INTEGER NOT NULL DEFAULT 100,
+    ADD COLUMN IF NOT EXISTS tab_switch_count INTEGER NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS fullscreen_exit_count INTEGER NOT NULL DEFAULT 0,
+    ADD COLUMN IF NOT EXISTS pause_count INTEGER NOT NULL DEFAULT 0;
 
 -- 8. DUEL MULTIPLAYER ROOMS
 CREATE TABLE IF NOT EXISTS public.duel_rooms (
@@ -323,6 +335,24 @@ CREATE TABLE IF NOT EXISTS public.admin_audit_logs (
     created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
 );
 
+-- 14B. PAUSED EXAM SESSIONS (PER-ACCOUNT RESUME)
+CREATE TABLE IF NOT EXISTS public.exam_sessions (
+    id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
+    user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+    package_id TEXT,
+    package_title VARCHAR(255),
+    category VARCHAR(50) DEFAULT 'SKD',
+    exam_mode VARCHAR(20) NOT NULL DEFAULT 'RANKED',
+    session_payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+    answered_count INTEGER NOT NULL DEFAULT 0,
+    total_questions INTEGER NOT NULL DEFAULT 0,
+    time_left_seconds INTEGER NOT NULL DEFAULT 0,
+    pause_count INTEGER NOT NULL DEFAULT 0,
+    is_paused BOOLEAN NOT NULL DEFAULT true,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now()),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
+);
+
 -- 15. INDEXES
 CREATE INDEX IF NOT EXISTS idx_question_packages_user_id ON public.question_packages(user_id);
 CREATE INDEX IF NOT EXISTS idx_question_packages_status ON public.question_packages(status, is_public);
@@ -340,6 +370,7 @@ CREATE INDEX IF NOT EXISTS idx_user_profiles_email ON public.user_profiles(email
 CREATE INDEX IF NOT EXISTS idx_announcements_active ON public.announcements(is_active, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_question_reports_status ON public.question_reports(status, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_created ON public.admin_audit_logs(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_exam_sessions_user_updated ON public.exam_sessions(user_id, updated_at DESC);
 
 -- 16. DATA API GRANTS
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
@@ -367,7 +398,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON
     public.announcements,
     public.skb_formations,
     public.question_reports,
-    public.admin_audit_logs
+    public.admin_audit_logs,
+    public.exam_sessions
 TO authenticated;
 
 -- 17. ROW-LEVEL SECURITY (RLS)
@@ -385,6 +417,7 @@ ALTER TABLE public.announcements ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.skb_formations ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.question_reports ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.admin_audit_logs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.exam_sessions ENABLE ROW LEVEL SECURITY;
 
 -- QUESTION PACKAGES POLICIES
 DROP POLICY IF EXISTS "question_packages_select" ON public.question_packages;
@@ -791,6 +824,14 @@ CREATE POLICY "admin_audit_logs_admin_only"
     TO authenticated
     USING ((select private.is_admin()))
     WITH CHECK ((select private.is_admin()));
+
+-- EXAM SESSIONS POLICIES (PER-ACCOUNT RESUME)
+DROP POLICY IF EXISTS "exam_sessions_user_or_admin" ON public.exam_sessions;
+CREATE POLICY "exam_sessions_user_or_admin"
+    ON public.exam_sessions FOR ALL
+    TO authenticated
+    USING ((select private.is_admin()) OR (select auth.uid()) = user_id)
+    WITH CHECK ((select private.is_admin()) OR (select auth.uid()) = user_id);
 
 -- 18. STORAGE BUCKET ('exam-assets')
 INSERT INTO storage.buckets (id, name, public)

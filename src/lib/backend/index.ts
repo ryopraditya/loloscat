@@ -18,6 +18,7 @@ export * from './leaderboard';
 export * from './storage';
 export * from './platformConfig';
 export * from './admin';
+export * from './examSessions';
 
 export function initializeLocalData() {
   const storedPkgs = getLocal<QuestionPackage[]>(STORAGE_KEYS.PACKAGES, []);

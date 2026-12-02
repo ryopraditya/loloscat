@@ -35,23 +35,33 @@ export async function getLeaderboardData(): Promise<LeaderboardEntry[]> {
     }
   }
 
-  const mappedUserEntries: LeaderboardEntry[] = userResults.map((res) => ({
-    id: `lead-user-${res.id}`,
-    user_id: res.user_id || currentUser?.id,
-    user_name: currentUser?.name || 'Peserta Aktif (Anda)',
-    user_avatar: currentUser?.name ? currentUser.name[0].toUpperCase() : 'U',
-    user_role: currentUser?.role || 'PESERTA',
-    package_id: res.package_id,
-    package_title: res.package_title || 'Simulasi CAT CPNS',
-    category: res.category,
-    score_twk: res.score_twk,
-    score_tiu: res.score_tiu,
-    score_tkp: res.score_tkp,
-    total_score: res.total_score,
-    is_passed: res.is_passed,
-    time_spent_seconds: res.time_spent_seconds,
-    completed_at: res.completed_at,
-  }));
+  const mappedUserEntries: LeaderboardEntry[] = userResults
+    .filter((res) => {
+      const ac = res.breakdown?.anticheat;
+      return !ac || ac.leaderboardEligible === true;
+    })
+    .map((res) => ({
+      id: `lead-user-${res.id}`,
+      user_id: res.user_id || currentUser?.id,
+      user_name: currentUser?.name || 'Peserta Aktif (Anda)',
+      user_avatar: currentUser?.name ? currentUser.name[0].toUpperCase() : 'U',
+      user_role: currentUser?.role || 'PESERTA',
+      package_id: res.package_id,
+      package_title: res.package_title || 'Simulasi CAT CPNS',
+      category: res.category || 'SKD',
+      score_twk: res.score_twk,
+      score_tiu: res.score_tiu,
+      score_tkp: res.score_tkp,
+      total_score: res.total_score,
+      is_passed: res.is_passed,
+      time_spent_seconds: res.time_spent_seconds,
+      completed_at: res.completed_at || new Date().toISOString(),
+      anticheat_verified: res.breakdown?.anticheat?.verified ?? true,
+      integrity_score: res.breakdown?.anticheat?.integrityScore ?? 100,
+      tab_switch_count: res.breakdown?.anticheat?.tabSwitchCount ?? 0,
+      fullscreen_exit_count: res.breakdown?.anticheat?.fullscreenExitCount ?? 0,
+      pause_count: res.breakdown?.anticheat?.pauseCount ?? 0,
+    }));
 
   const combinedMap = new Map<string, LeaderboardEntry>();
 
@@ -111,6 +121,11 @@ export async function saveLeaderboardEntry(entry: Omit<LeaderboardEntry, 'id'>):
           is_passed: newEntry.is_passed,
           time_spent_seconds: newEntry.time_spent_seconds,
           completed_at: newEntry.completed_at || new Date().toISOString(),
+          anticheat_verified: newEntry.anticheat_verified ?? true,
+          integrity_score: newEntry.integrity_score ?? 100,
+          tab_switch_count: newEntry.tab_switch_count ?? 0,
+          fullscreen_exit_count: newEntry.fullscreen_exit_count ?? 0,
+          pause_count: newEntry.pause_count ?? 0,
         },
       ]);
     } catch (err) {

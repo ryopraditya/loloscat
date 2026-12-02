@@ -55,6 +55,55 @@ export interface QuestionPackage {
   questions?: Question[];
 }
 
+export type ExamMode = 'RANKED' | 'FLEXIBLE';
+
+export interface AntiCheatEvent {
+  type: 'TAB_SWITCH' | 'FULLSCREEN_EXIT' | 'COPY_ATTEMPT' | 'PAUSED' | 'SPEED_ANOMALY';
+  timestamp: string;
+  detail: string;
+}
+
+export interface AntiCheatState {
+  mode: ExamMode;
+  wasFullscreenStarted: boolean;
+  tabSwitchCount: number;
+  fullscreenExitCount: number;
+  copyAttemptCount: number;
+  pauseCount: number;
+  events: AntiCheatEvent[];
+}
+
+export interface AntiCheatReport {
+  mode: ExamMode;
+  verified: boolean;
+  leaderboardEligible: boolean;
+  integrityScore: number;
+  tabSwitchCount: number;
+  fullscreenExitCount: number;
+  copyAttemptCount: number;
+  pauseCount: number;
+  avgSecondsPerQuestion: number;
+  disqualifiedReasons: string[];
+  badgeLabel: string;
+}
+
+export interface PausedExamSession {
+  id: string;
+  userId: string;
+  packageId: string;
+  packageMeta: Omit<QuestionPackage, 'questions'>;
+  questions: Question[];
+  currentIndex: number;
+  userAnswers: Record<string, string>;
+  uncertainAnswers: Record<string, boolean>;
+  bookmarkedQuestions: Record<string, boolean>;
+  timeLeftSeconds: number;
+  examMode: ExamMode;
+  antiCheatState: AntiCheatState;
+  isPaused: boolean;
+  updatedAt: string;
+}
+
 export interface ExamResult {
   id: string;
   user_id?: string;
@@ -78,6 +127,7 @@ export interface ExamResult {
     tkp_high_score?: number;
     weak_subtopics: SubtopicStat[];
     subtopic_performance?: Record<string, { category?: string; total: number; wrong: number }>;
+    anticheat?: AntiCheatReport;
   };
   user_answers?: Record<string, string>; // { [question_id]: selected_option }
   uncertain_answers?: Record<string, boolean>; // { [question_id]: true }
@@ -196,6 +246,11 @@ export interface LeaderboardEntry {
   time_spent_seconds: number;
   completed_at: string;
   rank?: number;
+  anticheat_verified?: boolean;
+  integrity_score?: number;
+  tab_switch_count?: number;
+  fullscreen_exit_count?: number;
+  pause_count?: number;
 }
 
 // -------------------------------------------------------------

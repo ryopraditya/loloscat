@@ -82,7 +82,12 @@ export function clearAllUserSessionData(): void {
       const keysToRemove: string[] = [];
       for (let i = 0; i < window.localStorage.length; i++) {
         const k = window.localStorage.key(i);
-        if (k && (k.startsWith('loloscat_duel_bus_') || k.startsWith('sb-'))) {
+        if (
+          k &&
+          (k.startsWith('loloscat_duel_bus_') ||
+            k.startsWith('loloscat_paused_session_') ||
+            k.startsWith('sb-'))
+        ) {
           keysToRemove.push(k);
         }
       }
@@ -91,7 +96,7 @@ export function clearAllUserSessionData(): void {
   } catch {}
 
   for (const k of Array.from(memoryStore.keys())) {
-    if (k.startsWith('loloscat_duel_bus_')) {
+    if (k.startsWith('loloscat_duel_bus_') || k.startsWith('loloscat_paused_session_')) {
       memoryStore.delete(k);
     }
   }

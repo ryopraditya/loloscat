@@ -127,10 +127,10 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
 
   return (
     <>
-      <header className="sticky top-0 z-30 h-[74px] w-full bg-surface/90 backdrop-blur-md border-b border-surface-border transition-colors duration-150">
-        <div className="max-w-[1160px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-30 h-16 sm:h-[74px] w-full bg-surface/90 backdrop-blur-md border-b border-surface-border transition-colors duration-150">
+        <div className="max-w-[1160px] mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3">
           {/* Left: Drawer Button + Brand */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onToggleMobileMenu}
@@ -141,9 +141,9 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
               <span className="material-symbols-outlined text-[20px]">menu</span>
             </button>
 
-            <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#5BB4FF] to-[#1F84E0] text-white flex items-center justify-center shadow-tactile-sm">
-                <span className="material-symbols-outlined text-[21px]">school</span>
+            <Link to="/" className="flex items-center gap-2 sm:gap-2.5 group">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#5BB4FF] to-[#1F84E0] text-white flex items-center justify-center shadow-tactile-sm">
+                <span className="material-symbols-outlined text-[20px] sm:text-[21px]">school</span>
               </div>
               <div className="leading-none">
                 <span className="font-bold text-[17px] tracking-tight text-on-surface block">

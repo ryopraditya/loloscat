@@ -5,7 +5,8 @@ import {
   MistakeItem, 
   FlashcardDeck, 
   Question,
-  UserRole
+  UserRole,
+  AntiCheatReport
 } from '../types';
 import { 
   getQuestionPackages, 
@@ -13,6 +14,7 @@ import {
   getMistakeBank, 
   getFlashcardDecks,
   saveExamResult,
+  saveLeaderboardEntry,
   recordMistakes,
   resolveMistakeItem,
   updateMistakeItem,
@@ -48,7 +50,8 @@ interface AppContextType {
     pkg: QuestionPackage,
     userAnswers: Record<string, string>,
     uncertainAnswers: Record<string, boolean>,
-    timeSpentSeconds: number
+    timeSpentSeconds: number,
+    antiCheat?: AntiCheatReport
   ) => Promise<ExamResult>;
   resolveMistake: (mistakeId: string) => Promise<void>;
   updateMistake: (
@@ -130,7 +133,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     pkg: QuestionPackage,
     userAnswers: Record<string, string>,
     uncertainAnswers: Record<string, boolean>,
-    timeSpentSeconds: number
+    timeSpentSeconds: number,
+    antiCheat?: AntiCheatReport
   ): Promise<ExamResult> => {
     const scoreResult = calculateExamScore({
       pkg,
@@ -162,8 +166,37 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         tiu_total: scoreResult.tiuTotal,
         tkp_total: scoreResult.tkpTotal,
         weak_subtopics: scoreResult.weakSubtopics,
+        ...(antiCheat ? { anticheat: antiCheat } : {}),
       },
     });
+
+    if (antiCheat && antiCheat.leaderboardEligible && user?.id && !user.id.startsWith('usr-')) {
+      try {
+        await saveLeaderboardEntry({
+          user_id: user.id,
+          user_name: user.name || 'Peserta CAT',
+          user_avatar: user.name ? user.name[0].toUpperCase() : 'P',
+          user_role: userRole,
+          package_id: pkg.id,
+          package_title: pkg.title,
+          category: pkg.category,
+          score_twk: scoreResult.scoreTwk,
+          score_tiu: scoreResult.scoreTiu,
+          score_tkp: scoreResult.scoreTkp,
+          total_score: scoreResult.totalScore,
+          is_passed: scoreResult.isPassed,
+          time_spent_seconds: timeSpentSeconds,
+          completed_at: result.completed_at || new Date().toISOString(),
+          anticheat_verified: antiCheat.verified,
+          integrity_score: antiCheat.integrityScore,
+          tab_switch_count: antiCheat.tabSwitchCount,
+          fullscreen_exit_count: antiCheat.fullscreenExitCount,
+          pause_count: antiCheat.pauseCount,
+        });
+      } catch (err) {
+        console.warn('Leaderboard publish skipped:', err);
+      }
+    }
 
     if (scoreResult.wrongQuestions.length > 0) {
       await recordMistakes(scoreResult.wrongQuestions);
@@ -171,7 +204,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     await refreshData();
     return result;
-  }, [refreshData]);
+  }, [refreshData, user?.id, user?.name, userRole]);
 
   const resolveMistake = useCallback(async (mistakeId: string) => {
     // Optimistic update

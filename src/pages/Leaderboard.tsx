@@ -139,14 +139,50 @@ export const Leaderboard: React.FC = () => {
             onClick={() => {
               if (packages.length > 0) {
                 setActivePackage(packages[0]);
-                navigate('/simulasi-cat');
               }
+              navigate('/simulasi-cat');
             }}
             className="btn-primary py-2 px-4 text-xs"
           >
             <span className="material-symbols-outlined text-[16px]">play_arrow</span>
             <span>Ikuti Simulasi CAT</span>
           </button>
+        </div>
+      </div>
+
+      {/* Visible Anti-Cheat Leaderboard Protection Banner */}
+      <div className="card-academic p-4 sm:p-5 bg-gradient-to-r from-[#E2F6EF]/70 via-surface-container-lowest to-surface-container-lowest dark:from-[#0E2822] border border-tkp/25 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl bg-tkp-soft text-tkp flex items-center justify-center shrink-0">
+            <span className="material-symbols-outlined text-[22px]">verified_user</span>
+          </div>
+          <div className="text-xs space-y-1">
+            <div className="font-bold text-sm text-on-surface flex flex-wrap items-center gap-2">
+              <span>Proteksi Anti-Cheat Leaderboard Aktif</span>
+              <span className="px-2 py-0.5 rounded-full bg-tkp text-white text-[10px] font-bold">
+                Fair Play Standar BKN
+              </span>
+            </div>
+            <p className="text-secondary leading-relaxed">
+              Hanya skor dari <b>Mode Resmi Leaderboard</b> yang lolos verifikasi integritas yang ditampilkan di peringkat publik.
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-1.5 text-[10.5px] font-semibold shrink-0">
+          {[
+            { icon: 'fullscreen', label: 'Layar Penuh' },
+            { icon: 'tab_unselected', label: 'Deteksi Pindah Tab' },
+            { icon: 'content_paste_off', label: 'Blokir Copas' },
+            { icon: 'timer', label: 'Tanpa Pause & Cek Kecepatan' },
+          ].map((rule) => (
+            <span
+              key={rule.label}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest border border-surface-border text-on-surface"
+            >
+              <span className="material-symbols-outlined text-[13px] text-tkp">{rule.icon}</span>
+              <span>{rule.label}</span>
+            </span>
+          ))}
         </div>
       </div>
 
@@ -350,91 +386,53 @@ export const Leaderboard: React.FC = () => {
             <p className="text-secondary text-[11px]">Cobalah mengubah filter pencarian atau ikuti simulasi ujian terlebih dahulu.</p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="table-util w-full text-xs">
-              <thead>
-                <tr>
-                  <th className="w-14 text-center">Rank</th>
-                  <th>Kandidat Peserta</th>
-                  <th>Paket Simulasi</th>
-                  <th className="text-center w-16">TWK</th>
-                  <th className="text-center w-16">TIU</th>
-                  <th className="text-center w-16">TKP</th>
-                  <th className="text-center w-24">Total Skor</th>
-                  <th>Status Kelulusan</th>
-                  <th className="text-right">Durasi</th>
-                  <th className="text-right">Waktu Selesai</th>
-                  {userRole === 'ADMIN' && <th className="text-center w-12">Aksi</th>}
-                </tr>
-              </thead>
-              <tbody>
-                {filteredEntries.map((entry, index) => {
-                  const rankNum = entry.rank || index + 1;
-                  const isGold = rankNum === 1;
-                  const isSilver = rankNum === 2;
-                  const isBronze = rankNum === 3;
-
-                  return (
-                    <tr
-                      key={entry.id}
-                      className={`hover:bg-surface-container-low/60 transition-colors ${
-                        isGold ? 'bg-yellow-50/30 font-medium' : ''
-                      }`}
-                    >
-                      <td className="text-center">
-                        {isGold && <span className="inline-flex w-6 h-6 rounded-full bg-sun-soft text-[#5A3A00] font-bold text-xs items-center justify-center">1</span>}
-                        {isSilver && <span className="inline-flex w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold text-xs items-center justify-center">2</span>}
-                        {isBronze && <span className="inline-flex w-6 h-6 rounded-full bg-amber-100 text-amber-900 font-bold text-xs items-center justify-center">3</span>}
-                        {!isGold && !isSilver && !isBronze && (
-                          <span className="font-data-mono font-bold text-secondary">
-                            #{rankNum}
-                          </span>
-                        )}
-                      </td>
-                      <td>
-                        <div className="flex items-center gap-2.5">
-                          <div className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-[11px] ${
-                            isGold 
-                              ? 'bg-yellow-400 text-slate-950 font-black' 
-                              : isSilver 
-                              ? 'bg-slate-300 text-slate-900' 
-                              : isBronze 
-                              ? 'bg-amber-600 text-white' 
-                              : 'bg-surface-container text-on-surface'
-                          }`}>
-                            {entry.user_avatar || entry.user_name[0].toUpperCase()}
-                          </div>
-                          <div>
-                            <span className="font-semibold text-on-surface block leading-tight">
-                              {entry.user_name}
-                            </span>
-                            <span className="text-[10px] text-secondary font-label-caps">
-                              {entry.user_role || 'PESERTA'}
-                            </span>
-                          </div>
+          <>
+            {/* Mobile Cards View (Zero horizontal clipping on phones) */}
+            <div className="md:hidden divide-y divide-surface-border">
+              {filteredEntries.map((entry, index) => {
+                const rankNum = entry.rank || index + 1;
+                const integrity = entry.integrity_score ?? 100;
+                const isVerified = entry.anticheat_verified !== false;
+                return (
+                  <div key={entry.id} className="p-4 space-y-2.5 text-xs">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          className={`w-7 h-7 rounded-full font-bold text-xs flex items-center justify-center shrink-0 ${
+                            rankNum === 1
+                              ? 'bg-sun-soft text-[#5A3A00]'
+                              : rankNum === 2
+                              ? 'bg-slate-200 text-slate-700'
+                              : rankNum === 3
+                              ? 'bg-amber-100 text-amber-900'
+                              : 'bg-surface-container text-secondary'
+                          }`}
+                        >
+                          {rankNum <= 3 ? rankNum : `#${rankNum}`}
+                        </span>
+                        <div className="min-w-0">
+                          <div className="font-bold text-on-surface truncate">{entry.user_name}</div>
+                          <div className="text-[11px] text-secondary truncate">{entry.package_title}</div>
                         </div>
-                      </td>
-                      <td>
-                        <span className="font-medium text-on-surface line-clamp-1">
-                          {entry.package_title}
-                        </span>
-                        <span className="text-[10px] text-secondary font-label-caps">
-                          {entry.category}
-                        </span>
-                      </td>
-                      <td className="text-center font-data-mono font-semibold">
-                        {entry.score_twk}
-                      </td>
-                      <td className="text-center font-data-mono font-semibold">
-                        {entry.score_tiu}
-                      </td>
-                      <td className="text-center font-data-mono font-semibold">
-                        {entry.score_tkp}
-                      </td>
-                      <td className="text-center font-data-mono font-bold text-sm text-on-surface">
-                        {entry.total_score}
-                      </td>
-                      <td>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <div className="text-lg font-extrabold text-on-surface tabular-nums font-data-mono">
+                          {entry.total_score}
+                        </div>
+                        <div className="text-[10px] text-secondary tabular-nums">
+                          {Math.round(entry.time_spent_seconds / 60)}m
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 text-center bg-surface-container-low rounded-xl p-2 tabular-nums text-[11px]">
+                      <div>TWK: <b className="text-twk">{entry.score_twk}</b></div>
+                      <div>TIU: <b className="text-tiu">{entry.score_tiu}</b></div>
+                      <div>TKP: <b className="text-tkp">{entry.score_tkp}</b></div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded border inline-flex items-center gap-1 ${
                             entry.is_passed
@@ -442,39 +440,163 @@ export const Leaderboard: React.FC = () => {
                               : 'bg-red-50 text-status-danger border-red-200'
                           }`}
                         >
-                          <span className="material-symbols-outlined text-[12px]">
-                            {entry.is_passed ? 'check' : 'close'}
-                          </span>
-                          <span>{entry.is_passed ? 'Lolos Passing Grade' : 'Belum Lolos'}</span>
+                          {entry.is_passed ? 'Lolos PG' : 'Belum Lolos'}
                         </span>
-                      </td>
-                      <td className="text-right text-secondary font-data-mono">
-                        {Math.round(entry.time_spent_seconds / 60)}m
-                      </td>
-                      <td className="text-right text-secondary font-data-mono text-[11px]">
-                        {new Date(entry.completed_at).toLocaleDateString('id-ID', {
-                          day: 'numeric',
-                          month: 'short',
-                          year: 'numeric',
-                        })}
-                      </td>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-tkp-soft text-tkp border border-tkp/20 inline-flex items-center gap-1 tabular-nums">
+                          <span className="material-symbols-outlined text-[12px]">verified_user</span>
+                          <span>{isVerified ? `Anti-Cheat ${integrity}%` : 'Terverifikasi'}</span>
+                        </span>
+                      </div>
                       {userRole === 'ADMIN' && (
-                        <td className="text-center">
-                          <button
-                            onClick={() => setItemToDelete(entry)}
-                            className="p-1 text-secondary hover:text-status-danger rounded hover:bg-surface-container transition-colors cursor-pointer"
-                            title="Hapus Nilai Peserta Ini"
-                          >
-                            <span className="material-symbols-outlined text-[16px]">delete</span>
-                          </button>
-                        </td>
+                        <button
+                          onClick={() => setItemToDelete(entry)}
+                          className="p-1 text-status-danger rounded hover:bg-surface-container cursor-pointer"
+                          title="Hapus Nilai Peserta Ini"
+                        >
+                          <span className="material-symbols-outlined text-[16px]">delete</span>
+                        </button>
                       )}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="table-util w-full text-xs">
+                <thead>
+                  <tr>
+                    <th className="w-14 text-center">Rank</th>
+                    <th>Kandidat Peserta</th>
+                    <th>Paket Simulasi</th>
+                    <th className="text-center w-16">TWK</th>
+                    <th className="text-center w-16">TIU</th>
+                    <th className="text-center w-16">TKP</th>
+                    <th className="text-center w-24">Total Skor</th>
+                    <th>Status Kelulusan</th>
+                    <th>Integritas Anti-Cheat</th>
+                    <th className="text-right">Durasi</th>
+                    <th className="text-right">Waktu Selesai</th>
+                    {userRole === 'ADMIN' && <th className="text-center w-12">Aksi</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredEntries.map((entry, index) => {
+                    const rankNum = entry.rank || index + 1;
+                    const isGold = rankNum === 1;
+                    const isSilver = rankNum === 2;
+                    const isBronze = rankNum === 3;
+                    const integrity = entry.integrity_score ?? 100;
+
+                    return (
+                      <tr
+                        key={entry.id}
+                        className={`hover:bg-surface-container-low/60 transition-colors ${
+                          isGold ? 'bg-yellow-50/30 font-medium' : ''
+                        }`}
+                      >
+                        <td className="text-center">
+                          {isGold && <span className="inline-flex w-6 h-6 rounded-full bg-sun-soft text-[#5A3A00] font-bold text-xs items-center justify-center">1</span>}
+                          {isSilver && <span className="inline-flex w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold text-xs items-center justify-center">2</span>}
+                          {isBronze && <span className="inline-flex w-6 h-6 rounded-full bg-amber-100 text-amber-900 font-bold text-xs items-center justify-center">3</span>}
+                          {!isGold && !isSilver && !isBronze && (
+                            <span className="font-data-mono font-bold text-secondary">
+                              #{rankNum}
+                            </span>
+                          )}
+                        </td>
+                        <td>
+                          <div className="flex items-center gap-2.5">
+                            <div className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-[11px] ${
+                              isGold 
+                                ? 'bg-yellow-400 text-slate-950 font-black' 
+                                : isSilver 
+                                ? 'bg-slate-300 text-slate-900' 
+                                : isBronze 
+                                ? 'bg-amber-600 text-white' 
+                                : 'bg-surface-container text-on-surface'
+                            }`}>
+                              {entry.user_avatar || entry.user_name[0].toUpperCase()}
+                            </div>
+                            <div>
+                              <span className="font-semibold text-on-surface block leading-tight">
+                                {entry.user_name}
+                              </span>
+                              <span className="text-[10px] text-secondary font-label-caps">
+                                {entry.user_role || 'PESERTA'}
+                              </span>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <span className="font-medium text-on-surface line-clamp-1">
+                            {entry.package_title}
+                          </span>
+                          <span className="text-[10px] text-secondary font-label-caps">
+                            {entry.category}
+                          </span>
+                        </td>
+                        <td className="text-center font-data-mono font-semibold">
+                          {entry.score_twk}
+                        </td>
+                        <td className="text-center font-data-mono font-semibold">
+                          {entry.score_tiu}
+                        </td>
+                        <td className="text-center font-data-mono font-semibold">
+                          {entry.score_tkp}
+                        </td>
+                        <td className="text-center font-data-mono font-bold text-sm text-on-surface">
+                          {entry.total_score}
+                        </td>
+                        <td>
+                          <span
+                            className={`text-[10px] font-bold px-2 py-0.5 rounded border inline-flex items-center gap-1 ${
+                              entry.is_passed
+                                ? 'bg-green-50 text-status-success border-green-200'
+                                : 'bg-red-50 text-status-danger border-red-200'
+                            }`}
+                          >
+                            <span className="material-symbols-outlined text-[12px]">
+                              {entry.is_passed ? 'check' : 'close'}
+                            </span>
+                            <span>{entry.is_passed ? 'Lolos Passing Grade' : 'Belum Lolos'}</span>
+                          </span>
+                        </td>
+                        <td>
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-tkp-soft text-tkp border border-tkp/20 inline-flex items-center gap-1 tabular-nums whitespace-nowrap">
+                            <span className="material-symbols-outlined text-[12px]">verified_user</span>
+                            <span>Terverifikasi · {integrity}%</span>
+                          </span>
+                        </td>
+                        <td className="text-right text-secondary font-data-mono">
+                          {Math.round(entry.time_spent_seconds / 60)}m
+                        </td>
+                        <td className="text-right text-secondary font-data-mono text-[11px]">
+                          {new Date(entry.completed_at).toLocaleDateString('id-ID', {
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric',
+                          })}
+                        </td>
+                        {userRole === 'ADMIN' && (
+                          <td className="text-center">
+                            <button
+                              onClick={() => setItemToDelete(entry)}
+                              className="p-1 text-secondary hover:text-status-danger rounded hover:bg-surface-container transition-colors cursor-pointer"
+                              title="Hapus Nilai Peserta Ini"
+                            >
+                              <span className="material-symbols-outlined text-[16px]">delete</span>
+                            </button>
+                          </td>
+                        )}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 

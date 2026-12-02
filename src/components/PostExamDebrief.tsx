@@ -44,9 +44,11 @@ export const PostExamDebrief: React.FC<PostExamDebriefProps> = ({
     else if (tkpDelta < 0) declines.push(`TKP turun ${tkpDelta} (${previousResult.score_tkp} → ${currentResult.score_tkp})`);
   }
 
+  const antiCheat = currentResult.breakdown?.anticheat;
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#12304D]/65 backdrop-blur-xs p-4 overflow-y-auto">
-      <div className="bg-surface-container-lowest border border-surface-border rounded-3xl shadow-ticket max-w-2xl w-full p-6 sm:p-8 my-8 space-y-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#12304D]/65 backdrop-blur-xs p-3 sm:p-4 overflow-y-auto">
+      <div className="bg-surface-container-lowest border border-surface-border rounded-3xl shadow-ticket max-w-2xl w-full p-4 sm:p-8 my-6 space-y-5">
         {/* Header Debrief */}
         <div className="text-center pb-5 border-b border-surface-border space-y-2">
           <span
@@ -147,8 +149,62 @@ export const PostExamDebrief: React.FC<PostExamDebriefProps> = ({
           </div>
         )}
 
+        {/* Anti-Cheat Integrity Summary */}
+        {antiCheat && (
+          <div
+            className={`p-4 rounded-2xl border space-y-2.5 text-xs ${
+              antiCheat.verified
+                ? 'bg-tkp-soft/60 border-tkp/25'
+                : antiCheat.mode === 'FLEXIBLE'
+                ? 'bg-surface-container-low border-surface-border'
+                : 'bg-twk-soft/60 border-status-danger/25'
+            }`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 font-bold text-on-surface">
+                <span
+                  className={`material-symbols-outlined text-[18px] ${
+                    antiCheat.verified
+                      ? 'text-tkp'
+                      : antiCheat.mode === 'FLEXIBLE'
+                      ? 'text-sky-brand'
+                      : 'text-status-danger'
+                  }`}
+                >
+                  {antiCheat.verified ? 'verified_user' : antiCheat.mode === 'FLEXIBLE' ? 'pause_circle' : 'gpp_bad'}
+                </span>
+                <span>
+                  {antiCheat.verified
+                    ? 'Skor Terverifikasi Masuk Leaderboard'
+                    : antiCheat.mode === 'FLEXIBLE'
+                    ? 'Mode Latihan Fleksibel (Riwayat Pribadi)'
+                    : 'Tidak Memenuhi Verifikasi Anti-Cheat Leaderboard'}
+                </span>
+              </div>
+              <span className="px-2.5 py-0.5 rounded-full bg-surface-container-lowest border border-surface-border font-bold text-[11px] tabular-nums">
+                Integritas {antiCheat.integrityScore}%
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-3 text-[11px] text-secondary tabular-nums">
+              <span>Pindah Tab: <b className="text-on-surface">{antiCheat.tabSwitchCount}x</b></span>
+              <span>Keluar Layar Penuh: <b className="text-on-surface">{antiCheat.fullscreenExitCount}x</b></span>
+              <span>Jeda: <b className="text-on-surface">{antiCheat.pauseCount}x</b></span>
+              <span>Kecepatan: <b className="text-on-surface">{antiCheat.avgSecondsPerQuestion} dtk/soal</b></span>
+            </div>
+
+            {antiCheat.disqualifiedReasons.length > 0 && (
+              <ul className="space-y-0.5 text-[11px] text-status-danger font-medium list-disc pl-4">
+                {antiCheat.disqualifiedReasons.map((reason, idx) => (
+                  <li key={idx}>{reason}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-surface-border">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-surface-border">
           {currentResult.wrong_count && currentResult.wrong_count > 0 ? (
             <button
               type="button"
@@ -156,7 +212,7 @@ export const PostExamDebrief: React.FC<PostExamDebriefProps> = ({
                 onClose();
                 navigate('/mistake-bank');
               }}
-              className="btn-secondary text-xs py-2.5 px-4 border-twk/30 text-twk hover:bg-twk-soft"
+              className="btn-secondary w-full sm:w-auto text-xs py-2.5 px-4 border-twk/30 text-twk hover:bg-twk-soft"
             >
               <span className="material-symbols-outlined text-[16px]">assignment_late</span>
               <span>Bedah {currentResult.wrong_count} Soal di Mistake Bank</span>
@@ -165,21 +221,21 @@ export const PostExamDebrief: React.FC<PostExamDebriefProps> = ({
             <div />
           )}
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <button
               type="button"
               onClick={() => {
                 onClose();
                 navigate('/riwayat-ujian');
               }}
-              className="btn-secondary py-2.5 px-4 text-xs"
+              className="btn-secondary w-full sm:w-auto py-2.5 px-4 text-xs"
             >
               Lihat Riwayat &amp; Pembahasan
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="btn-primary py-2.5 px-5 text-xs"
+              className="btn-primary w-full sm:w-auto py-2.5 px-5 text-xs"
             >
               Selesai &amp; Tutup
             </button>

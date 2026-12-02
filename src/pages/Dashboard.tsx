@@ -1,8 +1,9 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import { usePlatform } from '../context/PlatformContext';
+import { PausedExamSession } from '../types';
 import { calculateExamReadiness } from '../lib/examReadiness';
 import {
   analyzeWeakSubtopics,
@@ -21,7 +22,11 @@ import {
   getSelectedFormationId,
   setSelectedFormationId,
 } from '../lib/formations';
-import { syncCurrentUserProfile } from '../lib/backend';
+import {
+  clearPausedExamSession,
+  getPausedExamSession,
+  syncCurrentUserProfile,
+} from '../lib/backend';
 import { KartuPesertaCard } from '../components/tryout/KartuPesertaCard';
 import { PassingGradeCalculator } from '../components/tryout/PassingGradeCalculator';
 
@@ -32,6 +37,18 @@ export const Dashboard: React.FC = () => {
   const navigate = useNavigate();
 
   const [dismissedAnnIds, setDismissedAnnIds] = useState<string[]>([]);
+  const [pausedSession, setPausedSession] = useState<PausedExamSession | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    void getPausedExamSession(user?.id).then((sess) => {
+      if (mounted) setPausedSession(sess);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, [user?.id]);
+
   const visibleAnnouncements = useMemo(
     () => announcements.filter((a) => !dismissedAnnIds.includes(a.id)),
     [announcements, dismissedAnnIds]
@@ -196,6 +213,49 @@ export const Dashboard: React.FC = () => {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Paused Try Out Resume Banner (Per-Account) */}
+      {pausedSession && (
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 pt-5">
+          <div className="card-academic p-4 sm:p-5 border-2 border-sky-brand/35 bg-gradient-to-r from-[#EAF5FF] via-surface-container-lowest to-surface-container-lowest dark:from-[#152840] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-xl bg-sky-brand text-white flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[22px]">pause_circle</span>
+              </div>
+              <div className="text-xs space-y-0.5">
+                <div className="font-bold text-sm text-on-surface">Lanjutkan Try Out Tertunda</div>
+                <p className="text-secondary">
+                  <b className="text-on-surface">{pausedSession.packageMeta.title}</b> ·{' '}
+                  {Object.keys(pausedSession.userAnswers || {}).length}/{pausedSession.questions.length} soal dijawab · Sisa{' '}
+                  <b className="font-data-mono text-sky-brand">
+                    {Math.floor(pausedSession.timeLeftSeconds / 60)} mnt
+                  </b>
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => navigate('/simulasi-cat?resume=1')}
+                className="btn-primary py-2 px-4 text-xs"
+              >
+                <span className="material-symbols-outlined text-[16px]">play_arrow</span>
+                <span>Lanjutkan Sekarang</span>
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  await clearPausedExamSession(user?.id);
+                  setPausedSession(null);
+                }}
+                className="btn-secondary py-2 px-3 text-xs text-status-danger"
+              >
+                Hapus
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
