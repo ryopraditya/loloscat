@@ -1,14 +1,23 @@
-import { collection, doc, getDocs, setDoc, updateDoc, query, where } from 'firebase/firestore';
 import { MistakeItem, Question } from '../../types';
 import { INITIAL_MISTAKES } from '../mockData';
 import { STORAGE_KEYS, getLocal, setLocal } from './storageAdapter';
-import { firestoreDb, firebaseAuth, stripUndefined } from '../firebase';
+import { supabase } from '../supabase';
+
+async function getActiveUserId(): Promise<string | null> {
+  if (!supabase) return null;
+  try {
+    const { data } = await supabase.auth.getSession();
+    return data?.session?.user?.id || null;
+  } catch {
+    return null;
+  }
+}
 
 export async function recordMistakes(
   wrongQuestions: { question: Question; userAnswer: string }[]
 ): Promise<void> {
   const currentMistakes = getLocal<MistakeItem[]>(STORAGE_KEYS.MISTAKES, INITIAL_MISTAKES);
-  const uid = firebaseAuth?.currentUser?.uid;
+  const uid = await getActiveUserId();
   const touched: MistakeItem[] = [];
 
   for (const item of wrongQuestions) {
@@ -42,31 +51,40 @@ export async function recordMistakes(
 
   setLocal(STORAGE_KEYS.MISTAKES, currentMistakes);
 
-  if (firestoreDb && uid) {
+  if (supabase && uid && touched.length > 0) {
     try {
-      await Promise.all(
-        touched.map((m) => setDoc(doc(firestoreDb!, 'mistake_bank', m.id), stripUndefined(m)))
-      );
+      const payload = touched.map((m) => ({
+        id: m.id,
+        user_id: uid,
+        question_id: m.question_id,
+        wrong_count: m.wrong_count,
+        last_user_answer: m.last_user_answer || null,
+        is_resolved: m.is_resolved,
+        last_attempt_at: m.last_attempt_at,
+        question: m.question || null,
+      }));
+      await supabase.from('mistake_bank').upsert(payload, { onConflict: 'user_id,question_id' });
     } catch (err) {
-      console.warn('Firestore recordMistakes error:', err);
+      console.warn('Supabase recordMistakes error:', err);
     }
   }
 }
 
 export async function getMistakeBank(): Promise<MistakeItem[]> {
-  const uid = firebaseAuth?.currentUser?.uid;
-  if (firestoreDb && uid) {
+  const uid = await getActiveUserId();
+  if (supabase && uid) {
     try {
-      const q = query(collection(firestoreDb, 'mistake_bank'), where('user_id', '==', uid));
-      const snap = await getDocs(q);
-      if (!snap.empty) {
-        return snap.docs.map((d) => ({
-          id: d.id,
-          ...(d.data() as Omit<MistakeItem, 'id'>),
-        }));
+      const { data, error } = await supabase
+        .from('mistake_bank')
+        .select('*')
+        .eq('user_id', uid)
+        .order('last_attempt_at', { ascending: false });
+
+      if (!error && data && data.length > 0) {
+        return data as MistakeItem[];
       }
     } catch (err) {
-      console.warn('Firestore getMistakeBank error, using local fallback:', err);
+      console.warn('Supabase getMistakeBank error, using local fallback:', err);
     }
   }
   return getLocal<MistakeItem[]>(STORAGE_KEYS.MISTAKES, INITIAL_MISTAKES);
@@ -87,11 +105,12 @@ export async function updateMistakeItem(
   const updated = current.map((m) => (m.id === mistakeId ? { ...m, ...resolvedPatch } : m));
   setLocal(STORAGE_KEYS.MISTAKES, updated);
 
-  if (firestoreDb && firebaseAuth?.currentUser) {
+  const uid = await getActiveUserId();
+  if (supabase && uid) {
     try {
-      await updateDoc(doc(firestoreDb, 'mistake_bank', mistakeId), stripUndefined(resolvedPatch));
+      await supabase.from('mistake_bank').update(resolvedPatch).eq('id', mistakeId);
     } catch (err) {
-      console.warn('Firestore updateMistakeItem error:', err);
+      console.warn('Supabase updateMistakeItem error:', err);
     }
   }
 }

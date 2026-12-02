@@ -1,13 +1,7 @@
-import {
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  updateProfile,
-  signOut as firebaseSignOut,
-} from 'firebase/auth';
-import { doc, setDoc } from 'firebase/firestore';
+import { User as SupabaseUser } from '@supabase/supabase-js';
 import { UserProfile, UserRole } from '../../types';
 import { STORAGE_KEYS, safeRemoveItem, getLocal, setLocal } from './storageAdapter';
-import { firebaseAuth, firestoreDb, stripUndefined } from '../firebase';
+import { supabase } from '../supabase';
 
 export const ADMIN_EMAIL = 'ryopraditya1001@gmail.com';
 
@@ -26,49 +20,50 @@ export function resolveUserRole(email?: string): UserRole {
   return email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase() ? 'ADMIN' : 'PESERTA';
 }
 
-async function syncUserDocToFirestore(profile: UserProfile): Promise<void> {
-  if (!firestoreDb || !firebaseAuth?.currentUser) return;
-  try {
-    await setDoc(
-      doc(firestoreDb, 'users', firebaseAuth.currentUser.uid),
-      stripUndefined({
-        id: firebaseAuth.currentUser.uid,
-        email: profile.email,
-        name: profile.name || profile.email.split('@')[0],
-        role: profile.role === 'ADMIN' && profile.email.toLowerCase() === ADMIN_EMAIL.toLowerCase() ? 'ADMIN' : 'PESERTA',
-        target_score: profile.target_score || 550,
-        updated_at: new Date().toISOString(),
-      }),
-      { merge: true }
-    );
-  } catch (err) {
-    console.warn('Firestore user profile sync warning:', err);
-  }
+export function mapSupabaseUserToProfile(sbUser: SupabaseUser): UserProfile {
+  const email = sbUser.email || (sbUser.is_anonymous ? 'tamu@loloscat.local' : '');
+  const role = resolveUserRole(email);
+  const metaName =
+    (sbUser.user_metadata?.full_name as string | undefined) ||
+    (sbUser.user_metadata?.name as string | undefined);
+  return {
+    id: sbUser.id,
+    email,
+    name: metaName || (sbUser.is_anonymous ? 'Tamu' : email.split('@')[0] || 'Peserta'),
+    role,
+    target_score: 550,
+    created_at: sbUser.created_at || new Date().toISOString(),
+  };
 }
 
 export async function authSignUp(email: string, password: string, name?: string) {
   const role = resolveUserRole(email);
-  if (firebaseAuth) {
+  if (supabase) {
     try {
-      const cred = await createUserWithEmailAndPassword(firebaseAuth, email, password);
       const displayName = name || email.split('@')[0];
-      if (displayName) {
-        await updateProfile(cred.user, { displayName }).catch(() => {});
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: displayName },
+        },
+      });
+      if (error) throw error;
+      if (data?.user) {
+        const profile: UserProfile = {
+          id: data.user.id,
+          email: data.user.email || email,
+          name: displayName,
+          role,
+          target_score: 550,
+          created_at: data.user.created_at || new Date().toISOString(),
+        };
+        setLocal(STORAGE_KEYS.USER, profile);
+        setUserRole(role);
+        return { user: profile, error: null };
       }
-      const profile: UserProfile = {
-        id: cred.user.uid,
-        email: cred.user.email || email,
-        name: displayName,
-        role,
-        target_score: 550,
-        created_at: new Date().toISOString(),
-      };
-      setLocal(STORAGE_KEYS.USER, profile);
-      setUserRole(role);
-      await syncUserDocToFirestore(profile);
-      return { user: profile, error: null };
     } catch (err: any) {
-      console.warn('Firebase authSignUp error, falling back to local auth:', err?.message || err);
+      console.warn('Supabase authSignUp error, falling back to local auth:', err?.message || err);
     }
   }
 
@@ -88,23 +83,21 @@ export async function authSignUp(email: string, password: string, name?: string)
 
 export async function authSignIn(email: string, password: string) {
   const role = resolveUserRole(email);
-  if (firebaseAuth) {
+  if (supabase) {
     try {
-      const cred = await signInWithEmailAndPassword(firebaseAuth, email, password);
-      const profile: UserProfile = {
-        id: cred.user.uid,
-        email: cred.user.email || email,
-        name: cred.user.displayName || email.split('@')[0],
-        role,
-        target_score: 550,
-        created_at: new Date().toISOString(),
-      };
-      setLocal(STORAGE_KEYS.USER, profile);
-      setUserRole(role);
-      await syncUserDocToFirestore(profile);
-      return { user: profile, error: null };
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+      if (error) throw error;
+      if (data?.user) {
+        const profile = mapSupabaseUserToProfile(data.user);
+        setLocal(STORAGE_KEYS.USER, profile);
+        setUserRole(profile.role || role);
+        return { user: profile, error: null };
+      }
     } catch (err: any) {
-      console.warn('Firebase authSignIn error, falling back to local auth:', err?.message || err);
+      console.warn('Supabase authSignIn error, falling back to local auth:', err?.message || err);
     }
   }
 
@@ -120,6 +113,49 @@ export async function authSignIn(email: string, password: string) {
   setLocal(STORAGE_KEYS.USER, localUser);
   setUserRole(role);
   return { user: localUser, error: null };
+}
+
+export async function authSignInWithGoogleOAuth(): Promise<{ error: string | null }> {
+  if (!supabase) {
+    return { error: 'Supabase belum terhubung.' };
+  }
+  const redirectTo = typeof window !== 'undefined' ? window.location.origin : undefined;
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo,
+      queryParams: { prompt: 'select_account' },
+    },
+  });
+  return { error: error ? error.message : null };
+}
+
+export async function authSignInAsGuest(): Promise<{ user: UserProfile | null; error: string | null }> {
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.auth.signInAnonymously();
+      if (!error && data?.user) {
+        const profile = mapSupabaseUserToProfile(data.user);
+        setLocal(STORAGE_KEYS.USER, profile);
+        setUserRole('PESERTA');
+        return { user: profile, error: null };
+      }
+    } catch (err: any) {
+      console.warn('Supabase anonymous sign-in fallback:', err?.message || err);
+    }
+  }
+
+  const guestProfile: UserProfile = {
+    id: 'usr-guest-' + Math.random().toString(36).substring(2, 9),
+    email: 'tamu@loloscat.local',
+    name: 'Tamu',
+    role: 'PESERTA',
+    target_score: 550,
+    created_at: new Date().toISOString(),
+  };
+  setLocal(STORAGE_KEYS.USER, guestProfile);
+  setUserRole('PESERTA');
+  return { user: guestProfile, error: null };
 }
 
 export const DEFAULT_GOOGLE_ACCOUNTS: UserProfile[] = [
@@ -200,19 +236,18 @@ export async function authSignInWithGoogleProfile(payload: {
 }
 
 export async function checkActiveSession(): Promise<UserProfile | null> {
-  if (firebaseAuth?.currentUser?.email) {
-    const fbUser = firebaseAuth.currentUser;
-    const role = resolveUserRole(fbUser.email);
-    const profile: UserProfile = {
-      id: fbUser.uid,
-      email: fbUser.email,
-      name: fbUser.displayName || fbUser.email.split('@')[0],
-      role,
-      target_score: 550,
-    };
-    setLocal(STORAGE_KEYS.USER, profile);
-    setUserRole(role);
-    return profile;
+  if (supabase) {
+    try {
+      const { data, error } = await supabase.auth.getSession();
+      if (!error && data?.session?.user) {
+        const profile = mapSupabaseUserToProfile(data.session.user);
+        setLocal(STORAGE_KEYS.USER, profile);
+        setUserRole(profile.role || 'PESERTA');
+        return profile;
+      }
+    } catch (err) {
+      console.warn('Supabase checkActiveSession warning:', err);
+    }
   }
 
   const stored = getLocal<UserProfile | null>(STORAGE_KEYS.USER, null as unknown as UserProfile);
@@ -228,11 +263,11 @@ export async function checkActiveSession(): Promise<UserProfile | null> {
 }
 
 export async function authSignOut() {
-  if (firebaseAuth) {
+  if (supabase) {
     try {
       await Promise.race([
-        firebaseSignOut(firebaseAuth),
-        new Promise((resolve) => setTimeout(resolve, 800)),
+        supabase.auth.signOut(),
+        new Promise((resolve) => setTimeout(resolve, 1000)),
       ]);
     } catch {
       // ignore signOut errors

@@ -1,16 +1,15 @@
 import { InsforgeConfig } from '../../types';
 import { STORAGE_KEYS, safeGetItem, safeSetItem } from './storageAdapter';
-import { firebaseConfig, isFirebaseReady, isTestEnvironment } from '../firebase';
+import { supabaseConfig, isSupabaseReady, isTestEnvironment } from '../supabase';
 
 export { isTestEnvironment };
 
-// Initialize Config from LocalStorage or Firebase Project Config
 export function getStoredConfig(): InsforgeConfig {
   const localConfig = safeGetItem(STORAGE_KEYS.CONFIG);
   if (localConfig) {
     try {
       const parsed = JSON.parse(localConfig);
-      if (parsed && parsed.baseUrl && !parsed.baseUrl.includes('insforge.app')) {
+      if (parsed && parsed.baseUrl && !parsed.baseUrl.includes('insforge.app') && !parsed.baseUrl.includes('firebaseapp.com')) {
         return parsed;
       }
     } catch {
@@ -19,19 +18,20 @@ export function getStoredConfig(): InsforgeConfig {
   }
 
   return {
-    baseUrl: `https://${firebaseConfig.authDomain}`,
-    anonKey: `firebase-${firebaseConfig.projectId}`,
-    bucketName: firebaseConfig.storageBucket,
-    isConnected: isFirebaseReady(),
+    baseUrl: supabaseConfig.url,
+    anonKey: supabaseConfig.publishableKey,
+    bucketName: supabaseConfig.storageBucket,
+    isConnected: isSupabaseReady(),
   };
 }
 
 export function saveInsforgeConfig(config: Partial<InsforgeConfig>): InsforgeConfig {
   const current = getStoredConfig();
+  const nextUrl = config.baseUrl || current.baseUrl;
   const updated: InsforgeConfig = {
     ...current,
     ...config,
-    isConnected: Boolean((config.baseUrl || current.baseUrl) && (config.baseUrl || current.baseUrl).startsWith('http')),
+    isConnected: Boolean(nextUrl && nextUrl.startsWith('http')),
   };
   safeSetItem(STORAGE_KEYS.CONFIG, JSON.stringify(updated));
   return updated;
@@ -42,18 +42,18 @@ export function createInsforgeInstance(_config: InsforgeConfig) {
 }
 
 export function reinitializeClient(_config: InsforgeConfig) {
-  // Firebase handles singleton initialization in src/lib/firebase.ts
+  // Supabase client is initialized as a singleton in src/lib/supabase.ts
 }
 
 export function getClient(): any {
-  // Legacy InsForge client disabled after Firebase migration
+  // Legacy client disabled after Supabase migration
   return null;
 }
 
 export function isRemoteConnected(): boolean {
-  return isFirebaseReady();
+  return isSupabaseReady();
 }
 
 export async function ensureInsforgeRealtimeToken(): Promise<boolean> {
-  return isFirebaseReady();
+  return isSupabaseReady();
 }

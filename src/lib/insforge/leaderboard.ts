@@ -1,10 +1,19 @@
-import { collection, doc, getDocs, setDoc, deleteDoc, orderBy, query } from 'firebase/firestore';
 import { LeaderboardEntry } from '../../types';
 import { BENCHMARK_LEADERBOARD_ENTRIES } from '../mockData';
 import { STORAGE_KEYS, getLocal, setLocal, safeSetItem } from './storageAdapter';
 import { getExamResults, deleteExamResult } from './examResults';
 import { getCurrentUser } from './auth';
-import { firestoreDb, firebaseAuth, stripUndefined } from '../firebase';
+import { supabase } from '../supabase';
+
+async function getActiveUserId(): Promise<string | null> {
+  if (!supabase) return null;
+  try {
+    const { data } = await supabase.auth.getSession();
+    return data?.session?.user?.id || null;
+  } catch {
+    return null;
+  }
+}
 
 export async function getLeaderboardData(): Promise<LeaderboardEntry[]> {
   const userResults = await getExamResults();
@@ -12,20 +21,20 @@ export async function getLeaderboardData(): Promise<LeaderboardEntry[]> {
   const storedCustomEntries = getLocal<LeaderboardEntry[]>(STORAGE_KEYS.LEADERBOARD, []);
 
   let remoteEntries: LeaderboardEntry[] = [];
-  if (firestoreDb) {
+  if (supabase) {
     try {
-      const q = query(collection(firestoreDb, 'leaderboard_entries'), orderBy('total_score', 'desc'));
-      const snap = await getDocs(q);
-      remoteEntries = snap.docs.map((d) => ({
-        id: d.id,
-        ...(d.data() as Omit<LeaderboardEntry, 'id'>),
-      }));
+      const { data, error } = await supabase
+        .from('leaderboard_entries')
+        .select('*')
+        .order('total_score', { ascending: false });
+      if (!error && data) {
+        remoteEntries = data as LeaderboardEntry[];
+      }
     } catch (err) {
-      console.warn('Firestore getLeaderboardData error, using local fallback:', err);
+      console.warn('Supabase getLeaderboardData error, using local fallback:', err);
     }
   }
 
-  // Map user's actual exam results into Leaderboard entries
   const mappedUserEntries: LeaderboardEntry[] = userResults.map((res) => ({
     id: `lead-user-${res.id}`,
     user_id: res.user_id || currentUser?.id,
@@ -76,18 +85,36 @@ export async function getLeaderboardData(): Promise<LeaderboardEntry[]> {
 
 export async function saveLeaderboardEntry(entry: Omit<LeaderboardEntry, 'id'>): Promise<LeaderboardEntry> {
   const newId = 'lead-custom-' + Math.random().toString(36).substring(2, 9);
-  const uid = firebaseAuth?.currentUser?.uid;
+  const uid = await getActiveUserId();
   const newEntry: LeaderboardEntry = {
     ...entry,
     id: newId,
     ...(uid ? { user_id: uid } : {}),
   };
 
-  if (firestoreDb && uid) {
+  if (supabase && uid) {
     try {
-      await setDoc(doc(firestoreDb, 'leaderboard_entries', newId), stripUndefined(newEntry));
+      await supabase.from('leaderboard_entries').insert([
+        {
+          id: newId,
+          user_id: uid,
+          user_name: newEntry.user_name,
+          user_avatar: newEntry.user_avatar || null,
+          user_role: newEntry.user_role || 'PESERTA',
+          package_id: newEntry.package_id || null,
+          package_title: newEntry.package_title || null,
+          category: newEntry.category || 'SKD',
+          score_twk: newEntry.score_twk,
+          score_tiu: newEntry.score_tiu,
+          score_tkp: newEntry.score_tkp,
+          total_score: newEntry.total_score,
+          is_passed: newEntry.is_passed,
+          time_spent_seconds: newEntry.time_spent_seconds,
+          completed_at: newEntry.completed_at || new Date().toISOString(),
+        },
+      ]);
     } catch (err) {
-      console.warn('Firestore saveLeaderboardEntry error:', err);
+      console.warn('Supabase saveLeaderboardEntry error:', err);
     }
   }
 
@@ -106,11 +133,12 @@ export async function deleteLeaderboardEntry(entryId: string): Promise<void> {
   const filtered = current.filter((e) => e.id !== entryId);
   setLocal(STORAGE_KEYS.LEADERBOARD, filtered);
 
-  if (firestoreDb && firebaseAuth?.currentUser) {
+  const uid = await getActiveUserId();
+  if (supabase && uid) {
     try {
-      await deleteDoc(doc(firestoreDb, 'leaderboard_entries', entryId));
+      await supabase.from('leaderboard_entries').delete().eq('id', entryId);
     } catch (err) {
-      console.warn('Firestore deleteLeaderboardEntry error:', err);
+      console.warn('Supabase deleteLeaderboardEntry error:', err);
     }
   }
 }
@@ -118,6 +146,16 @@ export async function deleteLeaderboardEntry(entryId: string): Promise<void> {
 export async function clearLeaderboardAndExamResults(): Promise<void> {
   setLocal(STORAGE_KEYS.LEADERBOARD, []);
   setLocal(STORAGE_KEYS.RESULTS, []);
+
+  const uid = await getActiveUserId();
+  if (supabase && uid) {
+    try {
+      await supabase.from('exam_results').delete().eq('user_id', uid);
+      await supabase.from('leaderboard_entries').delete().eq('user_id', uid);
+    } catch (err) {
+      console.warn('Supabase clearLeaderboardAndExamResults error:', err);
+    }
+  }
 }
 
 export async function clearDuelStats(): Promise<void> {

@@ -1,22 +1,37 @@
-import { collection, doc, getDocs, setDoc, deleteDoc } from 'firebase/firestore';
 import { FlashcardDeck, Flashcard } from '../../types';
 import { INITIAL_FLASHCARD_DECKS } from '../mockData';
 import { calculateSM2, FlashcardRating } from '../spacedRepetition';
 import { STORAGE_KEYS, getLocal, setLocal } from './storageAdapter';
-import { firestoreDb, firebaseAuth, stripUndefined } from '../firebase';
+import { supabase } from '../supabase';
+
+async function getActiveUserId(): Promise<string | null> {
+  if (!supabase) return null;
+  try {
+    const { data } = await supabase.auth.getSession();
+    return data?.session?.user?.id || null;
+  } catch {
+    return null;
+  }
+}
 
 export async function getFlashcardDecks(): Promise<FlashcardDeck[]> {
-  if (firestoreDb && firebaseAuth?.currentUser) {
+  const uid = await getActiveUserId();
+  if (supabase && uid) {
     try {
-      const snap = await getDocs(collection(firestoreDb, 'flashcard_decks'));
-      if (!snap.empty) {
-        return snap.docs.map((d) => ({
-          id: d.id,
-          ...(d.data() as Omit<FlashcardDeck, 'id'>),
-        }));
+      const { data: decksData, error: decksErr } = await supabase
+        .from('flashcard_decks')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (!decksErr && decksData && decksData.length > 0) {
+        const { data: cardsData } = await supabase.from('flashcards').select('*');
+        return decksData.map((d: any) => ({
+          ...d,
+          cards: (cardsData || []).filter((c: any) => c.deck_id === d.id),
+        })) as FlashcardDeck[];
       }
     } catch (err) {
-      console.warn('Firestore getFlashcardDecks error, using local fallback:', err);
+      console.warn('Supabase getFlashcardDecks error, using local fallback:', err);
     }
   }
   return getLocal<FlashcardDeck[]>(STORAGE_KEYS.DECKS, INITIAL_FLASHCARD_DECKS);
@@ -36,24 +51,37 @@ export async function updateFlashcardRating(
 
   const { updatedCard, updatedDeckMasteryPercentage } = calculateSM2(card, rating, deck.cards);
 
-  let updatedDeck: FlashcardDeck | undefined;
   const updatedDecks = decks.map((d) => {
     if (d.id !== deckId || !d.cards) return d;
-    updatedDeck = {
+    return {
       ...d,
       mastery_percentage: updatedDeckMasteryPercentage,
       cards: d.cards.map((c) => (c.id === cardId ? updatedCard : c)),
     };
-    return updatedDeck;
   });
 
   setLocal(STORAGE_KEYS.DECKS, updatedDecks);
 
-  if (firestoreDb && firebaseAuth?.currentUser && updatedDeck) {
+  const uid = await getActiveUserId();
+  if (supabase && uid) {
     try {
-      await setDoc(doc(firestoreDb, 'flashcard_decks', deckId), stripUndefined(updatedDeck));
+      await supabase
+        .from('flashcard_decks')
+        .update({ mastery_percentage: updatedDeckMasteryPercentage })
+        .eq('id', deckId);
+      await supabase
+        .from('flashcards')
+        .update({
+          mastery_level: updatedCard.mastery_level,
+          interval_days: updatedCard.interval_days,
+          ease_factor: updatedCard.ease_factor,
+          repetitions: updatedCard.repetitions,
+          last_reviewed_at: updatedCard.last_reviewed_at || new Date().toISOString(),
+          next_review_at: updatedCard.next_review_at,
+        })
+        .eq('id', cardId);
     } catch (err) {
-      console.warn('Firestore updateFlashcardRating error:', err);
+      console.warn('Supabase updateFlashcardRating error:', err);
     }
   }
 }
@@ -63,7 +91,7 @@ export async function createFlashcardDeck(
   cards: Omit<Flashcard, 'id' | 'deck_id'>[] = []
 ): Promise<FlashcardDeck> {
   const newDeckId = 'deck-' + Math.random().toString(36).substring(2, 9);
-  const uid = firebaseAuth?.currentUser?.uid;
+  const uid = await getActiveUserId();
   const newDeck: FlashcardDeck = {
     ...deck,
     id: newDeckId,
@@ -84,11 +112,39 @@ export async function createFlashcardDeck(
     })),
   };
 
-  if (firestoreDb && uid) {
+  if (supabase && uid) {
     try {
-      await setDoc(doc(firestoreDb, 'flashcard_decks', newDeckId), stripUndefined(newDeck));
+      const { error: deckErr } = await supabase.from('flashcard_decks').insert([
+        {
+          id: newDeckId,
+          user_id: uid,
+          title: newDeck.title,
+          category: newDeck.category || null,
+          description: newDeck.description || null,
+          regulation_ref: newDeck.regulation_ref || null,
+          total_cards: newDeck.total_cards || 0,
+          mastery_percentage: 0,
+        },
+      ]);
+      if (!deckErr && newDeck.cards && newDeck.cards.length > 0) {
+        await supabase.from('flashcards').insert(
+          newDeck.cards.map((c) => ({
+            id: c.id,
+            deck_id: newDeckId,
+            front_text: c.front_text,
+            back_text: c.back_text,
+            explanation: c.explanation || null,
+            category: c.category || null,
+            mastery_level: c.mastery_level,
+            interval_days: c.interval_days,
+            ease_factor: c.ease_factor,
+            repetitions: c.repetitions,
+            next_review_at: c.next_review_at,
+          }))
+        );
+      }
     } catch (err) {
-      console.warn('Firestore createFlashcardDeck error:', err);
+      console.warn('Supabase createFlashcardDeck error:', err);
     }
   }
 
@@ -119,25 +175,42 @@ export async function addCardToDeck(
     created_at: new Date().toISOString(),
   };
 
-  let targetDeck: FlashcardDeck | undefined;
   const updatedDecks = decks.map((d) => {
     if (d.id !== deckId) return d;
     const existingCards = d.cards || [];
-    targetDeck = {
+    return {
       ...d,
       total_cards: existingCards.length + 1,
       cards: [...existingCards, newCard],
     };
-    return targetDeck;
   });
 
   setLocal(STORAGE_KEYS.DECKS, updatedDecks);
 
-  if (firestoreDb && firebaseAuth?.currentUser && targetDeck) {
+  const uid = await getActiveUserId();
+  if (supabase && uid) {
     try {
-      await setDoc(doc(firestoreDb, 'flashcard_decks', deckId), stripUndefined(targetDeck));
+      await supabase.from('flashcards').insert([
+        {
+          id: newCard.id,
+          deck_id: deckId,
+          front_text: newCard.front_text,
+          back_text: newCard.back_text,
+          explanation: newCard.explanation || null,
+          category: newCard.category || null,
+          mastery_level: newCard.mastery_level,
+          interval_days: newCard.interval_days,
+          ease_factor: newCard.ease_factor,
+          repetitions: newCard.repetitions,
+          next_review_at: newCard.next_review_at,
+        },
+      ]);
+      await supabase
+        .from('flashcard_decks')
+        .update({ total_cards: (deck.cards?.length || 0) + 1 })
+        .eq('id', deckId);
     } catch (err) {
-      console.warn('Firestore addCardToDeck error:', err);
+      console.warn('Supabase addCardToDeck error:', err);
     }
   }
 
@@ -149,11 +222,12 @@ export async function deleteDeck(deckId: string): Promise<void> {
   const filtered = decks.filter((d) => d.id !== deckId);
   setLocal(STORAGE_KEYS.DECKS, filtered);
 
-  if (firestoreDb && firebaseAuth?.currentUser) {
+  const uid = await getActiveUserId();
+  if (supabase && uid) {
     try {
-      await deleteDoc(doc(firestoreDb, 'flashcard_decks', deckId));
+      await supabase.from('flashcard_decks').delete().eq('id', deckId);
     } catch (err) {
-      console.warn('Firestore deleteDeck error:', err);
+      console.warn('Supabase deleteDeck error:', err);
     }
   }
 }

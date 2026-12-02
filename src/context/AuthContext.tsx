@@ -1,16 +1,18 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { UserProfile, InsforgeConfig } from '../types';
-import { 
-  getCurrentUser, 
+import {
   checkActiveSession,
-  authSignIn, 
-  authSignUp, 
-  authSignOut, 
+  authSignIn,
+  authSignUp,
+  authSignOut,
   authSignInWithGoogleProfile,
-  findRegisteredUser,
-  getStoredConfig, 
-  saveInsforgeConfig 
+  mapSupabaseUserToProfile,
+  setUserRole,
+  getStoredConfig,
+  saveInsforgeConfig,
 } from '../lib/insforge';
+import { supabase } from '../lib/supabase';
+import { STORAGE_KEYS, setLocal, safeRemoveItem } from '../lib/insforge/storageAdapter';
 
 interface AuthContextType {
   user: UserProfile | null;
@@ -35,13 +37,39 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    let mounted = true;
     const initAuth = async () => {
       const active = await checkActiveSession();
-      setUser(active);
-      setInsforgeConfig(getStoredConfig());
-      setIsLoading(false);
+      if (mounted) {
+        setUser(active);
+        setInsforgeConfig(getStoredConfig());
+        setIsLoading(false);
+      }
     };
     initAuth();
+
+    let subscription: { unsubscribe: () => void } | null = null;
+    if (supabase) {
+      const { data } = supabase.auth.onAuthStateChange((event, session) => {
+        if (!mounted) return;
+        if (event === 'SIGNED_OUT') {
+          safeRemoveItem(STORAGE_KEYS.USER);
+          setUserRole('PESERTA');
+          setUser(null);
+        } else if (session?.user && (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED')) {
+          const profile = mapSupabaseUserToProfile(session.user);
+          setLocal(STORAGE_KEYS.USER, profile);
+          setUserRole(profile.role || 'PESERTA');
+          setUser(profile);
+        }
+      });
+      subscription = data.subscription;
+    }
+
+    return () => {
+      mounted = false;
+      subscription?.unsubscribe();
+    };
   }, []);
 
   const signIn = async (email: string, pass: string) => {

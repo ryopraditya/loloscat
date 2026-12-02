@@ -1,53 +1,74 @@
-import {
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  setDoc,
-  updateDoc,
-  deleteDoc,
-  orderBy,
-  query,
-} from 'firebase/firestore';
 import { QuestionPackage, Question } from '../../types';
 import { INITIAL_PACKAGES } from '../mockData';
 import { STORAGE_KEYS, getLocal, setLocal } from './storageAdapter';
-import { firestoreDb, firebaseAuth, stripUndefined } from '../firebase';
+import { supabase } from '../supabase';
+
+async function getActiveUserId(): Promise<string | null> {
+  if (!supabase) return null;
+  try {
+    const { data } = await supabase.auth.getSession();
+    return data?.session?.user?.id || null;
+  } catch {
+    return null;
+  }
+}
 
 export async function getQuestionPackages(): Promise<QuestionPackage[]> {
-  if (firestoreDb) {
+  if (supabase) {
     try {
-      const q = query(collection(firestoreDb, 'question_packages'), orderBy('created_at', 'desc'));
-      const snap = await getDocs(q);
-      if (!snap.empty) {
-        const remotePkgs: QuestionPackage[] = snap.docs.map((d) => ({
-          id: d.id,
-          ...(d.data() as Omit<QuestionPackage, 'id'>),
+      const { data: pkgs, error: pkgErr } = await supabase
+        .from('question_packages')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (!pkgErr && pkgs && pkgs.length > 0) {
+        const { data: qData } = await supabase
+          .from('questions')
+          .select('*')
+          .order('question_number', { ascending: true });
+
+        const mapped: QuestionPackage[] = pkgs.map((pkg: any) => ({
+          ...pkg,
+          questions: (qData || []).filter((q: any) => q.package_id === pkg.id),
         }));
+
         const localPkgs = getLocal<QuestionPackage[]>(STORAGE_KEYS.PACKAGES, []);
         for (const lp of localPkgs) {
-          if (!remotePkgs.some((rp) => rp.id === lp.id || rp.title === lp.title)) {
-            remotePkgs.push(lp);
+          if (!mapped.some((rp) => rp.id === lp.id || rp.title === lp.title)) {
+            mapped.push(lp);
           }
         }
-        return remotePkgs;
+        return mapped;
       }
     } catch (err) {
-      console.warn('Firestore getQuestionPackages error, using local fallback:', err);
+      console.warn('Supabase getQuestionPackages error, using local fallback:', err);
     }
   }
   return getLocal<QuestionPackage[]>(STORAGE_KEYS.PACKAGES, INITIAL_PACKAGES);
 }
 
 export async function getPackageWithQuestions(packageId: string): Promise<QuestionPackage | null> {
-  if (firestoreDb) {
+  if (supabase) {
     try {
-      const snap = await getDoc(doc(firestoreDb, 'question_packages', packageId));
-      if (snap.exists()) {
-        return { id: snap.id, ...(snap.data() as Omit<QuestionPackage, 'id'>) };
+      const { data: pkgData, error: pkgErr } = await supabase
+        .from('question_packages')
+        .select('*')
+        .eq('id', packageId)
+        .maybeSingle();
+
+      if (!pkgErr && pkgData) {
+        const { data: qData, error: qErr } = await supabase
+          .from('questions')
+          .select('*')
+          .eq('package_id', packageId)
+          .order('question_number', { ascending: true });
+
+        if (!qErr && qData) {
+          return { ...(pkgData as QuestionPackage), questions: qData as Question[] };
+        }
       }
     } catch (err) {
-      console.warn('Firestore getPackageWithQuestions error, using local fallback:', err);
+      console.warn('Supabase getPackageWithQuestions error, using local fallback:', err);
     }
   }
 
@@ -60,7 +81,7 @@ export async function saveQuestionPackageWithQuestions(
   questions: Omit<Question, 'id' | 'package_id'>[]
 ): Promise<QuestionPackage> {
   const newPackageId = 'pkg-' + Math.random().toString(36).substring(2, 9);
-  const uid = firebaseAuth?.currentUser?.uid;
+  const uid = await getActiveUserId();
   const newPkg: QuestionPackage = {
     ...pkg,
     id: newPackageId,
@@ -76,11 +97,43 @@ export async function saveQuestionPackageWithQuestions(
     })),
   };
 
-  if (firestoreDb && uid) {
+  if (supabase && uid) {
     try {
-      await setDoc(doc(firestoreDb, 'question_packages', newPackageId), stripUndefined(newPkg));
+      const { error: pkgErr } = await supabase.from('question_packages').insert([
+        {
+          id: newPackageId,
+          user_id: uid,
+          title: pkg.title,
+          category: pkg.category,
+          description: pkg.description || null,
+          total_questions: questions.length,
+          time_limit_minutes: pkg.time_limit_minutes || 100,
+          passing_grade_twk: pkg.passing_grade_twk || 65,
+          passing_grade_tiu: pkg.passing_grade_tiu || 80,
+          passing_grade_tkp: pkg.passing_grade_tkp || 166,
+          is_public: pkg.is_public ?? true,
+        },
+      ]);
+
+      if (!pkgErr && newPkg.questions && newPkg.questions.length > 0) {
+        const dbQuestions = newPkg.questions.map((q) => ({
+          id: q.id,
+          package_id: newPackageId,
+          question_number: q.question_number,
+          category: q.category,
+          subtopic: q.subtopic || null,
+          text: q.text,
+          image_url: q.image_url || null,
+          options: q.options,
+          correct_answer: q.correct_answer,
+          discussion_text: q.discussion_text || null,
+          discussion_image_url: q.discussion_image_url || null,
+          tags: q.tags || [],
+        }));
+        await supabase.from('questions').insert(dbQuestions);
+      }
     } catch (err) {
-      console.warn('Firestore saveQuestionPackage error:', err);
+      console.warn('Supabase saveQuestionPackage error:', err);
     }
   }
 
@@ -94,11 +147,23 @@ export async function updateQuestionPackage(
   packageId: string,
   updates: Partial<QuestionPackage>
 ): Promise<void> {
-  if (firestoreDb && firebaseAuth?.currentUser) {
+  const uid = await getActiveUserId();
+  if (supabase && uid) {
     try {
-      await updateDoc(doc(firestoreDb, 'question_packages', packageId), stripUndefined(updates));
+      await supabase
+        .from('question_packages')
+        .update({
+          title: updates.title,
+          category: updates.category,
+          description: updates.description,
+          time_limit_minutes: updates.time_limit_minutes,
+          passing_grade_twk: updates.passing_grade_twk,
+          passing_grade_tiu: updates.passing_grade_tiu,
+          passing_grade_tkp: updates.passing_grade_tkp,
+        })
+        .eq('id', packageId);
     } catch (err) {
-      console.warn('Firestore updateQuestionPackage error:', err);
+      console.warn('Supabase updateQuestionPackage error:', err);
     }
   }
 
@@ -108,11 +173,13 @@ export async function updateQuestionPackage(
 }
 
 export async function deleteQuestionPackage(packageId: string): Promise<void> {
-  if (firestoreDb && firebaseAuth?.currentUser) {
+  const uid = await getActiveUserId();
+  if (supabase && uid) {
     try {
-      await deleteDoc(doc(firestoreDb, 'question_packages', packageId));
+      await supabase.from('questions').delete().eq('package_id', packageId);
+      await supabase.from('question_packages').delete().eq('id', packageId);
     } catch (err) {
-      console.warn('Firestore deleteQuestionPackage error:', err);
+      console.warn('Supabase deleteQuestionPackage error:', err);
     }
   }
 
@@ -125,57 +192,55 @@ export async function updateQuestion(
   questionId: string,
   updates: Partial<Question>
 ): Promise<void> {
-  const current = getLocal<QuestionPackage[]>(STORAGE_KEYS.PACKAGES, INITIAL_PACKAGES);
-  let targetPkg: QuestionPackage | undefined;
-  const updated = current.map((p) => {
-    const hasQ = p.questions?.some((q) => q.id === questionId);
-    if (!hasQ) return p;
-    const nextPkg = {
-      ...p,
-      questions: p.questions?.map((q) => (q.id === questionId ? { ...q, ...updates } : q)),
-    };
-    targetPkg = nextPkg;
-    return nextPkg;
-  });
-  setLocal(STORAGE_KEYS.PACKAGES, updated);
-
-  if (firestoreDb && firebaseAuth?.currentUser && targetPkg) {
+  const uid = await getActiveUserId();
+  if (supabase && uid) {
     try {
-      await updateDoc(doc(firestoreDb, 'question_packages', targetPkg.id), {
-        questions: stripUndefined(targetPkg.questions || []),
-      });
+      await supabase
+        .from('questions')
+        .update({
+          text: updates.text,
+          category: updates.category,
+          subtopic: updates.subtopic,
+          options: updates.options,
+          correct_answer: updates.correct_answer,
+          discussion_text: updates.discussion_text,
+          image_url: updates.image_url,
+          tags: updates.tags,
+        })
+        .eq('id', questionId);
     } catch (err) {
-      console.warn('Firestore updateQuestion error:', err);
+      console.warn('Supabase updateQuestion error:', err);
     }
   }
+
+  const current = getLocal<QuestionPackage[]>(STORAGE_KEYS.PACKAGES, INITIAL_PACKAGES);
+  const updated = current.map((p) => ({
+    ...p,
+    questions: p.questions?.map((q) => (q.id === questionId ? { ...q, ...updates } : q)),
+  }));
+  setLocal(STORAGE_KEYS.PACKAGES, updated);
 }
 
 export async function deleteQuestion(questionId: string): Promise<void> {
+  const uid = await getActiveUserId();
+  if (supabase && uid) {
+    try {
+      await supabase.from('questions').delete().eq('id', questionId);
+    } catch (err) {
+      console.warn('Supabase deleteQuestion error:', err);
+    }
+  }
+
   const current = getLocal<QuestionPackage[]>(STORAGE_KEYS.PACKAGES, INITIAL_PACKAGES);
-  let targetPkg: QuestionPackage | undefined;
   const updated = current.map((p) => {
-    if (!p.questions?.some((q) => q.id === questionId)) return p;
     const remaining = (p.questions || []).filter((q) => q.id !== questionId);
-    const nextPkg = {
+    return {
       ...p,
       questions: remaining,
       total_questions: remaining.length,
     };
-    targetPkg = nextPkg;
-    return nextPkg;
   });
   setLocal(STORAGE_KEYS.PACKAGES, updated);
-
-  if (firestoreDb && firebaseAuth?.currentUser && targetPkg) {
-    try {
-      await updateDoc(doc(firestoreDb, 'question_packages', targetPkg.id), {
-        questions: stripUndefined(targetPkg.questions || []),
-        total_questions: targetPkg.total_questions,
-      });
-    } catch (err) {
-      console.warn('Firestore deleteQuestion error:', err);
-    }
-  }
 }
 
 export async function createQuestion(
@@ -189,28 +254,37 @@ export async function createQuestion(
     package_id: packageId,
   };
 
+  const uid = await getActiveUserId();
+  if (supabase && uid) {
+    try {
+      await supabase.from('questions').insert([
+        {
+          id: newQId,
+          package_id: packageId,
+          question_number: q.question_number,
+          category: q.category,
+          subtopic: q.subtopic || null,
+          text: q.text,
+          image_url: q.image_url || null,
+          options: q.options,
+          correct_answer: q.correct_answer,
+          discussion_text: q.discussion_text || null,
+          tags: q.tags || [],
+        },
+      ]);
+    } catch (err) {
+      console.warn('Supabase createQuestion error:', err);
+    }
+  }
+
   const current = getLocal<QuestionPackage[]>(STORAGE_KEYS.PACKAGES, INITIAL_PACKAGES);
-  let targetPkg: QuestionPackage | undefined;
   const updated = current.map((p) => {
     if (p.id === packageId) {
       const qs = [...(p.questions || []), newQuestion];
-      targetPkg = { ...p, questions: qs, total_questions: qs.length };
-      return targetPkg;
+      return { ...p, questions: qs, total_questions: qs.length };
     }
     return p;
   });
   setLocal(STORAGE_KEYS.PACKAGES, updated);
-
-  if (firestoreDb && firebaseAuth?.currentUser && targetPkg) {
-    try {
-      await updateDoc(doc(firestoreDb, 'question_packages', packageId), {
-        questions: stripUndefined(targetPkg.questions || []),
-        total_questions: targetPkg.total_questions,
-      });
-    } catch (err) {
-      console.warn('Firestore createQuestion error:', err);
-    }
-  }
-
   return newQuestion;
 }

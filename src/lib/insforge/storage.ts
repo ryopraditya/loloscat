@@ -1,23 +1,30 @@
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { firebaseStorage, firebaseAuth } from '../firebase';
+import { supabase, supabaseConfig } from '../supabase';
 
 export async function uploadImageToStorage(
   fileOrBlob: Blob | File,
   fileName: string
 ): Promise<{ url: string; key: string; error: string | null }> {
-  if (firebaseStorage && firebaseAuth?.currentUser) {
+  if (supabase) {
     try {
-      const sanitizedName = `uploads/${firebaseAuth.currentUser.uid}/${Date.now()}_${fileName.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
-      const storageRef = ref(firebaseStorage, sanitizedName);
-      await uploadBytes(storageRef, fileOrBlob);
-      const url = await getDownloadURL(storageRef);
-      return {
-        url,
-        key: sanitizedName,
-        error: null,
-      };
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (sessionData?.session?.user) {
+        const sanitizedName = `uploads/${sessionData.session.user.id}/${Date.now()}_${fileName.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+        const bucket = supabaseConfig.storageBucket || 'exam-assets';
+        const { data, error } = await supabase.storage
+          .from(bucket)
+          .upload(sanitizedName, fileOrBlob, { upsert: true });
+
+        if (!error && data?.path) {
+          const { data: pub } = supabase.storage.from(bucket).getPublicUrl(data.path);
+          return {
+            url: pub?.publicUrl || URL.createObjectURL(fileOrBlob),
+            key: data.path,
+            error: null,
+          };
+        }
+      }
     } catch (err) {
-      console.warn('Firebase Storage upload error, creating local DataURL fallback:', err);
+      console.warn('Supabase Storage upload error, creating local DataURL fallback:', err);
     }
   }
 

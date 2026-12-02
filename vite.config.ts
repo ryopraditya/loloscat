@@ -23,7 +23,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
-          insforge: ['@insforge/sdk'],
+          supabase: ['@supabase/supabase-js'],
           katex: ['katex'],
           icons: ['lucide-react'],
         },
