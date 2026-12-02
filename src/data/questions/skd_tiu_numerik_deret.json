@@ -8,34 +8,14 @@
       "question": "Tentukan huruf berikutnya dari pola deret huruf berikut:\n\nB, D, G, K, P, ...",
       "image_url": null,
       "options": [
-        {
-          "key": "A",
-          "text": "T",
-          "score": 0
-        },
-        {
-          "key": "B",
-          "text": "U",
-          "score": 0
-        },
-        {
-          "key": "C",
-          "text": "V",
-          "score": 5
-        },
-        {
-          "key": "D",
-          "text": "W",
-          "score": 0
-        },
-        {
-          "key": "E",
-          "text": "X",
-          "score": 0
-        }
+        { "key": "A", "text": "T", "score": 0 },
+        { "key": "B", "text": "U", "score": 0 },
+        { "key": "C", "text": "V", "score": 5 },
+        { "key": "D", "text": "W", "score": 0 },
+        { "key": "E", "text": "X", "score": 0 }
       ],
       "correct_answer": "C",
-      "explanation": "Konversi huruf ke angka posisi alfabet: B(2), D(4), G(7), K(11), P(16).\nPola selisih: +2, +3, +4, +5, +6.\n16 + 6 = 22. Huruf ke-22 dalam alfabet adalah V.",
+      "explanation": "Konversi huruf ke angka posisi alfabet: B(2), D(4), G(7), K(11), P(16).\nPola selisih: +2, +3, +4, +5, maka berikutnya +6.\n16 + 6 = 22. Huruf ke-22 dalam alfabet adalah V.",
       "difficulty": "medium"
     },
     {
@@ -43,35 +23,165 @@
       "question": "Tentukan angka berikutnya dalam barisan deret berikut:\n\n3, 5, 9, 17, 33, 65, ...",
       "image_url": null,
       "options": [
-        {
-          "key": "A",
-          "text": "127",
-          "score": 0
-        },
-        {
-          "key": "B",
-          "text": "129",
-          "score": 5
-        },
-        {
-          "key": "C",
-          "text": "131",
-          "score": 0
-        },
-        {
-          "key": "D",
-          "text": "133",
-          "score": 0
-        },
-        {
-          "key": "E",
-          "text": "135",
-          "score": 0
-        }
+        { "key": "A", "text": "127", "score": 0 },
+        { "key": "B", "text": "129", "score": 5 },
+        { "key": "C", "text": "131", "score": 0 },
+        { "key": "D", "text": "133", "score": 0 },
+        { "key": "E", "text": "135", "score": 0 }
       ],
       "correct_answer": "B",
       "explanation": "Pola selisih: +2, +4, +8, +16, +32, maka selisih berikutnya adalah +64. Angka berikutnya: 65 + 64 = 129.",
       "difficulty": "medium"
+    },
+    {
+      "id": "tiu-der-003",
+      "question": "Tentukan dua angka berikutnya pada deret berikut:\n\n4, 7, 12, 19, 28, ..., ...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "38, 50", "score": 0 },
+        { "key": "B", "text": "39, 52", "score": 5 },
+        { "key": "C", "text": "39, 51", "score": 0 },
+        { "key": "D", "text": "40, 53", "score": 0 },
+        { "key": "E", "text": "41, 54", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Deret bertingkat dua dengan beda ganjil: +3, +5, +7, +9, maka dua selisih berikutnya adalah +11 dan +13. 28 + 11 = 39; 39 + 13 = 52.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-der-004",
+      "question": "Tentukan bilangan yang tepat untuk melengkapi barisan larik ganda berikut:\n\n5, 40, 8, 35, 11, 30, 14, ..., ...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "25, 17", "score": 5 },
+        { "key": "B", "text": "25, 18", "score": 0 },
+        { "key": "C", "text": "26, 17", "score": 0 },
+        { "key": "D", "text": "24, 17", "score": 0 },
+        { "key": "E", "text": "25, 16", "score": 0 }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pola dua larik berselang-seling: Larik ganjil (5, 8, 11, 14, ...) selalu +3 → 14 + 3 = 17. Larik genap (40, 35, 30, ...) selalu -5 → 30 - 5 = 25. Urutan yang ditanyakan adalah (genap, ganjil) = 25, 17.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-der-005",
+      "question": "Tentukan angka berikutnya dari barisan pola operasi bergantian berikut:\n\n2, 6, 4, 12, 10, 30, 28, ...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "56", "score": 0 },
+        { "key": "B", "text": "74", "score": 0 },
+        { "key": "C", "text": "84", "score": 5 },
+        { "key": "D", "text": "86", "score": 0 },
+        { "key": "E", "text": "90", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Pola operasi bergantian: ×3, -2, ×3, -2, ×3, -2, ... Cek: 2×3=6, 6-2=4, 4×3=12, 12-2=10, 10×3=30, 30-2=28, berikutnya 28×3 = 84.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-der-006",
+      "question": "Tentukan dua angka kelanjutan dari barisan Fibonacci termodifikasi berikut:\n\n2, 3, 5, 8, 13, 21, ..., ...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "33, 54", "score": 0 },
+        { "key": "B", "text": "34, 55", "score": 5 },
+        { "key": "C", "text": "34, 56", "score": 0 },
+        { "key": "D", "text": "35, 55", "score": 0 },
+        { "key": "E", "text": "36, 57", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Setiap suku merupakan jumlah dua suku sebelumnya: 13 + 21 = 34, lalu 21 + 34 = 55.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-der-007",
+      "question": "Tentukan bilangan yang tepat untuk menggantikan tanda (?) pada deret berikut:\n\n128, 64, 96, 48, 72, 36, ?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "18", "score": 0 },
+        { "key": "B", "text": "48", "score": 0 },
+        { "key": "C", "text": "54", "score": 5 },
+        { "key": "D", "text": "60", "score": 0 },
+        { "key": "E", "text": "72", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Pola operasi bergantian: :2, ×1,5, :2, ×1,5, :2, ×1,5. Cek: 128/2=64, 64×1,5=96, 96/2=48, 48×1,5=72, 72/2=36, maka berikutnya 36 × 1,5 = 54.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-der-008",
+      "question": "Tentukan bilangan yang hilang (?) pada barisan bertingkat berikut:\n\n1, 2, 6, 15, 31, 56, ?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "81", "score": 0 },
+        { "key": "B", "text": "87", "score": 0 },
+        { "key": "C", "text": "92", "score": 5 },
+        { "key": "D", "text": "96", "score": 0 },
+        { "key": "E", "text": "102", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Pola selisih berupa bilangan kuadrat: +1 (1²), +4 (2²), +9 (3²), +16 (4²), +25 (5²), maka berikutnya +36 (6²). 56 + 36 = 92.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-der-009",
+      "question": "Tentukan huruf yang tepat untuk melengkapi deret huruf berikut:\n\nZ, X, U, Q, L, ...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "E", "score": 0 },
+        { "key": "B", "text": "F", "score": 5 },
+        { "key": "C", "text": "G", "score": 0 },
+        { "key": "D", "text": "H", "score": 0 },
+        { "key": "E", "text": "I", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Konversi ke posisi alfabet: Z(26), X(24), U(21), Q(17), L(12). Pola pengurangan: -2, -3, -4, -5, berikutnya -6. 12 - 6 = 6, yaitu huruf F.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-der-010",
+      "question": "Tentukan dua bilangan berikutnya pada pola tiga larik berikut:\n\n10, 20, 100, 13, 18, 95, 16, 16, 90, ..., ...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "19, 14", "score": 5 },
+        { "key": "B", "text": "19, 15", "score": 0 },
+        { "key": "C", "text": "18, 14", "score": 0 },
+        { "key": "D", "text": "19, 85", "score": 0 },
+        { "key": "E", "text": "20, 14", "score": 0 }
+      ],
+      "correct_answer": "A",
+      "explanation": "Deret 3 larik: Larik 1 (10, 13, 16, ...) bertambah +3 → 19. Larik 2 (20, 18, 16, ...) berkurang -2 → 14. Larik 3 (100, 95, 90, ...) berkurang -5. Dua suku berikutnya adalah dari Larik 1 dan Larik 2, yaitu 19, 14.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-der-011",
+      "question": "Tentukan bilangan yang tepat di tengah barisan (?) berikut:\n\n4, 12, 6, 18, 9, ?, 13,5",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "18", "score": 0 },
+        { "key": "B", "text": "21", "score": 0 },
+        { "key": "C", "text": "27", "score": 5 },
+        { "key": "D", "text": "30", "score": 0 },
+        { "key": "E", "text": "36", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Pola operasi bergantian: ×3, :2, ×3, :2, ×3, :2. Cek: 4×3=12, 12:2=6, 6×3=18, 18:2=9, maka 9×3 = 27, dan 27:2 = 13,5 (konsisten).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-der-012",
+      "question": "Tentukan angka kelanjutan dari barisan berikut:\n\n1, 3, 7, 15, 31, 63, ...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "125", "score": 0 },
+        { "key": "B", "text": "126", "score": 0 },
+        { "key": "C", "text": "127", "score": 5 },
+        { "key": "D", "text": "128", "score": 0 },
+        { "key": "E", "text": "129", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Pola ×2 + 1 (atau selisih +2, +4, +8, +16, +32, +64): 63 × 2 + 1 = 127.",
+      "difficulty": "easy"
     }
   ]
 }

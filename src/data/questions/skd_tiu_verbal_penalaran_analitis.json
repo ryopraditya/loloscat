@@ -1,0 +1,172 @@
+{
+  "exam_type": "SKD",
+  "category": "TIU",
+  "sub_topic": "verbal_penalaran_analitis",
+  "questions": [
+    {
+      "id": "tiu-ana-v001",
+      "question": "Enam pegawai (Andi, Bella, Candra, Dinda, Eka, dan Farhan) duduk mengelilingi meja bundar berisi enam kursi simetris:\n1. Andi duduk tepat berhadapan dengan Dinda.\n2. Eka duduk tepat berhadapan dengan Farhan.\n3. Bella duduk di antara Andi dan Farhan.\n4. Candra tidak duduk bersebelahan dengan Andi.\n\nSiapakah yang duduk tepat berhadapan dengan Bella?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Andi", "score": 0 },
+        { "key": "B", "text": "Candra", "score": 5 },
+        { "key": "C", "text": "Dinda", "score": 0 },
+        { "key": "D", "text": "Eka", "score": 0 },
+        { "key": "E", "text": "Farhan", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Tempatkan kursi 1–6 mengelilingi meja bundar: Andi di kursi 1, maka Dinda berhadapan di kursi 4. Karena Bella berada di antara Andi (1) dan Farhan, maka Bella menempati kursi 6 (atau 2) dan Farhan di kursi 5 (atau 3). Karena Eka berhadapan dengan Farhan, jika Farhan di kursi 5 maka Eka di kursi 2. Kursi tersisa adalah 3 untuk Candra (tidak bersebelahan dengan Andi di 1). Dalam susunan melingkar ini (1:Andi, 2:Eka, 3:Candra, 4:Dinda, 5:Farhan, 6:Bella), kursi 6 (Bella) berhadapan tepat dengan kursi 3 (Candra).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ana-v002",
+      "question": "Lima paket audit (P, Q, R, S, dan T) dijadwalkan tepat satu paket per hari dari Senin sampai Jumat:\n1. Paket R diaudit pada hari Rabu.\n2. Paket S diaudit tepat satu hari sebelum Paket T.\n3. Paket Q tidak diaudit pada hari Senin.\n4. Paket P diaudit setelah Paket Q.\n\nPaket apakah yang diaudit pada hari Jumat?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Paket P", "score": 5 },
+        { "key": "B", "text": "Paket Q", "score": 0 },
+        { "key": "C", "text": "Paket R", "score": 0 },
+        { "key": "D", "text": "Paket S", "score": 0 },
+        { "key": "E", "text": "Paket T", "score": 0 }
+      ],
+      "correct_answer": "A",
+      "explanation": "R berada di Rabu (hari ke-3). Pasangan berurutan S–T hanya dapat mengisi (Senin, Selasa) atau (Kamis, Jumat). Jika S–T mengisi (Kamis, Jumat), maka Q dan P harus mengisi Senin dan Selasa; namun Q tidak boleh di Senin sehingga Q=Selasa dan P=Senin, yang melanggar syarat P setelah Q. Maka S–T wajib mengisi (Senin, Selasa), sehingga sisa Kamis dan Jumat diisi oleh Q (Kamis) dan P (Jumat).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ana-v003",
+      "question": "Lima peserta seleksi (A, B, C, D, dan E) memperoleh skor total CAT yang semuanya berbeda:\n1. Skor B lebih tinggi daripada E, tetapi lebih rendah daripada D.\n2. Skor C lebih tinggi daripada A, tetapi lebih rendah daripada E.\n\nSiapakah peserta yang menempati peringkat ketiga tertinggi?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Peserta A", "score": 0 },
+        { "key": "B", "text": "Peserta B", "score": 0 },
+        { "key": "C", "text": "Peserta C", "score": 0 },
+        { "key": "D", "text": "Peserta D", "score": 0 },
+        { "key": "E", "text": "Peserta E", "score": 5 }
+      ],
+      "correct_answer": "E",
+      "explanation": "Dari syarat (1) diperoleh urutan D > B > E. Dari syarat (2) diperoleh urutan E > C > A. Menggabungkan keduanya menghasilkan urutan lengkap dari tertinggi ke terendah: D > B > E > C > A. Peringkat ketiga ditempati oleh E.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ana-v004",
+      "question": "Enam pegawai (K, L, M, N, O, dan P) menempati enam bilik kerja bernomor urut 1 sampai 6 dari kiri ke kanan:\n1. Bilik K berada di nomor 1.\n2. Bilik N berada tepat di antara K dan O.\n3. L menempati bilik bernomor genap, dan nomor bilik P tepat dua angka lebih besar dari nomor bilik L.\n\nSiapakah yang menempati bilik nomor 5?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "L", "score": 0 },
+        { "key": "B", "text": "M", "score": 5 },
+        { "key": "C", "text": "N", "score": 0 },
+        { "key": "D", "text": "O", "score": 0 },
+        { "key": "E", "text": "P", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Karena K = 1 dan N tepat di antara K dan O, maka N = 2 dan O = 3. Nomor genap yang tersisa untuk L adalah 4 atau 6; karena P = L + 2 dan maksimal nomor adalah 6, maka L = 4 dan P = 6. Satu-satunya pegawai yang tersisa untuk bilik nomor 5 adalah M.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ana-v005",
+      "question": "Empat petugas medis (W, X, Y, dan Z) dijadwalkan secara berurutan pada empat giliran jaga: Pagi, Siang, Sore, dan Malam:\n1. X bertugas tepat satu giliran sebelum W.\n2. Y bertugas pada giliran lebih awal daripada X.\n3. Z bertugas pada giliran lebih akhir daripada W.\n\nSiapakah yang bertugas pada giliran Sore?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "W", "score": 5 },
+        { "key": "B", "text": "X", "score": 0 },
+        { "key": "C", "text": "Y", "score": 0 },
+        { "key": "D", "text": "Z", "score": 0 },
+        { "key": "E", "text": "Tidak dapat ditentukan", "score": 0 }
+      ],
+      "correct_answer": "A",
+      "explanation": "Karena Y < X, X tepat sebelum W (X < W), dan Z > W, maka keempatnya membentuk urutan tunggal mutlak: Y (Pagi) → X (Siang) → W (Sore) → Z (Malam). Jadi yang bertugas pada giliran Sore adalah W.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ana-v006",
+      "question": "Dari lima calon anggota tim verifikasi (A, B, C, D, dan E) akan dipilih tepat 3 orang dengan ketentuan:\n1. Jika A dipilih, maka B juga harus dipilih.\n2. C dan D tidak dapat dipilih secara bersamaan.\n3. Jika E tidak dipilih, maka A wajib dipilih.\n\nApabila diketahui D terpilih dan E tidak terpilih, siapakah tiga anggota tim verifikasi tersebut?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "A, B, dan C", "score": 0 },
+        { "key": "B", "text": "A, B, dan D", "score": 5 },
+        { "key": "C", "text": "A, C, dan D", "score": 0 },
+        { "key": "D", "text": "B, C, dan D", "score": 0 },
+        { "key": "E", "text": "B, D, dan E", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Karena E tidak dipilih, syarat (3) mewajibkan A dipilih. Karena A dipilih, syarat (1) mewajibkan B dipilih. Karena D sudah diketahui terpilih (syarat 2 melarang C dan D bersama sehingga C gugur), maka ketiga anggota tim adalah A, B, dan D.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ana-v007",
+      "question": "Lima paket logistik (J, K, L, M, dan N) ditimbang dengan hasil:\n1. J lebih berat daripada K, tetapi lebih ringan daripada M.\n2. L lebih ringan daripada K, tetapi bukan yang paling ringan.\n\nDua paket yang lebih ringan daripada J tetapi lebih berat daripada N adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "M dan K", "score": 0 },
+        { "key": "B", "text": "K dan L", "score": 5 },
+        { "key": "C", "text": "L dan M", "score": 0 },
+        { "key": "D", "text": "K dan N", "score": 0 },
+        { "key": "E", "text": "M dan N", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Dari syarat (1) diperoleh M > J > K. Dari syarat (2), L < K dan L bukan yang teringan; karena semua paket lain kecuali N berada di atas K, maka posisi paling ringan adalah N. Urutan lengkap: M > J > K > L > N. Paket di antara J dan N adalah K dan L.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ana-v008",
+      "question": "Letak lima kota memiliki posisi sebagai berikut:\n- Kota B berada 10 km tepat di sebelah timur Kota A.\n- Kota C berada 10 km tepat di sebelah utara Kota B.\n- Kota D berada 10 km tepat di sebelah barat Kota C.\n- Kota E berada 10 km tepat di sebelah utara Kota D.\n\nJika seseorang melakukan perjalanan lurus dari Kota A menuju Kota E, ke arah manakah ia bergerak dan berapa jaraknya?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "10 km ke arah timur", "score": 0 },
+        { "key": "B", "text": "20 km ke arah timur laut", "score": 0 },
+        { "key": "C", "text": "20 km ke arah utara", "score": 5 },
+        { "key": "D", "text": "10 km ke arah selatan", "score": 0 },
+        { "key": "E", "text": "20 km ke arah barat", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Tetapkan Kota A di koordinat (0, 0). Kota B = (10, 0), Kota C = (10, 10), Kota D = (0, 10), dan Kota E = (0, 20). Dari A(0, 0) menuju E(0, 20) berjarak tepat 20 km ke arah utara.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ana-v009",
+      "question": "Lima pelamar (Budi, Citra, Dewi, Eko, dan Fajar) dijadwalkan wawancara pada pukul 09.00, 10.00, 11.00, 13.00, dan 14.00:\n1. Dewi mendapat jadwal tepat pukul 11.00.\n2. Budi wawancara tepat 1 jam setelah Eko.\n3. Fajar tidak mendapat jadwal paling awal (09.00) maupun paling akhir (14.00).\n4. Citra wawancara lebih akhir daripada Fajar.\n\nSiapakah yang mendapat jadwal wawancara pukul 13.00?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Budi", "score": 0 },
+        { "key": "B", "text": "Citra", "score": 0 },
+        { "key": "C", "text": "Eko", "score": 0 },
+        { "key": "D", "text": "Fajar", "score": 5 },
+        { "key": "E", "text": "Dewi", "score": 0 }
+      ],
+      "correct_answer": "D",
+      "explanation": "Dewi = 11.00. Pasangan (Eko, Budi) berjarak 1 jam yang tersedia adalah (09.00, 10.00) atau (13.00, 14.00). Jika (Eko, Budi) = (13.00, 14.00), maka tersisa 09.00 dan 10.00 untuk Fajar dan Citra; karena Fajar ≠ 09.00 maka Fajar = 10.00 dan Citra = 09.00, bertentangan dengan syarat Citra lebih akhir daripada Fajar. Jadi wajib Eko = 09.00 dan Budi = 10.00. Tersisa 13.00 dan 14.00 dengan Citra > Fajar, maka Fajar = 13.00 dan Citra = 14.00.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "tiu-ana-v010",
+      "question": "Dalam simulasi tiga subtes (TWK, TIU, TKP) untuk Raka, Sinta, dan Tari diketahui:\n1. Skor TIU Sinta lebih tinggi daripada Raka, tetapi lebih rendah daripada Tari.\n2. Skor TKP Raka lebih tinggi daripada Tari, tetapi lebih rendah daripada Sinta.\n3. Skor TWK Tari sama dengan Raka, dan keduanya lebih tinggi daripada Sinta.\n\nPernyataan manakah yang PASTI benar berdasarkan data di atas?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Raka selalu memperoleh skor paling rendah pada semua subtes.", "score": 0 },
+        { "key": "B", "text": "Sinta unggul atas Tari pada dua subtes sekaligus.", "score": 0 },
+        { "key": "C", "text": "Tari selalu menempati peringkat terendah pada subtes TKP.", "score": 5 },
+        { "key": "D", "text": "Total skor gabungan Raka pasti lebih tinggi daripada Tari.", "score": 0 },
+        { "key": "E", "text": "Skor TWK Sinta adalah yang tertinggi di antara ketiganya.", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Ringkasan peringkat: TIU (Tari > Sinta > Raka), TKP (Sinta > Raka > Tari), TWK (Tari = Raka > Sinta). Dari subtes TKP terlihat jelas bahwa Sinta > Raka > Tari, sehingga Tari pasti menempati peringkat terendah pada subtes TKP (C).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ana-v011",
+      "question": "Enam pemohon layanan (A, B, C, D, E, dan F) mengantre pada nomor urut 1 sampai 6:\n1. D mendapat nomor urut 1, sedangkan F mendapat nomor urut 6.\n2. A berada tepat satu nomor sebelum B.\n3. Terdapat tepat dua orang di antara E dan B.\n4. C berada tepat satu nomor sesudah E.\n\nNomor urut berapakah yang ditempati oleh A?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Nomor 2", "score": 0 },
+        { "key": "B", "text": "Nomor 3", "score": 0 },
+        { "key": "C", "text": "Nomor 4", "score": 5 },
+        { "key": "D", "text": "Nomor 5", "score": 0 },
+        { "key": "E", "text": "Nomor 1", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Nomor 1 = D dan nomor 6 = F, tersisa posisi 2, 3, 4, 5. Karena C tepat sesudah E, maka (E, C) berurutan (2,3), (3,4), atau (4,5); begitu pula (A, B) berurutan. Karena jarak E dan B adalah 3 (ada tepat dua orang di antara keduanya), satu-satunya kombinasi di {2,3,4,5} yang berjarak 3 adalah posisi 2 dan 5. Dengan E < C maka E harus di posisi 2 (dan C = 3), sehingga B = 5 dan A = 4. Urutan: 1:D, 2:E, 3:C, 4:A, 5:B, 6:F.",
+      "difficulty": "hard"
+    }
+  ]
+}

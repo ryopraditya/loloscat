@@ -50,10 +50,10 @@ export function rankRecommendedPackages(
       score += 40;
       badgeLabel = 'Rekomendasi Utama (TIU)';
       rationale = 'Skor TIU Anda masih di bawah passing grade 80. Paket ini mengasah logika dan penalaran kuantitatif.';
-    } else if (twkCritical && (titleLower.includes('twk') || pkgCategory === 'TWK' || titleLower.includes('pilar') || titleLower.includes('uud'))) {
+    } else if (twkCritical && (titleLower.includes('twk') || pkgCategory === 'TWK' || titleLower.includes('konsensus') || titleLower.includes('pilar') || titleLower.includes('uud'))) {
       score += 35;
       badgeLabel = 'Rekomendasi Utama (TWK)';
-      rationale = 'Skor TWK Anda belum mencapai batas aman 65. Perkuat pemahaman konstitusi dan pilar negara.';
+      rationale = 'Skor TWK Anda belum mencapai batas aman 65. Perkuat pemahaman konstitusi dan Empat Konsensus Kebangsaan.';
     } else if (tkpCritical && (titleLower.includes('tkp') || pkgCategory === 'TKP' || titleLower.includes('pelayanan') || titleLower.includes('integritas'))) {
       score += 30;
       badgeLabel = 'Rekomendasi Utama (TKP)';

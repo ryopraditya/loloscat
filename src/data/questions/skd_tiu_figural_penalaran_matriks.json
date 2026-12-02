@@ -1,0 +1,322 @@
+{
+  "exam_type": "SKD",
+  "category": "TIU",
+  "sub_topic": "figural_penalaran_matriks",
+  "questions": [
+    {
+      "id": "tiu-mat-001",
+      "question": "Perhatikan matriks gambar 2×2 pada ilustrasi berikut. Gambar manakah yang paling tepat untuk mengisi kotak bertanda tanya (?)?",
+      "image_url": "/figural/matriks-01.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Pola baris: bentuk luar pada kolom 1 dan 2 sama (baris 1 persegi, baris 2 lingkaran). Pola kolom: dari kiri ke kanan terjadi rotasi panah +90° searah jarum jam dan perubahan warna bangun luar dari putih menjadi biru muda. Di baris 2 kolom 1 panah menghadap kanan (90°) pada lingkaran putih, maka kotak (?) berisi lingkaran biru muda dengan panah menghadap ke bawah (180°), yaitu gambar C.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-mat-002",
+      "question": "Amati pola jumlah sisi poligon dan titik pada matriks 2×2 berikut. Manakah pilihan yang tepat untuk menggantikan tanda (?)?",
+      "image_url": "/figural/matriks-02.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Dari kolom kiri ke kanan, jumlah sisi poligon bertambah 1 (segitiga 3 sisi → segiempat 4 sisi pada baris 1; segiempat 4 sisi → segilima 5 sisi pada baris 2), sedangkan jumlah titik di dalam bangun bertambah 1 (1 titik → 2 titik; 2 titik → 3 titik). Jadi kotak (?) berisi segilima dengan 3 titik di dalamnya, yaitu B.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-mat-003",
+      "question": "Tentukan gambar yang tepat untuk melengkapi matriks 2×2 berikut berdasarkan pola pencerminan dan perubahan isi.",
+      "image_url": "/figural/matriks-03.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Dari kolom 1 ke kolom 2 terjadi pencerminan horizontal (arah penunjuk kanan ↔ kiri) sekaligus pembalikan warna (bentuk luar putih menjadi biru dan segitiga dalam biru menjadi putih). Pada baris 2 kolom 1 penunjuk menghadap ke kiri dengan luar biru dan dalam putih; setelah dicerminkan dan dibalik warnanya, diperoleh penunjuk menghadap kanan dengan luar putih dan dalam biru, yaitu D.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-mat-004",
+      "question": "Perhatikan matriks 3×3 berikut dengan aturan baris dan kolom. Gambar mana yang tepat untuk posisi (?)?",
+      "image_url": "/figural/matriks-04.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Setiap baris mengandung tepat satu Persegi, satu Lingkaran, dan satu Segitiga (Latin square). Di baris 3 sudah ada Segitiga dan Persegi, maka (?) harus berupa Lingkaran. Pola isi per baris juga bergantian: Putih, Biru Muda, Biru Pekat (di baris 3 sudah ada Putih dan Biru Pekat → (?) harus Biru Muda). Arah panah dalam tiap baris berputar +90° searah jarum jam ke kanan: kiri (270°) → atas (0°) → kanan (90°). Gabungannya adalah Lingkaran Biru Muda dengan panah ke kanan (A).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-mat-005",
+      "question": "Pada matriks 3×3 berikut, gambar kolom ketiga dibentuk dari kombinasi dua kolom sebelumnya. Gambar manakah yang tepat untuk kotak (?)?",
+      "image_url": "/figural/matriks-05.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Aturan per baris adalah penjumlahan/penggabungan (superimpose): seluruh segmen jari-jari dari Kolom 1 dan Kolom 2 digabungkan menjadi gambar pada Kolom 3. Pada baris 3, Kolom 1 memiliki segmen Atas, Kanan, dan Bawah; Kolom 2 memiliki segmen Kiri dan Bawah-Kanan (Tenggara). Gabungan keduanya menghasilkan 5 segmen (Atas, Kanan, Tenggara, Bawah, Kiri), yaitu gambar E.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-mat-006",
+      "question": "Amati matriks 3×3 berikut. Kolom ketiga mengikuti aturan logika tertentu terhadap dua kolom pertama. Pilih gambar yang mengisi (?)!",
+      "image_url": "/figural/matriks-06.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Aturan matriks adalah operasi XOR (selisih simetris): segmen yang sama-sama muncul di Kolom 1 dan Kolom 2 akan saling menghapus, sedangkan segmen yang hanya ada di salah satu kolom tetap dipertahankan pada Kolom 3. Pada baris 3, Kolom 1 = {Atas, Timur Laut, Kanan, Bawah} dan Kolom 2 = {Atas, Kanan, Kiri}. Segmen Atas dan Kanan muncul di keduanya sehingga hilang; tersisa {Timur Laut, Bawah, Kiri}, yaitu gambar B.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "tiu-mat-007",
+      "question": "Perhatikan pergerakan titik sudut dan isi bentuk pada matriks 3×3 berikut. Gambar manakah yang tepat untuk (?)?",
+      "image_url": "/figural/matriks-07.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Dalam setiap baris, titik hitam kecil pada sudut persegi luar berpindah 1 sudut searah jarum jam (baris 3: Kanan Bawah → Kiri Bawah → Kiri Atas). Bentuk di tengah berotasi +45° searah jarum jam atau bergantian menjadi Belah Ketupat / Bintang: perhatikan tiap baris punya siklus 3 bentuk dalam (Bintang, Segienam, Belah Ketupat) dengan warna berubah Putih → Biru Muda → Biru. Maka kotak (?) harus berisi titik di sudut Kiri Atas serta Belah Ketupat Biru di tengah (C).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-mat-008",
+      "question": "Tentukan gambar yang paling sesuai untuk mengisi bagian (?) pada matriks 3×3 berikut.",
+      "image_url": "/figural/matriks-08.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Setiap baris dan kolom memuat tepat 1 bangun dengan garis vertikal, 1 garis horizontal, dan 1 garis diagonal (Latin square garis). Pada baris 3 sudah ada garis vertikal dan diagonal, jadi (?) harus bergaris horizontal. Bentuk utama tiap baris adalah Belah Ketupat, Segilima, dan Bintang (Latin square); baris 3 sudah memuat Bintang dan Belah Ketupat, maka (?) berbentuk Segilima dengan titik pusat biru (pola jumlah titik 1 di baris 1, 2 di baris 2, 3 di baris 3? Lihat tiap baris memiliki 1, 2, 3 lingkaran kecil atau garis; di baris 3 kolom 1 dan 2 berturut-turut bertitik 1 dan 2, maka kolom 3 memiliki Segilima + garis horizontal + 3 titik kecil? Wait: here each row uses fixed shape per row? No, Latin square shape + line orientation: row 3 has Star(V), Diamond(D), so Pentagon(H)!). Gambar D memenuhi tepat syarat tersebut.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-mat-009",
+      "question": "Amati pola jumlah lingkaran kecil dan perputaran palang pada matriks 3×3 berikut. Manakah jawaban yang tepat untuk (?)?",
+      "image_url": "/figural/matriks-09.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pola jumlah titik hitam di bagian bawah kotak bertambah +1 setiap langkah dari kiri ke kanan (Baris 1: 1, 2, 3; Baris 2: 2, 3, 4; Baris 3: 3, 4, maka kotak (?) berisi 5 titik). Sementara tanda palang (+) berotasi +45° searah jarum jam dengan warna bergantian Biru-Hitam-Biru di tiap baris (Baris 3: 0° Biru → 45° Hitam → 90° Biru). Maka jawaban yang tepat adalah A.",
+      "difficulty": "hard"
+    }
+  ]
+}

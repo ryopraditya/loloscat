@@ -806,6 +806,17 @@ export const MistakeBank: React.FC = () => {
               </button>
             </div>
 
+            {/* Question Image (Figural SVG / Illustration) */}
+            {activeDrillItem.question.image_url && (
+              <div className="p-2 bg-white border border-surface-border rounded-xl max-w-xl">
+                <img
+                  src={activeDrillItem.question.image_url}
+                  alt="Gambar Soal Figural"
+                  className="w-full max-h-64 object-contain mx-auto rounded-lg"
+                />
+              </div>
+            )}
+
             {/* Question Text */}
             <div className="text-xs sm:text-sm text-on-surface whitespace-pre-line leading-relaxed font-medium">
               <MarkdownRenderer content={activeDrillItem.question.text} />
@@ -921,6 +932,15 @@ export const MistakeBank: React.FC = () => {
             <div className="text-xs text-on-surface space-y-3">
               <div>
                 <span className="font-bold text-secondary font-label-caps block mb-1 text-[10px]">SOAL:</span>
+                {viewDiscussionItem.question.image_url && (
+                  <div className="mb-2 p-2 bg-white border border-surface-border rounded-xl">
+                    <img
+                      src={viewDiscussionItem.question.image_url}
+                      alt="Gambar Soal Figural"
+                      className="w-full max-h-64 object-contain mx-auto rounded-lg"
+                    />
+                  </div>
+                )}
                 <div className="bg-surface-container-low p-3.5 rounded-xl border border-surface-border leading-relaxed">
                   <MarkdownRenderer content={viewDiscussionItem.question.text} />
                 </div>

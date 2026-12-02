@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" role="img" aria-label="tiu-ana-003">
+  <rect x="0" y="0" width="760" height="370" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="380" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Carilah Gambar yang Memiliki Hubungan Setara (Analogi)</text><rect x="56" y="52" width="122" height="122" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+          <line x1="95" y1="79" x2="95" y2="147" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="95,81 141,99 95,117" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="127" cy="133" r="3.6" fill="#1F84E0"/>
+        <rect x="204" y="52" width="122" height="122" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+          <line x1="287" y1="79" x2="287" y2="147" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="287,81 241,99 287,117" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="249.5" cy="133" r="3.6" fill="#0F172A"/><circle cx="260.5" cy="133" r="3.6" fill="#0F172A"/>
+        <rect x="412" y="52" width="122" height="122" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+          <line x1="495" y1="79" x2="495" y2="147" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="495,81 449,99 495,117" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="463" cy="133" r="3.6" fill="#1F84E0"/>
+        <rect x="560" y="52" width="122" height="122" rx="12" fill="#EFF6FF" stroke="#1F84E0" stroke-width="2.5" stroke-dasharray="6 4"/><text x="621" y="125" text-anchor="middle" font-family="system-ui, sans-serif" font-size="36" font-weight="800" fill="#1F84E0">?</text><text x="191" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#1F84E0">:</text><text x="369" y="121" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#0F172A">::</text><text x="547" y="120" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#1F84E0">:</text><line x1="36" y1="196" x2="724" y2="196" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="6 5"/><text x="380" y="214" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#64748B">PILIHAN JAWABAN</text><rect x="34" y="226" width="124" height="124" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+          <line x1="74" y1="244" x2="74" y2="312" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="74,246 120,264 74,282" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="100.5" cy="298" r="3.6" fill="#0F172A"/><circle cx="111.5" cy="298" r="3.6" fill="#0F172A"/>
+        <rect x="78" y="322" width="36" height="22" rx="6" fill="#E2E8F0"/><text x="96" y="338" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0F172A">A</text><rect x="176" y="226" width="124" height="124" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+          <line x1="260" y1="244" x2="260" y2="312" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="260,246 214,264 260,282" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="222.5" cy="298" r="3.6" fill="#0F172A"/><circle cx="233.5" cy="298" r="3.6" fill="#0F172A"/>
+        <rect x="220" y="322" width="36" height="22" rx="6" fill="#E2E8F0"/><text x="238" y="338" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0F172A">B</text><rect x="318" y="226" width="124" height="124" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+          <line x1="358" y1="244" x2="358" y2="312" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="358,246 404,264 358,282" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="390" cy="298" r="3.6" fill="#0F172A"/>
+        <rect x="362" y="322" width="36" height="22" rx="6" fill="#E2E8F0"/><text x="380" y="338" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0F172A">C</text><rect x="460" y="226" width="124" height="124" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+          <line x1="500" y1="244" x2="500" y2="312" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="500,246 546,264 500,282" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="526.5" cy="298" r="3.6" fill="#1F84E0"/><circle cx="537.5" cy="298" r="3.6" fill="#1F84E0"/>
+        <rect x="504" y="322" width="36" height="22" rx="6" fill="#E2E8F0"/><text x="522" y="338" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0F172A">D</text><rect x="602" y="226" width="124" height="124" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+          <line x1="642" y1="244" x2="642" y2="312" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="642,246 688,264 642,282" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="663" cy="298" r="3.6" fill="#0F172A"/><circle cx="674" cy="298" r="3.6" fill="#0F172A"/><circle cx="685" cy="298" r="3.6" fill="#0F172A"/>
+        <rect x="646" y="322" width="36" height="22" rx="6" fill="#E2E8F0"/><text x="664" y="338" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0F172A">E</text>
+</svg>

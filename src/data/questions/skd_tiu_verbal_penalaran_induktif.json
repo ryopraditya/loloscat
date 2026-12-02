@@ -1,0 +1,187 @@
+{
+  "exam_type": "SKD",
+  "category": "TIU",
+  "sub_topic": "verbal_penalaran_induktif",
+  "questions": [
+    {
+      "id": "tiu-ind-001",
+      "question": "Dalam tiga tahun terakhir, setiap kali curah hujan di Kecamatan Sukamaju melebihi 250 mm dalam seminggu, debit Sungai Citarik meningkat drastis dan sedikitnya dua desa di bantaran sungai mengalami banjir. Pada minggu kedua bulan ini, stasiun meteorologi mencatat curah hujan Kecamatan Sukamaju mencapai 285 mm.\n\nSimpulan induktif yang paling mungkin terjadi adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Seluruh wilayah kabupaten akan lumpuh total akibat banjir bandang.", "score": 0 },
+        { "key": "B", "text": "Debit Sungai Citarik berpotensi meningkat dan desa di bantaran sungai berisiko mengalami banjir.", "score": 5 },
+        { "key": "C", "text": "Curah hujan pada minggu ketiga pasti turun di bawah 100 mm.", "score": 0 },
+        { "key": "D", "text": "Desa di luar bantaran Sungai Citarik pasti juga ikut terendam banjir.", "score": 0 },
+        { "key": "E", "text": "Banjir tidak akan terjadi karena tanggul sudah pasti ditinggikan.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Penalaran induktif menarik kesimpulan yang paling logis dan probabilistik berdasarkan pola empiris tanpa melakukan generalisasi berlebihan (over-claiming). Karena curah hujan 285 mm melebihi ambang 250 mm, pola historis mengindikasikan naiknya debit Sungai Citarik dan risiko banjir pada desa di bantaran sungai.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ind-002",
+      "question": "Data internal sebuah instansi pelayanan menunjukkan bahwa loket A yang menerapkan antrean daring memiliki rata-rata waktu tunggu 8 menit dan indeks kepuasan 92%. Loket B dan Loket C yang juga beralih ke antrean daring mencatat penurunan waktu tunggu dari 35 menit menjadi 10 menit dengan indeks kepuasan di atas 90%. Sementara itu, Loket D yang masih memakai antrean manual memiliki rata-rata waktu tunggu 42 menit dan indeks kepuasan 68%.\n\nGeneralisasi induktif yang paling tepat berdasarkan data tersebut adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Loket D tidak memiliki petugas pelayanan yang kompeten sama sekali.", "score": 0 },
+        { "key": "B", "text": "Penerapan sistem antrean daring berkorelasi positif dengan pemangkasan waktu tunggu dan peningkatan kepuasan masyarakat.", "score": 5 },
+        { "key": "C", "text": "Semua instansi pemerintah yang memakai antrean manual pasti dibubarkan.", "score": 0 },
+        { "key": "D", "text": "Antrean manual selalu menghasilkan kepuasan di atas 90% apabila gedungnya luas.", "score": 0 },
+        { "key": "E", "text": "Biaya operasional antrean daring lebih mahal daripada gaji petugas di Loket A, B, dan C.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Dari tiga kasus sejenis (Loket A, B, C) terlihat pola konsisten: antrean daring menghasilkan waktu tunggu singkat (8–10 menit) dan kepuasan >90%, berbanding terbalik dengan antrean manual (Loket D: 42 menit, kepuasan 68%). Pilihan B merangkum hubungan empiris tersebut secara akurat tanpa menambah asumsi di luar data.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ind-003",
+      "question": "Lima unit kerja di Kementerian X mengikuti program pelatihan analisis data selama empat pekan. Setelah pelatihan selesai, Unit 1, 2, 3, dan 4 mengalami peningkatan ketepatan waktu pelaporan triwulanan sebesar 20% hingga 30%, sedangkan Unit 5 tidak mengalami perubahan karena seluruh staf yang ikut pelatihan langsung dimutasi ke unit lain.\n\nBerdasarkan fakta-fakta tersebut, kesimpulan induktif yang paling rasional adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Mutasi pegawai selalu menghambat seluruh kinerja organisasi pemerintah.", "score": 0 },
+        { "key": "B", "text": "Pelatihan analisis data tidak memberikan manfaat bagi pegawai di Unit 5.", "score": 0 },
+        { "key": "C", "text": "Pelatihan analisis data cenderung meningkatkan ketepatan waktu pelaporan ketika alumni pelatihan tetap bertugas di unitnya.", "score": 5 },
+        { "key": "D", "text": "Unit 1 sampai Unit 4 tidak akan pernah terlambat menyusun laporan lagi.", "score": 0 },
+        { "key": "E", "text": "Staf yang tidak mengikuti pelatihan memiliki kinerja lebih baik daripada alumni pelatihan.", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Empat unit (Unit 1–4) yang mempertahankan staf terlatih mengalami kenaikan kinerja 20–30%, sedangkan satu unit (Unit 5) yang alumninya dimutasi tidak berubah. Kesimpulan induktif yang tepat harus mempertimbangkan kondisi pembeda tersebut secara proporsional (pilihan C).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ind-004",
+      "question": "Pengamatan pada 12 pasar tradisional menunjukkan: pada minggu menjelang hari raya, permintaan cabai merah di 10 pasar meningkat 40%, di 1 pasar meningkat 35%, dan di 1 pasar lainnya meningkat 25%. Di semua pasar tersebut, harga cabai merah naik antara 18% sampai 30%, kecuali di 2 pasar yang mendapat pasokan operasi pasar pemerintah sehingga harganya stabil.\n\nSimpulan induktif yang paling didukung oleh data di atas adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Operasi pasar pemerintah selalu gagal mengendalikan harga cabai merah.", "score": 0 },
+        { "key": "B", "text": "Lonjakan permintaan menjelang hari raya umumnya mendorong kenaikan harga cabai merah apabila tidak diimbangi intervensi pasokan.", "score": 5 },
+        { "key": "C", "text": "Harga semua bahan pokok selain cabai merah pasti ikut naik minimal 30%.", "score": 0 },
+        { "key": "D", "text": "Masyarakat berhenti membeli cabai merah ketika harga naik 18%.", "score": 0 },
+        { "key": "E", "text": "Dua pasar yang mendapat operasi pasar tidak mengalami peningkatan permintaan.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Data menunjukkan bahwa di seluruh pasar terjadi lonjakan permintaan (25%–40%) dan 10 pasar mengalami kenaikan harga, sedangkan 2 pasar yang mendapat intervensi operasi pasar tetap stabil. Kesimpulan B tepat dan tidak menyimpulkan hal di luar komoditas cabai merah.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ind-005",
+      "question": "Dalam uji coba sistem kerja fleksibel di sebuah dinas:\n- Pegawai divisi IT yang bekerja remote 2 hari/minggu menyelesaikan 96% target tepat waktu.\n- Pegawai divisi Perencanaan yang bekerja remote 2 hari/minggu menyelesaikan 94% target tepat waktu.\n- Pegawai divisi Publikasi yang bekerja remote 2 hari/minggu menyelesaikan 95% target tepat waktu.\nSebelumnya, saat bekerja penuh di kantor, capaian ketiga divisi berkisar antara 85% hingga 88%.\n\nSimpulan induktif yang paling tepat adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Semua jenis pekerjaan di dinas tersebut tidak membutuhkan kehadiran fisik di kantor sama sekali.", "score": 0 },
+        { "key": "B", "text": "Kerja remote selama 5 hari penuh pasti menghasilkan capaian target 100%.", "score": 0 },
+        { "key": "C", "text": "Skema kerja fleksibel 2 hari remote per minggu berpotensi meningkatkan capaian target ketepatan waktu pada divisi berbasis dokumen/digital.", "score": 5 },
+        { "key": "D", "text": "Divisi pelayanan loket tatap muka juga pasti mencapai 95% jika dilayani secara remote penuh.", "score": 0 },
+        { "key": "E", "text": "Kinerja ketiga divisi menurun dibandingkan periode sebelumnya.", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Ketiga sampel divisi (IT, Perencanaan, Publikasi) sama-sama merupakan pekerjaan berbasis digital/dokumen dan menunjukkan kenaikan capaian dari 85–88% menjadi 94–96% pada skema remote 2 hari/minggu. Pilihan A, B, dan D merupakan over-generalisasi yang melampaui ruang lingkup sampel.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ind-006",
+      "question": "Sebuah survei terhadap 400 responden pengguna transportasi umum di Kota M mengungkapkan bahwa 82% penumpang bersedia beralih ke bus listrik jika waktu tunggu maksimal 10 menit, dan 78% bersedia beralih jika tersedia integrasi tarif dengan kereta komuter. Sebaliknya, hanya 31% yang bersedia beralih jika tarif dinaikkan meski kursinya lebih empuk.\n\nSimpulan induktif paling logis dari temuan survei tersebut adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Kenyamanan tempat duduk sama sekali tidak penting bagi penumpang di seluruh Indonesia.", "score": 0 },
+        { "key": "B", "text": "Kepastian waktu tunggu dan integrasi tarif lebih memengaruhi minat beralih ke bus listrik dibandingkan sekadar peningkatan kualitas kursi dengan tarif lebih mahal.", "score": 5 },
+        { "key": "C", "text": "Bus listrik harus digratiskan sepenuhnya agar 100% warga Kota M berhenti memakai kendaraan pribadi.", "score": 0 },
+        { "key": "D", "text": "Kereta komuter memiliki jumlah penumpang lebih sedikit daripada bus listrik.", "score": 0 },
+        { "key": "E", "text": "Sebanyak 82% responden saat ini sudah menggunakan bus listrik setiap hari.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Persentase kesediaan beralih jauh lebih tinggi untuk faktor ketepatan waktu (82%) dan integrasi tarif (78%) dibandingkan peningkatan kenyamanan kursi yang disertai kenaikan tarif (31%). Pilihan B menyimpulkan perbandingan prioritas tersebut secara presisi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ind-007",
+      "question": "Catatan pemeliharaan armada bus antar-kota menunjukkan:\n- Bus 01 dan Bus 04 yang rutin servis setiap 5.000 km tidak pernah mengalami mogok di jalan selama 2 tahun.\n- Bus 02 dan Bus 05 yang sering menunda servis hingga 9.000 km rata-rata mengalami 3 kali gangguan mesin berat dalam setahun.\n- Bus 03 yang melakukan servis setiap 5.000 km mengalami 1 kali pecah ban akibat paku di jalan tol.\n\nKesimpulan induktif yang paling tepat dari catatan tersebut adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Servis rutin setiap 5.000 km menjamin bus bebas dari segala insiden termasuk kebocoran ban akibat paku.", "score": 0 },
+        { "key": "B", "text": "Kepatuhan servis berkala setiap 5.000 km cenderung mencegah gangguan mesin berat, meski gangguan eksternal di jalan tetap dapat terjadi.", "score": 5 },
+        { "key": "C", "text": "Menunda servis hingga 9.000 km adalah cara paling hemat untuk merawat armada bus.", "score": 0 },
+        { "key": "D", "text": "Bus 03 seharusnya tidak perlu melakukan servis rutin karena tetap mengalami pecah ban.", "score": 0 },
+        { "key": "E", "text": "Semua bus bermerek sama akan mogok tepat pada kilometer ke-9.000.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Data menunjukkan bus yang rutin servis 5.000 km (Bus 01, 03, 04) tidak mengalami gangguan mesin berat, berbeda dengan Bus 02 dan 05. Insiden Bus 03 disebabkan faktor eksternal (paku), bukan mesin. Pilihan B menangkap nuansa induktif ini secara akurat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ind-008",
+      "question": "Dari 15 desa binaan program literasi keuangan:\n- Desa yang memiliki agen keuangan mikro aktif dan koperasi digital mencatat penurunan pinjaman ilegal rata-rata 64% dalam setahun.\n- Desa yang hanya mengadakan seminar satu kali tanpa pendampingan lanjutan mencatat penurunan pinjaman ilegal hanya 7%.\n\nPernyataan induktif yang paling valid untuk mewakili hasil evaluasi program tersebut adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Seminar literasi keuangan sebaiknya dilarang karena sama sekali tidak berdampak.", "score": 0 },
+        { "key": "B", "text": "Keberadaan akses keuangan mikro yang aktif dan pendampingan berkelanjutan jauh lebih efektif menekan pinjaman ilegal daripada sosialisasi satu arah sesaat.", "score": 5 },
+        { "key": "C", "text": "Seluruh warga desa yang mengikuti koperasi digital pasti menjadi pengusaha sukses dalam satu tahun.", "score": 0 },
+        { "key": "D", "text": "Pinjaman ilegal hanya terjadi di desa yang belum memiliki akses internet.", "score": 0 },
+        { "key": "E", "text": "Penurunan 64% membuktikan tidak ada lagi masyarakat desa yang membutuhkan pinjaman.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Perbedaan mencolok antara penurunan 64% (dengan agen aktif & koperasi digital) dan 7% (hanya seminar sekali) menunjukkan efektivitas akses berkelanjutan dibanding edukasi sesaat tanpa infrastruktur tindak lanjut.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ind-009",
+      "question": "Selama 6 bulan pemantauan kualitas udara di kawasan industri P, indeks pencemaran partikulat selalu melampaui ambang aman pada hari Senin hingga Jumat pukul 09.00–17.00, namun turun di bawah ambang aman pada hari Minggu dan hari libur nasional ketika pabrik beroperasi di bawah 20% kapasitas.\n\nBerdasarkan pola pengamatan tersebut, hipotesis induktif yang paling kuat adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Kualitas udara di kawasan industri P hanya dipengaruhi oleh arah angin dari pegunungan.", "score": 0 },
+        { "key": "B", "text": "Intensitas operasional pabrik pada jam kerja hari biasa merupakan faktor dominan penyumbang lonjakan partikulat udara di kawasan P.", "score": 5 },
+        { "key": "C", "text": "Pencemaran udara pada pukul 18.00 selalu mencapai titik tertinggi sepanjang hari.", "score": 0 },
+        { "key": "D", "text": "Semua pekerja di kawasan P menggunakan kendaraan listrik pada hari Minggu.", "score": 0 },
+        { "key": "E", "text": "Menutup jalan raya pada hari Sabtu akan menurunkan emisi pabrik secara otomatis.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Korelasi waktu berulang selama 6 bulan antara tingginya partikulat dengan jam operasional pabrik (Senin–Jumat 09.00–17.00) serta turunnya partikulat saat kapasitas <20% pada hari libur mendukung kesimpulan B.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ind-010",
+      "question": "Dalam eksperimen pembelajaran daring pada 3 kelas berbeda:\n- Kelas X memakai video berdurasi 7 menit disertai kuis interaktif: tingkat ketuntasan 89%.\n- Kelas Y memakai video rekaman kuliah 60 menit tanpa jeda: tingkat ketuntasan 54%.\n- Kelas Z memakai materi PDF 40 halaman tanpa diskusi: tingkat ketuntasan 58%.\nSemua kelas diampu oleh pengajar dan topik materi yang sama.\n\nKesimpulan induktif yang paling dapat dipertanggungjawabkan adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Video pembelajaran yang berdurasi lama tidak boleh dipakai pada seluruh jenjang pendidikan.", "score": 0 },
+        { "key": "B", "text": "Materi PDF selalu menghasilkan pemahaman lebih buruk daripada seluruh jenis video.", "score": 0 },
+        { "key": "C", "text": "Segmentasi materi singkat yang dipadukan interaksi kuis berpotensi meningkatkan ketuntasan belajar daring dibanding penyampaian pasif berdurasi panjang.", "score": 5 },
+        { "key": "D", "text": "Pengajar di Kelas Y tidak menguasai materi yang disampaikan.", "score": 0 },
+        { "key": "E", "text": "Siswa Kelas X memiliki tingkat kecerdasan bawaan jauh lebih tinggi dibanding Kelas Y dan Z.", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Karena pengajar dan topik dikendalikan sama, perbedaan ketuntasan 89% vs 54% dan 58% menunjuk pada efektivitas desain materi singkat + kuis interaktif dibanding penyampaian panjang/pasif.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ind-011",
+      "question": "Hasil audit keamanan siber terhadap empat aplikasi publik daerah memperlihatkan:\n- Aplikasi 1 dan Aplikasi 3 yang rutin menerapkan pembaruan keamanan bulanan serta autentikasi dua faktor (2FA) bebas dari peretasan sepanjang tahun.\n- Aplikasi 2 yang tidak pernah diperbarui sejak rilis mengalami kebocoran kredensial.\n- Aplikasi 4 yang sudah menerapkan 2FA tetapi menunda pembaruan sistem selama 14 bulan tetap mengalami gangguan peretasan celah lama.\n\nSimpulan induktif yang paling tepat adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Autentikasi dua faktor tidak berguna sama sekali untuk mencegah kebocoran data.", "score": 0 },
+        { "key": "B", "text": "Kombinasi penerapan 2FA dan pembaruan keamanan berkala diperlukan bersama-sama untuk meminimalkan risiko peretasan aplikasi.", "score": 5 },
+        { "key": "C", "text": "Pembaruan keamanan cukup dilakukan sekali setiap dua tahun selama sudah memakai 2FA.", "score": 0 },
+        { "key": "D", "text": "Aplikasi 1 dan 3 pasti tidak pernah memiliki bug di dalam kodenya.", "score": 0 },
+        { "key": "E", "text": "Seluruh aplikasi yang berusia di atas satu tahun pasti mengalami kebocoran kredensial.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Aplikasi 4 membuktikan bahwa 2FA saja tidak cukup tanpa pembaruan sistem berkala, sedangkan Aplikasi 1 dan 3 yang menggabungkan keduanya aman dari insiden. Maka simpulan paling akurat adalah B.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "tiu-ind-012",
+      "question": "Setiap pagi pukul 07.15, kereta komuter dari Stasiun A selalu penuh sesak di gerbong 1 sampai 4, namun gerbong 7 dan 8 relatif longgar meski tarif dan tujuannya sama. Pengamatan menemukan bahwa pintu masuk utama dan eskalator penyeberangan di Stasiun A maupun Stasiun B berada tepat sejajar di depan gerbong 2 dan 3.\n\nPenjelasan induktif yang paling logis atas fenomena tersebut adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Pendingin udara di gerbong 7 dan 8 selalu rusak sehingga penumpang menghindarinya.", "score": 0 },
+        { "key": "B", "text": "Penumpang cenderung menumpuk di gerbong yang paling dekat dengan akses pintu masuk dan keluar stasiun demi efisiensi perpindahan.", "score": 5 },
+        { "key": "C", "text": "Tarif tiket gerbong 7 dan 8 dua kali lipat lebih mahal daripada gerbong 1 sampai 4.", "score": 0 },
+        { "key": "D", "text": "Kereta komuter tidak pernah berhenti tepat di depan gerbong 7 dan 8.", "score": 0 },
+        { "key": "E", "text": "Penumpang pada pukul 07.15 dilarang menaiki gerbong bagian belakang.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Data menyatakan tarif dan tujuan sama, serta lokasi akses utama (pintu masuk & eskalator) berada tepat di depan gerbong 2 dan 3. Secara induktif, perilaku menumpuk disebabkan kedekatan posisi dengan akses masuk/keluar stasiun.",
+      "difficulty": "easy"
+    }
+  ]
+}

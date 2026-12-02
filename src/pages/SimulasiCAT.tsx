@@ -15,7 +15,7 @@ import {
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { PostExamDebrief } from '../components/PostExamDebrief';
 import { KartuPesertaCard } from '../components/tryout/KartuPesertaCard';
-import { generateRandomTryoutPackage } from '../lib/localQuestionBank';
+import { generateRandomTryoutPackage, getCuratedSkdTryoutPackages } from '../lib/localQuestionBank';
 import { getSelectedFormationId } from '../lib/formations';
 import {
   clearPausedExamSession,
@@ -37,7 +37,8 @@ export const SimulasiCAT: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const [fallbackPkg, setFallbackPkg] = useState<QuestionPackage>(() => generateRandomTryoutPackage('SKD'));
+  const curatedSkdPackages = useMemo(() => getCuratedSkdTryoutPackages(), []);
+  const [fallbackPkg, setFallbackPkg] = useState<QuestionPackage>(() => getCuratedSkdTryoutPackages()[0]);
 
   const currentPkg = useMemo(() => {
     if (activePackage && activePackage.questions && activePackage.questions.length > 0) {
@@ -83,6 +84,7 @@ export const SimulasiCAT: React.FC = () => {
   const [reportDetails, setReportDetails] = useState('');
   const [reportSentToast, setReportSentToast] = useState(false);
   const [showMobileNavigator, setShowMobileNavigator] = useState(false);
+  const [zoomImageUrl, setZoomImageUrl] = useState<string | null>(null);
   const [examResult, setExamResult] = useState<ExamResult | null>(null);
 
   // Anti-cheat live monitoring
@@ -360,6 +362,13 @@ export const SimulasiCAT: React.FC = () => {
     );
     setFallbackPkg(pkg);
     setActivePackage(pkg);
+    setTimeLeft((pkg.time_limit_minutes || 100) * 60);
+  };
+
+  const handleSelectCuratedPkg = (pkg: QuestionPackage) => {
+    setFallbackPkg(pkg);
+    setActivePackage(pkg);
+    setTimeLeft((pkg.time_limit_minutes || 100) * 60);
   };
 
   const handleStartExamSession = () => {
@@ -369,6 +378,9 @@ export const SimulasiCAT: React.FC = () => {
     if (shuffleOptions) {
       const letters = ['A', 'B', 'C', 'D', 'E'];
       finalQuestions = questions.map((q) => {
+        // Keep A-E option order intact on image/figural items so letter labels inside SVG diagrams never desync
+        if (q.image_url) return q;
+
         const originalCorrectOpt = q.options.find((o) => o.key === q.correct_answer) || q.options[0];
         const shuffled = [...q.options].sort(() => Math.random() - 0.5);
 
@@ -623,8 +635,15 @@ export const SimulasiCAT: React.FC = () => {
     setTimeout(() => setReportSentToast(false), 3000);
   };
 
-  // Keyboard navigation shortcuts
+  // Keyboard navigation shortcuts & zoom Escape
   useEffect(() => {
+    if (zoomImageUrl) {
+      const onEsc = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') setZoomImageUrl(null);
+      };
+      window.addEventListener('keydown', onEsc);
+      return () => window.removeEventListener('keydown', onEsc);
+    }
     if (!isStarted || isFinished || isPaused || showConfirmModal || showPauseConfirmModal || showReportModal) {
       return;
     }
@@ -676,6 +695,7 @@ export const SimulasiCAT: React.FC = () => {
     isStarted,
     isFinished,
     isPaused,
+    zoomImageUrl,
     showConfirmModal,
     showPauseConfirmModal,
     showReportModal,
@@ -797,13 +817,30 @@ export const SimulasiCAT: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap gap-2 shrink-0">
+              {curatedSkdPackages.map((cp, idx) => {
+                const isSelected = currentPkg.id === cp.id;
+                return (
+                  <button
+                    key={cp.id}
+                    type="button"
+                    onClick={() => handleSelectCuratedPkg(cp)}
+                    className={`text-xs py-2 px-3 rounded-xl font-semibold border transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-sky-brand text-white border-sky-brand shadow-subtle'
+                        : 'bg-surface-container-lowest text-on-surface-variant border-surface-border hover:border-sky-brand/50'
+                    }`}
+                  >
+                    Paket {idx + 1} (110)
+                  </button>
+                );
+              })}
               <button
                 type="button"
                 onClick={() => handleLoadQuickMode('SKD')}
                 className="btn-secondary text-xs py-2 px-3.5"
               >
                 <span className="material-symbols-outlined text-[16px] text-sky-brand">shuffle</span>
-                <span>Acak SKD Baru</span>
+                <span>Acak SKD</span>
               </button>
               <button
                 type="button"
@@ -1179,12 +1216,29 @@ export const SimulasiCAT: React.FC = () => {
               </div>
 
               {currentQuestion.image_url && (
-                <div className="p-3 bg-surface-container-low border border-surface-border rounded-xl max-w-xl">
-                  <img
-                    src={currentQuestion.image_url}
-                    alt="Gambar Soal"
-                    className="max-h-64 object-contain mx-auto rounded-lg"
-                  />
+                <div className="space-y-1.5 max-w-2xl">
+                  <button
+                    type="button"
+                    onClick={() => setZoomImageUrl(currentQuestion.image_url!)}
+                    className="w-full p-2 sm:p-3 bg-white border border-surface-border rounded-2xl shadow-subtle hover:border-sky-brand transition-colors cursor-zoom-in block group"
+                    title="Ketuk untuk memperbesar gambar figural"
+                  >
+                    <img
+                      src={currentQuestion.image_url}
+                      alt="Ilustrasi Soal Figural"
+                      className="w-full max-h-[360px] object-contain mx-auto rounded-lg"
+                    />
+                  </button>
+                  <div className="flex items-center justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setZoomImageUrl(currentQuestion.image_url!)}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-brand hover:underline cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-[14px]">zoom_in</span>
+                      <span>Perbesar Gambar</span>
+                    </button>
+                  </div>
                 </div>
               )}
 
@@ -1641,6 +1695,39 @@ export const SimulasiCAT: React.FC = () => {
               </button>
             </div>
           </form>
+        </div>
+      )}
+
+      {/* IMAGE ZOOM LIGHTBOX MODAL */}
+      {zoomImageUrl && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-xs p-3 sm:p-6"
+          onClick={() => setZoomImageUrl(null)}
+        >
+          <div
+            className="relative bg-white rounded-2xl p-3 sm:p-5 max-w-4xl w-full shadow-2xl space-y-3"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+              <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-[16px] text-sky-brand">image_search</span>
+                <span>Tampilan Penuh Diagram Figural</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setZoomImageUrl(null)}
+                className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1 cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[16px]">close</span>
+                <span>Tutup</span>
+              </button>
+            </div>
+            <img
+              src={zoomImageUrl}
+              alt="Zoom Gambar Soal Figural"
+              className="w-full max-h-[80vh] object-contain mx-auto rounded-lg"
+            />
+          </div>
         </div>
       )}
 

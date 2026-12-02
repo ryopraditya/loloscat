@@ -1,0 +1,187 @@
+{
+  "exam_type": "SKD",
+  "category": "TIU",
+  "sub_topic": "numerik_berhitung",
+  "questions": [
+    {
+      "id": "tiu-ber-001",
+      "question": "Hasil dari $37{,}5\\% \\times 240 + \\frac{5}{8} \\times 160$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "170", "score": 0 },
+        { "key": "B", "text": "180", "score": 0 },
+        { "key": "C", "text": "190", "score": 5 },
+        { "key": "D", "text": "200", "score": 0 },
+        { "key": "E", "text": "210", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Ingat pecahan istimewa: $37{,}5\\% = \\frac{3}{8}$. Maka $\\frac{3}{8} \\times 240 = 90$, dan $\\frac{5}{8} \\times 160 = 100$. Jumlahnya $90 + 100 = 190$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ber-002",
+      "question": "Nilai dari $\\frac{2026^2 - 2024^2}{4050}$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "1", "score": 0 },
+        { "key": "B", "text": "2", "score": 5 },
+        { "key": "C", "text": "4", "score": 0 },
+        { "key": "D", "text": "2025", "score": 0 },
+        { "key": "E", "text": "4050", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Gunakan identitas selisih kuadrat $a^2 - b^2 = (a - b)(a + b)$: $(2026 - 2024)(2026 + 2024) = 2 \\times 4050$. Dibagi $4050$ hasilnya tepat $2$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ber-003",
+      "question": "Nilai dari $\\left(2\\frac{1}{4} : \\frac{3}{8}\\right) - 1{,}75$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "3,75", "score": 0 },
+        { "key": "B", "text": "4,25", "score": 5 },
+        { "key": "C", "text": "4,50", "score": 0 },
+        { "key": "D", "text": "4,75", "score": 0 },
+        { "key": "E", "text": "5,25", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "$2\\frac{1}{4} = \\frac{9}{4}$. Maka $\\frac{9}{4} : \\frac{3}{8} = \\frac{9}{4} \\times \\frac{8}{3} = 3 \\times 2 = 6$. Kemudian $6 - 1{,}75 = 4{,}25$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ber-004",
+      "question": "Hasil dari $0{,}625 \\times 64 + 12{,}5\\% \\times 96 - 0{,}25 \\times 48$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "36", "score": 0 },
+        { "key": "B", "text": "38", "score": 0 },
+        { "key": "C", "text": "40", "score": 5 },
+        { "key": "D", "text": "42", "score": 0 },
+        { "key": "E", "text": "44", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "$0{,}625 = \\frac{5}{8} \\Rightarrow \\frac{5}{8} \\times 64 = 40$. $12{,}5\\% = \\frac{1}{8} \\Rightarrow \\frac{1}{8} \\times 96 = 12$. $0{,}25 = \\frac{1}{4} \\Rightarrow \\frac{1}{4} \\times 48 = 12$. Total $= 40 + 12 - 12 = 40$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ber-005",
+      "question": "Jika $x + y = 14$ dan $xy = 45$, maka nilai dari $x^2 + y^2$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "96", "score": 0 },
+        { "key": "B", "text": "106", "score": 5 },
+        { "key": "C", "text": "116", "score": 0 },
+        { "key": "D", "text": "151", "score": 0 },
+        { "key": "E", "text": "196", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Gunakan identitas $x^2 + y^2 = (x + y)^2 - 2xy = 14^2 - 2(45) = 196 - 90 = 106$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ber-006",
+      "question": "Nilai dari $\\sqrt{144 + 25} + \\sqrt{196} - \\sqrt{1{,}69}$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "24,7", "score": 0 },
+        { "key": "B", "text": "25,7", "score": 5 },
+        { "key": "C", "text": "26,3", "score": 0 },
+        { "key": "D", "text": "27,7", "score": 0 },
+        { "key": "E", "text": "29,7", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "$\\sqrt{144 + 25} = \\sqrt{169} = 13$. $\\sqrt{196} = 14$. $\\sqrt{1{,}69} = 1{,}3$. Jadi $13 + 14 - 1{,}3 = 27 - 1{,}3 = 25{,}7$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ber-007",
+      "question": "Hasil dari $18{,}5 \\times 12 + 18{,}5 \\times 18 - 18{,}5 \\times 10$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "350", "score": 0 },
+        { "key": "B", "text": "360", "score": 0 },
+        { "key": "C", "text": "370", "score": 5 },
+        { "key": "D", "text": "380", "score": 0 },
+        { "key": "E", "text": "390", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Faktorkan sifat distributif: $18{,}5 \\times (12 + 18 - 10) = 18{,}5 \\times 20 = 370$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ber-008",
+      "question": "Jika $\\frac{3a - b}{a + b} = \\frac{1}{2}$, maka nilai $\\frac{a}{b}$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$\\frac{2}{5}$", "score": 0 },
+        { "key": "B", "text": "$\\frac{3}{5}$", "score": 5 },
+        { "key": "C", "text": "$\\frac{4}{5}$", "score": 0 },
+        { "key": "D", "text": "$\\frac{5}{3}$", "score": 0 },
+        { "key": "E", "text": "$\\frac{3}{4}$", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Kalikan silang: $2(3a - b) = 1(a + b) \\Rightarrow 6a - 2b = a + b \\Rightarrow 5a = 3b \\Rightarrow \\frac{a}{b} = \\frac{3}{5}$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ber-009",
+      "question": "Urutan pecahan berikut dari nilai terkecil hingga terbesar adalah: $\\frac{5}{8},\\; 65\\%,\\; 0{,}58,\\; \\frac{3}{5}$.",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$0{,}58 < \\frac{3}{5} < \\frac{5}{8} < 65\\%$", "score": 5 },
+        { "key": "B", "text": "$\\frac{3}{5} < 0{,}58 < \\frac{5}{8} < 65\\%$", "score": 0 },
+        { "key": "C", "text": "$0{,}58 < \\frac{5}{8} < \\frac{3}{5} < 65\\%$", "score": 0 },
+        { "key": "D", "text": "$\\frac{5}{8} < 0{,}58 < \\frac{3}{5} < 65\\%$", "score": 0 },
+        { "key": "E", "text": "$0{,}58 < \\frac{3}{5} < 65\\% < \\frac{5}{8}$", "score": 0 }
+      ],
+      "correct_answer": "A",
+      "explanation": "Ubah ke desimal: $0{,}58$; $\\frac{3}{5} = 0{,}60$; $\\frac{5}{8} = 0{,}625$; $65\\% = 0{,}65$. Urutan dari terkecil ke terbesar adalah $0{,}58 < \\frac{3}{5} < \\frac{5}{8} < 65\\%$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ber-010",
+      "question": "Hasil dari $2^4 \\times 8^2 : 4^3$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "8", "score": 0 },
+        { "key": "B", "text": "16", "score": 5 },
+        { "key": "C", "text": "32", "score": 0 },
+        { "key": "D", "text": "64", "score": 0 },
+        { "key": "E", "text": "128", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Ubah ke basis 2: $8^2 = (2^3)^2 = 2^6$ dan $4^3 = (2^2)^3 = 2^6$. Maka $2^4 \\times 2^6 : 2^6 = 2^{4+6-6} = 2^4 = 16$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ber-011",
+      "question": "Nilai pendekatan terdekat dari $\\frac{49{,}8 \\times 20{,}1}{12{,}4}$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "60", "score": 0 },
+        { "key": "B", "text": "72", "score": 0 },
+        { "key": "C", "text": "80", "score": 5 },
+        { "key": "D", "text": "95", "score": 0 },
+        { "key": "E", "text": "108", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Lakukan pembulatan cerdas: $49{,}8 \\approx 50$, $20{,}1 \\approx 20$, $12{,}4 \\approx 12{,}5$. Maka $\\frac{50 \\times 20}{12{,}5} = 4 \\times 20 = 80$. (Nilai eksak: $1000{,}98 / 12{,}4 \\approx 80{,}72$).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ber-012",
+      "question": "Jika $35\\%$ dari suatu bilangan adalah $84$, berapakah $45\\%$ dari bilangan tersebut?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "96", "score": 0 },
+        { "key": "B", "text": "102", "score": 0 },
+        { "key": "C", "text": "108", "score": 5 },
+        { "key": "D", "text": "112", "score": 0 },
+        { "key": "E", "text": "120", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Perbandingan langsung: $\\frac{45\\%}{35\\%} \\times 84 = \\frac{9}{7} \\times 84 = 9 \\times 12 = 108$.",
+      "difficulty": "easy"
+    }
+  ]
+}

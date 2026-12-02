@@ -1052,6 +1052,181 @@
       "correct_answer": "B",
       "explanation": "Semangat para tokoh perumus konstitusi adalah untuk menjamin perwujudan persatuan dan kesatuan dalam segenap aspek kehidupan nasional demi kepentingan seluruh rakyat Indonesia.",
       "difficulty": "medium"
+    },
+    {
+      "id": "twk-int-031",
+      "question": "Sebagai pejabat pembuat komitmen (PPK) di sebuah dinas daerah, Anda dihubungi oleh kerabat dekat kepala dinas yang menawarkan \"dana apresiasi\" agar perusahaan miliknya dimenangkan dalam lelang pengadaan server tanpa melewati evaluasi teknis yang ketat. Sikap yang paling tepat mencerminkan nilai integritas ASN adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menegur kerabat tersebut di depan panitia lelang lain agar semua vendor mengetahui ketegasan Anda.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Menolak tawaran tersebut secara tegas, menjaga proses lelang tetap berbasis kriteria teknis objektif, serta melaporkan upaya suap melalui saluran pengawasan internal.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Meminta perusahaan kerabat tersebut melengkapi dokumen administrasi saja agar tidak terlalu mencolok saat diaudit.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Mengundurkan diri dari kepanitiaan lelang seketika agar tidak berhadapan dengan konflik kepentingan keluarga atasan.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Mengunggah tangkapan layar pesan penawaran tersebut ke akun media sosial pribadi sebagai bentuk transparansi kepada publik.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Dalam pola soal TWK penalaran (@TanyaCPNS), opsi A dan E reaktif serta berpotensi melanggar etika/prosedur kelembagaan, sedangkan opsi D lari dari tanggung jawab jabatan. Opsi B menunjukkan integritas aktif: menolak gratifikasi/suap, menjaga objektivitas prosedur pengadaan, dan melapor melalui mekanisme resmi (whistleblowing internal).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-int-032",
+      "question": "Tim pemeriksa menemukan adanya ketidaksesuaian bukti perjalanan dinas senilai Rp1.800.000 pada laporan tahun lalu yang dibuat oleh rekan senior yang sangat membantu karier Anda. Rekan tersebut meminta Anda menandatangani berita acara verifikasi dengan alasan \"jumlahnya kecil dan dananya sudah habis untuk kegiatan kantor\". Tindakan berintegritas yang seharusnya Anda ambil adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menandatangani berita acara tersebut satu kali saja demi menghargai jasa senior sambil berjanji menasihatinya secara pribadi.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Menolak menandatangani sebelum bukti pertanggungjawaban diperbaiki dan disetorkan kembali ke kas negara sesuai ketentuan bila memang tidak sah.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Mengganti selisih dana tersebut dengan uang pribadi Anda diam-diam agar nama baik unit kerja tetap terjaga.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Menunda penandatanganan hingga masa tugas senior tersebut berakhir agar tidak terjadi ketegangan antarrekan.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Melaporkan rekan senior langsung ke media massa lokal agar timbul efek jera bagi pegawai lain.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Integritas menuntut konsistensi terhadap aturan hukum dan akuntabilitas keuangan negara tanpa memandang kedekatan personal maupun nominal uang. Menalangi sendiri (C) justru menyembunyikan pelanggaran administrasi, sedangkan menolak menandatangani sampai bukti diperbaiki/disetor sesuai aturan (B) menegakkan akuntabilitas secara tepat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-int-033",
+      "question": "Seorang analis data melihat atasan langsungnya mengubah angka capaian kinerja unit dari 78% menjadi 86% sebelum dikirim ke portal evaluasi nasional agar unit tersebut tetap menerima insentif penuh. Bila menimbang nilai integritas antikorupsi, alasan mendasar mengapa tindakan koreksi wajib ditempuh adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Manipulasi data merusak validitas pengambilan keputusan kebijakan publik dan melanggar asas kejujuran serta akuntabilitas jabatan.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Angka 86% terlalu mudah dicurigai oleh sistem aplikasi evaluasi nasional dibanding 81%.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Insentif kinerja hanya boleh dinikmati oleh unit kerja yang sudah mendapatkan opini wajar tanpa pengecualian.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Pegawai pelaksana tidak menerima bagian insentif yang sama besarnya dengan pejabat struktural.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Perubahan angka kinerja seharusnya menunggu persetujuan seluruh staf melalui rapat bulanan terlebih dahulu.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Dalam soal penalaran TWK, cari landasan filosofis-etikanya: pemalsuan data kinerja bukan sekadar soal besaran angka atau insentif, melainkan merusak keandalan basis kebijakan publik (data-driven policy) serta mengkhianati kejujuran dan akuntabilitas ASN.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-int-034",
+      "question": "Di tengah jam kerja pelayanan publik, seorang petugas loket menerima bingkisan makanan bernilai wajar dari warga yang merasa sangat terbantu, tanpa adanya kesepakatan imbalan sebelum layanan diberikan. Penolakan halus terhadap pemberian tersebut tetap penting dilakukan terutama karena...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Warga tersebut bisa saja meminta keistimewaan prosedur atau perlakuan khusus pada pengurusan berkas berikutnya.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Petugas loket dilarang keras berkomunikasi secara ramah dengan masyarakat selama bertugas.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Semua bentuk makanan dari masyarakat mengandung risiko kesehatan yang tidak dapat diuji instansi.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Pemberian bingkisan hanya diperbolehkan apabila diserahkan secara kolektif kepada kepala instansi.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Standar layanan publik melarang masyarakat menyampaikan ucapan terima kasih dalam bentuk apa pun termasuk lisan.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Prinsip pencegahan gratifikasi (conflict of interest): pemberian yang tampak tulus dari penerima layanan berpotensi menciptakan ikatan timbal balik psikologis dan menumbuhkan ekspektasi perlakuan istimewa di masa depan (tanam budi). Opsi B–E tidak logis dan ekstrem.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "twk-int-035",
+      "question": "Pada rapat penyusunan standar layanan, dua bagian saling melempar tanggung jawab atas keterlambatan unggahan data ke portal keterbukaan informasi. Sebagai anggota tim yang berintegritas, tindakan yang mencerminkan tanggung jawab moral dan keteladanan adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyusun kronologi objektif berbasis log aktivitas sistem untuk memperbaiki alur serah terima data tanpa mencari kambing hitam.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menyarankan agar publikasi data dihentikan sementara sampai kedua bagian berdamai di luar rapat.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Mendukung bagian yang memiliki hubungan lebih dekat dengan pimpinan agar rapat cepat selesai.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Meminta staf honorer menanggung kesalahan administratif karena paling sering mengoperasikan portal.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Menghindari komentar dalam rapat agar nama baik pribadi tetap aman di kedua belah pihak.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Integritas mencakup objektivitas berbasis fakta dan keberanian menyelesaikan akar masalah sistemik (alur serah terima) secara adil, bukan menyalahkan bawahan (D), bersikap oportunis (C), atau pasif (E).",
+      "difficulty": "easy"
     }
   ]
 }

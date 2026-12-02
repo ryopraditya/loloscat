@@ -8,11 +8,31 @@
       "question": "Tahapan awal pengolahan data untuk memeriksa kelengkapan isian, kejelasan tulisan, serta konsistensi logis antar-pertanyaan pada kuesioner sebelum diberi kode disebut...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "Coding", "score": 0 },
-        { "key": "B", "text": "Editing", "score": 5 },
-        { "key": "C", "text": "Tabulating", "score": 0 },
-        { "key": "D", "text": "Disseminating", "score": 0 },
-        { "key": "E", "text": "Archiving", "score": 0 }
+        {
+          "key": "A",
+          "text": "Coding",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Editing",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Tabulating",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Disseminating",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Archiving",
+          "score": 0
+        }
       ],
       "correct_answer": "B",
       "explanation": "Editing adalah pemeriksaan kembali dokumen/isian survei dari aspek kelengkapan, konsistensi, dan kewajaran jawaban sebelum tahap coding dan data entry.",
@@ -23,11 +43,31 @@
       "question": "Dalam klasifikasi baku statistik di Indonesia, kode standar yang digunakan BPS untuk mengelompokkan jenis kegiatan ekonomi/lapangan usaha adalah...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "KBJI", "score": 0 },
-        { "key": "B", "text": "KBLI (Klasifikasi Baku Lapangan Usaha Indonesia)", "score": 5 },
-        { "key": "C", "text": "ICD-10", "score": 0 },
-        { "key": "D", "text": "HS Code", "score": 0 },
-        { "key": "E", "text": "COICOP", "score": 0 }
+        {
+          "key": "A",
+          "text": "KBJI",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "KBLI (Klasifikasi Baku Lapangan Usaha Indonesia)",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "ICD-10",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "HS Code",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "COICOP",
+          "score": 0
+        }
       ],
       "correct_answer": "B",
       "explanation": "KBLI (Klasifikasi Baku Lapangan Usaha Indonesia) adalah klasifikasi rujukan resmi untuk mengkodekan aktivitas ekonomi/usaha, sedangkan KBJI digunakan untuk jenis jabatan/pekerjaan.",
@@ -38,11 +78,31 @@
       "question": "Proses mengganti nilai yang hilang (missing value) atau tidak wajar pada item survei dengan nilai perkiraan berbasis aturan statistik (misalnya hot-deck atau rata-rata kelompok) disebut...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "Imputasi (Imputation)", "score": 5 },
-        { "key": "B", "text": "Stratifikasi", "score": 0 },
-        { "key": "C", "text": "Listing", "score": 0 },
-        { "key": "D", "text": "Anonymization", "score": 0 },
-        { "key": "E", "text": "Re-sampling", "score": 0 }
+        {
+          "key": "A",
+          "text": "Imputasi (Imputation)",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Stratifikasi",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Listing",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Anonymization",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Re-sampling",
+          "score": 0
+        }
       ],
       "correct_answer": "A",
       "explanation": "Imputasi adalah prosedur pengisian data item yang kosong (item non-response) atau gagal validasi secara konsisten dengan informasi unit lainnya.",
@@ -53,11 +113,31 @@
       "question": "Jika probabilitas terpilihnya suatu rumah tangga dalam survei adalah $\\pi_i = 0.02$, maka penimbang desain (design weight) dasar $w_i$ untuk rumah tangga tersebut adalah...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "2", "score": 0 },
-        { "key": "B", "text": "20", "score": 0 },
-        { "key": "C", "text": "50", "score": 5 },
-        { "key": "D", "text": "100", "score": 0 },
-        { "key": "E", "text": "200", "score": 0 }
+        {
+          "key": "A",
+          "text": "2",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "20",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "50",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "100",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "200",
+          "score": 0
+        }
       ],
       "correct_answer": "C",
       "explanation": "Penimbang desain dasar merupakan kebalikan dari probabilitas inklusi: $w_i = \\frac{1}{\\pi_i} = \\frac{1}{0.02} = 50$.",
@@ -68,15 +148,210 @@
       "question": "Aturan pengecekan otomatis selama validasi data seperti 'jika umur responden $< 5$ tahun, maka status bekerja harus kosong' termasuk jenis pemeriksaan...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "Range check saja", "score": 0 },
-        { "key": "B", "text": "Consistency check (uji konsistensi antarvariabel)", "score": 5 },
-        { "key": "C", "text": "Duplicate key check", "score": 0 },
-        { "key": "D", "text": "Format check", "score": 0 },
-        { "key": "E", "text": "Metadata check", "score": 0 }
+        {
+          "key": "A",
+          "text": "Range check saja",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Consistency check (uji konsistensi antarvariabel)",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Duplicate key check",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Format check",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Metadata check",
+          "score": 0
+        }
       ],
       "correct_answer": "B",
       "explanation": "Consistency check memverifikasi hubungan logis antara dua atau lebih variabel dalam satu rekaman agar tidak saling bertentangan.",
       "difficulty": "easy"
+    },
+    {
+      "id": "skb-pgl-006",
+      "question": "Proses mengelompokkan jawaban terbuka responden mengenai jenis lapangan usaha ke dalam kode standar 5 digit Klasifikasi Baku Lapangan Usaha Indonesia (KBLI) termasuk tahapan pengolahan data berupa...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Coding (Pengodean)",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Imputation (Imputasi)",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Weighting (Pembobotan)",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Tabulation (Tabulasi)",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Seasonal Adjustment",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Coding adalah penerjemahan jawaban deskriptif/teks responden ke kode klasifikasi statistik standar (seperti KBLI untuk lapangan usaha dan KBJI untuk jenis jabatan) agar dapat ditabulasi secara seragam.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-pgl-007",
+      "question": "Dalam validasi data (*consistency check*) hasil survei ketenagakerjaan, aturan yang menolak entri apabila seorang anak tercatat berusia 7 tahun tetapi memiliki status pekerjaan sebagai \"Manajer Perusahaan\" dan berpendidikan \"S2\" merupakan pemeriksaan...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Aturan konsistensi antarvariabel (*inter-field consistency check*)",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Pemeriksaan kelengkapan halaman sampul kuesioner",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Pembobotan non-respons antarprovinsi",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Uji normalitas distribusi sampel",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Penghitungan nilai indeks musiman",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Consistency check (validasi logika antarvariabel) membandingkan keterkaitan dua atau lebih isian (umur vs pendidikan vs status kerja) untuk menemukan anomali input atau salah catat di lapangan.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-pgl-008",
+      "question": "Metode imputasi data hilang (*item non-response*) yang mengisi nilai kosong suatu unit responden dengan menyalin nilai dari unit responden lain yang valid dan memiliki kemiripan karakteristik (seperti wilayah, jumlah anggota rumah tangga, dan pendidikan) disebut...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Hot-deck imputation",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Listwise deletion",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Winsorizing",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Trimming",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Post-stratification",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Hot-deck imputation menggunakan data valid dari responden \"donor\" pada survei yang sama dengan karakteristik mirip, sehingga lebih menjaga varians dan distribusi dibanding sekadar mengisi rata-rata global (mean imputation) atau menghapus baris (listwise deletion).",
+      "difficulty": "hard"
+    },
+    {
+      "id": "skb-pgl-009",
+      "question": "Dalam estimasi survei sampel kompleks, besarnya *design weight* ($w_i$) bagi suatu unit sampel $i$ yang memiliki peluang terpilih $\\pi_i$ dihitung sebagai...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "$w_i = \\pi_i^2$",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "$w_i = \\frac{1}{\\pi_i}$",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "$w_i = 1 - \\pi_i$",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "$w_i = \\sqrt{\\pi_i}$",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "$w_i = \\frac{n}{N} \\cdot \\pi_i$",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Sesuai estimator Horvitz-Thompson, penimbang desain dasar (*base/design weight*) adalah kebalikan dari peluang inklusi unit sampel tersebut ($w_i = 1 / \\pi_i$), sebelum dilakukan penyesuaian non-respons dan kalibrasi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-pgl-010",
+      "question": "Manakah pernyataan yang paling tepat mengenai penanganan pencilan (*outlier*) ekstrem dalam pengolahan data survei ekonomi perusahaan di BPS?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Seluruh nilai pencilan langsung dihapus otomatis dari dataset agar rata-rata terlihat rapi.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Dilakukan verifikasi ulang terlebih dahulu untuk membedakan kesalahan satuan/entri (*error*) dengan nilai ekstrem nyata (*representative outlier*), lalu ditangani sesuai prosedur (koreksi atau penyesuaian penimbang).",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Pencilan dibiarkan tanpa diperiksa walaupun terjadi kesalahan tulis ekstra tiga angka nol oleh petugas entri.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Seluruh data pencilan diganti dengan angka nol agar tidak memengaruhi varians.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pencilan hanya boleh diidentifikasi pada data berjenis nominal.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Penghapusan membabi buta outlier berisiko membuang informasi nyata perusahaan raksasa (representative outlier), sedangkan membiarkan typo (misal salah ketik ribuan vs rupiah) merusak estimasi. Verifikasi dan penanganan terdiferensiasi (B) adalah praktik baku pengolahan.",
+      "difficulty": "medium"
     }
   ]
 }

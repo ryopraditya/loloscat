@@ -1,7 +1,7 @@
 {
   "exam_type": "SKD",
   "category": "TKP",
-  "sub_topic": "tik",
+  "sub_topic": "adaptasi_tik",
   "questions": [
     {
       "id": "tkp-tik-001",
@@ -561,6 +561,286 @@
       ],
       "correct_answer": "C",
       "explanation": "Opsi C berbobot skor 5: Menunjukkan integritas adaptasi teknologi, empati sosial budaya, kemampuan mentoring tim kerja, dan mendorong kemandirian digital organisasi jangka panjang.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-017",
+      "question": "Instansi Anda resmi menerapkan sistem persuratan elektronik dan tanda tangan digital terenkripsi (SPBE) untuk menggantikan alur tanda tangan basah di atas kertas. Beberapa rekan senior mengeluh karena merasa lebih lambat beradaptasi dengan antarmuka baru. Sikap Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mempelajari seluruh alur aplikasi baru hingga mahir terlebih dahulu, lalu mendampingi rekan senior secara sabar atau membuatkan panduan langkah ringkas agar transisi unit berjalan mulus.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Tetap mencetak surat kertas secara diam-diam setiap kali membantu rekan senior agar pekerjaan cepat selesai.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Fokus menggunakan aplikasi baru untuk pekerjaan pribadi tanpa peduli apakah rekan satu tim kesulitan.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menguasai aplikasi baru dan bersedia membantu rekan yang bertanya saat mengalami kendala teknis.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengusulkan penundaan penerapan persuratan elektronik selama dua tahun lagi sampai semua pegawai siap.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Dalam kisi-kisi TKP 2026 (Adaptasi terhadap Perkembangan TIK), skor 5 menuntut sikap adaptif pada diri sendiri PLUS kemampuan mendorong transformasi digital tim melalui pendampingan/panduan. D (4) adaptif namun kurang proaktif membantu tim. C (3) individualistis. B (2) menghambat transisi. E (1) menolak perubahan.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-tik-018",
+      "question": "Untuk mempercepat penyusunan draf ringkasan publikasi, sebagian rekan mulai memanfaatkan alat kecerdasan buatan (AI generatif) publik dan berniat mengunggah berkas data mentah responden survei yang masih memuat nama serta NIK warga ke dalam prompt AI tersebut. Sikap Anda yang paling tepat adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengingatkan tim secara tegas dan santun agar tidak mengunggah data pribadi maupun rahasia negara ke layanan AI publik, serta menyarankan teknik anonimisasi atau hanya memakai ringkasan agregat non-sensitif.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Ikut mengunggah berkas responden mentah tersebut asalkan hasil ringkasannya cepat selesai tepat waktu.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Melarang penggunaan seluruh teknologi AI dalam bentuk apa pun termasuk untuk merapikan tata bahasa dokumen umum.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menghapus sendiri kolom nama pada berkas pribadi Anda tanpa memberi tahu rekan lain tentang risiko kebocoran data.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Meminta rekan tersebut meminta persetujuan lisan atasan sebelum menempelkan data sensitif ke situs AI.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Adaptasi TIK CPNS 2026 menuntut literasi AI yang kritis dan aman: AI boleh dimanfaatkan secara produktif untuk produktivitas teks/agregat umum, tetapi data pribadi (UU PDP) dan kerahasiaan responden wajib dilindungi melalui larangan unggah data mentah/anonimisasi (A).",
+      "difficulty": "hard"
+    },
+    {
+      "id": "tkp-tik-019",
+      "question": "Anda menerima email resmi bernada mendesak yang mengatasnamakan tim IT pusat berisi tautan pembaruan kata sandi portal kepegawaian, namun alamat pengirimnya menggunakan domain asing yang mencurigakan. Tindakan adaptif dan aman yang harus Anda ambil adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Segera mengeklik tautan dan memasukkan kata sandi lama agar akun kepegawaian tidak diblokir.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak mengeklik tautan apa pun, memverifikasi kebenarannya ke tim IT resmi melalui kanal internal, serta memperingatkan rekan kerja terkait indikasi phishing tersebut.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menghapus email tersebut diam-diam tanpa melaporkan ke tim IT maupun mengingatkan rekan lain.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Meneruskan email mencurigakan tersebut ke grup percakapan kantor sambil menanyakan apakah ada yang sudah mengekliknya.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mengabaikan tautan pada email dan langsung memeriksa pemberitahuan keamanan di portal kepegawaian resmi.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "B (5) mencerminkan kesadaran keamanan siber lengkap: pencegahan (tidak klik), verifikasi melalui kanal resmi, dan edukasi/peringatan kolektif ke rekan kerja agar satu kantor terlindungi dari phishing.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-tik-020",
+      "question": "Aplikasi pelaporan keuangan yang biasa Anda pakai baru saja mendapat pembaruan versi mayor yang mengubah letak menu dan menambah validasi otomatis, tepat tiga hari sebelum tenggat pelaporan bulanan. Sikap Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Meluangkan waktu mempelajari catatan rilis (release notes) dan menguji alur input pada data contoh agar laporan tetap terkirim akurat sebelum tenggat.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mengeluh di grup tim dan meminta tim IT mengembalikan aplikasi ke versi lama.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menunda pengisian laporan hingga minggu depan sampai rekan lain menemukan cara pakainya.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Mencoba langsung mengisi data asli dan baru bertanya ke tim IT apabila muncul pesan galat.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Meminta staf termuda di ruangan mengerjakan seluruh laporan bulanan Anda pada versi baru tersebut.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) adaptif secara mandiri, sistematis membaca dokumentasi resmi, dan menguji terlebih dahulu agar tidak terjadi kesalahan pada data produksi mendekati tenggat. D (4) berinisiatif tetapi kurang antisipatif terhadap risiko galat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-021",
+      "question": "Unit kerja Anda diminta mendigitalisasi ribuan arsip berkas fisik lima tahun terakhir agar mudah ditelusuri lintas divisi. Namun anggaran pembelian perangkat lunak manajemen arsip berbayar tidak tersedia. Solusi adaptif TIK Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengusulkan pemanfaatan penyimpanan awan resmi instansi dengan struktur folder, penamaan file baku, dan indeks tabel metadata terstandar agar mudah dicari.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menunggu hingga tahun anggaran depan disetujui sambil menumpuk berkas di gudang.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Mengunggah dokumen dinas internal ke akun penyimpanan pribadi gratisan tanpa persetujuan pimpinan.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Memindai berkas menjadi PDF dan menyimpannya di satu komputer lokal ruang kerja saja.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Memindai berkas secara bertahap dan menyimpannya ke folder berbagi jaringan internal kantor.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) kreatif memanfaatkan infrastruktur resmi yang aman tanpa melanggar tata kelola dokumen (tidak seperti C) serta membangun tata indeks terstandar sehingga mudah dicari lintas divisi. E (4) berjalan baik namun belum terindeks rapi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-022",
+      "question": "Rapat koordinasi nasional terpaksa dialihkan menjadi konferensi video daring karena cuaca ekstrem. Saat giliran Anda memaparkan data, koneksi internet rekan moderator sempat terputus dan layar presentasi tertahan. Langkah sigap Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menggunakan fitur bagikan layar cadangan secara tenang, mengirimkan tautan salinan salindia ke kolom obrolan rapat, dan menjaga alur paparan tetap ringkas serta jelas.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menghentikan paparan sepenuhnya dan meminta rapat dibubarkan hingga besok pagi.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Tetap membacakan seluruh naskah laporan meski tahu peserta lain tidak dapat melihat grafik yang dibahas.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menunggu moderator masuk kembali selama sepuluh menit tanpa berinisiatif membantu.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mengambil alih berbagi layar dari perangkat sendiri setelah meminta izin singkat kepada peserta rapat.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) sigap menguasai perangkat rapat daring, menyediakan salinan bahan bagi peserta (redundansi bila layar tersendat), dan menjaga efektivitas rapat. E (4) sigap tetapi belum memberi bahan cadangan.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-tik-023",
+      "question": "Dinas tempat Anda bekerja ingin meningkatkan akses informasi publik bagi kelompok tunanetra pada portal web resminya, namun selama ini unggahan pengumuman sering berupa gambar poster tanpa teks alternatif. Usulan adaptasi TIK Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Membiasakan penyertaan teks alternatif (alt-text) dan ringkasan narasi teks di setiap unggahan informasi publik agar kompatibel dengan pembaca layar.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mempertahankan format gambar saja karena lebih menarik secara visual di media sosial.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Membuat laman terpisah setahun sekali khusus untuk penyandang disabilitas.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menyarankan tim humas mempelajari fitur aksesibilitas situs web jika ada anggaran pelatihan.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Menambahkan deskripsi teks singkat di bagian keterangan unggahan pada pengumuman yang dianggap paling penting saja.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) menerapkan prinsip teknologi inklusif (accessibility by design) secara konsisten di semua unggahan publik. E (4) baru sebagian unggahan. D (3) pasif menunggu anggaran. C (2) eksklusif dan lambat. B (1) mengabaikan aksesibilitas.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-tik-024",
+      "question": "Seorang rekan kerja meminta izin meminjam akun administrator aplikasi database milik Anda sebentar saja karena akunnya belum disetujui sistem sementara ia harus memperbaiki salah ketik data warga. Sikap Anda yang paling tepat adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menolak meminjamkan kredensial akun demi menjaga jejak audit keamanan sistem, lalu menawarinya bantuan melakukan koreksi data tersebut bersama di bawah pengawasan Anda sesuai prosedur perubahan data.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Memberikan kata sandi akun Anda secara langsung karena percaya penuh pada kejujuran rekan tersebut.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menolak meminjamkan akun dan menyuruhnya menunggu seminggu sampai akunnya aktif sendiri tanpa solusi.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Membuka sesi login di komputer Anda lalu meninggalkannya bekerja sendirian hingga selesai.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menolak memberikan kata sandi dan membantunya menginput perubahan setelah ia mengirim nota koreksi resmi.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) tegas menjaga prinsip keamanan informasi (tidak pernah berbagi akun/kredensial demi audit trail) namun tetap kolaboratif dan solutif agar pelayanan koreksi data warga tidak terhenti. E (4) juga aman tetapi kurang cepat dalam kondisi mendesak apabila bisa diawasi bersama sesuai SOP. C (3) kaku. D (2) & B (1) berisiko tinggi.",
       "difficulty": "medium"
     }
   ]

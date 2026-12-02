@@ -1,7 +1,7 @@
 {
   "exam_type": "SKD",
   "category": "TWK",
-  "sub_topic": "bahasa_negara",
+  "sub_topic": "bahasa_indonesia",
   "questions": [
     {
       "id": "twk-bhs-001",
@@ -701,6 +701,356 @@
       ],
       "correct_answer": "C",
       "explanation": "Unsur terikat 'infra-' harus ditulis serangkai dengan kata dasarnya, sehingga penulisan baku yang benar adalah 'infrastruktur'.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-021",
+      "question": "Bacalah kutipan laporan berikut:\n\"Sejak aplikasi layanan perizinan daring diluncurkan pada Januari, rata-rata waktu penerbitan izin turun dari 14 hari menjadi 4 hari. Meski demikian, survei kepuasan warga kecamatan terpencil menunjukkan keluhan masih tinggi karena 40% pemohon belum memiliki gawai memadai dan petugas pendamping loket sering dialihkan ke tugas lain.\"\n\nEvaluasi paling tepat terhadap simpulan bahwa \"transformasi layanan daring telah menyelesaikan masalah pelayanan publik secara menyeluruh\" adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Simpulan tersebut kurang akurat karena peningkatan kecepatan proses digital belum diimbangi pemerataan akses dan dukungan pendampingan bagi kelompok rentan.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Simpulan tersebut sepenuhnya benar karena indikator waktu tunggu 4 hari sudah cukup mewakili kepuasan seluruh masyarakat.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Simpulan tersebut tepat dan menunjukkan bahwa layanan tatap muka di kecamatan dapat langsung ditutup total.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Laporan tersebut tidak relevan karena tidak mencantumkan merek server yang digunakan instansi.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Keluhan warga kecamatan terpencil tidak perlu dihitung dalam survei kepuasan karena jumlahnya di bawah 50%.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Sesuai kisi-kisi Bahasa Indonesia CPNS 2026 (memahami, menggunakan, mengevaluasi, dan merefleksi informasi), peserta menguji keabsahan klaim terhadap bukti teks. Teks menunjukkan kecepatan meningkat (14→4 hari), tetapi ada kesenjangan akses gawai (40%) dan kurangnya pendampingan, sehingga klaim \"selesai menyeluruh\" tidak sah.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-022",
+      "question": "Perhatikan paragraf kebijakan berikut:\n\"(1) Penggunaan plastik sekali pakai di pasar tradisional menyumbang 38% timbulan sampah harian kota. (2) Pemerintah kota berencana menerapkan tarif kantong plastik berbayar mulai kuartal depan sekaligus membagikan tas guna ulang bersubsidi kepada pedagang kecil. (3) Namun, kebijakan serupa pada tahun lalu sempat mandek karena tidak disertai pengawasan distribusi tas pengganti. (4) Oleh sebab itu, keterlibatan aktif pengelola pasar menjadi kunci keberhasilan program ini.\"\n\nGagasan refleksi kebijakan yang paling logis ditindaklanjuti berdasarkan teks di atas adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memastikan mekanisme pengawasan distribusi tas guna ulang dan koordinasi bersama pengelola pasar berjalan sebelum tarif diberlakukan.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menghapus total pasar tradisional dari wilayah kota agar timbulan sampah plastik hilang seketika.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Menaikkan tarif kantong plastik setinggi mungkin tanpa membagikan tas pengganti kepada pedagang.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Menyalahkan pedagang kecil sebagai satu-satunya penyumbang sampah kota.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Mengulang persis mekanisme tahun lalu tanpa melakukan evaluasi pengawasan distribusi.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Kalimat (3) dan (4) menegaskan penyebab kegagalan sebelumnya (kurang pengawasan distribusi tas pengganti) dan solusi kuncinya (peran pengelola pasar). Refleksi yang tepat menindaklanjuti titik lemah tersebut (A).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "twk-bhs-023",
+      "question": "Manakah kalimat di bawah ini yang paling efektif, lugas, dan sesuai kaidah tata naskah dinas resmi pemerintah?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Kepada seluruh pegawai negeri sipil diharap agar segera mengumpulkan laporan kinerja tahunan paling lambat hari Jumat.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Seluruh pegawai diharapkan segera mengumpulkan laporan kinerja tahunan paling lambat pada hari Jumat.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Bagi seluruh para pegawai-pegawai diharapkan untuk mengumpulkan laporan kinerja tahunan di hari Jumat.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Demi untuk tertib administrasi, maka seluruh pegawai diminta mengumpulkan laporan kinerja.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pengumpulan daripada laporan kinerja tahunan untuk seluruh pegawai adalah hari Jumat.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Kalimat efektif bebas dari pleonasme dan kejanggalan preposisi di awal subjek: (A) memakai preposisi \"Kepada\" sebelum subjek; (C) pleonasme \"seluruh para pegawai-pegawai\"; (D) \"demi untuk\" dan konjungsi \"maka\" tanpa induk jelas; (E) salah pakai \"daripada\". Hanya (B) yang jelas subjek-predikatnya dan hemat kata.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "twk-bhs-024",
+      "question": "Cermati kutipan tajuk berikut:\n\"Peningkatan literasi digital masyarakat tidak cukup diukur dari tingginya jumlah akun media sosial atau lamanya waktu mengakses internet. Kemampuan warga memverifikasi sumber berita, menjaga jejak privasi, serta menggunakan ruang digital secara beradab jauh lebih menentukan ketahanan informasi nasional.\"\n\nKritik utama yang ingin disampaikan penulis dalam kutipan tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Masyarakat sebaiknya mengurangi kepemilikan akun media sosial agar literasi meningkat.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Pengukuran literasi digital yang hanya berfokus pada kuantitas akses internet mengabaikan aspek kualitas, etika, dan keamanan bermedia.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Koneksi internet di Indonesia sudah terlalu lambat untuk mengakses berita resmi.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Ketahanan informasi nasional tidak memiliki kaitan sama sekali dengan perilaku warga di dunia maya.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Berita daring sebaiknya digantikan sepenuhnya oleh surat kabar cetak.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Penulis mempertentangkan indikator kuantitatif (\"jumlah akun\", \"lama waktu akses\") dengan indikator kualitatif-substansial (\"verifikasi sumber\", \"privasi\", \"beradab\"). Pilihan B merangkum evaluasi penulis secara presisi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-025",
+      "question": "Perhatikan dua data informasi dalam pengumuman resmi:\n- Kalimat 1: \"Pencairan bantuan pendidikan tahap II akan disalurkan mulai 10 November kepada peserta yang telah mengunggah surat keterangan aktif sebelum 1 November.\"\n- Kalimat 2: \"Peserta yang mengunggah berkas antara 1 hingga 15 November secara otomatis masuk ke jadwal verifikasi tahap III pada bulan Desember.\"\n\nJika Sinta mengunggah surat keterangan aktif pada 5 November dan berkasnya dinyatakan lengkap, manakah informasi yang tepat baginya?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sinta menerima pencairan dana mulai 10 November karena berkasnya lengkap.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Sinta masuk ke jadwal verifikasi tahap III pada bulan Desember.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Sinta dinyatakan gugur dari seluruh tahapan bantuan pendidikan.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Sinta harus mengulang unggahan berkas sebelum 1 November tahun depan.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Berkas Sinta langsung ditolak karena diunggah setelah tanggal 10 November.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Kemampuan membaca teliti informasi prosedural (literasi fungsional): unggahan tanggal 5 November berada dalam rentang 1–15 November, sehingga sesuai Kalimat 2 ia masuk jadwal verifikasi tahap III pada bulan Desember.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "twk-bhs-026",
+      "question": "Manakah penulisan gabungan kata, unsur serapan, dan ejaan resmi sesuai EYD Edisi V yang sepenuhnya benar?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Analisa data sensus dilakukan secara terpadu antar instansi di tingkat propinsi.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Analisis data sensus dilakukan secara terpadu antarinstansi di tingkat provinsi.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Analisys data sensus dilakukan secara terpadu antar-instansi di tingkat propinsi.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Analisis data sensus di lakukan secara terpadu antar instansi di tingkat provinsi.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Analisa data sensus dilaksanakan secara terpadu antarinstansi di tingkat propinsi.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Bentuk baku KBBI/EYD V: \"analisis\" (bukan \"analisa\"), \"antarinstansi\" (bentuk terikat \"antar-\" ditulis serangkai dengan kata dasar berikutnya, tanpa spasi/tanda hubung kecuali diikuti huruf kapital/singkatan), \"dilakukan\" (imbuhan \"di-\" serangkai), dan \"provinsi\" (bukan \"propinsi\").",
+      "difficulty": "easy"
+    },
+    {
+      "id": "twk-bhs-027",
+      "question": "Cermati paragraf berikut:\n\"Program rehabilitasi mangrove di pesisir utara bukan sekadar proyek penanaman pohon seremonial, melainkan investasi jangka panjang mencegah abrasi sekaligus memulihkan ekosistem tambak rakyat. Tanpa keterlibatan kelompok nelayan dalam pemeliharaan pascatanam, tingkat kelangsungan hidup bibit sering kali turun di bawah 30% dalam enam bulan pertama.\"\n\nPernyataan manakah yang PALING SESUAI dengan isi paragraf tersebut?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Penanaman seremonial sudah cukup menaikkan kelangsungan hidup bibit mangrove hingga di atas 70%.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Keberhasilan pemulihan ekosistem pesisir sangat bergantung pada pemeliharaan berkelanjutan yang melibatkan warga pesisir.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Tambak rakyat tidak memiliki hubungan ekologis dengan keberadaan hutan mangrove.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Rehabilitasi mangrove sebaiknya dihentikan setelah bulan keenam sejak penanaman.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Kelompok nelayan tidak boleh dilibatkan dalam proyek penanaman mangrove pemerintah.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Teks menekankan dua hal: (1) rehabilitasi bukan seremonial melainkan investasi jangka panjang, dan (2) tanpa pemeliharaan melibatkan nelayan, kelangsungan bibit turun <30%. Opsi B merefleksikan makna ini secara utuh.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "twk-bhs-028",
+      "question": "Perhatikan kalimat berita berikut:\n\"Kepala Badan menekankan bahwa akuntabilitas penyerapan anggaran bukan hanya diukur dari habisnya pagu belanja pada akhir tahun, tetapi dari tercapainya dampak nyata program bagi kesejahteraan warga.\"\n\nJika pernyataan tersebut dirumuskan kembali menjadi prinsip kerja birokrasi yang tepat, makna yang paling mencerminkan refleksi tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Kinerja anggaran harus berorientasi pada kualitas hasil dan manfaat publik (outcome), bukan sekadar mengejar persentase serapan administratif.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Instansi pemerintah dilarang membelanjakan anggaran hingga seluruh tahun anggaran hampir berakhir.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Laporan keuangan tahunan tidak perlu mencatat rincian realisasi belanja kegiatan.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Pencapaian serapan 100% di bulan Desember otomatis menjamin kesejahteraan masyarakat meningkat.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Program kerja yang berdampak bagi warga tidak membutuhkan pagu anggaran yang jelas.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pernyataan membedakan \"habisnya pagu\" (output/serapan administratif) dengan \"dampak nyata bagi warga\" (outcome/kemanfaatan). Opsi A menerjemahkan kontras ini dengan tepat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-029",
+      "question": "Bacalah teks informasi singkat berikut:\n\"Menurut laporan riset energi terbarukan 2026, biaya pemasangan panel surya skala rumah tangga turun 45% dalam lima tahun terakhir. Akan tetapi, adopsi di kawasan permukiman padat masih lambat karena banyak rumah memiliki struktur atap yang kurang kuat menahan beban panel serta minimnya skema pembiayaan ringan.\"\n\nMengapa mengaitkan lambatnya adopsi panel surya semata-mata pada \"ketidaktahuan warga\" merupakan penilaian yang lemah berdasarkan teks?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Karena teks secara eksplisit mengidentifikasi hambatan struktural berupa kekuatan atap bangunan dan keterbatasan skema pembiayaan ringan.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Karena harga panel surya justru naik 45% sehingga tidak terjangkau oleh rumah tangga.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Karena kawasan permukiman padat tidak mendapatkan sinar matahari sepanjang tahun.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Karena seluruh warga permukiman padat sudah menggunakan panel surya sebelum tahun 2026.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Karena panel surya dilarang dipasang pada bangunan rumah tangga biasa.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Evaluasi klaim berbasis teks: penulis menjelaskan alasan spesifik di balik lambatnya adopsi—yakni kendala fisik konstruksi atap dan akses pembiayaan—bukan sekadar kurangnya sosialisasi atau ketidaktahuan warga.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bhs-030",
+      "question": "Dalam penyusunan ringkasan eksekutif sebuah naskah kebijakan, manakah penggunaan tanda baca dan konjungsi antarkalimat yang paling tepat menurut kaidah EYD V?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Data tahun ini menunjukkan penurunan angka kemiskinan; namun demikian, ketimpangan antarkecamatan masih perlu ditangani secara terarah.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Data tahun ini menunjukkan penurunan angka kemiskinan. Akan tetapi, ketimpangan antarkecamatan masih perlu ditangani secara terarah.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Data tahun ini menunjukkan penurunan angka kemiskinan. Namun ketimpangan antarkecamatan masih perlu ditangani secara terarah.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Data tahun ini menunjukkan penurunan angka kemiskinan, sedangkan ketimpangan antarkecamatan; masih perlu ditangani secara terarah.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Data tahun ini menunjukkan penurunan angka kemiskinan meskipun demikian ketimpangan antarkecamatan masih perlu ditangani secara terarah.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Sesuai EYD V: konjungsi antarkalimat seperti \"Akan tetapi,\", \"Namun,\", dan \"Meskipun demikian,\" diletakkan di awal kalimat baru dan wajib diikuti tanda koma (,). Pada (C) dan (E) tanda koma setelah konjungsi antarkalimat hilang; pada (A) \"namun demikian\" tidak baku dalam EYD untuk menggantikan \"namun/akan tetapi\"; pada (D) titik koma salah tempat.",
       "difficulty": "medium"
     }
   ]

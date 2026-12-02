@@ -1,7 +1,7 @@
 {
   "exam_type": "SKD",
   "category": "TWK",
-  "sub_topic": "pilar_negara",
+  "sub_topic": "empat_konsensus",
   "questions": [
     {
       "id": "twk-pil-001",
@@ -1192,6 +1192,181 @@
       "correct_answer": "A",
       "explanation": "Putusan Mahkamah Konstitusi bersifat final and binding serta memiliki kekuatan mengikat umum (erga omnes), yang berlaku sejak selesai diucapkan dalam sidang pleno terbuka untuk umum (Pasal 47 UU MK).",
       "difficulty": "medium"
+    },
+    {
+      "id": "twk-ek-035",
+      "question": "Sebuah pemerintah kota menerbitkan peraturan daerah yang memberi ruang dialog terbuka bagi seluruh pemuka agama dan tokoh adat dalam penentuan lokasi fasilitas umum agar tidak memicu konflik sosial. Kebijakan tersebut selaras dengan implementasi Empat Konsensus Kebangsaan, khususnya...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Pancasila Sila ke-4 (musyawarah mufakat) dan prinsip Bhinneka Tunggal Ika dalam merawat kohesi sosial yang majemuk.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Prinsip sentralisasi mutlak yang meniadakan peran partisipasi warga daerah.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Dominasi suara mayoritas tanpa perlu mendengarkan aspirasi kelompok masyarakat kecil.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Pemisahan hak sipil warga negara berdasarkan latar belakang adat dan kepercayaan masing-masing.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pengalihan kewenangan legislatif kota sepenuhnya kepada forum tokoh non-pemerintah.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Dalam kerangka Empat Konsensus Kebangsaan (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), pengambilan keputusan publik melalui dialog inklusif mempraktikkan Sila ke-4 sekaligus menghormati kemajemukan Bhinneka Tunggal Ika.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "twk-ek-036",
+      "question": "Mahkamah Konstitusi membatalkan salah satu pasal dalam undang-undang karena dinilai membatasi hak warga memperoleh informasi publik yang dijamin konstitusi. Mekanisme tersebut membuktikan berjalannya prinsip UUD NRI Tahun 1945 berupa...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Supremasi konstitusi serta sistem checks and balances antarlembaga negara dalam negara hukum yang demokratis.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Kedudukan lembaga yudikatif sebagai penguasa tunggal di atas seluruh cabang kekuasaan tanpa batas.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Penghapusan fungsi pembentuk undang-undang oleh Dewan Perwakilan Rakyat dan Presiden.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Kewenangan pengadilan untuk menyusun anggaran pendapatan dan belanja negara secara mandiri.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pembatasan hak warga negara untuk mengajukan uji materi terhadap peraturan perundang-undangan.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pasal 1 ayat (3) dan Pasal 24C UUD NRI 1945 menempatkan konstitusi sebagai hukum tertinggi (supremasi konstitusi) yang dijaga lewat mekanisme pengujian undang-undang (judicial review) sebagai wujud checks and balances.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-ek-037",
+      "question": "Pasca-amandemen UUD NRI Tahun 1945, Indonesia menganut konsep otonomi daerah seluas-luasnya dalam bingkai Negara Kesatuan Republik Indonesia (NKRI). Makna strategis keseimbangan antara desentralisasi dan NKRI tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Daerah diberi kewenangan mengurus urusan lokal demi efisiensi pelayanan, namun politik luar negeri, pertahanan, keamanan, yustisi, moneter, dan agama tetap menjadi kewenangan pemerintah pusat.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Setiap provinsi berhak mencetak mata uang dan menandatangani perjanjian pertahanan militer dengan negara lain secara mandiri.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Pemerintah daerah dapat membatalkan undang-undang nasional apabila tidak disetujui oleh DPRD setempat.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Seluruh pejabat dinas di kabupaten hanya tunduk pada aturan adat tanpa perlu mematuhi peraturan pemerintah pusat.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pemerintah pusat menarik kembali seluruh urusan pendidikan dan kesehatan agar seragam dari Sabang sampai Merauke.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Sesuai Pasal 18 UUD NRI 1945 dan UU Pemerintahan Daerah, NKRI bersifat negara kesatuan yang terdesentralisasi: urusan layanan dasar didorong ke daerah, sementara enam urusan pemerintahan absolut (politik luar negeri, pertahanan, keamanan, yustisi, moneter/fiskal nasional, dan agama) tetap dipegang pusat demi menjaga keutuhan NKRI.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-ek-038",
+      "question": "Dalam sebuah kampung yang terdiri atas beragam suku dan agama, warga menyepakati jadwal kerja bakti setiap Minggu pagi setelah jam ibadah utama selesai agar seluruh elemen dapat ikut serta. Kesepakatan tersebut mencerminkan perpaduan nilai Pancasila, khususnya...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sila ke-1 (penghormatan kebebasan beribadah) dan Sila ke-3 (penguatan persatuan serta gotong royong antarwarga).",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Sila ke-2 semata dengan mengabaikan kepentingan kebersihan lingkungan.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Sila ke-5 dalam bentuk pembagian subsidi tunai pemerintah desa.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Pemaksaan jadwal seragam oleh kelompok mayoritas kepada seluruh warga minoritas.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pembatasan kegiatan keagamaan pada hari libur nasional.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Mengatur jadwal agar warga tetap leluasa beribadah (Sila ke-1) sekaligus memastikan semua golongan dapat bersatu dalam kerja bakti (Sila ke-3) merupakan praktik nyata Empat Konsensus Kebangsaan.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "twk-ek-039",
+      "question": "Ketika merancang kebijakan bantuan modal bagi nelayan kecil dan petani garam di daerah pesisir agar tidak terjerat tengkulak, landasan filosofis sila Pancasila yang paling utama menjadi acuan pemerintah adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia) karena negara hadir melindungi kelompok ekonomi rentan menuju kesejahteraan merata.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Sila ke-1 karena seluruh bantuan modal harus disalurkan melalui rumah ibadah.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Sila ke-4 karena hanya nelayan yang memilih kepala daerah yang berhak menerima pinjaman.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Liberalisme pasar bebas yang menyerahkan bunga pinjaman sepenuhnya kepada mekanisme tengkulak.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Sila ke-2 yang membatasi akses modal hanya untuk warga kota besar.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Perlindungan kelompok ekonomi lemah, pemerataan akses permodalan, dan keadilan distributif bagi nelayan serta petani kecil berakar langsung pada Sila ke-5 Pancasila (dan Pasal 33 UUD 1945).",
+      "difficulty": "easy"
     }
   ]
 }

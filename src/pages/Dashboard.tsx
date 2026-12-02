@@ -15,6 +15,7 @@ import { generateAdaptiveStudyPlan2, StudyIntensity } from '../lib/adaptivePlann
 import {
   generateRandomTryoutPackage,
   getAllLocalQuestions,
+  getCuratedSkdTryoutPackages,
   getLocalBankSummary,
 } from '../lib/localQuestionBank';
 import {
@@ -298,7 +299,7 @@ export const Dashboard: React.FC = () => {
                 onClick={() => handleStartRandomTryout('SKD')}
                 className="btn-primary px-6 py-3.5 text-sm shadow-btn-sky"
               >
-                <span>Mulai Try Out Acak</span>
+                <span>Mulai Try Out SKD 2026</span>
                 <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
               </button>
 
@@ -309,6 +310,26 @@ export const Dashboard: React.FC = () => {
                 <span className="material-symbols-outlined text-[18px] text-sky-brand">calculate</span>
                 <span>Cek Passing Grade</span>
               </a>
+            </div>
+
+            {/* 3 Curated Tryout SKD 2026 Quick Pills */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-text mr-1">
+                Paket Resmi 2026:
+              </span>
+              {getCuratedSkdTryoutPackages().map((cp, idx) => (
+                <button
+                  key={cp.id}
+                  type="button"
+                  onClick={() => {
+                    setActivePackage(cp);
+                    navigate('/simulasi-cat');
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-surface-container-lowest border border-surface-border hover:border-sky-brand text-xs font-semibold text-on-surface-variant hover:text-sky-brand transition-colors cursor-pointer shadow-subtle"
+                >
+                  Paket {idx + 1} (110 Soal)
+                </button>
+              ))}
             </div>
 
             {/* 4 Spec Badges */}
@@ -658,7 +679,7 @@ export const Dashboard: React.FC = () => {
               {
                 num: '01',
                 title: 'Modul Drill Per Bab',
-                desc: 'Latih sub-materi spesifik seperti Deret, Pilar Negara, atau TKP.',
+                desc: 'Latih sub-materi 2026 seperti Penalaran Induktif, Empat Konsensus, Matriks, atau TKP.',
                 path: '/latihan',
               },
               {

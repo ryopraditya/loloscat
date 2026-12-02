@@ -238,11 +238,11 @@ export function calculateReadinessEngine2(
 
   if (twk.status === 'CRITICAL') {
     keyObservations.push(`Skor TWK (${twk.averageScore}) masih di bawah Passing Grade 65 (${twk.deltaToPassingGrade} poin).`);
-    recommendedFocusAreas.push('Drill materi TWK (Pilar Negara, Nasionalisme, dan UUD 1945).');
+    recommendedFocusAreas.push('Drill materi TWK (Empat Konsensus Kebangsaan, Nasionalisme, dan Bahasa Indonesia).');
   }
   if (tiu.status === 'CRITICAL') {
     keyObservations.push(`Skor TIU (${tiu.averageScore}) belum mencapai Passing Grade 80 (${tiu.deltaToPassingGrade} poin).`);
-    recommendedFocusAreas.push('Latihan intensif TIU (Deret Angka, Silogisme, dan Analogi Kata).');
+    recommendedFocusAreas.push('Latihan intensif TIU (Penalaran Induktif, Deret Angka, Perbandingan 2-3 Data, dan Penalaran Matriks).');
   }
   if (tkp.status === 'CRITICAL') {
     keyObservations.push(`Skor TKP (${tkp.averageScore}) di bawah Passing Grade 166 (${tkp.deltaToPassingGrade} poin).`);

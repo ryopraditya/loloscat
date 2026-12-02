@@ -1,0 +1,287 @@
+{
+  "exam_type": "SKD",
+  "category": "TIU",
+  "sub_topic": "figural_serial",
+  "questions": [
+    {
+      "id": "tiu-ser-001",
+      "question": "Perhatikan urutan empat gambar seri berikut. Gambar manakah yang melanjutkan pola pada kotak kelima (?)?",
+      "image_url": "/figural/serial-01.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Terdapat dua pola konsisten: (1) Panah tengah berputar +90° searah jarum jam pada setiap langkah: Atas (0°) → Kanan (90°) → Bawah (180°) → Kiri (270°) → kembali menghadap ke Atas (0°). (2) Lingkaran kecil di sudut berputar 1 sudut berlawanan arah jarum jam (Kiri Atas → Kiri Bawah → Kanan Bawah → Kanan Atas → Kiri Atas) dengan warna bergantian Biru-Putih-Biru-Putih-Biru. Pilihan yang tepat adalah B.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ser-002",
+      "question": "Amati perubahan posisi garis diagonal dan jumlah titik pada seri gambar berikut. Tentukan gambar kelanjutan (?)!",
+      "image_url": "/figural/serial-02.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Jumlah titik di bawah bertambah +1 secara berurutan: 1, 2, 3, 4, sehingga gambar ke-5 harus memiliki 5 titik. Selain itu, arah garis miring bergantian dari kiri-bawah ke kanan-atas (/) dan kiri-atas ke kanan-bawah (\\), sedangkan bangun di tengah bergantian antara Persegi Putih dan Lingkaran Biru Muda (1: Persegi, 2: Lingkaran, 3: Persegi, 4: Lingkaran → 5: Persegi Putih) dengan garis (/). Jawaban yang tepat adalah D.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ser-003",
+      "question": "Perhatikan penambahan elemen garis dan rotasi bangun pada seri gambar berikut. Pilih gambar yang mengisi (?)!",
+      "image_url": "/figural/serial-03.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Bangun tengah bergantian Segitiga dan Belah Ketupat dengan warna berganti Putih-Biru-Putih-Biru-Putih, sedangkan jumlah garis palang di luar sudut kotak bertambah +1 setiap langkah: 0 garis → 1 sudut → 2 sudut → 3 sudut → 4 sudut penuh (mengikuti arah jarum jam mulai dari Kiri Atas). Maka kotak (?) berisi Segitiga Putih dengan 4 penanda sudut lengkap, yaitu A.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ser-004",
+      "question": "Amati pergerakan dua jarum penunjuk pada lingkaran jam di bawah ini. Posisi jarum manakah yang tepat pada kotak (?)?",
+      "image_url": "/figural/serial-04.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Jarum panjang biru berputar +90° searah jarum jam setiap langkah: 12 (0°) → 3 (90°) → 6 (180°) → 9 (270°) → kembali ke 12 (0°). Jarum pendek hitam berputar berlawanan arah jarum jam sebesar 45° setiap langkah: 0° → 315° → 270° → 225° → 180° (mengarah lurus ke bawah/angka 6). Posisi jarum biru di 0° dan jarum hitam di 180° adalah gambar C.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ser-005",
+      "question": "Perhatikan pola pergeseran sektor arsir biru dan hitam pada lingkaran 4-kuadran berikut. Manakah gambar kelima (?)?",
+      "image_url": "/figural/serial-05.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Sektor berwarna biru tua bergerak +1 kuadran searah jarum jam (Kanan Atas → Kanan Bawah → Kiri Bawah → Kiri Atas → Kanan Atas). Sementara sektor biru muda bergerak berlawanan arah jarum jam (Kiri Atas → Kiri Bawah → Kanan Bawah → Kanan Atas → Kiri Atas). Pada posisi ke-5, biru tua kembali ke Kanan Atas dan biru muda ke Kiri Atas (seperti posisi 1), yaitu gambar E.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ser-006",
+      "question": "Tentukan gambar kelanjutan (?) pada rangkaian pola huruf L dan titik-titik berikut.",
+      "image_url": "/figural/serial-06.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Bentuk sudut siku (huruf L) berotasi 90° berlawanan arah jarum jam pada setiap langkah (Bawah-Kanan → Atas-Kanan → Atas-Kiri → Bawah-Kiri → kembali ke Bawah-Kanan seperti kotak 1). Di sisi lain, bintang kecil di sudut dalam bergantian warna Biru dan Putih (1: Biru, 2: Putih, 3: Biru, 4: Putih → 5: Biru). Jawaban yang tepat adalah B.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ser-007",
+      "question": "Amati siklus perubahan bangun bersarang (luar dan dalam) pada pola seri berikut. Gambar manakah untuk kotak (?)?",
+      "image_url": "/figural/serial-07.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Bangun luar mengikuti siklus 3 bentuk: Lingkaran → Persegi → Segitiga → Lingkaran → Persegi. Bangun dalam juga mengikuti siklus 3 bentuk bergeser: Segitiga → Lingkaran → Persegi → Segitiga → Lingkaran. Adapun warna bangun dalam bergantian Putih-Biru-Putih-Biru-Putih. Sehingga kotak (?) adalah Persegi di luar dan Lingkaran Putih di dalam (A).",
+      "difficulty": "hard"
+    },
+    {
+      "id": "tiu-ser-008",
+      "question": "Perhatikan penambahan susunan balok bertingkat pada deret gambar di bawah ini. Manakah kelanjutannya (?)?",
+      "image_url": "/figural/serial-08.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Jumlah kolom balok bertambah 1 setiap langkah (1, 2, 3, 4 → 5 balok), dengan warna balok terbaru selalu bergantian Biru dan Putih, dan tinggi tangga meningkat seragam dari kiri ke kanan (1 balok → tangga 2 → tangga 3 → tangga 4 → tangga 5). Karena langkah ganjil berakhir pada warna Biru di puncak kanan, tangga 5 memiliki puncak Biru di kolom paling kanan (C).",
+      "difficulty": "medium"
+    }
+  ]
+}

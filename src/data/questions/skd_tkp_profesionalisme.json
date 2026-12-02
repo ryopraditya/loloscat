@@ -562,6 +562,286 @@
       "correct_answer": "B",
       "explanation": "Opsi B berbobot skor 5: Integritas tinggi dan anti-gratifikasi, menolak dengan santun tanpa arogansi, serta memberikan edukasi standar integritas pelayanan publik.",
       "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-017",
+      "question": "Atasan menugaskan Anda menyusun analisis evaluasi triwulanan dengan tenggat besok sore, namun di saat yang sama dua rekan meminta bantuan mendadak mengulas draf kegiatan mereka yang bukan tanggung jawab inti Anda. Sikap profesional Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyelesaikan analisis prioritas dari atasan terlebih dahulu hingga tuntas dan akurat, sambil menyampaikan secara santun kapan Anda baru bisa membantu mengulas draf mereka.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mengerjakan permintaan dua rekan tersebut lebih dulu agar dianggap ramah lalu mengorbankan ketelitian tugas utama.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menolak permintaan rekan dengan nada kesal karena merasa tugas sendiri sudah terlalu berat.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menyampaikan bahwa Anda sedang fokus tenggat dan menyarankan mereka berkonsultasi dengan koordinator lain.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengerjakan ketiganya secara bergantian setiap setengah jam meski berisiko tidak ada satu pun yang selesai maksimal.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) mengutamakan akuntabilitas dan kualitas tugas prioritas tanpa memutus komunikasi santun dan jadwal bantuan realistis ke rekan. D (4) menjaga prioritas tapi kurang menawarkan jadwal tindak lanjut. E (3) buruk dalam manajemen prioritas. B (2) salah prioritas. C (1) tidak beretika.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-pro-018",
+      "question": "Setelah rapat penting selesai dan semua pihak sudah kembali ke ruangan masing-masing, Anda baru menyadari terdapat kesalahan rumus persentase pada salah satu slide paparan yang sudah dibagikan dalam file PDF. Tindakan profesional Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Membiarkannya saja selama tidak ada peserta rapat yang menyadari angka tersebut.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Segera menghitung ulang persentase yang benar, melapor kepada atasan, dan mengirimkan file revisi bertanda koreksi resmi kepada seluruh peserta rapat sesegera mungkin.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Memperbaiki angka di file arsip komputer pribadi agar bila suatu saat dicek sudah benar.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menunggu apakah ada peserta rapat yang menghubungi untuk menanyakan kejanggalan angka tersebut.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Menyampaikan koreksi secara lisan kepada atasan saat bertemu esok hari.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "B (5) menunjukkan integritas keakuratan kerja, akuntabilitas terbuka (melapor atasan), serta koreksi proaktif sebelum kesalahan dipakai sebagai dasar keputusan peserta rapat. E (4) kurang cepat bagi peserta rapat. C (3) tidak mengoreksi bahan yang terlanjur beredar. D (2) & A (1) lalai.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-019",
+      "question": "Anda mendapat penugasan baru di bidang analisis indikator ekonomi yang sebelumnya belum pernah Anda tangani secara mendalam. Langkah profesional terbaik yang Anda lakukan pada minggu pertama adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mempelajari pedoman resmi, metodologi tahun sebelumnya, dan berdiskusi aktif dengan pejabat/staf berpengalaman untuk mempercepat penguasaan teknis.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menyatakan langsung kepada atasan bahwa Anda tidak mampu mengerjakannya agar dialihkan ke pegawai lain.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menyalin persis format laporan tahun lalu sambil mengganti angkanya saja tanpa memahami rumus dasarnya.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Membaca pedoman teknis secara mandiri perlahan-lahan meski membutuhkan waktu lebih lama untuk bertanya.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menunggu bimbingan teknis resmi dijadwalkan instansi sebelum mulai menyentuh pekerjaan baru tersebut.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) berorientasi pada pembelajaran cepat (continuous learning), kemandirian membaca pedoman, dan kolaborasi dengan senior ahli agar kualitas hasil tetap terjaga. D (4) bagus namun kurang cepat memanfaatkan sumber pengalaman di tim. E (3) pasif.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-pro-020",
+      "question": "Dalam menyusun laporan kinerja instansi, Anda mendapati adanya dua program yang capaiannya masih jauh di bawah target, sementara rekan satu tim mengusulkan untuk menonjolkan program yang berhasil saja agar laporan terlihat baik. Sikap Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyajikan seluruh capaian secara objektif sesuai fakta data, lengkap dengan analisis kendala pada program yang belum tercapai beserta rekomendasi perbaikannya.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mengikuti saran rekan untuk memperkecil bagian program yang gagal di halaman lampiran terbawah.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mengubah definisi target pada laporan agar kedua program tampak seolah-olah sudah melampaui target.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menampilkan data capaian kedua program secara jujur tanpa menambahkan ulasan solusi perbaikannya.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menyerahkan keputusan isi laporan sepenuhnya kepada rekan tersebut supaya tidak terjadi perdebatan.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) menggabungkan objektivitas fakta (integritas laporan) dengan nilai tambah profesional berupa analisis penyebab dan rekomendasi solusi bagi pimpinan. D (4) jujur tapi kurang analitis. E (3) melepas tanggung jawab.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-021",
+      "question": "Peralatan kerja di kantor tempat Anda ditugaskan mengalami kerusakan kecil tepat di tengah puncak jadwal pengolahan data, sedangkan teknisi baru bisa datang dua hari lagi. Tindakan profesional Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Berkoordinasi meminjam perangkat cadangan instansi atau mengatur ulang jadwal penggunaan alat yang masih sehat bersama tim agar tenggat tetap terkejar.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Berhenti bekerja selama dua hari penuh sambil menunggu teknisi selesai memperbaiki alat.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Membongkar perangkat kantor sendirian tanpa keahlian teknisi meski berisiko merusak komponen garansi.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Melaporkan kerusakan alat kepada atasan dan menanyakan alternatif pekerjaan administratif lain selama menunggu.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengusulkan penundaan pengumpulan data seluruh bidang hingga minggu berikutnya.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) berorientasi hasil dan proaktif mencari solusi operasional yang aman tanpa melanggar prosedur aset (seperti C) maupun pasif menunggu (B). D (4) komunikatif namun belum berinisiatif menjaga target pengolahan.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-pro-022",
+      "question": "Seorang pimpinan baru menerapkan standar evaluasi mingguan yang lebih rinci dibandingkan pimpinan sebelumnya, sehingga beberapa staf merasa jam kerja terasa lebih ketat. Sikap profesional yang seharusnya Anda tunjukkan adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyesuaikan pola pencatatan progres harian sesuai standar baru secara konsisten dan melihatnya sebagai upaya peningkatan akuntabilitas kinerja tim.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mengisi laporan mingguan hanya secara formalitas dengan menyalin catatan pekan-pekan sebelumnya.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mengajak rekan kerja menyusun petisi penolakan terhadap format evaluasi baru pada hari pertama.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Mengikuti standar baru dengan tertib sambil sesekali membandingkannya dengan cara lama di ruang istirahat.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Menjalankan evaluasi mingguan sesuai instruksi pimpinan dan memberikan masukan perbaikan format secara santun apabila ada alur yang tumpang tindih.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Catatan: keduanya A (5) dan E (4) menunjukkan sikap konstruktif; A langsung menekankan adaptasi positif dan konsistensi internalisasi nilai akuntabilitas di fase awal transisi, sementara E baik jika ada tumpang tindih. B, D, C berturut-turut lebih rendah.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pro-023",
+      "question": "Ketika Anda sedang cuti tahunan yang telah disetujui jauh hari, terdapat berkas mendesak yang sebelumnya Anda pegang dan atasan perlu mengetahui lokasi penyimpanan terbarunya. Sebagai ASN profesional, Anda seharusnya...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sejak sebelum cuti telah membuat catatan serah terima berkas dan akses folder kerja kepada pengganti sementara, serta tetap responsif menjawab singkat jika dihubungi hal mendesak.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mematikan ponsel sepenuhnya selama cuti karena menganggap ASN berhak putus komunikasi total tanpa serah terima.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menjawab pesan atasan seadanya bahwa berkas tersebut bisa dicari sendiri di lemari ruangan.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Segera memberi tahu lokasi persis berkas serta kontak pendukungnya melalui pesan yang sopan saat dihubungi atasan.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Meminta rekan ruangan membuka komputer pribadi Anda tanpa kata sandi yang jelas.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) mengantisipasi kesinambungan kerja sejak sebelum cuti (serah terima rapi) sekaligus kooperatif jika ada hal krusial. D (4) responsif saat kejadian tetapi tidak menyiapkan serah terima sebelumnya.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-pro-024",
+      "question": "Hasil kerja tim Anda menerima kritik tajam dari evaluator eksternal karena dinilai kurang menyajikan analisis sebab-akibat di balik tren angka yang ditampilkan. Respons profesional Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menerima masukan dengan terbuka tanpa defensif, memetakan bagian yang perlu diperdalam bersama tim, dan memperkaya analisis laporan berdasarkan bukti data.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Membela laporan dengan menyatakan bahwa format tahun-tahun sebelumnya selalu diterima tanpa kritik.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Merasa kecewa lalu menyalahkan rekan penyusun bab analisis di dalam rapat evaluasi internal.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mencatat masukan evaluator tersebut sebagai bahan perbaikan pada penyusunan laporan periode tahun depan.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Berterima kasih atas masukan dan segera memperbaiki kalimat penjelas pada bab yang disorot sesuai saran evaluator.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) mencerminkan jiwa pembelajar (growth mindset), non-defensif, kolaboratif memperdalam substansi, dan berbasis bukti data. E (4) responsif tetapi cakupan perbaikan masih sebatas redaksional. D (3) menunda perbaikan.",
+      "difficulty": "easy"
     }
   ]
 }

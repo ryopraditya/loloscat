@@ -527,6 +527,286 @@
       "correct_answer": "D",
       "explanation": "Sebagai ketua tim, Arman bertindak tegas dan adil dengan menegur interupsi yang tidak sopan agar jalannya presentasi tetap kondusif dan saling menghargai.",
       "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-016",
+      "question": "Anda ditempatkan sebagai ASN di daerah yang mayoritas warganya menggunakan bahasa daerah dalam interaksi sehari-hari, sementara Anda baru pertama kali tinggal di wilayah tersebut. Sikap adaptif terbaik Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Proaktif mempelajari kosakata dasar serta adat sopan santun setempat dari rekan lokal sambil tetap berkomunikasi ramah dengan bahasa Indonesia yang mudah dipahami.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Hanya mau melayani warga yang berbicara menggunakan bahasa Indonesia baku dengan lancar.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Selalu meminta rekan kerja asli daerah tersebut menggantikan Anda berbicara ketika bertemu masyarakat.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menjaga sikap ramah kepada warga sambil perlahan mendengarkan kebiasaan bahasa setempat tanpa memaksakan diri.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengajukan permohonan pindah penempatan ke daerah asal setelah masa orientasi selesai.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) menunjukkan kemauan aktif beradaptasi lintas budaya sekaligus menjaga kualitas komunikasi publik. D (4) ramah tapi kurang proaktif belajar. E (3) menyerah pada tantangan sosial budaya. C (2) bergantung penuh ke orang lain. B (1) diskriminatif.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-sos-017",
+      "question": "Saat kantor mengadakan makan siang bersama, salah seorang rekan kerja tidak menyantap hidangan utama karena pantangan keyakinan agamanya, padahal panitia tidak menyiapkan menu alternatif terpisah. Sikap Anda yang paling bijaksana adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Membiarkannya saja karena urusan pilihan makanan merupakan tanggung jawab masing-masing tamu.",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Menyampaikan kepedulian secara santun, membantu mencarikan opsi menu halal/sesuai keyakinannya saat itu, serta memberi masukan ramah kepada panitia agar acara berikutnya lebih inklusif.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Mengkritik panitia dengan nada keras di depan seluruh peserta karena dianggap tidak toleran.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menemani rekan tersebut dan berbagi lauk aman yang ada di meja tanpa perlu memberi masukan ke panitia.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menanyakan kepadanya mengapa tidak memberitahu panitia sejak seminggu sebelum acara berlangsung.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "B (5) solutif langsung di lapangan dan konstruktif memperbaiki sistem acara agar makin menghargai keberagaman. D (4) empatik saat kejadian. E (3) terkesan menyalahkan. A (2) acuh. C (1) menimbulkan ketegangan publik.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-sos-018",
+      "question": "Di lingkungan tempat tinggal dinas, warga sedang bermusyawarah menyelenggarakan festival budaya tahunan yang melibatkan seluruh RT, namun muncul perbedaan pendapat antarpemuda dari dua suku berbeda mengenai urutan penampilan. Jika Anda diminta warga memberi pandangan, sikap Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mendorong dialog musyawarah yang adil, misalnya melalui pengundian terbuka atau pemaduan kolaborasi pembukaan agar semua budaya tampil setara.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menyarankan agar urutan penampilan selalu mengutamakan suku dengan jumlah penduduk terbanyak di kelurahan tersebut.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menolak hadir dalam musyawarah warga karena menganggap acara lingkungan bukan urusan pegawai kantoran.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Meminta kedua kelompok pemuda berunding ulang tanpa memberikan alternatif jalan tengah apa pun.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Mengusulkan pengundian urutan penampilan secara terbuka agar keputusan terasa adil bagi semua peserta.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) mengedepankan keadilan setara sekaligus kreativitas kolaborasi lintas budaya untuk merekatkan persaudaraan warga. E (4) adil tapi tanpa gagasan kolaboratif. D (3) netral pasif. C (2) mengisolasi diri dari masyarakat. B (1) diskriminatif.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-019",
+      "question": "Dalam tim kerja proyek nasional, Anda dipasangkan dengan rekan dari wilayah Indonesia timur yang memiliki gaya komunikasi lebih langsung dan lantang, sehingga sempat dianggap kasar oleh rekan lain yang terbiasa bertutur lembut. Sikap Anda sebagai jembatan budaya di tim adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menghargai maksud baik di balik perbedaan gaya tutur budaya daerah, serta mengajak tim berfokus pada substansi kerja sambil membangun saling pengertian.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mengurangi percakapan dengan rekan tersebut dan hanya berkomunikasi lewat email resmi.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Meminta rekan tersebut mengubah total logat dan gaya bicaranya dalam satu hari agar tidak mengganggu suasana ruangan.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menjelaskan kepada rekan lain bahwa perbedaan intonasi bicara merupakan ciri khas daerah yang tidak bermaksud menyinggung.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menganggap gesekan kecil tersebut wajar dan akan hilang dengan sendirinya tanpa perlu klarifikasi.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) memahami akar perbedaan kultural, menjaga harmoni tim dua arah, dan mengarahkan energi ke tujuan kerja. D (4) meluruskan ke satu pihak. E (3) membiarkan potensi salah paham. B (2) menjauh. C (1) tidak toleran.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-020",
+      "question": "Saat melakukan pendataan lapangan di masyarakat adat terpencil, warga setempat memiliki aturan adat tertentu terkait waktu bertamu dan tata cara berpakaian di wilayah sakral mereka. Tindakan Anda sebagai petugas adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mematuhi dan menghormati seluruh tata krama adat setempat, berkoordinasi melalui tetua adat sebelum pendataan, serta menjaga ketepatan metodologi survei.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mengabaikan aturan adat tersebut karena petugas membawa surat tugas resmi dari negara yang lebih tinggi kedudukannya.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Mengikuti aturan adat hanya saat diawasi tokoh masyarakat setempat.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Meminta izin kepada kepala desa terdekat dan tetap melakukan wawancara sesuai jadwal yang nyaman bagi petugas.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Menyesuaikan cara berpakaian dan waktu kunjungan sesuai arahan warga setempat selama pendataan berlangsung.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) menghormati kearifan lokal secara menyeluruh sekaligus menjaga validitas pelaksanaan tugas negara (sinergi adat & profesionalisme). E (4) menyesuaikan namun belum berkoordinasi resmi dengan tetua adat. D (3) kurang peka pada waktu masyarakat adat. C (2) tidak tulus. B (1) arogan.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-sos-021",
+      "question": "Seorang rekan kerja sering melontarkan candaan yang menyinggung stereotip suku atau fisik orang lain di ruang kerja terbuka dengan alasan \"sekadar mencairkan suasana\". Sikap yang paling tepat Anda tunjukkan adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Ikut tertawa canggung agar tidak merusak keakraban pertemanan di kantor.",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Tidak ikut menertawakan candaan tersebut dan menegurnya secara personal dengan santun bahwa humor berbasis stereotip dapat melukai perasaan rekan lain.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Membalasnya dengan candaan stereotip mengenai asal daerah rekan tersebut supaya ia merasakan hal yang sama.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Mengalihkan topik pembicaraan ke urusan pekerjaan setiap kali candaan itu muncul tanpa pernah mengingatkannya.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Berpura-pura sibuk melihat layar komputer agar tidak terlibat dalam obrolan tersebut.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "B (5) tegas menolak diskriminasi terselubung namun disampaikan secara beretika dan personal agar rekan sadar dan budaya kerja tetap inklusif. D (4) memutus candaan tapi tidak mengedukasi. E (3) netral pasif. A (2) melegitimasi. C (1) membalas kesalahan dengan kesalahan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-sos-022",
+      "question": "Instansi Anda menyelenggarakan kegiatan bakti sosial pembagian paket kebutuhan pokok di permukiman padat yang warganya berasal dari latar belakang ekonomi dan agama beragam. Cara terbaik mengoordinasikan penyaluran agar merata dan harmonis adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Bekerja sama dengan pengurus RT/RW dan tokoh masyarakat lintas unsur memakai data keluarga prasejahtera yang terverifikasi tanpa membedakan golongan.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Membagikan seluruh paket di satu halaman kantor kecamatan dengan sistem siapa cepat dia dapat.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menyalurkan bantuan hanya kepada warga yang memiliki kedekatan kenalan dengan panitia acara.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menyerahkan seluruh paket kepada ketua RW tanpa ikut memastikan daftar penerima tepat sasaran.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Menggunakan daftar penerima dari dinas sosial lalu menyalurkannya secara langsung bersama pengurus lingkungan.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) memastikan akurasi data penerima, keadilan non-diskriminatif, dan keterlibatan tokoh lintas unsur di lapangan. E (4) tepat sasaran berbasis data tapi pelibatan tokoh lintas unsurnya lebih sempit. D (3) lepas kontrol. B (2) rawan kericuhan. C (1) nepotisme.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-sos-023",
+      "question": "Salah satu rekan satu divisi akan merayakan hari besar keagamaannya dan mengajukan izin cuti pada pekan tenggat penyusunan laporan berkala. Sikap tim yang paling mencerminkan toleransi sosial budaya dan profesionalisme kerja adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menolak pengajuan cuti hari besarnya dengan alasan seluruh pegawai harus siaga hingga laporan terbit.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mendukung hak cuti ibadahnya dengan bersama-sama merencanakan jadwal penyelesaian bagian tugasnya lebih awal sebelum ia berangkat.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Mengizinkannya cuti tetapi tetap menghubunginya berkali-kali saat hari raya untuk merevisi tabel laporan.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mempersilakan ia cuti dan membagi tugas sisanya di hari terakhir saat laporan harus segera dikirim.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menyerahkan keputusan izin sepenuhnya kepada atasan tanpa menawarkan penyesuaian jadwal tim.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "B (5) menghormati kebebasan beribadah sekaligus mengantisipasi beban kerja tim secara terencana sebelum cuti dimulai. D (4) menghormati cuti tetapi kurang perencanaan awal. E (3) pasif. C (2) mengganggu momen ibadah. A (1) tidak toleran.",
+      "difficulty": "easy"
     }
   ]
 }

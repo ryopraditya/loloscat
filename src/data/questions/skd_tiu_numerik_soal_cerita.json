@@ -8,35 +8,180 @@
       "question": "Sebuah tim pengolahan data sensus terdiri dari 6 orang petugas statistik dan dapat menyelesaikan pengolahan 1.200 dokumen survei dalam waktu 8 hari. Jika ditargetkan selesai dalam 4 hari dengan jumlah dokumen yang sama, berapa tambahan petugas statistik yang dibutuhkan dengan kecepatan kerja yang sama?",
       "image_url": null,
       "options": [
-        {
-          "key": "A",
-          "text": "4 orang",
-          "score": 0
-        },
-        {
-          "key": "B",
-          "text": "6 orang",
-          "score": 5
-        },
-        {
-          "key": "C",
-          "text": "8 orang",
-          "score": 0
-        },
-        {
-          "key": "D",
-          "text": "12 orang",
-          "score": 0
-        },
-        {
-          "key": "E",
-          "text": "14 orang",
-          "score": 0
-        }
+        { "key": "A", "text": "4 orang", "score": 0 },
+        { "key": "B", "text": "6 orang", "score": 5 },
+        { "key": "C", "text": "8 orang", "score": 0 },
+        { "key": "D", "text": "12 orang", "score": 0 },
+        { "key": "E", "text": "14 orang", "score": 0 }
       ],
       "correct_answer": "B",
-      "explanation": "Gunakan konsep perbandingan berbalik nilai:\nOrang1 × Hari1 = Orang2 × Hari2\n6 × 8 = X × 4\n48 = 4X => X = 12 orang total.\nTambahan petugas statistik yang dibutuhkan = 12 - 6 = 6 orang.",
+      "explanation": "Gunakan perbandingan berbalik nilai: Orang1 × Hari1 = Orang2 × Hari2 ⇒ 6 × 8 = X × 4 ⇒ X = 12 orang total. Tambahan petugas yang dibutuhkan = 12 - 6 = 6 orang.",
       "difficulty": "medium"
+    },
+    {
+      "id": "tiu-cer-002",
+      "question": "Suatu proyek renovasi gedung arsip direncanakan selesai dalam 30 hari oleh 15 pekerja. Setelah dikerjakan selama 10 hari, proyek terhenti selama 5 hari karena kendala pasokan material. Agar proyek selesai tepat waktu sesuai rencana awal, berapa banyak pekerja tambahan yang dibutuhkan?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "3 pekerja", "score": 0 },
+        { "key": "B", "text": "4 pekerja", "score": 0 },
+        { "key": "C", "text": "5 pekerja", "score": 5 },
+        { "key": "D", "text": "6 pekerja", "score": 0 },
+        { "key": "E", "text": "20 pekerja", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Sisa hari rencana awal setelah 10 hari kerja adalah 30 - 10 = 20 hari (dikerjakan 15 pekerja). Setelah libur 5 hari, sisa waktu efektif menjadi 20 - 5 = 15 hari. Maka 15 × 20 = P_baru × 15 ⇒ P_baru = 20 pekerja. Tambahan pekerja = 20 - 15 = 5 pekerja.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-cer-003",
+      "question": "Jarak antara Kota P dan Kota Q adalah 310 km. Mobil A berangkat dari Kota P menuju Kota Q pukul 07.00 WIB dengan kecepatan rata-rata 60 km/jam. Pada pukul 07.30 WIB, Mobil B berangkat dari Kota Q menuju Kota P melalui jalur yang sama dengan kecepatan rata-rata 80 km/jam. Pada pukul berapakah kedua mobil tersebut berpapasan?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "09.00 WIB", "score": 0 },
+        { "key": "B", "text": "09.15 WIB", "score": 0 },
+        { "key": "C", "text": "09.30 WIB", "score": 5 },
+        { "key": "D", "text": "09.45 WIB", "score": 0 },
+        { "key": "E", "text": "10.00 WIB", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Selama 30 menit (0,5 jam) dari pukul 07.00 ke 07.30, Mobil A sudah menempuh 60 × 0,5 = 30 km. Sisa jarak pada pukul 07.30 = 310 - 30 = 280 km. Waktu papasan sejak pukul 07.30 = 280 / (60 + 80) = 280 / 140 = 2 jam. Jadi keduanya berpapasan pukul 07.30 + 2 jam = 09.30 WIB.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-cer-004",
+      "question": "Riko berangkat mengendarai sepeda motor dari kantor pukul 08.00 WIB dengan kecepatan 50 km/jam. Pukul 08.30 WIB, Doni menyusul dengan mobil melalui rute yang sama berkecepatan 70 km/jam. Pada pukul berapakah Doni berhasil menyusul Riko?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "09.30 WIB", "score": 0 },
+        { "key": "B", "text": "09.45 WIB", "score": 5 },
+        { "key": "C", "text": "10.00 WIB", "score": 0 },
+        { "key": "D", "text": "10.15 WIB", "score": 0 },
+        { "key": "E", "text": "10.30 WIB", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Selisih jarak saat Doni berangkat pukul 08.30 = 50 × 0,5 jam = 25 km. Waktu susul = selisih jarak / selisih kecepatan = 25 / (70 - 50) = 25 / 20 = 1,25 jam = 1 jam 15 menit. Doni menyusul pukul 08.30 + 1 jam 15 menit = 09.45 WIB.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-cer-005",
+      "question": "Mesin cetak A mampu mencetak satu batch laporan dalam waktu 6 jam, sedangkan Mesin cetak B membutuhkan waktu 4 jam untuk pekerjaan yang sama. Jika kedua mesin dioperasikan bersamaan, berapa lama waktu yang dibutuhkan untuk menyelesaikan satu batch laporan tersebut?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "2 jam 15 menit", "score": 0 },
+        { "key": "B", "text": "2 jam 24 menit", "score": 5 },
+        { "key": "C", "text": "2 jam 30 menit", "score": 0 },
+        { "key": "D", "text": "3 jam 00 menit", "score": 0 },
+        { "key": "E", "text": "5 jam 00 menit", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Gabungan laju kerja: 1/t = 1/6 + 1/4 = 2/12 + 3/12 = 5/12. Maka t = 12/5 = 2,4 jam. Karena 0,4 × 60 menit = 24 menit, waktu totalnya 2 jam 24 menit.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-cer-006",
+      "question": "Rata-rata nilai ujian 18 peserta laki-laki adalah 72, sedangkan rata-rata nilai ujian 12 peserta perempuan adalah 77. Berapakah rata-rata nilai gabungan seluruh peserta tersebut?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "73,5", "score": 0 },
+        { "key": "B", "text": "74,0", "score": 5 },
+        { "key": "C", "text": "74,5", "score": 0 },
+        { "key": "D", "text": "75,0", "score": 0 },
+        { "key": "E", "text": "75,5", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Total nilai = (18 × 72) + (12 × 77) = 1.296 + 924 = 2.220. Total peserta = 18 + 12 = 30. Rata-rata gabungan = 2.220 / 30 = 74,0.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-cer-007",
+      "question": "Sebuah toko menjual perangkat kalkulator ilmiah dengan harga Rp192.000 setelah memberikan diskon 20% dari harga label. Apabila pada harga jual tersebut toko masih memperoleh keuntungan 20% dari harga beli, berapakah harga beli kalkulator tersebut?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Rp150.000", "score": 0 },
+        { "key": "B", "text": "Rp153.600", "score": 0 },
+        { "key": "C", "text": "Rp160.000", "score": 5 },
+        { "key": "D", "text": "Rp168.000", "score": 0 },
+        { "key": "E", "text": "Rp172.000", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Harga jual final = Rp192.000 dan sudah termasuk untung 20% terhadap harga beli (120% × Harga Beli = 192.000). Maka Harga Beli = 192.000 / 1,2 = Rp160.000.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-cer-008",
+      "question": "Lima tahun yang lalu, perbandingan usia Adi dan Budi adalah 3 : 5. Jika saat ini jumlah usia mereka adalah 50 tahun, berapakah usia Budi 4 tahun yang akan datang?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "29 tahun", "score": 0 },
+        { "key": "B", "text": "30 tahun", "score": 0 },
+        { "key": "C", "text": "34 tahun", "score": 5 },
+        { "key": "D", "text": "35 tahun", "score": 0 },
+        { "key": "E", "text": "39 tahun", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Lima tahun lalu, jumlah usia mereka adalah 50 - 5 - 5 = 40 tahun. Usia Budi 5 tahun lalu = (5 / (3 + 5)) × 40 = (5/8) × 40 = 25 tahun. Usia Budi saat ini = 25 + 5 = 30 tahun, sehingga 4 tahun lagi menjadi 34 tahun.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-cer-009",
+      "question": "Dari 40 peserta pelatihan pengolahan data, sebanyak 25 orang mahir menggunakan perangkat lunak A, 22 orang mahir menggunakan perangkat lunak B, dan 5 orang belum mahir menggunakan keduanya. Banyaknya peserta yang mahir menggunakan kedua perangkat lunak tersebut adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "7 orang", "score": 0 },
+        { "key": "B", "text": "10 orang", "score": 0 },
+        { "key": "C", "text": "12 orang", "score": 5 },
+        { "key": "D", "text": "15 orang", "score": 0 },
+        { "key": "E", "text": "17 orang", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Gunakan rumus himpunan: n(S) = n(A) + n(B) - n(A∩B) + n(tidak keduanya) ⇒ 40 = 25 + 22 - x + 5 ⇒ 40 = 52 - x ⇒ x = 12 orang.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-cer-010",
+      "question": "Sebuah kotak berisi 6 kartu berwarna merah dan 4 kartu berwarna biru. Jika diambil 2 kartu sekaligus secara acak, berapakah peluang terambilnya 1 kartu merah dan 1 kartu biru?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$\\frac{4}{15}$", "score": 0 },
+        { "key": "B", "text": "$\\frac{7}{15}$", "score": 0 },
+        { "key": "C", "text": "$\\frac{8}{15}$", "score": 5 },
+        { "key": "D", "text": "$\\frac{3}{5}$", "score": 0 },
+        { "key": "E", "text": "$\\frac{2}{3}$", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Banyak cara mengambil 2 kartu dari 10 kartu adalah $C(10,2) = \\frac{10 \\times 9}{2} = 45$. Banyak cara mengambil 1 merah dan 1 biru adalah $C(6,1) \\times C(4,1) = 6 \\times 4 = 24$. Jadi peluangnya $\\frac{24}{45} = \\frac{8}{15}$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-cer-011",
+      "question": "Dari 5 pegawai laki-laki dan 4 pegawai perempuan akan dibentuk sebuah tim kecil beranggotakan 3 orang yang terdiri atas tepat 2 laki-laki dan 1 perempuan. Banyaknya susunan tim berbeda yang dapat dibentuk adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "20 susunan", "score": 0 },
+        { "key": "B", "text": "30 susunan", "score": 0 },
+        { "key": "C", "text": "36 susunan", "score": 0 },
+        { "key": "D", "text": "40 susunan", "score": 5 },
+        { "key": "E", "text": "60 susunan", "score": 0 }
+      ],
+      "correct_answer": "D",
+      "explanation": "Gunakan kombinasi karena urutan tidak diperhatikan: $C(5,2) \\times C(4,1) = \\frac{5 \\times 4}{2} \\times 4 = 10 \\times 4 = 40$ susunan tim.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-cer-012",
+      "question": "Seseorang menabung sebesar Rp12.000.000 di koperasi dengan bunga tunggal sebesar 6% per tahun. Berapakah total saldo tabungannya setelah menabung selama 8 bulan?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Rp12.360.000", "score": 0 },
+        { "key": "B", "text": "Rp12.420.000", "score": 0 },
+        { "key": "C", "text": "Rp12.480.000", "score": 5 },
+        { "key": "D", "text": "Rp12.600.000", "score": 0 },
+        { "key": "E", "text": "Rp12.720.000", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Bunga selama 8 bulan = $\\text{Modal} \\times 6\\% \\times \\frac{8}{12} = 12.000.000 \\times 0{,}06 \\times \\frac{2}{3} = 12.000.000 \\times 0{,}04 = \\text{Rp}480.000$. Total saldo = Rp12.000.000 + Rp480.000 = Rp12.480.000.",
+      "difficulty": "easy"
     }
   ]
 }

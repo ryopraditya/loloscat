@@ -1,0 +1,187 @@
+{
+  "exam_type": "SKD",
+  "category": "TIU",
+  "sub_topic": "numerik_perbandingan_kuantitatif",
+  "questions": [
+    {
+      "id": "tiu-pk-001",
+      "question": "Diketahui:\n$X = 18^2 - 12^2$\n$Y = 6 \\times 30$\n\nHubungan antara kuantitas $X$ dan $Y$ yang benar adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$X > Y$", "score": 0 },
+        { "key": "B", "text": "$X < Y$", "score": 0 },
+        { "key": "C", "text": "$X = Y$", "score": 5 },
+        { "key": "D", "text": "$2X = Y$", "score": 0 },
+        { "key": "E", "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Gunakan identitas kuadrat: $X = (18 - 12)(18 + 12) = 6 \\times 30 = 180$. Sedangkan $Y = 6 \\times 30 = 180$. Jadi $X = Y$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-pk-002",
+      "question": "Diketahui $a$ dan $b$ bilangan real dengan $a > 1$ dan $b > 1$:\n$X = \\frac{1}{a} + \\frac{1}{b}$\n$Y = \\frac{1}{a + b}$\n\nManakah hubungan yang benar antara kuantitas $X$ dan $Y$?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$X > Y$", "score": 5 },
+        { "key": "B", "text": "$X < Y$", "score": 0 },
+        { "key": "C", "text": "$X = Y$", "score": 0 },
+        { "key": "D", "text": "$X = 2Y$", "score": 0 },
+        { "key": "E", "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan", "score": 0 }
+      ],
+      "correct_answer": "A",
+      "explanation": "Untuk $a, b > 0$, berlaku $\\frac{1}{a} > \\frac{1}{a+b}$ dan $\\frac{1}{b} > 0$, sehingga $\\frac{1}{a} + \\frac{1}{b} > \\frac{1}{a+b}$ selalu benar. Contoh uji $a=2, b=3$: $X = \\frac{1}{2}+\\frac{1}{3} = \\frac{5}{6}$, $Y = \\frac{1}{5} < \\frac{5}{6}$. Jadi $X > Y$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-pk-003",
+      "question": "Diketahui bilangan bulat $x$ memenuhi $-3 < x < 3$:\n$P = x^2 + 1$\n$Q = 5$\n\nHubungan antara $P$ dan $Q$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$P > Q$", "score": 0 },
+        { "key": "B", "text": "$P < Q$", "score": 0 },
+        { "key": "C", "text": "$P = Q$", "score": 0 },
+        { "key": "D", "text": "$P + Q = 10$", "score": 0 },
+        { "key": "E", "text": "Hubungan $P$ dan $Q$ tidak dapat ditentukan", "score": 5 }
+      ],
+      "correct_answer": "E",
+      "explanation": "Nilai bulat $x \\in \\{-2, -1, 0, 1, 2\\}$. Jika $x = 0$, maka $P = 1 < Q(5)$. Jika $x = 2$, maka $P = 2^2 + 1 = 5 = Q(5)$. Karena bisa lebih kecil atau sama dengan, hubungan tidak dapat ditentukan secara tunggal.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-pk-004",
+      "question": "Perhatikan dua besaran berikut:\n$X = 45\\%$ dari $160$\n$Y = 60\\%$ dari $125$\n\nHubungan yang tepat antara $X$ dan $Y$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$X > Y$", "score": 0 },
+        { "key": "B", "text": "$X < Y$", "score": 5 },
+        { "key": "C", "text": "$X = Y$", "score": 0 },
+        { "key": "D", "text": "$X - Y = 5$", "score": 0 },
+        { "key": "E", "text": "Informasi tidak cukup untuk menentukan hubungan", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "$X = 0{,}45 \\times 160 = 72$. $Y = 0{,}60 \\times 125 = 75$. Maka $X < Y$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-pk-005",
+      "question": "Sebuah sepeda motor menempuh jarak $180\\text{ km}$ dalam waktu $3\\text{ jam}$.\n$X = $ Kecepatan rata-rata sepeda motor tersebut (dalam km/jam)\n$Y = 18\\text{ m/detik}$\n\nManakah pernyataan yang benar?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$X > Y$", "score": 0 },
+        { "key": "B", "text": "$X < Y$", "score": 5 },
+        { "key": "C", "text": "$X = Y$", "score": 0 },
+        { "key": "D", "text": "$X = 2Y$", "score": 0 },
+        { "key": "E", "text": "Hubungan tidak dapat ditentukan", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "$X = 180 / 3 = 60\\text{ km/jam}$. Konversi $Y = 18\\text{ m/detik} = 18 \\times \\frac{3600}{1000} = 18 \\times 3{,}6 = 64{,}8\\text{ km/jam}$. Karena $60 < 64{,}8$, maka $X < Y$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-pk-006",
+      "question": "Diketahui $p > q > 0$:\n$X = \\frac{p}{q} + \\frac{q}{p}$\n$Y = 2$\n\nHubungan yang benar antara $X$ dan $Y$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$X > Y$", "score": 5 },
+        { "key": "B", "text": "$X < Y$", "score": 0 },
+        { "key": "C", "text": "$X = Y$", "score": 0 },
+        { "key": "D", "text": "$X = 2Y$", "score": 0 },
+        { "key": "E", "text": "Hubungan $X$ dan $Y$ tidak dapat ditentukan", "score": 0 }
+      ],
+      "correct_answer": "A",
+      "explanation": "Karena $(p - q)^2 > 0$ untuk $p > q > 0$, maka $p^2 + q^2 > 2pq$. Bagi kedua ruas dengan $pq > 0$ menghasilkan $\\frac{p}{q} + \\frac{q}{p} > 2$. Jadi $X > Y$ selalu terpenuhi.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "tiu-pk-007",
+      "question": "Diketahui tiga kuantitas berikut (Standar Perbandingan 3 Data 2026):\n$P = \\frac{3}{4}$ dari $64$\n$Q = 40\\%$ dari $120$\n$R = \\sqrt{2209}$\n\nUrutan hubungan yang benar antara $P$, $Q$, dan $R$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$P = Q < R$", "score": 0 },
+        { "key": "B", "text": "$P = Q > R$", "score": 5 },
+        { "key": "C", "text": "$P < Q < R$", "score": 0 },
+        { "key": "D", "text": "$R < P < Q$", "score": 0 },
+        { "key": "E", "text": "$P > R > Q$", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "$P = \\frac{3}{4} \\times 64 = 48$. $Q = 0{,}40 \\times 120 = 48$. $R = \\sqrt{2209} = 47$ (karena $47^2 = 2209$). Jadi $P = Q > R$ ($48 = 48 > 47$).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-pk-008",
+      "question": "Dalam sebuah kegiatan survei, diketahui waktu kerja tiga tim (Perbandingan 3 Data):\n- Tim $P$ mampu mengolah 180 kuesioner dalam 3 jam.\n- Tim $Q$ mampu mengolah 220 kuesioner dalam 4 jam.\n- Tim $R$ mampu mengolah 116 kuesioner dalam 2 jam.\n\nUrutan kecepatan kerja tim dari yang paling lambat hingga paling cepat adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$Q < R < P$", "score": 5 },
+        { "key": "B", "text": "$Q < P < R$", "score": 0 },
+        { "key": "C", "text": "$R < Q < P$", "score": 0 },
+        { "key": "D", "text": "$P < R < Q$", "score": 0 },
+        { "key": "E", "text": "$R < P < Q$", "score": 0 }
+      ],
+      "correct_answer": "A",
+      "explanation": "Hitung laju per jam masing-masing tim: $P = 180 / 3 = 60$ kuesioner/jam; $Q = 220 / 4 = 55$ kuesioner/jam; $R = 116 / 2 = 58$ kuesioner/jam. Maka urutan dari paling lambat ke tercepat adalah $Q (55) < R (58) < P (60)$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-pk-009",
+      "question": "Diketahui tiga kuantitas berikut (Perbandingan 3 Data):\n$P = 2^{30}$\n$Q = 4^{15}$\n$R = 8^{9}$\n\nManakah pernyataan perbandingan yang benar?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$R < P < Q$", "score": 0 },
+        { "key": "B", "text": "$R < P = Q$", "score": 5 },
+        { "key": "C", "text": "$P < Q < R$", "score": 0 },
+        { "key": "D", "text": "$P = Q < R$", "score": 0 },
+        { "key": "E", "text": "$Q < R < P$", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Samakan ke basis 2: $P = 2^{30}$; $Q = (2^2)^{15} = 2^{30}$; $R = (2^3)^9 = 2^{27}$. Karena $2^{27} < 2^{30}$, diperoleh $R < P = Q$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-pk-010",
+      "question": "Diketahui tiga besaran berikut (Perbandingan 3 Data):\n- Harga barang $P$ = Rp200.000 dengan diskon $25\\%$.\n- Harga barang $Q$ = Rp240.000 dengan diskon $35\\%$.\n- Harga barang $R$ = Rp190.000 dengan diskon $20\\%$.\n\nUrutan harga bersih setelah diskon dari yang paling murah hingga paling mahal adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$P < R < Q$", "score": 5 },
+        { "key": "B", "text": "$R < P < Q$", "score": 0 },
+        { "key": "C", "text": "$Q < P < R$", "score": 0 },
+        { "key": "D", "text": "$P < Q < R$", "score": 0 },
+        { "key": "E", "text": "$R < Q < P$", "score": 0 }
+      ],
+      "correct_answer": "A",
+      "explanation": "Hitung harga bersih: $P = 0{,}75 \\times 200.000 = \\text{Rp}150.000$; $Q = 0{,}65 \\times 240.000 = \\text{Rp}156.000$; $R = 0{,}80 \\times 190.000 = \\text{Rp}152.000$. Urutan termurah ke termahal adalah $P (150\\text{rb}) < R (152\\text{rb}) < Q (156\\text{rb})$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-pk-011",
+      "question": "Diketahui $a = \\frac{1}{2}$, $b = \\frac{1}{3}$, dan tiga kuantitas (Perbandingan 3 Data):\n$P = \\frac{a + b}{ab}$\n$Q = \\frac{1}{a} + \\frac{1}{b}$\n$R = a + b + 4$\n\nHubungan yang tepat antara $P$, $Q$, dan $R$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$P = Q < R$", "score": 0 },
+        { "key": "B", "text": "$R < P = Q$", "score": 5 },
+        { "key": "C", "text": "$P < R < Q$", "score": 0 },
+        { "key": "D", "text": "$Q < P < R$", "score": 0 },
+        { "key": "E", "text": "$P = Q = R$", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Perhatikan identitas $\\frac{a+b}{ab} = \\frac{1}{b} + \\frac{1}{a} = 3 + 2 = 5$, jadi $P = Q = 5$. Sementara $R = \\frac{1}{2} + \\frac{1}{3} + 4 = \\frac{5}{6} + 4 = 4\\frac{5}{6} < 5$. Maka $R < P = Q$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-pk-012",
+      "question": "Tiga pegawai memperoleh skor rata-rata dari hasil beberapa kali latihan (Perbandingan 3 Data):\n- $P$: rata-rata dari nilai $78, 84, 90$\n- $Q$: rata-rata dari nilai $80, 82, 86, 88$\n- $R$: nilai median dari data $75, 81, 83, 85, 92$\n\nManakah pernyataan yang benar tentang $P$, $Q$, dan $R$?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$R < P = Q$", "score": 5 },
+        { "key": "B", "text": "$P = Q < R$", "score": 0 },
+        { "key": "C", "text": "$P < R < Q$", "score": 0 },
+        { "key": "D", "text": "$Q < R < P$", "score": 0 },
+        { "key": "E", "text": "$R < Q < P$", "score": 0 }
+      ],
+      "correct_answer": "A",
+      "explanation": "$P = \\frac{78 + 84 + 90}{3} = 84$. $Q = \\frac{80 + 82 + 86 + 88}{4} = \\frac{336}{4} = 84$. Data $R$ sudah terurut berjumlah 5 angka, sehingga mediannya adalah nilai ke-3 yaitu $R = 83$. Jadi $R < P = Q$ ($83 < 84 = 84$).",
+      "difficulty": "easy"
+    }
+  ]
+}

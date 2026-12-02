@@ -1,0 +1,357 @@
+{
+  "exam_type": "SKB_STATISTISI",
+  "category": "SKB",
+  "sub_topic": "persiapan_statistik",
+  "questions": [
+    {
+      "id": "skb-prs-001",
+      "question": "Dalam kerangka Generic Statistical Business Process Model (GSBPM), tahapan paling awal sebelum merancang kuesioner maupun sampel yang berfungsi mengidentifikasi kebutuhan data pengguna dan memverifikasi ketersediaan data yang sudah ada adalah fase...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Specify Needs (Menentukan Kebutuhan)",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Collect (Pengumpulan Data)",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Process (Pengolahan Data)",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Disseminate (Diseminasi)",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Archive (Pengarsipan)",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "GSBPM terdiri atas 8 fase inti: (1) Specify Needs, (2) Design, (3) Build, (4) Collect, (5) Process, (6) Analyse, (7) Disseminate, dan (8) Evaluate. Identifikasi kebutuhan data pengguna merupakan fase 1 (Specify Needs).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-prs-002",
+      "question": "Teknik penarikan sampel probabilitas yang membagi populasi heterogen menjadi beberapa subpopulasi (kelompok) yang homogen di dalamnya dan berbeda antar kelompok, lalu mengambil sampel acak dari setiap subpopulasi adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Cluster Random Sampling",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Stratified Random Sampling",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Purposive Sampling",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Snowball Sampling",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Quota Sampling",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Stratified Random Sampling mengelompokkan populasi menjadi strata homogen internal (antar-strata heterogen), lalu mengambil sampel dari setiap strata guna meningkatkan presisi estimator. Berbeda dengan Cluster Sampling yang memilih sebagian kelompok saja dengan ciri heterogen di dalam tiap klaster.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-prs-003",
+      "question": "Diketahui jumlah blok sensus dalam kerangka sampel suatu kecamatan adalah $N = 120$ blok dan akan dipilih $n = 15$ blok menggunakan Systematic Sampling. Jika angka acak awal (*random start*) yang terpilih adalah $r = 5$, maka tiga nomor urut blok sampel pertama yang terpilih adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "5, 10, 15",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "5, 12, 19",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "5, 13, 21",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "5, 15, 25",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "8, 16, 24",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Interval penarikan sampel sistematis $k = \\frac{N}{n} = \\frac{120}{15} = 8$. Dimulai dari random start $r = 5$, urutan sampelnya adalah $5$, $5 + 8 = 13$, $13 + 8 = 21$, dst.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-prs-004",
+      "question": "Dalam rancangan survei rumah tangga BPS, salah satu kelebihan utama penggunaan metode *Probability Proportional to Size* (PPS) pada pemilihan desa/blok sensus tahap pertama adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Unit wilayah yang berukuran populasi lebih besar mendapat peluang terpilih lebih tinggi secara proporsional sebelum diranking atau diseimbangkan pada tahap berikutnya.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Seluruh unit populasi harus didatangi secara sensus lengkap tanpa pengecualian.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Tidak memerlukan informasi ukuran tambahan (measure of size) pada kerangka sampel.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Mengabaikan sama sekali perbedaan jumlah rumah tangga antarblok sensus.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Hanya dapat digunakan untuk survei non-probabilitas berbasis kuota.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "PPS memanfaatkan ukuran tambahan (MOS, misalnya jumlah rumah tangga atau penduduk) sehingga klaster besar punya peluang terpilih lebih besar di tahap pertama, menghasilkan beban kerja pencacahan yang lebih seimbang dan penimbang lebih seragam jika tahap akhir memilih jumlah sampel tetap per klaster.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-prs-005",
+      "question": "Apa arti dari nilai *Design Effect* ($deff$) sebesar $2{,}0$ pada sebuah rancangan survei sampel kompleks?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Ukuran sampel survei tersebut harus diperbesar menjadi 2 kali ukuran sampel SRS agar menghasilkan varians estimasi yang setara.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Rancangan kompleks menghasilkan varians estimasi hanya separuh dari Simple Random Sampling.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Tingkat non-respons lapangan mencapai 200 persen dari target.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Penimbang survei setiap responden bernilai konstan sebesar 2,0.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Biaya survei pasti lebih mahal dua kali lipat dibandingkan sensus penduduk.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Design Effect ($deff = \\frac{Var_{complex}(\\hat{\\theta})}{Var_{SRS}(\\hat{\\theta})}$) mengukur rasio varians desain kompleks terhadap Simple Random Sampling dengan ukuran $n$ sama. Nilai $deff = 2{,}0$ berarti variansnya dua kali lebih besar daripada SRS, sehingga butuh $2\\times$ sampel untuk presisi sama.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "skb-prs-006",
+      "question": "Sesuai Perpres No. 39 Tahun 2019 tentang Satu Data Indonesia (SDI), peran utama Badan Pusat Statistik (BPS) dalam penyelenggaraan tata kelola data nasional adalah sebagai...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Pembina Data Statistik tingkat pusat",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Pembina Data Geospasial tingkat pusat",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Pembina Data Keuangan Negara",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Walidata tunggal untuk seluruh data swasta komersial",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Penilai tunggal kelayakan infrastruktur perangkat keras seluruh kementerian",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Dalam tata kelola SDI (Perpres 39/2019): BPS bertindak sebagai Pembina Data Statistik, BIG sebagai Pembina Data Geospasial, dan Kementerian Keuangan sebagai Pembina Data Keuangan Negara.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-prs-007",
+      "question": "Dalam penyusunan kerangka sampel (*sampling frame*), kondisi ketika sejumlah unit dalam populasi target ternyata tidak tercatat sama sekali di dalam daftar kerangka sampel disebut masalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Over-coverage",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Under-coverage",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Duplikasi unit",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Item non-response",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Out-of-scope inclusion",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Under-coverage terjadi jika sebagian populasi target luput dari sampling frame (berisiko bias cakupan). Sebaliknya over-coverage terjadi bila frame memuat unit di luar populasi target atau duplikasi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-prs-008",
+      "question": "Sebelum menyelenggarakan survei statistik sektoral berskala nasional maupun daerah, instansi pemerintah wajib memberitahukan rancangan penyelenggaraan kegiatan statistik tersebut kepada BPS melalui mekanisme...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Rekomendasi Kegiatan Statistik (Romantik) guna mencegah duplikasi serta menjaga standar metodologi dan metadata.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Permohonan izin penyiaran iklan komersial di televisi nasional.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Penyerahan seluruh anggaran pelaksanaan survei agar dikelola penuh oleh BPS.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Pengujian instrumen secara tertutup tanpa pendaftaran metadata.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pengalihan status data sektoral menjadi data rahasia pribadi.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Berdasarkan UU No. 16 Tahun 1997 dan PP No. 51 Tahun 1999, penyelenggara statistik sektoral wajib memberitahukan rancangan survei kepada BPS untuk memperoleh Rekomendasi Kegiatan Statistik (aplikasi Romantik BPS) agar tidak duplikasi dan sesuai standar SSN/SDI.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-prs-009",
+      "question": "Pada fase *Build* dalam GSBPM, kegiatan krusial sebelum instrumen kuesioner disebarluaskan ke lapangan dalam skala penuh adalah melakukan...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Uji coba kuesioner (*pilot survey* / *cognitive testing*) dan pengujian alur validasi aplikasi CAPI.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Penghitungan angka inflasi tahunan akhir di tingkat nasional.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Pemusnahan seluruh dokumen sampel periode sebelumnya.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Publikasi rilis berita resmi statistik sebelum pencacahan dimulai.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Pembubaran tim metodologi karena desain dianggap final tanpa uji coba.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Fase Build bertugas membangun dan menguji instrumen pengumpulan data (baik kuesioner maupun aplikasi CAPI/CAWI) melalui uji coba lapangan terbatas (pilot test) guna memastikan pertanyaan mudah dipahami dan aturan skip logic bebas bug.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-prs-010",
+      "question": "Dalam menentukan ukuran sampel minimum $n$ untuk mengestimasi proporsi populasi $p$ pada *Simple Random Sampling* (asumsi populasi sangat besar), jika peneliti menginginkan *margin of error* ($e$) lebih kecil menjadi separuhnya, maka ukuran sampel minimum yang dibutuhkan meningkat menjadi...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "2 kali lipat ukuran sampel semula",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "3 kali lipat ukuran sampel semula",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "4 kali lipat ukuran sampel semula",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Separuh dari ukuran sampel semula",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Tetap sama karena tidak dipengaruhi margin of error",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Berdasarkan rumus ukuran sampel $n = \\frac{Z_{\\alpha/2}^2 \\cdot p(1-p)}{e^2}$, ukuran sampel berbanding terbalik dengan kuadrat margin of error ($e^2$). Jika $e$ diperkecil menjadi $\\frac{1}{2}e$, maka $n$ menjadi $\\frac{1}{(1/2)^2} = 4$ kali lipat.",
+      "difficulty": "hard"
+    }
+  ]
+}

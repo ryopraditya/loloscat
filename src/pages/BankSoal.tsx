@@ -5,7 +5,11 @@ import { QuestionPackage, Question, QuestionOption, ExamCategory, QuestionCatego
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { auditQuestionPackageQuality, validateLatexSyntax } from '../lib/questionQuality';
 import { rankRecommendedPackages } from '../lib/contentDiscovery';
-import { generateRandomTryoutPackage, getLocalBankSummary } from '../lib/localQuestionBank';
+import {
+  generateRandomTryoutPackage,
+  getCuratedSkdTryoutPackages,
+  getLocalBankSummary,
+} from '../lib/localQuestionBank';
 import { getSelectedFormationId } from '../lib/formations';
 
 export const BankSoal: React.FC = () => {
@@ -26,7 +30,13 @@ export const BankSoal: React.FC = () => {
   const navigate = useNavigate();
 
   const localSummary = useMemo(() => getLocalBankSummary(), []);
+  const curatedTryouts = useMemo(() => getCuratedSkdTryoutPackages(), []);
   const [isImportingLocal, setIsImportingLocal] = useState(false);
+
+  const handleLaunchCuratedTryout = (pkg: QuestionPackage) => {
+    setActivePackage(pkg);
+    navigate('/simulasi-cat');
+  };
 
   const handleLaunchLocalRandom = (mode: 'SKD' | 'SKB') => {
     const generated = generateRandomTryoutPackage(
@@ -266,6 +276,34 @@ export const BankSoal: React.FC = () => {
             <span>Drill SKB ({localSummary.byCategory.SKB})</span>
           </button>
         </div>
+      </div>
+
+      {/* 3 Curated Full SKD CPNS 2026 Tryouts */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        {curatedTryouts.map((cp, idx) => (
+          <div key={cp.id} className="card-academic p-4 flex flex-col justify-between gap-3 bg-surface-container-lowest">
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="px-2 py-0.5 rounded-full bg-tiu-soft text-sky-brand-dark text-[10px] font-bold">
+                  SKD CPNS 2026 · Paket {idx + 1}
+                </span>
+                <span className="text-[11px] font-semibold text-secondary tabular-nums">
+                  {cp.total_questions} Soal · {cp.time_limit_minutes}m
+                </span>
+              </div>
+              <h4 className="text-sm font-bold text-on-surface leading-snug">{cp.title}</h4>
+              <p className="text-[11.5px] text-secondary line-clamp-2 leading-relaxed">{cp.description}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleLaunchCuratedTryout(cp)}
+              className="btn-primary w-full py-2 text-xs justify-center"
+            >
+              <span className="material-symbols-outlined text-[16px]">play_arrow</span>
+              <span>Mulai Paket {idx + 1}</span>
+            </button>
+          </div>
+        ))}
       </div>
 
       {/* Package Selector Cards & Details */}

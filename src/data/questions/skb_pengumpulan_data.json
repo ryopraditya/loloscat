@@ -8,11 +8,31 @@
       "question": "Pengumpulan data statistik yang dilakukan dengan cara mencacah seluruh unit populasi tanpa terkecuali, misalnya Sensus Penduduk setiap 10 tahun sekali, disebut...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "Survei sampel", "score": 0 },
-        { "key": "B", "text": "Sensus", "score": 5 },
-        { "key": "C", "text": "Kompilasi produk administrasi", "score": 0 },
-        { "key": "D", "text": "Studi kasus", "score": 0 },
-        { "key": "E", "text": "Observasi partisipatif", "score": 0 }
+        {
+          "key": "A",
+          "text": "Survei sampel",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Sensus",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Kompilasi produk administrasi",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Studi kasus",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Observasi partisipatif",
+          "score": 0
+        }
       ],
       "correct_answer": "B",
       "explanation": "Menurut UU No. 16 Tahun 1997 tentang Statistik, sensus adalah cara pengumpulan data yang dilakukan melalui pencacahan semua unit populasi untuk memperoleh karakteristik suatu populasi pada saat tertentu.",
@@ -23,11 +43,31 @@
       "question": "Penggunaan perangkat tablet/smartphone dengan kuesioner elektronik yang dilengkapi validasi logika otomatis saat wawancara tatap muka dikenal dengan istilah...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "PAPI (Paper and Pencil Interviewing)", "score": 0 },
-        { "key": "B", "text": "CAPI (Computer-Assisted Personal Interviewing)", "score": 5 },
-        { "key": "C", "text": "CATI (Computer-Assisted Telephone Interviewing)", "score": 0 },
-        { "key": "D", "text": "CAWI (Computer-Assisted Web Interviewing)", "score": 0 },
-        { "key": "E", "text": "OCR Scanning", "score": 0 }
+        {
+          "key": "A",
+          "text": "PAPI (Paper and Pencil Interviewing)",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "CAPI (Computer-Assisted Personal Interviewing)",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "CATI (Computer-Assisted Telephone Interviewing)",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "CAWI (Computer-Assisted Web Interviewing)",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "OCR Scanning",
+          "score": 0
+        }
       ],
       "correct_answer": "B",
       "explanation": "CAPI adalah metode wawancara tatap muka berbantuan komputer/tablet yang langsung menjalankan aturan skip pattern dan validasi konsistensi saat pencacahan.",
@@ -38,11 +78,31 @@
       "question": "Kesalahan dalam pengumpulan data yang muncul bukan karena penarikan sampel, melainkan akibat responden tidak dapat ditemui (non-response), salah pemahaman pertanyaan, atau kesalahan pencacah disebut...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "Sampling error", "score": 0 },
-        { "key": "B", "text": "Standard error", "score": 0 },
-        { "key": "C", "text": "Non-sampling error", "score": 5 },
-        { "key": "D", "text": "Margin of error", "score": 0 },
-        { "key": "E", "text": "Relative standard error (RSE)", "score": 0 }
+        {
+          "key": "A",
+          "text": "Sampling error",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Standard error",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Non-sampling error",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Margin of error",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Relative standard error (RSE)",
+          "score": 0
+        }
       ],
       "correct_answer": "C",
       "explanation": "Non-sampling error terjadi baik pada sensus maupun survei karena faktor cakupan (coverage), non-response, kesalahan pengukuran, maupun kesalahan pengolahan.",
@@ -53,11 +113,31 @@
       "question": "Metode pengumpulan data statistik yang memanfaatkan catatan administrasi instansi pemerintah (seperti data registrasi kependudukan atau ekspor-impor Bea Cukai) disebut...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "Sensus ekonomi", "score": 0 },
-        { "key": "B", "text": "Survei antar sensus", "score": 0 },
-        { "key": "C", "text": "Kompilasi produk administrasi", "score": 5 },
-        { "key": "D", "text": "Focus group discussion", "score": 0 },
-        { "key": "E", "text": "Quota sampling", "score": 0 }
+        {
+          "key": "A",
+          "text": "Sensus ekonomi",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Survei antar sensus",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Kompilasi produk administrasi",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Focus group discussion",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Quota sampling",
+          "score": 0
+        }
       ],
       "correct_answer": "C",
       "explanation": "Kompilasi produk administrasi adalah cara pengumpulan, pengolahan, penyajian, dan analisis data statistik yang didasarkan pada catatan administrasi yang ada pada pemerintah dan/atau masyarakat.",
@@ -68,14 +148,209 @@
       "question": "Dalam pengawasan lapangan survei BPS, kegiatan melakukan kunjungan ulang pada sebagian kecil sampel rumah tangga oleh pengawas (PML) untuk memeriksa kewajaran jawaban pencacah disebut...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "Imputasi nilai", "score": 0 },
-        { "key": "B", "text": "Spot check / Back-check", "score": 5 },
-        { "key": "C", "text": "Data tabulating", "score": 0 },
-        { "key": "D", "text": "Weighting adjustment", "score": 0 },
-        { "key": "E", "text": "Post-stratification", "score": 0 }
+        {
+          "key": "A",
+          "text": "Imputasi nilai",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Spot check / Back-check",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Data tabulating",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Weighting adjustment",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Post-stratification",
+          "score": 0
+        }
       ],
       "correct_answer": "B",
       "explanation": "Spot check (back-check) dilakukan pengawas lapangan dengan mendatangi kembali sebagian responden guna memastikan pencacahan benar dilakukan sesuai SOP dan data akurat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-pgm-006",
+      "question": "Perbedaan mendasar antara metode pendataan *Computer-Assisted Personal Interviewing* (CAPI) dan *Computer-Assisted Web Interviewing* (CAWI) pada survei BPS adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "CAPI menggunakan pewawancara terlatih secara tatap muka membawa perangkat elektronik, sedangkan CAWI mengandalkan pengisian mandiri oleh responden melalui tautan web.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "CAPI memakai kuesioner kertas sepenuhnya, sedangkan CAWI melalui wawancara telepon.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "CAPI hanya boleh dilakukan pada sensus penduduk, sedangkan CAWI dilarang digunakan pada survei ekonomi.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "CAPI tidak memiliki aturan validasi otomatis, sedangkan CAWI selalu memiliki tingkat respons 100%.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "CAWI wajib didatangi oleh petugas pencacah lapangan ke rumah responden.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "CAPI (Computer-Assisted Personal Interviewing) = wawancara tatap muka berbantuan tablet/ponsel oleh petugas; CAWI (Web Interviewing) = self-enumeration daring lewat browser; CATI = wawancara telepon; PAPI = kuesioner kertas.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-pgm-007",
+      "question": "Seorang petugas pencacah lapangan (PCL) mencatat jawaban responden tanpa menanyakan langsung kepada rumah tangga sampel karena kondisi hujan lebat (*curbstoning*). Jenis galat yang ditimbulkan tindakan ini tergolong ke dalam...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sampling error akibat ukuran sampel terlalu kecil",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Non-sampling error (interviewer error / falsifikasi data lapangan)",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Design effect karena stratifikasi",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Galat pembulatan tabulasi akhir",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Outlier alami dalam distribusi pendapatan",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Non-sampling error mencakup kesalahan di luar penarikan sampel acak, termasuk kesalahan petugas/curbstoning, bias pewawancara, kesalahan kuesioner, cakupan, dan non-respons. Pengawasan (PML/spot check & geotagging CAPI) bertujuan menekan galat ini.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-pgm-008",
+      "question": "Dalam pelaksanaan survei resmi BPS, metode pengumpulan data yang dilakukan dengan memanfaatkan catatan registrasi instansi pemerintah (misalnya data izin usaha, catatan sipil, atau pajak) tanpa mewawancarai langsung penduduk dikenal sebagai...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sensus Lengkap",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Survei Sampel Rumah Tangga",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Kompilasi Produk Administrasi (Kompromin)",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Focus Group Discussion (FGD)",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Observasi Partisipatif",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "UU No. 16 Tahun 1997 Pasal 8 menetapkan tiga cara pengumpulan data: (1) Sensus, (2) Survei, dan (3) Kompilasi Produk Administrasi (Kompromin) yang mengolah catatan administrasi instansi pemerintah/swasta.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-pgm-009",
+      "question": "Apa tujuan utama dilakukannya *spot check* dan wawancara ulang (*re-interview*) oleh Pengawas Lapangan (PML) terhadap sebagian kecil rumah tangga yang telah dicacah oleh PCL?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menjamin penjaminan mutu (*quality assurance*) bahwa wawancara benar dilakukan, responden sesuai sampel, serta konsep definisi diterapkan konsisten.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menambah jumlah total sampel resmi survei agar menjadi sensus penuh.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Menggantikan sistem entri data pada tahap pengolahan kantor.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Menentukan besaran tarif pajak daerah rumah tangga terpilih.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Mempercepat penghapusan kuesioner dari server aplikasi CAPI.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Spot check/re-interview merupakan instrumen kendali mutu lapangan oleh PML untuk mendeteksi pelanggaran SOP, salah konsep definisi (misal konsep Bekerja/Kepala Rumah Tangga), atau indikasi penyimpangan pencacahan sejak dini.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-pgm-010",
+      "question": "Tingkat *unit non-response* yang tinggi pada kelompok rumah tangga berpendapatan tinggi dalam sebuah survei pengeluaran dapat mengakibatkan...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Non-response bias berupa estimasi rata-rata pengeluaran populasi cenderung terestimasi lebih rendah dari nilai sebenarnya (*underestimate*).",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Sampling error menjadi nol mutlak karena jumlah sampel menyusut.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Rata-rata pengeluaran populasi otomatis naik mendekati kelompok ekstrem atas.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Kualitas data meningkat karena hanya kelompok homogen yang tersisa.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Tidak memengaruhi estimasi sama sekali apabila kuesionernya berbasis CAPI.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Jika karakteristik kelompok non-responden berbeda sistematis dari responden (Missing Not At Random, misal kelompok kaya sulit ditemui/menolak), hasil rata-rata akan mengalami non-response bias (underestimate).",
       "difficulty": "medium"
     }
   ]

@@ -562,6 +562,286 @@
       "correct_answer": "B",
       "explanation": "Opsi B berbobot skor 5: Menunjukkan kompetensi problem solving berbasis regulasi, kepemimpinan kolaboratif, serta kemampuan mediasi profesional tanpa ego sektoral.",
       "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-017",
+      "question": "Dalam proyek integrasi data lintas tiga dinas, perwakilan dari dinas lain sering terlambat mengirim format tabel yang disepakati sehingga jadwal kerja tim Anda ikut mundur. Sikap kolaboratif yang paling tepat adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menghubungi koordinator dinas terkait secara persuasif untuk menanyakan kendala teknis, lalu menawarkan sesi penyelarasan format singkat agar pengumpulan data berjalan lancar.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Melaporkan keterlambatan dinas tersebut langsung ke pimpinan daerah tanpa berkomunikasi dengan tim teknisnya terlebih dahulu.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mengirim pengingat rutin lewat surat resmi setiap dua hari tanpa membantu mengecek kesesuaian formatnya.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menanyakan kendala mereka lewat pesan singkat dan bersedia membantu memeriksa draf tabel yang sudah ada.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengerjakan integrasi tanpa data dari dinas tersebut dan membiarkan bagiannya kosong dalam laporan akhir.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) proaktif membangun komunikasi antarinstansi yang konstruktif serta menawarkan solusi teknis (penyelarasan format) demi keberhasilan tujuan bersama. D (4) baik namun lingkup solusinya lebih terbatas. C (3) formalitas. B (2) memicu gesekan tanpa dialog awal. E (1) menggagalkan integrasi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-018",
+      "question": "Seorang rekan kerja baru tampak kesulitan memahami alur koordinasi antarbidang di unit Anda dan menjadi canggung saat rapat lintas tim. Sikap Anda yang mencerminkan jejaring kerja positif adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengajaknya berdiskusi santai setelah jam rapat untuk menjelaskan peta pemangku kepentingan dan memperkenalkannya kepada kontak utama di bidang lain.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menjawab pertanyaannya hanya apabila ia berinisiatif menghampiri meja kerja Anda.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Memberinya salinan bagan struktur organisasi kantor agar ia pelajari sendiri.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menjelaskan tugas pokok unit kerja kita kepadanya di sela waktu luang.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Membiarkannya beradaptasi sendiri selama beberapa bulan sebagaimana pengalaman Anda dulu.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) aktif membina jejaring kerja lintas bidang dan mempercepat adaptasi rekan baru dengan berbagi konteks serta koneksi nyata. D (4) membantu terbatas pada internal unit. C (3) pasif normatif. B (2) pasif menunggu. E (1) tidak kooperatif.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-jej-019",
+      "question": "Saat menyusun kajian bersama dua instansi mitra, terjadi perbedaan sudut pandang antara tim teknis Anda dan mitra mengenai metodologi penyajian indikator. Langkah penyelesaian terbaik adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengajak tim mitra memaparkan dasar ilmiah masing-masing metode dalam forum diskusi setara untuk menyepakati standar yang paling valid bagi publik.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Memaksakan metode instansi Anda karena merasa tim sendiri lebih berpengalaman di bidang tersebut.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Mengikuti seluruh usulan mitra tanpa telaah agar hubungan kerja sama cepat selesai tanpa debat.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mendiskusikan perbedaan tersebut secara internal terlebih dahulu lalu menyurati mitra mengenai keputusan tim Anda.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Mengusulkan rapat gabungan lanjutan dan menyiapkan matriks perbandingan kelebihan kedua metode sebagai bahan kesepakatan.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) mengutamakan dialog setara berbasis argumen objektif demi hasil publik terbaik. E (4) hampir sama baiknya namun belum menekankan pendengaran setara atas dasar mitra. D (3) searah. C (2) tidak kritis. B (1) arogan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-020",
+      "question": "Anda dimutasi ke unit baru dan ditunjuk menjadi penghubung dengan komunitas mitra daerah yang selama ini kurang aktif berpartisipasi dalam program kantor. Langkah awal yang paling efektif adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengirim undangan rapat resmi dan mewajibkan seluruh ketua komunitas hadir di kantor pada hari kerja.",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Memetakan aspirasi serta kendala komunitas tersebut terlebih dahulu melalui kunjungan dialogis, lalu merancang pola komunikasi yang saling menguntungkan.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menunggu arahan tertulis dari pimpinan mengenai kegiatan apa saja yang perlu mengundang komunitas.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menghubungi beberapa perwakilan komunitas lewat telepon untuk memperkenalkan diri sebagai penghubung baru.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mempelajari arsip daftar hadir kegiatan tahun lalu untuk mengetahui komunitas mana yang aktif.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "B (5) proaktif membangun kepercayaan (trust building) dan kolaborasi dua arah yang memahami kebutuhan mitra. D (4) komunikasi awal baik tetapi belum memetakan kendala/kebutuhan. E (3) hanya administratif. A (2) kaku birokratis. C (1) pasif.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-jej-021",
+      "question": "Rekan satu tim Anda mengalami musibah keluarga mendadak dua hari sebelum paparan gabungan dengan divisi lain, sehingga bagian materinya belum selesai dirapikan. Sebagai anggota tim, sikap Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Berkoordinasi dengan anggota tim lain untuk membagi penyelesaian bagian yang tersisa sambil tetap mengonfirmasi bahan pendukung kepada rekan tersebut seperlunya tanpa membebaninya.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menghapus bagian materi rekan tersebut dari presentasi dan melapor bahwa ia sedang berhalangan.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mengambil alih seluruh tugas rekan tersebut sendirian meski pekerjaan pokok Anda terancam terbengkalai.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Meminta izin pimpinan untuk menunda jadwal paparan gabungan selama satu minggu ke depan.",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Menawarkan bantuan mengolah bagian materi yang sudah tersedia bersama rekan satu tim lainnya agar tenggat tercapai.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) mencerminkan kerja sama tim (sharing workload), empati pada rekan yang berduka, dan tanggung jawab memastikan paparan gabungan berjalan tepat waktu. E (4) hampir setara namun kurang koordinasi bahan. C (3) heroik tapi tidak kolaboratif. B (2) mengurangi kualitas. D (1) menunda jadwal lintas divisi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-022",
+      "question": "Anda menguasai teknik pengolahan tabel otomatis yang dapat menghemat waktu kerja hingga separuhnya, sementara banyak rekan di bidang lain masih mengerjakannya secara manual berjam-jam. Sikap Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menginisiasi sesi berbagi singkat atau membuat panduan ringkas cara kerja teknik tersebut setelah berkoordinasi dengan koordinator tim agar bermanfaat lintas unit.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Membantu mengerjakan tabel milik rekan dekat saja agar tidak merepotkan diri sendiri.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menyimpan teknik tersebut untuk diri sendiri supaya nilai tawar kinerja pribadi tetap paling unggul.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Bersedia mengajari rekan dari unit lain apabila ada yang datang bertanya langsung.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menyarankan rekan lain mengikuti kursus berbayar di luar jam kantor.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) menunjukkan budaya kolaboratif dan berbagi pengetahuan (knowledge sharing) untuk mengangkat kinerja organisasi secara luas. D (4) baik namun pasif menunggu. E (3) kurang kontributif. B (2) pilih kasih. C (1) egois.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-jej-023",
+      "question": "Dua rekan senior di ruang kerja Anda terlibat kesalahpahaman akibat pembagian tugas yang kurang jelas sehingga suasana kerja menjadi kaku dan menghambat koordinasi. Peran terbaik Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mendukung argumen rekan yang paling sering membantu pekerjaan Anda selama ini.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menyampaikan secara netral kepada keduanya untuk bersama-sama meluruskan pembagian tugas yang objektif agar pekerjaan tim tetap berjalan harmonis.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Mendiamkan situasi karena merasa bukan wewenang staf untuk menengahi senior.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mengalihkan pembicaraan setiap kali keduanya mulai membahas tugas kerja yang sama.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Mengajak keduanya berfokus pada tenggat pekerjaan yang paling mendesak terlebih dahulu sambil menjaga netralitas.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "B (5) berperan sebagai jembatan komunikasi yang netral dan menyelesaikan akar masalah (kejelasan pembagian tugas). E (4) meredakan tetapi belum meluruskan pembagian peran. D (3) menghindar. C (2) apatis. A (1) memperkeruh konflik.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-jej-024",
+      "question": "Instansi Anda bekerja sama dengan perguruan tinggi setempat dalam program magang mahasiswa analisis data. Sebagai pembimbing lapangan, cara Anda membangun kemitraan yang produktif adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Hanya memberi tugas fotokopi dan pengarsipan fisik agar mahasiswa tidak melakukan kesalahan pada data penting.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menyusun rencana kerja terstruktur, memberi bimbingan standar kualitas data, serta menjaga komunikasi berkala dengan dosen pembimbing kampus.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Memberikan tugas teknis pengolahan data kepada mahasiswa tanpa evaluasi berkala karena dianggap sudah paham teori.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Membimbing mahasiswa mengerjakan proyek data nyata dan memberikan umpan balik di akhir masa magang.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Meminta mahasiswa mengamati saja cara kerja staf tanpa diberi penugasan mandiri.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "B (5) memaksimalkan kemitraan dua pihak (instansi & kampus) secara profesional dan berkelanjutan. D (4) baik tetapi minim evaluasi berkala dan komunikasi kampus. E (3) kurang berdampak. C (2) berisiko tanpa bimbingan. A (1) tidak sesuai substansi kemitraan.",
+      "difficulty": "easy"
     }
   ]
 }

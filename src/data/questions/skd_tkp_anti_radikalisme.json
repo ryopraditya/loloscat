@@ -527,6 +527,286 @@
       "correct_answer": "B",
       "explanation": "Mengedepankan komunikasi yang tenang, tidak terprovokasi, dan mendengarkan duduk perkara secara kepala dingin untuk mencegah eskalasi konflik intoleransi.",
       "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-016",
+      "question": "Di sebuah grup percakapan alumni, seorang anggota rutin membagikan artikel bermuatan kebencian yang menyerukan penggantian dasar negara Pancasila dengan sistem lain serta mengajak menolak upacara bendera di instansi. Sikap Anda sebagai ASN adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Tidak ikut menyebarkan, menyampaikan sanggahan santun berbasis nilai kebangsaan dan konstitusi bahwa Pancasila adalah konsensus final pemersatu bangsa, serta melaporkannya bila melanggar ketentuan ASN/hukum.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Keluar dari grup secara diam-diam tanpa pernah memberi tanggapan apa pun.",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Membalas unggahan tersebut dengan makian kasar agar anggota lain takut berkomentar.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menyebarkan ulang tautan artikel itu ke grup kantor untuk sekadar menanyakan pendapat rekan kerja.",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Mengajak anggota grup untuk tetap menjaga persaudaraan dan tidak memposting konten provokatif yang memecah belah bangsa.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) aktif menangkal narasi anti-Pancasila dengan argumentasi konstitusional yang santun, memutus penyebaran, dan menempuh jalur pelaporan sah bila ada indikasi pelanggaran hukum/disiplin ASN. E (4) menenangkan namun kurang menegaskan sikap ideologis Pancasila. B (3) menghindar. D (2) justru memperluas jangkauan konten. C (1) reaktif.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-017",
+      "question": "Seorang pegawai magang bercerita bahwa ia diajak oleh komunitas di luar kantor untuk menjauhi pergaulan dengan rekan kerja yang berbeda keyakinan dan menganggap aturan hukum negara tidak wajib dipatuhi apabila bertentangan dengan tafsir kelompoknya. Langkah pendampingan tepat Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengajaknya berdialog hangat mengenai nilai moderasi beragama, toleransi di tempat kerja, dan sumpah setia aparatur negara pada Pancasila serta UUD 1945, sekaligus melaporkan indikasi infiltrasi paham ekstrem ke pembina kepegawaian.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menjauhinya serta melarang rekan lain berbicara dengannya sejak hari itu juga.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menyarankannya mengikuti saja ajakan komunitas tersebut asal tidak mengganggu jam absensi kantor.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menasihatinya secara pribadi untuk berhati-hati memilih pergaulan dan tetap ramah kepada semua rekan kerja.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menganggap itu urusan pribadi di luar jam kantor yang tidak perlu diperhatikan.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) menggabungkan pendekatan persuasif-edukatif (dialog moderasi) dengan deteksi dini kelembagaan agar pegawai muda tidak terjerumus radikalisme. D (4) peduli tetapi belum mengaktifkan pengawasan preventif unit.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-018",
+      "question": "Sebuah video pendek berdurasi 30 detik viral dan memicu kemarahan karena diklaim memperlihatkan pelarangan ibadah oleh aparat, padahal setelah dicek di kanal resmi ternyata video tersebut dipotong dari konteks penertiban bangunan liar lima tahun lalu. Tindakan Anda melihat rekan mulai terpancing emosi adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Membagikan tautan klarifikasi fakta resmi dari sumber tepercaya dengan tenang dan mengajak rekan melakukan saring sebelum sharing agar tidak terjadi konflik horizontal.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Ikut mengecam aparat di media sosial sebelum membaca berita lengkapnya karena merasa simpati pada narasi video.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menutup pembicaraan dengan menyatakan bahwa semua berita di media sosial pasti bohong belaka.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mengingatkan rekan kerja untuk tidak langsung percaya pada potongan video pendek tanpa memverifikasi sumber resminya.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Membiarkan rekan-rekan berdebat panas hingga mereda sendiri.",
+          "score": 3
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) aktif mengedukasi disertai bukti klarifikasi resmi guna meredam potensi konflik horizontal akibat hoaks pemecah belah. D (4) mengingatkan prinsip verifikasi namun belum menyertakan fakta klarifikasi.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-rad-019",
+      "question": "Saat menjadi panitia kegiatan pengenalan pegawai baru di instansi, materi pencegahan intoleransi dan radikalisme perlu disampaikan agar relevan bagi generasi muda. Pendekatan yang paling efektif Anda usulkan adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyajikan lokakarya interaktif berbasis studi kasus etika bermedia sosial, literasi disinformasi, dan praktik toleransi dalam pelayanan publik sehari-hari.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Membagikan dokumen undang-undang tebal untuk dihafalkan tanpa sesi tanya jawab.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menghapus sesi wawasan kebangsaan karena peserta dianggap sudah mendapatkannya di bangku kuliah.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Mengundang narasumber ahli untuk menyampaikan ceramah satu arah selama tiga jam penuh.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Menyelipkan sesi diskusi studi kasus toleransi di lingkungan kerja setelah pemaparan materi resmi.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) kontekstual, interaktif, dan relevan dengan tantangan nyata pegawai muda (media sosial, hoaks, layanan publik inklusif). E (4) cukup baik. D (3) konvensional pasif. B (2) tidak menarik. C (1) mengabaikan pembinaan ideologi.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-rad-020",
+      "question": "Seorang warga datang melapor dan menolak dilayani oleh petugas loket tertentu semata-mata karena perbedaan latar belakang suku/agama petugas tersebut, lalu menuntut pergantian petugas sambil meninggikan suara. Sikap tegas namun santun dari tim layanan adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menenangkan warga dengan sopan, menegaskan komitmen layanan negara yang setara bagi semua golongan dan kompetensi setiap petugas, lalu memproses layanannya secara profesional sesuai antrean.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Membiarkan warga berdebat keras dengan petugas loket di depan puluhan pemohon layanan lain.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Langsung mengiyakan tuntutan warga dan mencopot petugas tersebut dari meja pelayanan hari itu juga.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Meminta warga tersebut berpindah ke belakang antrean atau pulang jika tetap tidak bersedia dilayani.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Mengajak warga ke meja pengaduan agar suasana loket tetap kondusif lalu menjelaskan standar netralitas petugas secara baik.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) menenangkan situasi, menjaga marwah prinsip non-diskriminasi ASN tanpa tunduk pada sikap intoleran (tidak seperti C), dan tetap menuntaskan hak layanan publik warga secara profesional. E (4) bagus mengelola eskalasi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-021",
+      "question": "Anda ditunjuk mengelola akun media sosial resmi instansi dan menemukan komentar beruntun dari beberapa akun anonim yang menyebarkan ajakan aksi kekerasan terhadap kelompok masyarakat tertentu di kolom balasan unggahan kantor. Langkah Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mendokumentasikan bukti komentar provokatif tersebut, memoderasi/menyembunyikan komentar penghasut sesuai pedoman pengelolaan medsos resmi, serta melaporkannya kepada pimpinan dan otoritas siber terkait.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Membiarkan komentar hasutan kekerasan tersebut terpampang terbuka dengan dalih kebebasan berekspresi.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Membalas akun-akun anonim tersebut dengan komentar emosional menggunakan akun resmi kantor.",
+          "score": 1
+        },
+        {
+          "key": "D",
+          "text": "Menutup kolom komentar seluruh unggahan kantor selamanya tanpa melaporkan temuan hasutan kekerasan.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Menghapus komentar hasutan tersebut segera sesuai SOP pengelola akun agar tidak menyebar luas di kolom komentar.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) tidak hanya membersihkan ruang publik digital instansi dari hasutan kekerasan, tetapi juga mengamankan barang bukti dan melakukan pelaporan berjenjang untuk deteksi dini keamanan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-rad-022",
+      "question": "Dalam diskusi santai istirahat makan siang, ada rekan yang berpendapat bahwa tindakan pemaksaan kehendak dengan perusakan fasilitas umum bisa dimaklumi apabila tujuannya untuk membela kelompok sendiri. Pandangan profesional berintegritas yang Anda sampaikan adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyampaikan secara argumentatif dan tenang bahwa dalam negara hukum yang berlandaskan Pancasila, aspirasi wajib ditempuh lewat jalur konstitusional damai karena kekerasan selalu merugikan masyarakat luas.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menyetujui pendapatnya supaya dianggap sepaham dan menjaga keakraban diskusi.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Menertawakan pendapatnya lalu meninggalkan meja makan siang tanpa penjelasan.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Diam mendengarkan tanpa memberi tanggapan sama sekali meski tidak setuju di dalam hati.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Menyatakan secara singkat bahwa perusakan fasilitas umum tetap dilarang hukum sebelum mengganti topik pembicaraan.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) menunjukkan sikap tegas menolak justifikasi kekerasan (anti-radikalisme) dengan argumen konstitusional dan empatik terhadap kepentingan masyarakat luas.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-rad-023",
+      "question": "Instansi Anda mengampanyekan program moderasi beragama dan kerukunan antarumat di lingkungan ASN. Kontribusi sehari-hari yang paling autentik mencerminkan nilai tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menjalankan ajaran agama dengan taat, menghargai hari besar dan praktik ibadah rekan lain, berkolaborasi adil dalam pekerjaan, dan aktif menolak ujaran kebencian.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Membatasi ucapan selamat atau kerja sama kepanitiaan hanya dengan rekan yang satu keyakinan saja.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Mewajibkan seluruh rekan memakai atribut keagamaan tertentu pada rapat hari Jumat.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menghindari pembahasan topik budaya maupun agama sama sekali dan bekerja sebatas target teknis individu.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Bersikap sopan saat berpapasan dengan rekan berbeda keyakinan dan ikut menghadiri acara seremonial kantor.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Moderasi beragama berarti beragama secara komitmen sekaligus inklusif, adil dalam kolaborasi, menghormati perbedaan, dan menolak kebencian/ekstremisme (A).",
+      "difficulty": "easy"
     }
   ]
 }

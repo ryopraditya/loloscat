@@ -562,6 +562,286 @@
       "correct_answer": "C",
       "explanation": "Opsi C berbobot nilai 5 karena menunjukkan integritas pada SOP kerahasiaan arsip, responsif terhadap situasi darurat kedinasan, berkonsultasi secara hierarkis, dan tetap menjaga akuntabilitas administratif.",
       "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-017",
+      "question": "Loket pelayanan terpadu tempat Anda bertugas tiba-tiba mengalami gangguan jaringan pusat selama 20 menit sehingga pemrosesan berkas tertunda. Seorang warga lanjut usia mulai gelisah karena sudah menempuh perjalanan jauh dari desa. Tindakan Anda saat itu adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminta warga tersebut pulang terlebih dahulu dan kembali esok hari ketika jaringan sudah normal.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Mempersilakan warga duduk di kursi prioritas, menjelaskan kendala jaringan secara ramah, serta mencatat nomor antrean dan memeriksa kelengkapan berkas fisiknya lebih dulu agar langsung diproses saat sistem pulih.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menjelaskan dengan sopan bahwa gangguan berasal dari server pusat sehingga petugas loket hanya bisa menunggu perbaikan selesai.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Mendahulukan pemeriksaan kelengkapan berkas fisiknya secara manual dan memintanya menunggu hingga sistem aktif kembali.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Menyarankan warga mencari informasi perkembangan perbaikan jaringan lewat papan pengumuman kantor secara berkala.",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Skor tertinggi 5 (B) memadukan empati pada kelompok rentan (kursi prioritas), transparansi ramah, dan langkah solutif-proaktif memeriksa berkas fisik lebih awal. D (4) memeriksa berkas tanpa memberi kenyamanan/penjelasan empatik lengkap. C (3) sopan tapi pasif. E (2) kurang peduli. A (1) menolak melayani.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-018",
+      "question": "Anda menerima keluhan melalui kanal pengaduan resmi mengenai petugas layanan di bagian lain yang dinilai berbicara ketus kepada pemohon informasi disabilitas. Sikap Anda sebagai garda depan layanan adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyampaikan permohonan maaf secara tulus atas ketidaknyamanan, mencatat kronologi pengaduan dengan objektif, dan meneruskannya ke atasan/unit terkait untuk tindak lanjut perbaikan layanan.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Membela rekan kerja tersebut agar citra instansi tidak jatuh di hadapan masyarakat pelapor.",
+          "score": 1
+        },
+        {
+          "key": "C",
+          "text": "Mencatat pengaduan di buku agenda tanpa menyampaikannya ke pimpinan karena itu menyangkut rekan di unit lain.",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Meminta maaf kepada pelapor dan berjanji akan menanyakan kejadian itu kepada rekan yang bersangkutan jika sempat.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Menjelaskan prosedur pengaduan tertulis lalu membantu menindaklanjuti penyelesaian layanan yang dibutuhkan pelapor dengan ramah.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) langsung memberi respons empatik (permohonan maaf), objektif mencatat laporan, dan eskalasi sesuai mekanisme perbaikan instansi. E (4) membantu penyelesaian tapi tidak memproses evaluasi perilaku petugas. D (3) kurang tegas tindak lanjutnya. C (2) pasif. B (1) defensif.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-pel-019",
+      "question": "Menjelang jam istirahat pukul 12.00, masih ada dua warga yang datang membawa berkas penting dengan batas akhir pengajuan hari itu juga, sementara Anda merasa lelah karena antrean pagi sangat padat. Sikap Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menutup loket tepat pukul 12.00 agar waktu istirahat pribadi tidak berkurang satu menit pun.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menggeser jadwal istirahat sejenak untuk melayani kedua warga hingga tuntas sesuai SOP, atau berkoordinasi dengan petugas piket pengganti agar pelayanan tetap berjalan.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menerima berkas mereka dan meletakkannya di meja untuk diperiksa setelah seluruh jam istirahat selesai.",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Meminta mereka menunggu di ruang tunggu selama satu jam hingga loket dibuka kembali pukul 13.00.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Menegur warga karena datang mendekati jam istirahat sehingga mengganggu waktu makan siang petugas.",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "B (5) menunjukkan komitmen pelayanan prima sekaligus solusi koordinasi shift tanpa menelantarkan warga yang terikat tenggat hari itu. C (4) menerima berkas tetapi menunda verifikasi langsung. D (3) taat jam baku tapi kurang fleksibel. E (2) tidak ramah. A (1) kaku.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-pel-020",
+      "question": "Seorang pelaku usaha mikro datang mengurus izin, namun ia bingung mengisi formulir daring dan tidak membawa dokumen fotokopi KTP yang terlewat dari syarat tertulis. Langkah pelayanan terbaik Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menjelaskan kekurangan berkas dengan ramah, membantunya mengisi formulir daring di tempat, serta memberi opsi pengiriman salinan KTP digital sesuai ketentuan resmi.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mengembalikan seluruh berkas dan memintanya datang lagi setelah semua fotokopi dilengkapi.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Membantu mengisikan formulir daringnya di tempat lalu memintanya mencari tempat fotokopi di luar kantor.",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Menunjukkan papan informasi alur pendaftaran daring agar ia membacanya sendiri dengan saksama.",
+          "score": 3
+        },
+        {
+          "key": "E",
+          "text": "Meloloskan pengajuan izin tanpa KTP sama sekali karena merasa kasihan pada usahanya.",
+          "score": 1
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) solutif, ramah, tuntas, dan tetap menaati aturan verifikasi identitas (memanfaatkan salinan digital bila diizinkan SOP). E (1) melanggar aturan. C (4) membantu isi formulir tapi kurang efisien. D (3) normatif pasif. B (2) kaku.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-021",
+      "question": "Dalam rapat evaluasi triwulanan, banyak warga mengeluhkan bahasa pengumuman pada loket dan situs web instansi terlalu teknis sehingga sering terjadi salah bawa persyaratan. Sebagai petugas pelayanan, usulan konkret Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyusun draf panduan visual/infografis ringkas berbahasa sederhana beserta daftar periksa syarat untuk diajukan kepada pimpinan agar dipasang di loket dan situs resmi.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Memasang catatan tambahan tulisan tangan di meja sendiri untuk dibaca pemohon yang bertanya.",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Menjelaskan arti istilah teknis tersebut secara lisan setiap kali ada warga yang kebingungan.",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Membiarkan pengumuman tetap seperti semula karena masyarakat seharusnya terbiasa membaca regulasi resmi.",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Menyampaikan keluhan warga pada forum rapat tanpa menyiapkan rancangan perbaikannya.",
+          "score": 2
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) proaktif menyelesaikan akar masalah untuk semua pengguna layanan melalui infografis jelas dan tetap melalui persetujuan pimpinan. C (4) membantu secara individu tetapi tidak memperbaiki sistem. B (3) inisiatif kecil lokal. E (2) hanya menyampaikan masalah. D (1) apatis.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-pel-022",
+      "question": "Anda melihat seorang warga tampak kebingungan membawa banyak dokumen di lobi gedung kantor, padahal loket yang Anda tangani saat itu sedang sepi. Sikap Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menghampiri dengan ramah, menanyakan keperluannya, dan mengarahkan atau mendampinginya ke meja layanan yang tepat.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Tetap duduk di loket dan menunggu sampai warga tersebut datang bertanya sendiri.",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Memanggil petugas keamanan di pintu masuk agar mengarahkan warga tersebut.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Mengisyaratkan dengan tangan ke arah papan petunjuk ruangan dari balik meja loket.",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Menanyakan keperluannya dari meja saat ia melintas lalu menunjukkan nomor ruang tujuan.",
+          "score": 4
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) mencerminkan sikap proaktif, hangat, dan berorientasi penuh pada kemudahan masyarakat. E (4) ramah namun kurang inisiatif menghampiri. C (3) mengalihkan ke orang lain. B (2) pasif. D (1) tidak ramah.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tkp-pel-023",
+      "question": "Sebuah aturan baru mengharuskan verifikasi tambahan dua tahap sehingga waktu layanan bertambah sekitar 5 menit per pemohon. Beberapa warga mengeluh antrean menjadi sedikit lebih lama. Respons Anda adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Melewati tahap verifikasi tambahan pada pemohon yang tampak terburu-buru supaya antrean cepat kosong.",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Menjelaskan manfaat keamanan data dari prosedur baru secara santun, bekerja lebih cekatan, dan menyarankan pemanfaatan reservasi daring untuk kunjungan berikutnya.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menjalankan verifikasi baru sesuai SOP sambil meminta warga bersabar tanpa banyak berkomentar.",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Menjelaskan bahwa aturan baru tersebut merupakan kewajiban dari pusat yang harus dipatuhi warga.",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Mengeluhkan kebijakan baru tersebut bersama warga agar mereka tidak memarahi petugas loket.",
+          "score": 2
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "B (5) tetap patuh SOP (tidak melanggar seperti A), edukatif menjelaskan manfaatnya dengan santun, efisien dalam bekerja, serta memberi opsi reservasi digital ke depan. D (4) sopan tetapi terkesan melempar tanggung jawab ke pusat. C (3) kaku. E (2) tidak profesional. A (1) melanggar SOP.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tkp-pel-024",
+      "question": "Anda menemukan berkas permohonan warga yang terselip di laci arsip seminggu lalu sehingga tenggat penyampaian hasilnya terlewat dua hari dari janji layanan. Tindakan yang paling bertanggung jawab adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Segera memproses berkas tersebut sebagai prioritas, menghubungi pemohon dengan permohonan maaf terbuka, serta melapor ke atasan agar kesalahan tidak terulang.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Memproses berkas secepatnya lalu mengirimkannya tanpa memberitahu adanya keterlambatan kecuali ditanya.",
+          "score": 3
+        },
+        {
+          "key": "C",
+          "text": "Memanggil pemohon untuk datang mengambil berkasnya setelah selesai diproses hari itu.",
+          "score": 4
+        },
+        {
+          "key": "D",
+          "text": "Menyimpan berkas tersebut lebih lama karena khawatir dimarahi pemohon dan pimpinan.",
+          "score": 1
+        },
+        {
+          "key": "E",
+          "text": "Menanyakan apakah rekan shift sebelumnya yang meletakkan berkas di laci sebelum bertindak.",
+          "score": 2
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "A (5) menggabungkan penyelesaian cepat (eksekusi prioritas), akuntabilitas jujur ke warga, dan perbaikan sistemik ke pimpinan. C (4) menyelesaikan tetapi kurang komunikasi akuntabel. B (3) menutupi kelalaian. E (2) menunda untuk mencari pihak salah. D (1) sangat merugikan publik.",
+      "difficulty": "medium"
     }
   ]
 }

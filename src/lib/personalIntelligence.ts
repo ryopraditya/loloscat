@@ -302,7 +302,7 @@ export function calculatePersonalStudyIntelligence(
       id: 'act-twk-pg',
       title: 'Drill Soal TWK (Target Lolos PG 65)',
       category: 'TWK',
-      subtopic: topWeakSubtopics.find((s) => s.category === 'TWK')?.name || 'Pilar Negara',
+      subtopic: topWeakSubtopics.find((s) => s.category === 'TWK')?.name || 'Empat Konsensus Kebangsaan',
       type: 'DRILL',
       priority: 'HIGH',
       estimatedMinutes: 15,

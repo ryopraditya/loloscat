@@ -1,138 +1,195 @@
 {
-  "generated_at": "2026-12-02T04:58:39.460Z",
-  "total_exported": 266,
+  "generated_at": "2026-12-02T17:34:11.362Z",
+  "blueprint": "KepmenPANRB No. 674/2026 & PermenPANRB No. 18/2026",
+  "total_exported": 483,
   "files": [
     {
       "file": "skb_analisis_data.json",
       "exam_type": "SKB_STATISTISI",
       "category": "SKB",
       "sub_topic": "analisis_data",
-      "count": 5
+      "count": 10
     },
     {
       "file": "skb_diseminasi_regulasi.json",
       "exam_type": "SKB_STATISTISI",
       "category": "SKB",
       "sub_topic": "diseminasi_regulasi",
-      "count": 5
+      "count": 10
     },
     {
       "file": "skb_pengolahan_data.json",
       "exam_type": "SKB_STATISTISI",
       "category": "SKB",
       "sub_topic": "pengolahan_data",
-      "count": 5
+      "count": 10
     },
     {
       "file": "skb_pengumpulan_data.json",
       "exam_type": "SKB_STATISTISI",
       "category": "SKB",
       "sub_topic": "pengumpulan_data",
-      "count": 5
+      "count": 10
+    },
+    {
+      "file": "skb_persiapan_statistik.json",
+      "exam_type": "SKB_STATISTISI",
+      "category": "SKB",
+      "sub_topic": "persiapan_statistik",
+      "count": 10
     },
     {
       "file": "skb_statistik_dasar.json",
       "exam_type": "SKB_STATISTISI",
       "category": "SKB",
       "sub_topic": "statistik_dasar",
-      "count": 5
+      "count": 10
+    },
+    {
+      "file": "skd_tiu_figural_analogi.json",
+      "exam_type": "SKD",
+      "category": "TIU",
+      "sub_topic": "figural_analogi",
+      "count": 8
+    },
+    {
+      "file": "skd_tiu_figural_penalaran_matriks.json",
+      "exam_type": "SKD",
+      "category": "TIU",
+      "sub_topic": "figural_penalaran_matriks",
+      "count": 9
+    },
+    {
+      "file": "skd_tiu_figural_serial.json",
+      "exam_type": "SKD",
+      "category": "TIU",
+      "sub_topic": "figural_serial",
+      "count": 8
+    },
+    {
+      "file": "skd_tiu_numerik_berhitung.json",
+      "exam_type": "SKD",
+      "category": "TIU",
+      "sub_topic": "numerik_berhitung",
+      "count": 12
     },
     {
       "file": "skd_tiu_numerik_deret.json",
       "exam_type": "SKD",
       "category": "TIU",
       "sub_topic": "numerik_deret",
-      "count": 2
+      "count": 12
+    },
+    {
+      "file": "skd_tiu_numerik_perbandingan_kuantitatif.json",
+      "exam_type": "SKD",
+      "category": "TIU",
+      "sub_topic": "numerik_perbandingan_kuantitatif",
+      "count": 12
     },
     {
       "file": "skd_tiu_numerik_soal_cerita.json",
       "exam_type": "SKD",
       "category": "TIU",
       "sub_topic": "numerik_soal_cerita",
-      "count": 1
+      "count": 12
+    },
+    {
+      "file": "skd_tiu_verbal_penalaran_analitis.json",
+      "exam_type": "SKD",
+      "category": "TIU",
+      "sub_topic": "verbal_penalaran_analitis",
+      "count": 11
+    },
+    {
+      "file": "skd_tiu_verbal_penalaran_induktif.json",
+      "exam_type": "SKD",
+      "category": "TIU",
+      "sub_topic": "verbal_penalaran_induktif",
+      "count": 12
     },
     {
       "file": "skd_tiu_verbal_silogisme.json",
       "exam_type": "SKD",
       "category": "TIU",
       "sub_topic": "verbal_silogisme",
-      "count": 1
+      "count": 12
+    },
+    {
+      "file": "skd_tkp_adaptasi_tik.json",
+      "exam_type": "SKD",
+      "category": "TKP",
+      "sub_topic": "adaptasi_tik",
+      "count": 24
     },
     {
       "file": "skd_tkp_anti_radikalisme.json",
       "exam_type": "SKD",
       "category": "TKP",
       "sub_topic": "anti_radikalisme",
-      "count": 15
+      "count": 23
     },
     {
       "file": "skd_tkp_jejaring_kerja.json",
       "exam_type": "SKD",
       "category": "TKP",
       "sub_topic": "jejaring_kerja",
-      "count": 16
+      "count": 24
     },
     {
       "file": "skd_tkp_pelayanan_publik.json",
       "exam_type": "SKD",
       "category": "TKP",
       "sub_topic": "pelayanan_publik",
-      "count": 16
+      "count": 24
     },
     {
       "file": "skd_tkp_profesionalisme.json",
       "exam_type": "SKD",
       "category": "TKP",
       "sub_topic": "profesionalisme",
-      "count": 16
+      "count": 24
     },
     {
       "file": "skd_tkp_sosial_budaya.json",
       "exam_type": "SKD",
       "category": "TKP",
       "sub_topic": "sosial_budaya",
-      "count": 15
+      "count": 23
     },
     {
-      "file": "skd_tkp_tik.json",
-      "exam_type": "SKD",
-      "category": "TKP",
-      "sub_topic": "tik",
-      "count": 16
-    },
-    {
-      "file": "skd_twk_bahasa_negara.json",
+      "file": "skd_twk_bahasa_indonesia.json",
       "exam_type": "SKD",
       "category": "TWK",
-      "sub_topic": "bahasa_negara",
-      "count": 20
+      "sub_topic": "bahasa_indonesia",
+      "count": 30
     },
     {
       "file": "skd_twk_bela_negara.json",
       "exam_type": "SKD",
       "category": "TWK",
       "sub_topic": "bela_negara",
-      "count": 30
+      "count": 35
+    },
+    {
+      "file": "skd_twk_empat_konsensus.json",
+      "exam_type": "SKD",
+      "category": "TWK",
+      "sub_topic": "empat_konsensus",
+      "count": 39
     },
     {
       "file": "skd_twk_integritas.json",
       "exam_type": "SKD",
       "category": "TWK",
       "sub_topic": "integritas",
-      "count": 30
+      "count": 35
     },
     {
       "file": "skd_twk_nasionalisme.json",
       "exam_type": "SKD",
       "category": "TWK",
       "sub_topic": "nasionalisme",
-      "count": 29
-    },
-    {
-      "file": "skd_twk_pilar_negara.json",
-      "exam_type": "SKD",
-      "category": "TWK",
-      "sub_topic": "pilar_negara",
       "count": 34
     }
   ]

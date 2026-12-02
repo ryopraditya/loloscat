@@ -1052,6 +1052,181 @@
       "correct_answer": "B",
       "explanation": "Independensi lembaga menjamin lembaga penegak hukum, moneter, dan pertahanan bekerja secara profesional dan netral tanpa intervensi kepentingan politik penguasa.",
       "difficulty": "medium"
+    },
+    {
+      "id": "twk-bel-031",
+      "question": "Sebuah situs layanan publik daerah mengalami serangan siber berupa peretasan tampilan muka (defacement) dan kebocoran data pengguna akibat penggunaan kata sandi standar pabrik pada server. Dalam perspektif Bela Negara di era modern, insiden ini menunjukkan pentingnya...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Kedaulatan dan ketahanan siber melalui disiplin pengamanan infrastruktur digital instansi sebagai wujud pertahanan nir-militer.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Mengembalikan seluruh layanan publik ke pencatatan kertas manual agar tidak dapat diretas.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Menyerahkan seluruh pengelolaan data kependudukan daerah ke penyedia layanan publik luar negeri tanpa regulasi lokal.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Membatasi akses internet hanya bagi pejabat pimpinan tinggi di instansi tersebut.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Menghapus seluruh portal pengaduan masyarakat supaya celah kerentanan situs berkurang.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Ancaman pertahanan kontemporer mencakup ancaman nir-militer seperti serangan siber. Menjaga keamanan data warga dan infrastruktur digital nasional sesuai profesi ASN merupakan wujud nyata Bela Negara (kesadaran berbangsa & bernegara serta kemampuan awal bela negara).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bel-032",
+      "question": "Seorang guru ASN ditempatkan di pulau terluar dengan akses transportasi laut terbatas dan jaringan komunikasi yang sering terputus. Ia tetap bertahan menyusun modul belajar luring kontekstual agar anak-anak setempat tidak tertinggal literasi. Nilai dasar Bela Negara yang paling dominan tercermin dalam tindakan guru tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Rela berkorban untuk bangsa dan negara dengan mencerdaskan kehidupan warga di wilayah terdepan meski menghadapi keterbatasan fasilitas.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Kepatuhan pasif karena takut menerima sanksi administratif bila mengajukan mutasi.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Penolakan terhadap kemajuan teknologi pendidikan digital di sekolah.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Upaya memperoleh tunjangan kemahalan wilayah terpencil dalam jangka panjang.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Keinginan untuk menggantikan peran pemerintah daerah dalam membangun pelabuhan.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Mengabdi secara total di wilayah 3T meski serba terbatas demi mencerdaskan generasi penerus bangsa merupakan implementasi langsung nilai dasar Bela Negara: rela berkorban untuk bangsa dan negara.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "twk-bel-033",
+      "question": "Menjelang musim kemarau panjang, ancaman gagal panen dan kenaikan harga pangan menguat. Dalam kerangka Bela Negara non-fisik, kontribusi paling tepat dari seorang penyuluh pertanian dan statistisi pangan daerah adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menimbun bahan pangan pokok untuk keluarga sendiri agar aman selama musim kemarau.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Menyajikan proyeksi data stok pangan yang akurat serta mendampingi petani beralih ke varietas tahan kekeringan demi ketahanan pangan.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menunda pelaporan data penurunan luas panen agar kondisi daerah tampak tetap stabil di media.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Menunggu instruksi darurat setelah kelangkaan pangan terjadi secara luas di pasar.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Mengusulkan penghentian sementara seluruh aktivitas ekspor industri non-pertanian.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Ketahanan pangan adalah pilar penting ketahanan nasional (bela negara nir-militer). Menjalankan peran profesi secara akurat, jujur pada data (tidak memanipulasi seperti C), dan preventif (B) merupakan kontribusi nyata bela negara.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-bel-034",
+      "question": "Perbedaan mendasar antara konsep Bela Negara menurut Pasal 27 ayat (3) UUD NRI 1945 dengan kewajiban militer semata terletak pada...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Bela Negara hanya wajib dijalankan oleh aparatur sipil negara dan prajurit aktif.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Bela Negara adalah hak dan kewajiban setiap warga negara yang diwujudkan sesuai profesi, kapasitas, dan bidang pengabdiannya dalam menghadapi ancaman militer maupun nir-militer.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Bela Negara hanya berlaku ketika presiden menyatakan keadaan darurat perang nasional.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Bela Negara menggantikan seluruh hak asasi warga negara selama berada di wilayah perbatasan.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Bela Negara membatasi partisipasi warga sipil hanya pada kegiatan baris-berbaris.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pasal 27 ayat (3) UUD NRI 1945 menegaskan \"Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.\" Pengabdian sesuai profesi (guru, tenaga kesehatan, statistisi, petani, insinyur) dalam keseharian termasuk wujud Bela Negara yang sah.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "twk-bel-035",
+      "question": "Kampanye disinformasi terstruktur beredar menjelang pelaksanaan program vaksinasi nasional sehingga menurunkan tingkat partisipasi warga di beberapa kecamatan. Langkah bela negara yang paling tepat dilakukan oleh aparatur layanan informasi publik adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Melakukan klarifikasi cepat dengan komunikasi empatik berbasis bukti ilmiah bersama tokoh masyarakat setempat.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menghapus kolom komentar warga di seluruh portal resmi tanpa memberikan penjelasan medis apa pun.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Membiarkan hoaks berkembang karena menganggap masyarakat akan sadar dengan sendirinya.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Mengancam warga yang bertanya tentang efek samping vaksin dengan sanksi pidana langsung.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Membatalkan seluruh program vaksinasi di kecamatan tersebut tanpa berkoordinasi dengan otoritas kesehatan.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Menghadapi ancaman kesehatan dan perang informasi (disinformasi) menuntut respons cepat, berbasis bukti (evidence-based), serta menggandeng tokoh lokal agar kepercayaan publik terjaga (A).",
+      "difficulty": "easy"
     }
   ]
 }

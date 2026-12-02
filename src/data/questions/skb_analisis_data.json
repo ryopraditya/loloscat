@@ -8,11 +8,31 @@
       "question": "Jika nilai rata-rata dari 5 data adalah 12 dan simpangan bakunya adalah $s = 2$, maka varians ($s^2$) dari data tersebut adalah...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "2", "score": 0 },
-        { "key": "B", "text": "4", "score": 5 },
-        { "key": "C", "text": "6", "score": 0 },
-        { "key": "D", "text": "12", "score": 0 },
-        { "key": "E", "text": "144", "score": 0 }
+        {
+          "key": "A",
+          "text": "2",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "4",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "6",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "12",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "144",
+          "score": 0
+        }
       ],
       "correct_answer": "B",
       "explanation": "Varians adalah kuadrat dari simpangan baku. Karena $s = 2$, maka $s^2 = 2^2 = 4$.",
@@ -23,11 +43,31 @@
       "question": "Dalam uji hipotesis dengan taraf signifikansi $\\alpha = 0.05$, diperoleh nilai $p\\text{-value} = 0.018$. Keputusan statistik yang tepat adalah...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "Gagal menolak $H_0$ karena $p\\text{-value} < \\alpha$", "score": 0 },
-        { "key": "B", "text": "Tolak $H_0$ karena $p\\text{-value} < \\alpha$", "score": 5 },
-        { "key": "C", "text": "Menerima $H_0$ secara mutlak", "score": 0 },
-        { "key": "D", "text": "Menambah ukuran sampel karena hasil tidak signifikan", "score": 0 },
-        { "key": "E", "text": "Mengganti uji menjadi non-parametrik", "score": 0 }
+        {
+          "key": "A",
+          "text": "Gagal menolak $H_0$ karena $p\\text{-value} < \\alpha$",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Tolak $H_0$ karena $p\\text{-value} < \\alpha$",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Menerima $H_0$ secara mutlak",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Menambah ukuran sampel karena hasil tidak signifikan",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Mengganti uji menjadi non-parametrik",
+          "score": 0
+        }
       ],
       "correct_answer": "B",
       "explanation": "Aturan keputusan uji hipotesis: jika $p\\text{-value} \\le \\alpha$ ($0.018 \\le 0.05$), maka $H_0$ ditolak pada taraf signifikansi 5%.",
@@ -38,11 +78,31 @@
       "question": "Persamaan regresi linear sederhana antara biaya promosi $X$ (juta rupiah) dan penjualan $Y$ (juta rupiah) adalah $\\hat{Y} = 15 + 2.5X$ dengan koefisien determinasi $R^2 = 0.81$. Interpretasi nilai $R^2$ tersebut adalah...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "Setiap kenaikan 1 juta promosi menaikkan penjualan sebesar 0.81 juta", "score": 0 },
-        { "key": "B", "text": "81% keragaman penjualan $Y$ dapat dijelaskan oleh biaya promosi $X$ dalam model", "score": 5 },
-        { "key": "C", "text": "Korelasi antara $X$ dan $Y$ bernilai negatif 0.81", "score": 0 },
-        { "key": "D", "text": "Peluang model melakukan kesalahan prediksi sebesar 81%", "score": 0 },
-        { "key": "E", "text": "Rata-rata penjualan saat promosi nol adalah 81 juta", "score": 0 }
+        {
+          "key": "A",
+          "text": "Setiap kenaikan 1 juta promosi menaikkan penjualan sebesar 0.81 juta",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "81% keragaman penjualan $Y$ dapat dijelaskan oleh biaya promosi $X$ dalam model",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Korelasi antara $X$ dan $Y$ bernilai negatif 0.81",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Peluang model melakukan kesalahan prediksi sebesar 81%",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Rata-rata penjualan saat promosi nol adalah 81 juta",
+          "score": 0
+        }
       ],
       "correct_answer": "B",
       "explanation": "Koefisien determinasi $R^2$ mengukur proporsi variasi variabel dependen ($Y$) yang mampu dijelaskan oleh variabel independen ($X$) dalam model regresi.",
@@ -53,11 +113,31 @@
       "question": "Indeks Harga Konsumen (IHK) suatu kota pada bulan Maret adalah $110.00$ dan pada bulan April meningkat menjadi $112.20$. Laju inflasi bulanan (month-to-month) pada bulan April sebesar...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "$1.80\\%$", "score": 0 },
-        { "key": "B", "text": "$2.00\\%$", "score": 5 },
-        { "key": "C", "text": "$2.20\\%$", "score": 0 },
-        { "key": "D", "text": "$2.40\\%$", "score": 0 },
-        { "key": "E", "text": "$12.20\\%$", "score": 0 }
+        {
+          "key": "A",
+          "text": "$1.80\\%$",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "$2.00\\%$",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "$2.20\\%$",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "$2.40\\%$",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "$12.20\\%$",
+          "score": 0
+        }
       ],
       "correct_answer": "B",
       "explanation": "Inflasi bulanan dihitung dengan $\\frac{\\text{IHK}_t - \\text{IHK}_{t-1}}{\\text{IHK}_{t-1}} \\times 100\\% = \\frac{112.20 - 110.00}{110.00} \\times 100\\% = \\frac{2.20}{110} \\times 100\\% = 2.00\\%$.",
@@ -68,14 +148,209 @@
       "question": "Indikator ketenagakerjaan BPS yang mengukur persentase jumlah penganggur terhadap total angkatan kerja disebut...",
       "image_url": null,
       "options": [
-        { "key": "A", "text": "TPAK (Tingkat Partisipasi Angkatan Kerja)", "score": 0 },
-        { "key": "B", "text": "TPT (Tingkat Pengangguran Terbuka)", "score": 5 },
-        { "key": "C", "text": "Rasio Ketergantungan (Dependency Ratio)", "score": 0 },
-        { "key": "D", "text": "Indeks Pembangunan Manusia (IPM)", "score": 0 },
-        { "key": "E", "text": "Rasio Gini", "score": 0 }
+        {
+          "key": "A",
+          "text": "TPAK (Tingkat Partisipasi Angkatan Kerja)",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "TPT (Tingkat Pengangguran Terbuka)",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Rasio Ketergantungan (Dependency Ratio)",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Indeks Pembangunan Manusia (IPM)",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Rasio Gini",
+          "score": 0
+        }
       ],
       "correct_answer": "B",
       "explanation": "Tingkat Pengangguran Terbuka (TPT) dirumuskan sebagai $\\text{TPT} = \\frac{\\text{Jumlah Pengangguran Terbuka}}{\\text{Jumlah Angkatan Kerja}} \\times 100\\%$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-anl-006",
+      "question": "Dalam survei ketenagakerjaan BPS (Sakernas), definisi Tingkat Pengangguran Terbuka (TPT) adalah rasio antara jumlah penganggur terbuka terhadap jumlah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Seluruh penduduk usia 0 tahun ke atas",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Penduduk usia kerja (15 tahun ke atas) termasuk yang bukan angkatan kerja",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Angkatan kerja (penduduk bekerja ditambah penganggur terbuka)",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Penduduk yang sedang bersekolah dan mengurus rumah tangga saja",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Penduduk yang bekerja penuh di sektor formal",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "$\\text{TPT} = \\frac{\\text{Jumlah Pengangguran Terbuka}}{\\text{Jumlah Angkatan Kerja}} \\times 100\\%$, di mana Angkatan Kerja = Penduduk Bekerja + Pengangguran Terbuka (berbeda dengan TPAK yang berpenyebut Penduduk Usia Kerja 15+).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-anl-007",
+      "question": "Dalam analisis regresi linear berganda $Y = \\beta_0 + \\beta_1 X_1 + \\beta_2 X_2 + \\varepsilon$, nilai *Variance Inflation Factor* (VIF) sebesar $18{,}5$ pada variabel $X_1$ mengindikasikan adanya masalah asumsi klasik berupa...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Multikolinearitas tinggi antarvariabel independen",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Autokorelasi pada data runtun waktu",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Error mengikuti distribusi normal sempurna",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Tidak adanya hubungan linier sama sekali dengan $Y$",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Ukuran sampel melebihi batas populasi",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Nilai VIF yang tinggi (umumnya VIF > 10) menandakan korelasi linear kuat antarvariabel bebas (multikolinearitas), yang membuat standard error koefisien regresi membengkak dan estimasi tidak stabil.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-anl-008",
+      "question": "Jika nilai Indeks Harga Konsumen (IHK) suatu kota pada bulan Maret 2026 tercatat sebesar $108{,}16$ sedangkan pada bulan Februari 2026 tercatat sebesar $104{,}00$, berapakah laju inflasi *month-to-month* (m-to-m) pada bulan Maret 2026 tersebut?",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "$3{,}85\\%$",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "$4{,}00\\%$",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "$4{,}16\\%$",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "$4{,}32\\%$",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "$8{,}16\\%$",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Inflasi m-to-m $= \\frac{\\text{IHK}_t - \\text{IHK}_{t-1}}{\\text{IHK}_{t-1}} \\times 100\\% = \\frac{108{,}16 - 104{,}00}{104{,}00} \\times 100\\% = \\frac{4{,}16}{104} \\times 100\\% = 4{,}00\\%$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-anl-009",
+      "question": "Pengujian hipotesis menghasilkan $p\\text{-value} = 0{,}024$ pada tingkat signifikansi $\\alpha = 0{,}05$. Kesimpulan statistik yang paling tepat adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Tolak $H_0$; terdapat cukup bukti statistik pada taraf nyata $5\\%$ bahwa efek atau perbedaan tersebut signifikan.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Gagal menolak $H_0$ karena $p$-value lebih kecil dari $\\alpha$.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Membuktikan $100\\%$ secara mutlak bahwa $H_0$ salah tanpa peluang Galat Tipe I.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Menambah sampel agar $p$-value selalu menjadi nol persis.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Kesimpulan tidak dapat diambil apabila menggunakan $\\alpha = 0{,}05$.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Aturan baku uji hipotesis: jika $p\\text{-value} < \\alpha$ ($0{,}024 < 0{,}05$), maka Tolak $H_0$. Perlu diingat pula bahwa penolakan $H_0$ bukan pembuktian mutlak $100\\%$ bebas peluang Galat Tipe I.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-anl-010",
+      "question": "BPS mengukur garis kemiskinan serta pertumbuhan ekonomi riil secara tahunan menggunakan PDRB Atas Dasar Harga Konstan (ADHK) alih-alih Harga Berlaku (ADHB) terutama karena...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "PDRB ADHK menilai produksi barang dan jasa menggunakan harga tahun dasar sehingga perubahan riil volume ekonomi tidak tercampur oleh pengaruh inflasi/kenaikan harga.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "PDRB ADHK tidak menghitung output sektor jasa dan pertanian.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "PDRB ADHB tidak dipublikasikan setiap tahun oleh BPS kabupaten/kota.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "PDRB ADHK nilainya selalu lebih tinggi daripada PDRB ADHB pada seluruh periode.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "PDRB ADHK dihitung tanpa melibatkan data produksi sektor industri pengolahan.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pertumbuhan ekonomi mengukur pertumbuhan volume output riil antarwaktu; memakai harga tahun dasar (ADHK) mengeluarkan distorsi perubahan harga (inflasi). Sementara ADHB dipakai melihat struktur/distribusi persentase ekonomi pada tahun berjalan.",
       "difficulty": "easy"
     }
   ]

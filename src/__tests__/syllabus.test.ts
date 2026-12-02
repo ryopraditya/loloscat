@@ -2,19 +2,33 @@ import { describe, it, expect } from 'vitest';
 import {
   SANG_TUTOR_SYLLABUS,
   getAllSubChapters,
-  getSubChapterTemplateData
+  getSubChapterTemplateData,
 } from '../lib/syllabus';
 
-describe('Sang Tutor Syllabus & Template Generator (syllabus.ts)', () => {
-  it('loads all core CPNS categories with sub-chapters', () => {
+describe('CPNS 2026 Syllabus & Template Generator (syllabus.ts)', () => {
+  it('loads all core CPNS 2026 categories and removes obsolete 2024 subtopics', () => {
     const all = getAllSubChapters();
     expect(all.length).toBeGreaterThan(15);
 
+    const ids = new Set(all.map((s) => s.id));
+    const names = new Set(all.map((s) => s.name));
     const categories = new Set(all.map((s) => s.category));
+
     expect(categories.has('TWK')).toBe(true);
     expect(categories.has('TIU')).toBe(true);
     expect(categories.has('TKP')).toBe(true);
     expect(categories.has('SKB')).toBe(true);
+
+    // Obsolete 2024 TIU topics must be removed
+    expect(ids.has('tiu-analogi')).toBe(false);
+    expect(ids.has('tiu-ketaksamaan-gambar')).toBe(false);
+
+    // Required 2026 KepmenPANRB No. 674/2026 topics must exist
+    expect(ids.has('tiu-penalaran-induktif')).toBe(true);
+    expect(ids.has('tiu-penalaran-matriks')).toBe(true);
+    expect(names.has('Empat Konsensus Kebangsaan')).toBe(true);
+    expect(names.has('Bahasa Indonesia')).toBe(true);
+    expect(names.has('Adaptasi terhadap Perkembangan TIK')).toBe(true);
   });
 
   it('generates a valid importable template for a selected sub-chapter', () => {

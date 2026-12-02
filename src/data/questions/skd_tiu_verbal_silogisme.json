@@ -5,38 +5,183 @@
   "questions": [
     {
       "id": "tiu-sil-001",
-      "question": "Semua analis data ahli memahami standar kualitas data.\nSebagian pegawai di ruangan A bukan analis data ahli.\n\nKesimpulan yang paling tepat adalah...",
+      "question": "Semua analis data ahli memahami standar kualitas data.\nSebagian pegawai di ruangan A adalah analis data ahli.\n\nKesimpulan yang paling tepat adalah...",
       "image_url": null,
       "options": [
-        {
-          "key": "A",
-          "text": "Semua pegawai di ruangan A memahami standar kualitas data",
-          "score": 0
-        },
-        {
-          "key": "B",
-          "text": "Semua pegawai di ruangan A bukan analis data ahli",
-          "score": 0
-        },
-        {
-          "key": "C",
-          "text": "Sebagian pegawai di ruangan A memahami standar kualitas data",
-          "score": 5
-        },
-        {
-          "key": "D",
-          "text": "Tidak ada pegawai di ruangan A yang memahami standar kualitas data",
-          "score": 0
-        },
-        {
-          "key": "E",
-          "text": "Sebagian pegawai di ruangan A tidak mematuhi pedoman statistik",
-          "score": 0
-        }
+        { "key": "A", "text": "Semua pegawai di ruangan A memahami standar kualitas data.", "score": 0 },
+        { "key": "B", "text": "Semua pegawai di ruangan A bukan analis data ahli.", "score": 0 },
+        { "key": "C", "text": "Sebagian pegawai di ruangan A memahami standar kualitas data.", "score": 5 },
+        { "key": "D", "text": "Tidak ada pegawai di ruangan A yang memahami standar kualitas data.", "score": 0 },
+        { "key": "E", "text": "Sebagian pegawai di ruangan A tidak mematuhi pedoman statistik.", "score": 0 }
       ],
       "correct_answer": "C",
-      "explanation": "Premis 1: Semua analis data ahli (A) -> memahami standar kualitas data (B).\nPremis 2: Sebagian pegawai ruangan A (C) adalah analis data ahli (A).\nKesimpulan: Sebagian pegawai di ruangan A memahami standar kualitas data.",
+      "explanation": "Premis 1: Semua analis data ahli (A) → memahami standar kualitas data (B).\nPremis 2: Sebagian pegawai ruangan A (C) adalah analis data ahli (A).\nKesimpulan sah: Sebagian pegawai di ruangan A memahami standar kualitas data.",
       "difficulty": "medium"
+    },
+    {
+      "id": "tiu-sil-002",
+      "question": "Jika seorang ASN lulus uji kompetensi teknis, maka ia berhak menerima tunjangan fungsional atau penugasan sebagai ketua tim.\nBudi adalah seorang ASN yang tidak berhak menerima tunjangan fungsional maupun penugasan sebagai ketua tim.\n\nKesimpulan yang paling sah adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Budi belum mengikuti uji kompetensi teknis sama sekali.", "score": 0 },
+        { "key": "B", "text": "Budi tidak lulus uji kompetensi teknis.", "score": 5 },
+        { "key": "C", "text": "Budi lulus uji kompetensi teknis tetapi menolak tunjangan.", "score": 0 },
+        { "key": "D", "text": "Sebagian ASN lain juga tidak lulus uji kompetensi teknis.", "score": 0 },
+        { "key": "E", "text": "Tidak dapat disimpulkan status kelulusan Budi.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Gunakan modus tollens: p → (q ∨ r). Fakta: ¬q ∧ ¬r ≡ ¬(q ∨ r). Maka kesimpulannya ¬p, yaitu Budi tidak lulus uji kompetensi teknis.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-sil-003",
+      "question": "Semua peserta pelatihan wajib mengumpulkan portofolio akhir.\nSebagian peserta pelatihan berasal dari formasi Statistisi.\n\nSimpulan yang pasti benar adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Semua peserta yang berasal dari formasi Statistisi tidak wajib mengumpulkan portofolio akhir.", "score": 0 },
+        { "key": "B", "text": "Semua peserta yang mengumpulkan portofolio akhir berasal dari formasi Statistisi.", "score": 0 },
+        { "key": "C", "text": "Sebagian peserta pelatihan yang berasal dari formasi Statistisi wajib mengumpulkan portofolio akhir.", "score": 5 },
+        { "key": "D", "text": "Hanya peserta dari formasi Statistisi yang wajib mengumpulkan portofolio akhir.", "score": 0 },
+        { "key": "E", "text": "Sebagian peserta pelatihan tidak wajib mengumpulkan portofolio akhir.", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Karena SEMUA peserta pelatihan wajib mengumpulkan portofolio akhir, maka kelompok mana pun yang menjadi bagian dari peserta pelatihan—termasuk sebagian yang berasal dari formasi Statistisi—pasti wajib mengumpulkan portofolio akhir.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-sil-004",
+      "question": "Jika sistem server utama mengalami pemeliharaan, maka akses portal pendaftaran ditutup sementara.\nJika akses portal pendaftaran ditutup sementara, maka seluruh calon peserta wajib menunggu pengumuman resmi.\nSaat ini, tidak ada calon peserta yang wajib menunggu pengumuman resmi.\n\nKesimpulan yang tepat adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Sistem server utama sedang mengalami pemeliharaan.", "score": 0 },
+        { "key": "B", "text": "Akses portal pendaftaran tetap ditutup sementara.", "score": 0 },
+        { "key": "C", "text": "Sistem server utama tidak sedang mengalami pemeliharaan.", "score": 5 },
+        { "key": "D", "text": "Sebagian calon peserta tetap harus menunggu pengumuman resmi.", "score": 0 },
+        { "key": "E", "text": "Portal pendaftaran sedang mengalami kerusakan jaringan.", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Silogisme hipotetis: p → q dan q → r menghasilkan p → r. Fakta ¬r (tidak ada calon peserta yang wajib menunggu pengumuman resmi), maka dengan modus tollens diperoleh ¬p: sistem server utama tidak sedang mengalami pemeliharaan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-sil-005",
+      "question": "Semua dokumen yang terverifikasi telah diberi kode batang.\nTidak ada dokumen rahasia yang diberi kode batang.\n\nKesimpulan yang sah dari kedua pernyataan di atas adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Sebagian dokumen rahasia sudah terverifikasi.", "score": 0 },
+        { "key": "B", "text": "Tidak ada dokumen rahasia yang merupakan dokumen terverifikasi.", "score": 5 },
+        { "key": "C", "text": "Semua dokumen yang diberi kode batang adalah dokumen rahasia.", "score": 0 },
+        { "key": "D", "text": "Sebagian dokumen yang tidak diberi kode batang adalah dokumen terverifikasi.", "score": 0 },
+        { "key": "E", "text": "Semua dokumen rahasia disimpan tanpa verifikasi lebih lanjut.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Premis 1: Terverifikasi → Kode batang. Kontraposisinya: Tidak berkode batang → Tidak terverifikasi. Karena semua dokumen rahasia tidak diberi kode batang, maka tidak ada dokumen rahasia yang terverifikasi (B).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-sil-006",
+      "question": "Pernyataan: 'Jika kualitas sinyal stabil dan perangkat terkalibrasi, maka pengumpulan data lapangan berjalan tepat waktu.'\nManakah pernyataan berikut yang setara (ekuivalen) secara logika dengan pernyataan di atas?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Jika pengumpulan data lapangan berjalan tepat waktu, maka sinyal stabil dan perangkat terkalibrasi.", "score": 0 },
+        { "key": "B", "text": "Jika pengumpulan data lapangan tidak berjalan tepat waktu, maka kualitas sinyal tidak stabil atau perangkat tidak terkalibrasi.", "score": 5 },
+        { "key": "C", "text": "Jika pengumpulan data lapangan tidak berjalan tepat waktu, maka sinyal tidak stabil dan perangkat tidak terkalibrasi.", "score": 0 },
+        { "key": "D", "text": "Kualitas sinyal tidak stabil dan pengumpulan data berjalan tepat waktu.", "score": 0 },
+        { "key": "E", "text": "Jika perangkat terkalibrasi, maka sinyal pasti tidak stabil.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Implikasi (p ∧ q) → r ekuivalen dengan kontraposisinya: ¬r → ¬(p ∧ q). Berdasarkan Hukum De Morgan, ¬(p ∧ q) ≡ ¬p ∨ ¬q. Jadi ekuivalennya adalah: Jika pengumpulan data tidak tepat waktu, maka sinyal tidak stabil ATAU perangkat tidak terkalibrasi (B).",
+      "difficulty": "hard"
+    },
+    {
+      "id": "tiu-sil-007",
+      "question": "Setiap pelamar yang memilih formasi daerah terpencil mendapatkan tambahan nilai afirmasi.\nSebagian pelamar gelombang pertama tidak mendapatkan tambahan nilai afirmasi.\n\nKesimpulan yang tepat adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Semua pelamar gelombang pertama tidak memilih formasi daerah terpencil.", "score": 0 },
+        { "key": "B", "text": "Sebagian pelamar gelombang pertama memilih formasi daerah terpencil.", "score": 0 },
+        { "key": "C", "text": "Sebagian pelamar gelombang pertama tidak memilih formasi daerah terpencil.", "score": 5 },
+        { "key": "D", "text": "Tidak ada pelamar yang memilih formasi daerah terpencil pada gelombang pertama.", "score": 0 },
+        { "key": "E", "text": "Pelamar daerah terpencil hanya dibuka pada gelombang kedua.", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Kontraposisi premis 1: Tidak mendapat afirmasi → Tidak memilih formasi daerah terpencil. Karena sebagian pelamar gelombang pertama tidak mendapat afirmasi, maka sebagian pelamar gelombang pertama pasti tidak memilih formasi daerah terpencil (C).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-sil-008",
+      "question": "Pada hari kerja, pegawai bagian pengawasan datang ke kantor atau melakukan inspeksi lapangan.\nHari ini adalah hari kerja, dan Rina sebagai pegawai bagian pengawasan tidak datang ke kantor.\n\nKesimpulan yang paling tepat adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Rina sedang mengambil cuti tahunan.", "score": 0 },
+        { "key": "B", "text": "Rina melakukan inspeksi lapangan.", "score": 5 },
+        { "key": "C", "text": "Rina bekerja dari rumah untuk menyusun laporan.", "score": 0 },
+        { "key": "D", "text": "Seluruh pegawai bagian pengawasan sedang inspeksi lapangan.", "score": 0 },
+        { "key": "E", "text": "Hari ini kantor sedang libur operasional.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Ini adalah silogisme disjungtif (p ∨ q). Diketahui hari kerja dan ¬p (tidak datang ke kantor), maka q pasti benar: Rina melakukan inspeksi lapangan.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-sil-009",
+      "question": "Semua buku referensi resmi di perpustakaan ini diterbitkan oleh lembaga negara.\nSebagian buku di rak nomor 3 adalah buku referensi resmi di perpustakaan ini.\n\nKesimpulan yang pasti benar adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Semua buku di rak nomor 3 diterbitkan oleh lembaga negara.", "score": 0 },
+        { "key": "B", "text": "Sebagian buku yang diterbitkan oleh lembaga negara pasti tidak berada di rak nomor 3.", "score": 0 },
+        { "key": "C", "text": "Sebagian buku di rak nomor 3 diterbitkan oleh lembaga negara.", "score": 5 },
+        { "key": "D", "text": "Semua buku di perpustakaan ini diterbitkan oleh lembaga negara.", "score": 0 },
+        { "key": "E", "text": "Tidak ada buku di rak nomor 3 yang diterbitkan oleh penerbit swasta.", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Sebagian isi rak nomor 3 ⊂ buku referensi resmi ⊂ terbitan lembaga negara. Oleh karena itu, sebagian buku di rak nomor 3 pasti diterbitkan oleh lembaga negara (C).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-sil-010",
+      "question": "Jika anggaran riset disetujui sebelum bulan April, maka survei lapangan dimulai pada bulan Mei.\nJika survei lapangan dimulai pada bulan Mei, maka publikasi data awal terbit di triwulan ketiga.\nFaktanya, publikasi data awal belum terbit di triwulan ketiga, atau tim analis kekurangan tenaga pencacah.\nManakah kesimpulan yang dapat diambil jika diketahui tim analis tidak kekurangan tenaga pencacah?",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Anggaran riset tidak disetujui sebelum bulan April.", "score": 5 },
+        { "key": "B", "text": "Survei lapangan pasti sudah selesai pada bulan April.", "score": 0 },
+        { "key": "C", "text": "Anggaran riset disetujui tepat pada bulan Mei.", "score": 0 },
+        { "key": "D", "text": "Publikasi data awal sudah terbit di triwulan ketiga.", "score": 0 },
+        { "key": "E", "text": "Tim analis sengaja menunda publikasi data awal.", "score": 0 }
+      ],
+      "correct_answer": "A",
+      "explanation": "Karena tim analis tidak kekurangan tenaga pencacah, dari premis disjungsi disimpulkan: publikasi data awal belum terbit di triwulan ketiga (¬r). Dengan rantai implikasi (p → q → r) dan modus tollens dari ¬r, diperoleh ¬q lalu ¬p: anggaran riset tidak disetujui sebelum bulan April.",
+      "difficulty": "hard"
+    },
+    {
+      "id": "tiu-sil-011",
+      "question": "Tidak ada mahasiswa penerima beasiswa penuh yang diperbolehkan menunda pelaporan IPK.\nSebagian anggota klub debat adalah mahasiswa penerima beasiswa penuh.\n\nSimpulan yang tepat adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Semua anggota klub debat dilarang menunda pelaporan IPK.", "score": 0 },
+        { "key": "B", "text": "Sebagian anggota klub debat tidak diperbolehkan menunda pelaporan IPK.", "score": 5 },
+        { "key": "C", "text": "Semua mahasiswa yang melaporkan IPK tepat waktu adalah anggota klub debat.", "score": 0 },
+        { "key": "D", "text": "Sebagian mahasiswa penerima beasiswa penuh menunda pelaporan IPK.", "score": 0 },
+        { "key": "E", "text": "Tidak ada anggota klub debat yang menerima beasiswa penuh.", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Sebagian anggota klub debat adalah penerima beasiswa penuh, dan seluruh penerima beasiswa penuh tidak boleh menunda pelaporan IPK. Maka sebagian anggota klub debat tersebut tidak diperbolehkan menunda pelaporan IPK (B).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-sil-012",
+      "question": "Negasi (ingkaran) yang benar dari pernyataan: 'Semua modul aplikasi SPBE terenkripsi dan beberapa pengguna memiliki akses admin' adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Tidak ada modul aplikasi SPBE yang terenkripsi dan semua pengguna memiliki akses admin.", "score": 0 },
+        { "key": "B", "text": "Beberapa modul aplikasi SPBE tidak terenkripsi dan semua pengguna tidak memiliki akses admin.", "score": 0 },
+        { "key": "C", "text": "Beberapa modul aplikasi SPBE tidak terenkripsi atau tidak ada pengguna yang memiliki akses admin.", "score": 5 },
+        { "key": "D", "text": "Semua modul aplikasi SPBE tidak terenkripsi atau beberapa pengguna memiliki akses admin.", "score": 0 },
+        { "key": "E", "text": "Beberapa modul aplikasi SPBE terenkripsi atau semua pengguna memiliki akses admin.", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Ingkaran dari (∀x P(x)) ∧ (∃y Q(y)) adalah ¬(∀x P(x)) ∨ ¬(∃y Q(y)) ≡ (∃x ¬P(x)) ∨ (∀y ¬Q(y)). Jadi negasinya: Beberapa modul aplikasi SPBE tidak terenkripsi ATAU tidak ada pengguna yang memiliki akses admin (C).",
+      "difficulty": "hard"
     }
   ]
 }

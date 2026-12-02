@@ -82,7 +82,7 @@ export function generateAdaptiveStudyPlan2(
 
   // 2. Determine top focus subtopics
   const tiuWeak = intel.topWeakSubtopics.find((s) => s.category === 'TIU')?.name || 'Numerik & Penalaran';
-  const twkWeak = intel.topWeakSubtopics.find((s) => s.category === 'TWK')?.name || 'Pilar Negara';
+  const twkWeak = intel.topWeakSubtopics.find((s) => s.category === 'TWK')?.name || 'Empat Konsensus Kebangsaan';
   const tkpWeak = intel.topWeakSubtopics.find((s) => s.category === 'TKP')?.name || 'Jejaring Kerja & Profesionalisme';
 
   // 3. Construct 7-Day Schedule

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 454" width="760" height="454" role="img" aria-label="tiu-mat-001">
+  <rect x="0" y="0" width="760" height="454" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="380" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0F172A">Lengkapi Kotak Matriks 2×2 yang Kosong (?)</text><rect x="262" y="34" width="112" height="112" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/><polygon points="343.2,64.8 343.2,115.2 292.8,115.2 292.8,64.8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/><g transform="translate(318,90) rotate(0)">
+    <line x1="0" y1="17.6" x2="0" y2="-17.6" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="0,-23.04 -8.96,-8 8.96,-8" fill="#0F172A"/>
+  </g><rect x="386" y="34" width="112" height="112" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/><polygon points="467.2,64.8 467.2,115.2 416.8,115.2 416.8,64.8" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/><g transform="translate(442,90) rotate(90)">
+    <line x1="0" y1="17.6" x2="0" y2="-17.6" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="0,-23.04 -8.96,-8 8.96,-8" fill="#0F172A"/>
+  </g><rect x="262" y="158" width="112" height="112" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/><circle cx="318" cy="214" r="34" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/><g transform="translate(318,214) rotate(90)">
+    <line x1="0" y1="17.6" x2="0" y2="-17.6" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="0,-23.04 -8.96,-8 8.96,-8" fill="#0F172A"/>
+  </g><rect x="386" y="158" width="112" height="112" rx="12" fill="#EFF6FF" stroke="#1F84E0" stroke-width="2.5" stroke-dasharray="6 4"/><text x="442" y="226" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" fill="#1F84E0">?</text><line x1="36" y1="280" x2="724" y2="280" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="6 5"/><text x="380" y="298" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#64748B">PILIHAN JAWABAN</text><rect x="34" y="310" width="124" height="124" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/><polygon points="121.2,336.8 121.2,387.2 70.8,387.2 70.8,336.8" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/><g transform="translate(96,362) rotate(180)">
+    <line x1="0" y1="17.6" x2="0" y2="-17.6" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="0,-23.04 -8.96,-8 8.96,-8" fill="#0F172A"/>
+  </g><rect x="78" y="406" width="36" height="22" rx="6" fill="#E2E8F0"/><text x="96" y="422" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0F172A">A</text><rect x="176" y="310" width="124" height="124" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/><circle cx="238" cy="362" r="34" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.5"/><g transform="translate(238,362) rotate(270)">
+    <line x1="0" y1="17.6" x2="0" y2="-17.6" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="0,-23.04 -8.96,-8 8.96,-8" fill="#0F172A"/>
+  </g><rect x="220" y="406" width="36" height="22" rx="6" fill="#E2E8F0"/><text x="238" y="422" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0F172A">B</text><rect x="318" y="310" width="124" height="124" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/><circle cx="380" cy="362" r="34" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.5"/><g transform="translate(380,362) rotate(180)">
+    <line x1="0" y1="17.6" x2="0" y2="-17.6" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="0,-23.04 -8.96,-8 8.96,-8" fill="#0F172A"/>
+  </g><rect x="362" y="406" width="36" height="22" rx="6" fill="#E2E8F0"/><text x="380" y="422" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0F172A">C</text><rect x="460" y="310" width="124" height="124" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/><circle cx="522" cy="362" r="34" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/><g transform="translate(522,362) rotate(180)">
+    <line x1="0" y1="17.6" x2="0" y2="-17.6" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="0,-23.04 -8.96,-8 8.96,-8" fill="#0F172A"/>
+  </g><rect x="504" y="406" width="36" height="22" rx="6" fill="#E2E8F0"/><text x="522" y="422" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0F172A">D</text><rect x="602" y="310" width="124" height="124" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/><circle cx="664" cy="362" r="34" fill="#DBEAFE" stroke="#0F172A" stroke-width="2.5"/><g transform="translate(664,362) rotate(0)">
+    <line x1="0" y1="17.6" x2="0" y2="-17.6" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="0,-23.04 -8.96,-8 8.96,-8" fill="#0F172A"/>
+  </g><rect x="646" y="406" width="36" height="22" rx="6" fill="#E2E8F0"/><text x="664" y="422" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0F172A">E</text>
+</svg>

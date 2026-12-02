@@ -1017,6 +1017,181 @@
       "correct_answer": "C",
       "explanation": "Prinsip kebhinekaan konvergen mengedepankan pendekatan dialogis dan musyawarah untuk mencari titik temu dan keselarasan nilai agama dan Pancasila.",
       "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-030",
+      "question": "Di sebuah wilayah perbatasan yang berhadapan langsung dengan negara tetangga, warga lebih sering berbelanja menggunakan mata uang asing karena minimnya infrastruktur perbankan nasional dan jalur distribusi barang domestik. Langkah strategis pemerintah yang paling mencerminkan penguatan nasionalisme ekonomi adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menghukum warga perbatasan yang memegang mata uang asing tanpa menyediakan pasokan barang kebutuhan.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Menutup seluruh pos lintas batas negara secara permanen selama lima tahun penuh.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Membangun akses distribusi barang pokok dalam negeri serta layanan penukaran dan perbankan Rupiah secara merata di kawasan perbatasan.",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Mengizinkan penggunaan mata uang asing sebagai alat pembayaran sah nasional khusus di kecamatan perbatasan.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Memindahkan seluruh penduduk kecamatan perbatasan ke ibu kota provinsi agar tidak berinteraksi dengan negara tetangga.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Nasionalisme bukan sekadar retorika atau sanksi represif (A/B), melainkan menghadirkan kedaulatan negara secara nyata melalui pemenuhan kebutuhan dasar warga dan akses layanan mata uang Rupiah (C), sehingga rasa memiliki terhadap NKRI menguat.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "twk-nas-031",
+      "question": "Saat terjadi bencana alam di Provinsi X, muncul narasi di media sosial yang membandingkan alokasi bantuan antarwilayah untuk memicu sentimen kedaerahan dan mempertanyakan keadilan pemerintah pusat. Sikap warga negara yang mencerminkan nasionalisme dewasa di era digital adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyebarkan ulang narasi tersebut agar pemerintah pusat merasa tertekan secara politis.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Memblokir seluruh berita terkait bencana dari provinsi lain agar fokus pada daerah sendiri saja.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Memeriksa data resmi penyaluran bantuan, mengedepankan solidaritas kemanusiaan lintas daerah, dan meluruskan informasi berbasis fakta.",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Menyerang pengguna media sosial dari daerah terdampak dengan komentar provokatif demi membela instansi.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Menghapus aplikasi media sosial dan menolak ikut serta dalam aksi solidaritas kemanusiaan apa pun.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Nasionalisme modern menuntut kewarasan publik menjaga persatuan di tengah hoaks/sentimen primordial: memverifikasi data resmi, menjaga empati lintas daerah, dan meredam provokasi secara faktual (C).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "twk-nas-032",
+      "question": "Pemerintah daerah mewajibkan pengadaan seragam dinas harian menggunakan produk tenun UMKM lokal, sementara sebagian pegawai mengeluh karena harganya sedikit lebih tinggi dibanding produk impor pabrikan massal. Alasan kebangsaan terkuat di balik kebijakan tersebut adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Mendukung kemandirian ekonomi rakyat, melestarikan warisan budaya lokal, dan memutar nilai tambah ekonomi di dalam negeri.",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Menghambat hubungan diplomatik dan perdagangan bebas dengan negara eksportir tekstil.",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Memastikan seluruh pegawai negeri memiliki selera busana yang seragam tanpa memperhatikan kenyamanan kerja.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Menghapus kewajiban membayar pajak bagi seluruh penenun tradisional di daerah.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Menggantikan fungsi ekspor nasional dengan konsumsi internal pegawai negeri saja.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Semangat nasionalisme dalam kebijakan publik mencakup keberpihakan pada produk dalam negeri (bangga buatan Indonesia) guna memberdayakan UMKM, melestarikan budaya, dan memperkuat ketahanan ekonomi nasional (A).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "twk-nas-033",
+      "question": "Dalam peristiwa Sumpah Pemuda 1928, para pemuda dari beragam organisasi kedaerahan seperti Jong Java, Jong Sumatranen Bond, dan Jong Celebes bersepakat mengikrarkan satu tanah air, satu bangsa, dan satu bahasa persatuan. Makna paling relevan dari peristiwa tersebut bagi ASN muda masa kini adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Menghapus seluruh bahasa dan adat daerah agar setiap provinsi memiliki budaya yang identik.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Menempatkan kepentingan persatuan bangsa dan pelayanan publik lintas golongan di atas ego sektoral maupun identitas kedaerahan.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Membatasi penempatan ASN hanya di kabupaten kelahiran masing-masing agar mudah beradaptasi.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Melarang pembentukan paguyuban seni budaya daerah di lingkungan kampus maupun kantor.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Mengutamakan penggunaan bahasa asing dalam rapat resmi agar terlihat lebih modern.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Sumpah Pemuda tidak meniadakan keragaman budaya lokal (A/D salah), melainkan menyatukan keberagaman menjadi kekuatan nasional di atas ego kedaerahan/sektoral. Bagi ASN, hal itu berarti siap melayani seluruh wilayah NKRI tanpa diskriminasi.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "twk-nas-034",
+      "question": "Sebuah perusahaan rintisan lokal mengembangkan sistem peta digital kebencanaan nasional, namun kalah populer dibanding aplikasi asing karena tampilan awalnya belum sempurna. Dukungan nyata yang mencerminkan nasionalisme produktif dari instansi pemerintah adalah...",
+      "image_url": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Memaksa masyarakat menghapus aplikasi asing dari ponsel masing-masing lewat surat edaran.",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Membuka ruang kolaborasi riset, berbagi data geospasial terbuka yang terverifikasi, serta memberi umpan balik konstruktif bagi pengembang lokal.",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Membeli seluruh saham perusahaan tersebut dengan harga di bawah nilai pasar agar langsung dimiliki negara.",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Mengabaikan produk lokal sepenuhnya hingga mencapai standar perusahaan teknologi global.",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Mengganti nama produk menjadi istilah berbahasa Inggris agar terlihat kompetitif.",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Nasionalisme di bidang teknologi menuntut ekosistem pembinaan yang kolaboratif dan berkualitas (B), bukan proteksionisme memaksa (A) ataupun sikap apatis terhadap karya anak bangsa (D).",
+      "difficulty": "medium"
     }
   ]
 }

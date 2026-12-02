@@ -1,0 +1,287 @@
+{
+  "exam_type": "SKD",
+  "category": "TIU",
+  "sub_topic": "figural_analogi",
+  "questions": [
+    {
+      "id": "tiu-ana-001",
+      "question": "Carilah gambar pengganti tanda (?) yang memiliki analogi transformasi setara dengan pasangan pertama.",
+      "image_url": "/figural/analogi-01.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pada pasangan pertama, gambar diputar +90° searah jarum jam dan warna bangun utama berubah dari putih menjadi biru muda. Terapkan aturan yang sama ke gambar ketiga (lingkaran putih dengan panah menghadap kanan 90°): diputar +90° menjadi menghadap bawah (180°) dan lingkaran menjadi biru muda. Jawaban yang tepat adalah B.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ana-002",
+      "question": "Tentukan gambar yang memiliki hubungan analogi setara dengan pasangan pertama pada ilustrasi berikut.",
+      "image_url": "/figural/analogi-02.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Transformasi dari gambar 1 ke gambar 2 adalah pertukaran posisi & ukuran antara bangun luar dan bangun dalam: bangun luar yang besar masuk ke dalam menjadi kecil, dan bangun dalam yang kecil keluar menjadi bangun luar yang besar (keduanya tetap mempertahankan warna masing-masing). Pada pasangan kedua, Persegi Putih (luar) dengan Bintang Biru (dalam) berubah menjadi Bintang Putih/Biru? Warna bangun tetap melekat: Bintang tetap Biru di luar dan Persegi tetap Putih di dalam (D).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "tiu-ana-003",
+      "question": "Amati pasangan gambar pertama lalu terapkan transformasi analogis yang sama untuk menentukan gambar (?).",
+      "image_url": "/figural/analogi-03.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Dari gambar 1 ke gambar 2 terjadi pencerminan horizontal (kiri ↔ kanan) dan jumlah lingkaran kecil di dalam dilipatgandakan dari 1 menjadi 2 (warna biru menjadi hitam). Pada gambar 3, bendera mengarah ke kiri dengan 1 titik di atas; setelah dicerminkan menghadap kanan dengan 2 titik di dalam, hasilnya adalah gambar A.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ana-004",
+      "question": "Berdasarkan pola analogi pasangan kiri, gambar manakah yang paling tepat untuk posisi (?)?",
+      "image_url": "/figural/analogi-04.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 5
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Dari gambar 1 ke gambar 2, jumlah sisi poligon bertambah 1 (Segitiga 3 sisi → Persegi 4 sisi) sekaligus garis luar yang putus-putus menghilang menjadi garis utuh berwarna biru. Pada gambar 3 terdapat Persegi (4 sisi) dengan garis tepi putus-putus? Wait: pada gambar 3 ada Segiempat (4 sisi) garis luar tambahan lingkaran putus-putus, maka setelah ditambah 1 sisi menjadi Segilima (5 sisi) utuh berwarna biru muda tanpa lingkaran putus-putus luar, yaitu gambar C.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ana-005",
+      "question": "Carilah gambar (?) yang memiliki pola perubahan analogi yang sama seperti pasangan pertama.",
+      "image_url": "/figural/analogi-05.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 5
+        }
+      ],
+      "correct_answer": "E",
+      "explanation": "Pada pasangan pertama, gambar dicerminkan secara vertikal (atas ↔ bawah) dan segitiga putih di dalamnya berubah menjadi biru solid. Pada gambar 3, lengkungan berada di atas dan segitiga kecil menghadap ke bawah; setelah dicerminkan vertikal, lengkungan pindah ke bawah dan segitiga menghadap ke atas dengan warna biru solid, yaitu E.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ana-006",
+      "question": "Perhatikan hubungan antar gambar pada pasangan pertama, lalu tentukan gambar yang tepat untuk (?)!",
+      "image_url": "/figural/analogi-06.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 5
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Satu bangun utuh dipecah menjadi dua bagian yang bergeser menjauh secara simetris (kiri & kanan), di mana belahan kiri berubah warna menjadi biru sedangkan belahan kanan tetap putih. Pada gambar 3 terdapat Belah Ketupat utuh terbelah garis vertikal; setelah dipisah dengan aturan yang sama, belahan segitiga kiri menjadi biru dan belahan kanan tetap putih (B).",
+      "difficulty": "medium"
+    },
+    {
+      "id": "tiu-ana-007",
+      "question": "Tentukan gambar pengganti (?) dengan menerapkan analogi pola garis dan rotasi yang sama pada pasangan pertama.",
+      "image_url": "/figural/analogi-07.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 0
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 5
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Pada pasangan pertama, gambar mengalami: (1) pemutaran +180°, (2) tanda garis diagonal berubah menjadi silang (+) di tengah bangun, dan (3) titik hitam berpindah dari dalam ke sudut kanan atas luar. Terapkan aturan yang sama ke Segitiga pada gambar ketiga (menghadap atas dengan 1 garis vertikal & titik di dalam): diputar 180° menjadi Segitiga menghadap bawah, berisi tanda silang (+), dan titik hitam berpindah ke sudut kanan atas luar (D).",
+      "difficulty": "hard"
+    },
+    {
+      "id": "tiu-ana-008",
+      "question": "Amati perubahan arah jarum dan warna lingkaran pada pasangan pertama, lalu tentukan pasangan untuk gambar ketiga (?).",
+      "image_url": "/figural/analogi-08.svg",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gambar A",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Gambar B",
+          "score": 0
+        },
+        {
+          "key": "C",
+          "text": "Gambar C",
+          "score": 0
+        },
+        {
+          "key": "D",
+          "text": "Gambar D",
+          "score": 0
+        },
+        {
+          "key": "E",
+          "text": "Gambar E",
+          "score": 0
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Dari gambar 1 ke gambar 2, lingkaran luar berubah dari Putih menjadi Biru Muda, jumlah titik kecil di bagian bawah bertambah dari 1 menjadi 3, dan arah panah berbalik 180° (Atas → Bawah). Terapkan hal yang sama pada gambar 3 (Segienam Putih, 1 titik, panah menghadap Kanan 90°): berubah menjadi Segienam Biru Muda, 3 titik, dan panah berbalik 180° menghadap Kiri (270°), yaitu gambar A.",
+      "difficulty": "medium"
+    }
+  ]
+}
