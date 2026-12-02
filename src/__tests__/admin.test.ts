@@ -8,7 +8,9 @@ import {
   getAdminAuditLogs,
   getAdminItemAnalysis,
   getAppSettings,
+  getBundledAdminPackages,
   getDynamicFormations,
+  getQuestionPackages,
   getSuspiciousLeaderboardEntries,
   importAdminSnapshot,
   logAdminAction,
@@ -18,6 +20,7 @@ import {
   saveAppSettings,
   saveFormation,
   submitQuestionReport,
+  syncLocalBankToCloud,
   updateQuestionReportStatus,
   getAllQuestionReports,
 } from '../lib/backend';
@@ -206,5 +209,22 @@ describe('Admin Command Center & Platform Config Suite', () => {
 
     const restoreRes = await importAdminSnapshot(snap);
     expect(restoreRes.formationsRestored).toBeGreaterThanOrEqual(5);
+  });
+
+  it('syncs all 3 curated SKD 2026 packages plus SKB BPS idempotently via syncLocalBankToCloud', async () => {
+    seedVerifiedAdminSession();
+    const bundled = getBundledAdminPackages();
+    expect(bundled.length).toBe(4);
+
+    const first = await syncLocalBankToCloud();
+    expect(first.importedPackages).toBe(4);
+    expect(first.importedQuestions).toBe(390);
+
+    const stored = await getQuestionPackages();
+    expect(stored.length).toBe(4);
+
+    const second = await syncLocalBankToCloud();
+    expect(second.importedPackages).toBe(0);
+    expect(second.importedQuestions).toBe(0);
   });
 });

@@ -17,7 +17,11 @@ import {
   StorageAssetItem,
   UserProfile,
 } from '../../types';
-import { getAllLocalQuestions, generateRandomTryoutPackage } from '../localQuestionBank';
+import {
+  getAllLocalQuestions,
+  getCuratedSkdTryoutPackages,
+  generateRandomTryoutPackage,
+} from '../localQuestionBank';
 import { auditQuestionPackageQuality, validateLatexSyntax } from '../questionQuality';
 import { supabase, supabaseConfig, isSupabaseReady } from '../supabase';
 import { getCurrentUser, isVerifiedAdmin } from './auth';
@@ -376,15 +380,52 @@ export async function runBackendHealthCheck(): Promise<BackendHealthStatus> {
   };
 }
 
+export function getBundledAdminPackages(): QuestionPackage[] {
+  return [
+    ...getCuratedSkdTryoutPackages(),
+    generateRandomTryoutPackage('SKB', { formationId: 'statistisi_bps' }),
+  ];
+}
+
+export async function syncSinglePackageToCloud(
+  pkg: QuestionPackage
+): Promise<{ imported: boolean; questionsCount: number }> {
+  assertVerifiedAdmin();
+  const existing = await getQuestionPackages();
+  const existingTitles = new Set(existing.map((p) => p.title.toLowerCase()));
+  const qs = pkg.questions || [];
+
+  if (qs.length === 0 || existingTitles.has(pkg.title.toLowerCase())) {
+    return { imported: false, questionsCount: 0 };
+  }
+
+  const { id: _id, questions: _qs, ...meta } = pkg;
+  await saveQuestionPackageWithQuestions(
+    {
+      ...meta,
+      is_public: true,
+      status: 'PUBLISHED',
+    },
+    qs.map(({ id: _qid, package_id: _pid, ...rest }) => rest)
+  );
+
+  await logAdminAction(
+    'SYNC_SINGLE_PACKAGE',
+    `Menyinkronkan paket "${pkg.title}" ke cloud (${qs.length} soal)`,
+    'question_packages',
+    undefined,
+    { title: pkg.title, questionsCount: qs.length }
+  );
+
+  return { imported: true, questionsCount: qs.length };
+}
+
 export async function syncLocalBankToCloud(): Promise<{ importedPackages: number; importedQuestions: number }> {
   assertVerifiedAdmin();
   const existing = await getQuestionPackages();
   const existingTitles = new Set(existing.map((p) => p.title.toLowerCase()));
 
-  const candidates = [
-    generateRandomTryoutPackage('SKD'),
-    generateRandomTryoutPackage('SKB', { formationId: 'statistisi_bps' }),
-  ];
+  const candidates = getBundledAdminPackages();
 
   let importedPackages = 0;
   let importedQuestions = 0;
@@ -402,13 +443,14 @@ export async function syncLocalBankToCloud(): Promise<{ importedPackages: number
       },
       qs.map(({ id: _qid, package_id: _pid, ...rest }) => rest)
     );
+    existingTitles.add(pkg.title.toLowerCase());
     importedPackages += 1;
     importedQuestions += qs.length;
   }
 
   await logAdminAction(
     'SYNC_LOCAL_BANK',
-    `Sinkronisasi bank lokal ke cloud (${importedPackages} paket, ${importedQuestions} soal)`,
+    `Sinkronisasi bank lokal 2026 ke cloud (${importedPackages} paket, ${importedQuestions} soal)`,
     'question_packages',
     undefined,
     { importedPackages, importedQuestions }

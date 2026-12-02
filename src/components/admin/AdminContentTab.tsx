@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FlashcardDeck, QuestionPackage } from '../../types';
-import { DynamicSKBFormation } from '../../lib/backend';
+import { DynamicSKBFormation, getBundledAdminPackages } from '../../lib/backend';
 
 interface AdminContentTabProps {
   packages: QuestionPackage[];
@@ -9,6 +9,7 @@ interface AdminContentTabProps {
   decks: FlashcardDeck[];
   isSyncingBank: boolean;
   onSyncLocalBank: () => Promise<void>;
+  onSyncSingleBundledPackage: (pkg: QuestionPackage) => Promise<void>;
   onUpdatePackage: (pkgId: string, patch: Partial<QuestionPackage>) => Promise<void>;
   onDeletePackage: (pkgId: string) => Promise<void>;
   onDuplicatePackage: (pkg: QuestionPackage) => Promise<void>;
@@ -32,6 +33,7 @@ export const AdminContentTab: React.FC<AdminContentTabProps> = ({
   decks,
   isSyncingBank,
   onSyncLocalBank,
+  onSyncSingleBundledPackage,
   onUpdatePackage,
   onDeletePackage,
   onDuplicatePackage,
@@ -42,6 +44,14 @@ export const AdminContentTab: React.FC<AdminContentTabProps> = ({
   onDeleteDeck,
 }) => {
   const navigate = useNavigate();
+  const bundledPackages = useMemo(() => getBundledAdminPackages(), []);
+  const syncedTitleSet = useMemo(
+    () => new Set(packages.map((p) => p.title.toLowerCase())),
+    [packages]
+  );
+  const pendingBundledCount = bundledPackages.filter(
+    (bp) => !syncedTitleSet.has(bp.title.toLowerCase())
+  ).length;
 
   // Formation Editor State
   const [fId, setFId] = useState('');
@@ -107,10 +117,12 @@ export const AdminContentTab: React.FC<AdminContentTabProps> = ({
         <div>
           <h3 className="font-bold text-sm text-on-surface flex items-center gap-2">
             <span className="material-symbols-outlined text-sky-brand text-[18px]">cloud_sync</span>
-            <span>Sinkronisasi Bank Soal Lokal &amp; Import Cepat</span>
+            <span>Sinkronisasi 3 Paket SKD 2026 + SKB &amp; Import ZIP</span>
           </h3>
           <p className="text-xs text-secondary mt-1">
-            Dorong paket SKD &amp; SKB Statistisi Ahli Pertama BPS dari JSON lokal ke tabel publik Supabase dalam 1 klik.
+            {pendingBundledCount > 0
+              ? `${pendingBundledCount} dari ${bundledPackages.length} paket bawaan 2026 belum didorong ke tabel publik Supabase. Klik Sync untuk mengaktifkannya di daftar Manajemen Paket.`
+              : `Seluruh ${bundledPackages.length} paket resmi bawaan 2026 (Paket 1, Paket 2, Paket 3 SKD + SKB BPS) sudah tersinkron di cloud.`}
           </p>
         </div>
         <div className="flex flex-wrap gap-2 shrink-0">
@@ -121,16 +133,76 @@ export const AdminContentTab: React.FC<AdminContentTabProps> = ({
             className="btn-primary py-2 px-4 text-xs"
           >
             <span className="material-symbols-outlined text-[16px]">cloud_upload</span>
-            <span>{isSyncingBank ? 'Menyinkronkan...' : 'Sync Bank Lokal ke Cloud'}</span>
+            <span>
+              {isSyncingBank
+                ? 'Menyinkronkan...'
+                : pendingBundledCount > 0
+                ? `Sync ${pendingBundledCount} Paket ke Cloud`
+                : 'Semua Paket Tersinkron'}
+            </span>
           </button>
           <button
             type="button"
-            onClick={() => navigate('/import')}
+            onClick={() => navigate('/import?tab=zip')}
             className="btn-secondary py-2 px-3.5 text-xs"
           >
-            <span className="material-symbols-outlined text-[16px]">upload_file</span>
-            <span>Buka Import JSON/CSV</span>
+            <span className="material-symbols-outlined text-[16px]">folder_zip</span>
+            <span>Import ZIP + Copy Prompt AI</span>
           </button>
+        </div>
+      </div>
+
+      {/* Bundled Official 2026 Packages Status */}
+      <div className="card-academic p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-surface-border pb-3">
+          <div>
+            <h3 className="font-bold text-sm text-on-surface flex items-center gap-2">
+              <span className="material-symbols-outlined text-tkp text-[18px]">dataset</span>
+              <span>Paket Resmi Bawaan CPNS 2026 ({bundledPackages.length} Paket)</span>
+            </h3>
+            <p className="text-[11px] text-secondary mt-0.5">
+              Paket 1–3 SKD (masing-masing 110 soal) &amp; SKB Statistisi BPS (60 soal) langsung dari bank soal lokal. Dorong ke Cloud untuk diedit/diatur jadwalnya di tabel bawah.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {bundledPackages.map((bp) => {
+            const isSynced = syncedTitleSet.has(bp.title.toLowerCase());
+            return (
+              <div
+                key={bp.id}
+                className="p-3.5 rounded-xl bg-surface-container-low border border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+              >
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-bold text-on-surface">{bp.title}</span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        isSynced ? 'bg-tkp-soft text-tkp' : 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
+                      }`}
+                    >
+                      {isSynced ? 'Sudah di Cloud' : 'Belum di Cloud'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-secondary">
+                    {bp.category} · {bp.questions?.length ?? bp.total_questions} soal · {bp.time_limit_minutes} menit
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={isSyncingBank || isSynced}
+                  onClick={() => void onSyncSingleBundledPackage(bp)}
+                  className="btn-secondary py-1.5 px-3 text-[11px] shrink-0 disabled:opacity-50"
+                >
+                  <span className="material-symbols-outlined text-[15px]">
+                    {isSynced ? 'check_circle' : 'cloud_upload'}
+                  </span>
+                  <span>{isSynced ? 'Tersinkron' : 'Dorong ke Cloud'}</span>
+                </button>
+              </div>
+            );
+          })}
         </div>
       </div>
 

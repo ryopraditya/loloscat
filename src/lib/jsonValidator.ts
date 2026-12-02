@@ -49,6 +49,23 @@ export function validateQuestionsJSON(rawData: any, defaultSubtopic = 'Umum'): V
 
   questionsArray.forEach((item, idx) => {
     const qNum = typeof item.question_number === 'number' ? item.question_number : idx + 1;
+    const rawText = typeof item.text === 'string' && item.text.trim().length > 0
+      ? item.text
+      : typeof item.question === 'string'
+      ? item.question
+      : '';
+    const rawSubtopic =
+      typeof item.subtopic === 'string' && item.subtopic.trim()
+        ? item.subtopic.trim()
+        : typeof item.sub_topic === 'string' && item.sub_topic.trim()
+        ? item.sub_topic.trim()
+        : defaultSubtopic;
+    const rawDiscussion =
+      typeof item.discussion_text === 'string' && item.discussion_text.trim()
+        ? item.discussion_text
+        : typeof item.explanation === 'string'
+        ? item.explanation
+        : '';
 
     if (seenNumbers.has(qNum)) {
       warnings.push(`Nomor soal ${qNum} terdeteksi duplikat.`);
@@ -56,7 +73,7 @@ export function validateQuestionsJSON(rawData: any, defaultSubtopic = 'Umum'): V
       seenNumbers.add(qNum);
     }
 
-    if (!item.text || typeof item.text !== 'string' || item.text.trim().length === 0) {
+    if (!rawText || rawText.trim().length === 0) {
       errors.push(`Soal No. ${qNum}: Teks pertanyaan ('text') wajib diisi.`);
     }
 
@@ -99,14 +116,14 @@ export function validateQuestionsJSON(rawData: any, defaultSubtopic = 'Umum'): V
     validated.push({
       question_number: qNum,
       category,
-      subtopic: typeof item.subtopic === 'string' && item.subtopic.trim() ? item.subtopic.trim() : defaultSubtopic,
-      text: String(item.text || ''),
+      subtopic: rawSubtopic,
+      text: String(rawText || ''),
       image_url: item.image_url ? String(item.image_url) : null,
       options: Array.isArray(item.options) ? item.options : [],
       correct_answer: String(item.correct_answer || 'A'),
-      discussion_text: item.discussion_text ? String(item.discussion_text) : '',
+      discussion_text: String(rawDiscussion || ''),
       discussion_image_url: item.discussion_image_url ? String(item.discussion_image_url) : null,
-      tags: Array.isArray(item.tags) ? item.tags.map(String) : [category, defaultSubtopic],
+      tags: Array.isArray(item.tags) ? item.tags.map(String) : [category, rawSubtopic],
     });
   });
 
@@ -138,6 +155,9 @@ export interface JSONFileMetadata {
   allSubtopics: string[];
   /** All unique question categories found, e.g. ["TWK"] or ["TWK","TIU"] */
   allCategories: string[];
+  passingGradeTwk?: number;
+  passingGradeTiu?: number;
+  passingGradeTkp?: number;
 }
 
 export function extractJSONMetadata(rawData: any): JSONFileMetadata | null {
@@ -157,11 +177,14 @@ export function extractJSONMetadata(rawData: any): JSONFileMetadata | null {
     const cat = (typeof q.category === 'string' && q.category.trim())
       ? q.category.trim().toUpperCase()
       : 'TWK';
-    const sub = (typeof q.subtopic === 'string' && q.subtopic.trim())
-      ? q.subtopic.trim()
-      : 'Umum';
+    const rawSub =
+      typeof q.subtopic === 'string' && q.subtopic.trim()
+        ? q.subtopic.trim()
+        : typeof q.sub_topic === 'string' && q.sub_topic.trim()
+        ? q.sub_topic.trim()
+        : 'Umum';
     if (!groupMap[cat]) groupMap[cat] = {};
-    groupMap[cat][sub] = (groupMap[cat][sub] || 0) + 1;
+    groupMap[cat][rawSub] = (groupMap[cat][rawSub] || 0) + 1;
   });
 
   const subtopicGroups: JSONFileMetadata['subtopicGroups'] = [];
@@ -184,10 +207,15 @@ export function extractJSONMetadata(rawData: any): JSONFileMetadata | null {
       ? 'SKB'
       : 'SKD';
 
-  return {
-    packageTitle: typeof rawData.package_title === 'string' && rawData.package_title.trim()
+  const rawTitle =
+    typeof rawData.package_title === 'string' && rawData.package_title.trim()
       ? rawData.package_title.trim()
-      : `Paket Soal ${allCategories.join('/')} (${questionsArray.length} Soal)`,
+      : typeof rawData.title === 'string' && rawData.title.trim()
+      ? rawData.title.trim()
+      : '';
+
+  return {
+    packageTitle: rawTitle || `Paket Soal ${allCategories.join('/')} (${questionsArray.length} Soal)`,
     topLevelCategory,
     description: typeof rawData.description === 'string' && rawData.description.trim()
       ? rawData.description.trim()
@@ -199,5 +227,8 @@ export function extractJSONMetadata(rawData: any): JSONFileMetadata | null {
     subtopicGroups,
     allSubtopics: [...allSubtopicsSet],
     allCategories,
+    passingGradeTwk: typeof rawData.passing_grade_twk === 'number' ? rawData.passing_grade_twk : 65,
+    passingGradeTiu: typeof rawData.passing_grade_tiu === 'number' ? rawData.passing_grade_tiu : 80,
+    passingGradeTkp: typeof rawData.passing_grade_tkp === 'number' ? rawData.passing_grade_tkp : 166,
   };
 }

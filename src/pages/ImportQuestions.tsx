@@ -6,6 +6,13 @@ import { SANG_TUTOR_SYLLABUS, getAllSubChapters, SubChapter, getSubChapterTempla
 import { validateQuestionsJSON, extractJSONMetadata, JSONFileMetadata } from '../lib/jsonValidator';
 import { parseAndValidateCsv, generateCsvTemplate, CsvValidationError } from '../lib/csvImporter';
 import { auditQuestionPackageQuality } from '../lib/questionQuality';
+import {
+  AI_PROMPT_PRESETS,
+  AiPromptPresetId,
+  buildAiTryoutPrompt,
+  extractTryoutZip,
+  generateSampleTryoutZipBlob,
+} from '../lib/zipImporter';
 
 /* ─── Category badge colours ─── */
 const CAT_COLOUR: Record<string, string> = {
@@ -23,8 +30,25 @@ export const ImportQuestions: React.FC = () => {
   const location = useLocation();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Tab mode: JSON vs CSV
-  const [importFormat, setImportFormat] = useState<'JSON' | 'CSV'>('JSON');
+  // Tab mode: ZIP vs JSON vs CSV
+  const initialTabParam = new URLSearchParams(location.search).get('tab')?.toUpperCase();
+  const [importFormat, setImportFormat] = useState<'ZIP' | 'JSON' | 'CSV'>(
+    initialTabParam === 'JSON' || initialTabParam === 'CSV' || initialTabParam === 'ZIP'
+      ? initialTabParam
+      : 'ZIP'
+  );
+
+  // AI Prompt Generator state
+  const [selectedPromptPreset, setSelectedPromptPreset] = useState<AiPromptPresetId>('SKD_FULL_2026');
+  const [customPromptTitle, setCustomPromptTitle] = useState<string>('');
+  const [promptCopied, setPromptCopied] = useState<boolean>(false);
+  const [showPromptPreview, setShowPromptPreview] = useState<boolean>(false);
+  const [isExtractingZip, setIsExtractingZip] = useState<boolean>(false);
+  const [zipStats, setZipStats] = useState<{
+    matchedImagesCount: number;
+    totalImagesInZip: number;
+    jsonFileNames: string[];
+  } | null>(null);
 
   const allSubChapters = getAllSubChapters();
   const prefillFromState = (location.state as any)?.prefillSubChapter as SubChapter | undefined;
@@ -114,37 +138,93 @@ export const ImportQuestions: React.FC = () => {
     setImportSuccess(false);
   }, []);
 
-  const readFile = useCallback((file: File) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const content = e.target?.result as string;
-      if (file.name.toLowerCase().endsWith('.csv') || importFormat === 'CSV') {
-        processRawCsv(content, file.name);
-      } else {
-        try {
-          const json = JSON.parse(content);
-          processRawJson(json, file.name);
-        } catch (err: any) {
-          setValidationErrors([`File JSON tidak valid: ${err.message}`]);
-          setParsedQuestions([]);
-          setDetectedMeta(null);
-        }
+  const processZipFile = useCallback(async (file: File) => {
+    setIsExtractingZip(true);
+    setImportSuccess(false);
+    setValidationErrors([]);
+    setValidationWarnings([]);
+    setCsvRowErrors([]);
+    setZipStats(null);
+    setUploadedFileName(file.name);
+
+    try {
+      const res = await extractTryoutZip(file);
+      setDetectedMeta(res.metadata);
+      setValidationErrors(res.errors);
+      setValidationWarnings(res.warnings);
+      setParsedQuestions(res.isValid ? res.questions : []);
+      setDuplicateCount(0);
+      setZipStats({
+        matchedImagesCount: res.matchedImagesCount,
+        totalImagesInZip: res.totalImagesInZip,
+        jsonFileNames: res.jsonFileNames,
+      });
+
+      if (res.metadata) {
+        setPackageTitle(res.metadata.packageTitle);
+        setDescription(res.metadata.description);
+        setTimeLimit(res.metadata.timeLimitMinutes);
+        if (res.metadata.allCategories.includes('SKB')) setCategory('SKB');
+        else if (res.metadata.topLevelCategory === 'DRILL') setCategory('DRILL');
+        else setCategory('SKD');
       }
-    };
-    reader.readAsText(file);
-  }, [importFormat, processRawCsv, processRawJson]);
+    } catch (err: any) {
+      setValidationErrors([`Gagal mengekstrak arsip ZIP: ${err?.message || 'Unknown error'}`]);
+      setParsedQuestions([]);
+      setDetectedMeta(null);
+    } finally {
+      setIsExtractingZip(false);
+    }
+  }, []);
+
+  const readFile = useCallback(
+    (file: File) => {
+      const lower = file.name.toLowerCase();
+      if (lower.endsWith('.zip') || (importFormat === 'ZIP' && !lower.endsWith('.json') && !lower.endsWith('.csv'))) {
+        setImportFormat('ZIP');
+        void processZipFile(file);
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const content = e.target?.result as string;
+        if (lower.endsWith('.csv') || importFormat === 'CSV') {
+          setImportFormat('CSV');
+          setZipStats(null);
+          processRawCsv(content, file.name);
+        } else {
+          setImportFormat('JSON');
+          setZipStats(null);
+          try {
+            const json = JSON.parse(content);
+            processRawJson(json, file.name);
+          } catch (err: any) {
+            setValidationErrors([`File JSON tidak valid: ${err.message}`]);
+            setParsedQuestions([]);
+            setDetectedMeta(null);
+          }
+        }
+      };
+      reader.readAsText(file);
+    },
+    [importFormat, processRawCsv, processRawJson, processZipFile]
+  );
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) readFile(file);
   };
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    setIsDragging(false);
-    const file = e.dataTransfer.files[0];
-    if (file) readFile(file);
-  }, [readFile]);
+  const handleDrop = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault();
+      setIsDragging(false);
+      const file = e.dataTransfer.files[0];
+      if (file) readFile(file);
+    },
+    [readFile]
+  );
 
   const handleDragOver = (e: React.DragEvent) => { e.preventDefault(); setIsDragging(true); };
   const handleDragLeave = () => setIsDragging(false);
@@ -159,6 +239,7 @@ export const ImportQuestions: React.FC = () => {
     setUploadedFileName(null);
     setImportSuccess(false);
     setRawCsvText('');
+    setZipStats(null);
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
@@ -203,6 +284,27 @@ export const ImportQuestions: React.FC = () => {
     URL.revokeObjectURL(url);
   };
 
+  const handleDownloadZipTemplate = async () => {
+    const blob = await generateSampleTryoutZipBlob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'template_paket_tryout_cpns_2026.zip';
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleCopyAiPrompt = async () => {
+    const promptText = buildAiTryoutPrompt(selectedPromptPreset, customPromptTitle);
+    try {
+      await navigator.clipboard.writeText(promptText);
+      setPromptCopied(true);
+      setTimeout(() => setPromptCopied(false), 3000);
+    } catch {
+      setShowPromptPreview(true);
+    }
+  };
+
   const handleSampleJSON = () => {
     processRawJson(getSubChapterTemplateData(selectedSubChapter));
   };
@@ -218,9 +320,11 @@ export const ImportQuestions: React.FC = () => {
           description,
           total_questions: parsedQuestions.length,
           time_limit_minutes: timeLimit,
-          passing_grade_twk: 65,
-          passing_grade_tiu: 80,
-          passing_grade_tkp: 166,
+          passing_grade_twk: detectedMeta?.passingGradeTwk ?? 65,
+          passing_grade_tiu: detectedMeta?.passingGradeTiu ?? 80,
+          passing_grade_tkp: detectedMeta?.passingGradeTkp ?? 166,
+          is_public: true,
+          status: 'PUBLISHED',
         },
         parsedQuestions
       );
@@ -281,18 +385,26 @@ export const ImportQuestions: React.FC = () => {
             <span className="font-label-caps text-[11px] font-bold text-primary uppercase bg-primary/10 px-2 py-0.5 rounded border border-primary/20">
               Bank Soal
             </span>
-            <span className="font-data-mono text-xs text-secondary">JSON &amp; CSV Importer</span>
+            <span className="font-data-mono text-xs text-secondary">ZIP (JSON + Gambar) · JSON · CSV</span>
           </div>
           <h2 className="font-display-lg text-2xl md:text-3xl font-bold text-on-surface mt-1">
-            Import Paket Soal (JSON / CSV)
+            Import Paket Tryout (ZIP / JSON / CSV)
           </h2>
           <p className="font-body-md text-secondary text-sm">
-            Unggah file JSON atau CSV (Excel). Validasi skema butir soal, kunci jawaban, dan pembahasan otomatis.
+            Copy prompt AI untuk generate 1 paket lengkap (.zip berisi JSON + gambar SVG/PNG), lalu unggah langsung ke LolosCAT.
           </p>
         </div>
 
         {/* Action Template Buttons */}
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleDownloadZipTemplate}
+            className="px-3.5 py-2 border border-sky-brand bg-sky-brand text-white text-xs font-bold rounded-lg hover:opacity-95 flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[16px]">folder_zip</span>
+            <span>Template ZIP</span>
+          </button>
           <button
             onClick={handleDownloadCsvTemplate}
             className="px-3.5 py-2 border border-surface-border bg-surface-container text-xs font-bold rounded-lg hover:bg-surface-container-high flex items-center gap-1.5 transition-colors shadow-sm"
@@ -318,20 +430,35 @@ export const ImportQuestions: React.FC = () => {
       </div>
 
       {/* ── Format Switcher Tabs ── */}
-      <div className="flex border-b border-surface-border gap-6 text-xs font-bold">
+      <div className="flex flex-wrap border-b border-surface-border gap-5 text-xs font-bold">
+        <button
+          onClick={() => {
+            setImportFormat('ZIP');
+            handleClearFile();
+          }}
+          className={`pb-2.5 flex items-center gap-2 transition-all border-b-2 cursor-pointer ${
+            importFormat === 'ZIP'
+              ? 'border-sky-brand text-sky-brand font-extrabold'
+              : 'border-transparent text-secondary hover:text-on-surface'
+          }`}
+        >
+          <span className="material-symbols-outlined text-[18px]">folder_zip</span>
+          <span>Import Paket ZIP (JSON + Gambar SVG/PNG)</span>
+        </button>
+
         <button
           onClick={() => {
             setImportFormat('JSON');
             handleClearFile();
           }}
-          className={`pb-2.5 flex items-center gap-2 transition-all border-b-2 ${
+          className={`pb-2.5 flex items-center gap-2 transition-all border-b-2 cursor-pointer ${
             importFormat === 'JSON'
               ? 'border-primary text-primary font-extrabold'
               : 'border-transparent text-secondary hover:text-on-surface'
           }`}
         >
           <span className="material-symbols-outlined text-[18px]">data_object</span>
-          <span>Import Format JSON (Hierarkis / Sang Tutor)</span>
+          <span>Import Format JSON</span>
         </button>
 
         <button
@@ -339,16 +466,124 @@ export const ImportQuestions: React.FC = () => {
             setImportFormat('CSV');
             handleClearFile();
           }}
-          className={`pb-2.5 flex items-center gap-2 transition-all border-b-2 ${
+          className={`pb-2.5 flex items-center gap-2 transition-all border-b-2 cursor-pointer ${
             importFormat === 'CSV'
               ? 'border-primary text-primary font-extrabold'
               : 'border-transparent text-secondary hover:text-on-surface'
           }`}
         >
           <span className="material-symbols-outlined text-[18px]">grid_on</span>
-          <span>Import Format CSV (Excel / Spreadsheet)</span>
+          <span>Import Format CSV</span>
         </button>
       </div>
+
+      {/* ── AI PROMPT GENERATOR CARD (for ZIP / AI Workflow) ── */}
+      {importFormat === 'ZIP' && (
+        <div className="card-academic p-5 space-y-4 bg-gradient-to-br from-[#EAF5FF] via-surface-container-lowest to-surface-container-lowest dark:from-[#152840]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-border pb-3">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 rounded-full bg-sky-brand text-white text-[10px] font-bold">
+                  WORKFLOW AI → ZIP
+                </span>
+                <span className="text-[11px] font-semibold text-secondary">
+                  Standar CPNS 2026 (KepmenPANRB 674/2026)
+                </span>
+              </div>
+              <h3 className="text-base font-bold text-on-surface mt-1">
+                Copy Prompt AI untuk Generate 1 Paket Tryout (.zip + Gambar)
+              </h3>
+              <p className="text-xs text-secondary mt-0.5">
+                Pilih preset kisi-kisi, klik Copy Prompt, tempel ke ChatGPT / Claude / Gemini untuk menghasilkan file ZIP siap impor.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleCopyAiPrompt}
+                className="btn-primary py-2.5 px-4 text-xs"
+              >
+                <span className="material-symbols-outlined text-[16px]">
+                  {promptCopied ? 'check' : 'content_copy'}
+                </span>
+                <span>{promptCopied ? 'Prompt Tersalin!' : 'Copy Prompt AI'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowPromptPreview((p) => !p)}
+                className="btn-secondary py-2.5 px-3.5 text-xs"
+              >
+                <span className="material-symbols-outlined text-[16px]">
+                  {showPromptPreview ? 'visibility_off' : 'visibility'}
+                </span>
+                <span>{showPromptPreview ? 'Tutup Preview' : 'Lihat Prompt'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {AI_PROMPT_PRESETS.map((preset) => {
+              const active = selectedPromptPreset === preset.id;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => setSelectedPromptPreset(preset.id)}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer space-y-1 ${
+                    active
+                      ? 'border-sky-brand bg-tiu-soft/80 shadow-subtle'
+                      : 'border-surface-border bg-surface-container-lowest hover:border-sky-brand/40'
+                  }`}
+                >
+                  <span className="inline-block px-2 py-0.5 rounded bg-surface-container text-[10px] font-bold text-sky-brand-dark">
+                    {preset.badge}
+                  </span>
+                  <div className="text-xs font-bold text-on-surface leading-snug">{preset.label}</div>
+                  <p className="text-[11px] text-secondary line-clamp-2 leading-relaxed">{preset.description}</p>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="flex-1">
+              <input
+                type="text"
+                value={customPromptTitle}
+                onChange={(e) => setCustomPromptTitle(e.target.value)}
+                placeholder="Judul Paket Kustom (Opsional), misal: Tryout SKD CPNS 2026 — Paket 4"
+                className="w-full px-3.5 py-2 rounded-xl border border-surface-border bg-surface-container-lowest text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={handleDownloadZipTemplate}
+              className="btn-secondary py-2 px-3.5 text-xs shrink-0"
+            >
+              <span className="material-symbols-outlined text-[16px] text-sky-brand">download</span>
+              <span>Download Contoh ZIP</span>
+            </button>
+          </div>
+
+          {showPromptPreview && (
+            <div className="space-y-2 pt-1">
+              <div className="flex items-center justify-between text-[11px] text-secondary">
+                <span>Pratinjau Teks Prompt ({buildAiTryoutPrompt(selectedPromptPreset, customPromptTitle).length} karakter)</span>
+                <button
+                  type="button"
+                  onClick={handleCopyAiPrompt}
+                  className="font-bold text-sky-brand hover:underline cursor-pointer"
+                >
+                  {promptCopied ? '✓ Tersalin' : 'Salin Semua'}
+                </button>
+              </div>
+              <pre className="p-3.5 rounded-xl bg-surface-container-lowest border border-surface-border text-[11px] text-on-surface font-data-mono whitespace-pre-wrap max-h-72 overflow-y-auto leading-relaxed">
+                {buildAiTryoutPrompt(selectedPromptPreset, customPromptTitle)}
+              </pre>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* ── Import Success Banner ── */}
       {importSuccess && (
@@ -426,28 +661,35 @@ export const ImportQuestions: React.FC = () => {
               <input
                 ref={fileInputRef}
                 type="file"
-                accept={importFormat === 'JSON' ? '.json' : '.csv'}
+                accept=".zip,.json,.csv"
                 onChange={handleFileUpload}
                 className="hidden"
               />
               <div className="flex flex-col items-center gap-3 pointer-events-none">
                 <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-colors ${isDragging ? 'bg-primary text-on-primary' : 'bg-surface-container text-primary'}`}>
                   <span className="material-symbols-outlined text-4xl">
-                    {importFormat === 'JSON' ? 'upload_file' : 'grid_on'}
+                    {importFormat === 'ZIP' ? 'folder_zip' : importFormat === 'JSON' ? 'upload_file' : 'grid_on'}
                   </span>
                 </div>
                 <div>
                   <p className="font-semibold text-base text-on-surface">
-                    {isDragging
+                    {isExtractingZip
+                      ? 'Mengekstrak arsip ZIP & memproses gambar...'
+                      : isDragging
                       ? `Lepaskan file ${importFormat} di sini`
                       : `Pilih atau seret file ${importFormat} ke sini`}
                   </p>
                   <p className="text-xs text-secondary mt-1">
-                    Format: {importFormat === 'JSON' ? 'JSON (Array / Object Sang Tutor)' : 'CSV (Koma atau Titik Koma)'}
+                    Format:{' '}
+                    {importFormat === 'ZIP'
+                      ? 'ZIP Paket Tryout (berisi package.json + folder images/*.svg/png/jpg)'
+                      : importFormat === 'JSON'
+                      ? 'JSON (Array / Object Paket Soal)'
+                      : 'CSV (Koma atau Titik Koma)'}
                   </p>
                 </div>
                 <div className="mt-1 px-4 py-1.5 border border-primary/40 bg-primary/8 text-primary text-xs font-bold rounded-full">
-                  Pilih File {importFormat}
+                  {isExtractingZip ? 'Memproses...' : `Pilih File ${importFormat}`}
                 </div>
               </div>
             </div>
@@ -467,6 +709,9 @@ export const ImportQuestions: React.FC = () => {
                 <p className="text-sm font-bold text-primary leading-tight">Berkas Terbaca: {uploadedFileName}</p>
                 <p className="text-[11px] text-secondary font-data-mono">
                   {parsedQuestions.length} butir soal valid ditemukan
+                  {zipStats
+                    ? ` · ${zipStats.matchedImagesCount} gambar terpasang (dari ${zipStats.totalImagesInZip} file gambar di ZIP)`
+                    : ''}
                 </p>
               </div>
             </div>
@@ -665,10 +910,17 @@ export const ImportQuestions: React.FC = () => {
                     <td className="max-w-md">
                       <p className="line-clamp-2">{q.text}</p>
                       {q.image_url && (
-                        <span className="text-[10px] text-primary flex items-center gap-0.5 mt-0.5">
-                          <span className="material-symbols-outlined text-[12px]">image</span>
-                          <span>Ada Gambar</span>
-                        </span>
+                        <div className="mt-1.5 flex items-center gap-2">
+                          <img
+                            src={q.image_url}
+                            alt={`Preview soal ${q.question_number}`}
+                            className="h-12 w-20 object-contain bg-white border border-surface-border rounded p-0.5"
+                          />
+                          <span className="text-[10px] text-primary flex items-center gap-0.5">
+                            <span className="material-symbols-outlined text-[12px]">image</span>
+                            <span>Gambar Terpasang</span>
+                          </span>
+                        </div>
                       )}
                     </td>
                     <td className="text-center font-data-mono">{q.options?.length || 0} Opsi</td>

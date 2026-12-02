@@ -46,6 +46,7 @@ import {
   setDefaultFormation,
   saveFormation,
   syncLocalBankToCloud,
+  syncSinglePackageToCloud,
   toggleUserSuspension,
   updateQuestionReportStatus,
   uploadImageToStorage,
@@ -278,6 +279,22 @@ export const AdminDashboard: React.FC = () => {
               await refreshData();
               await loadAllAdminData();
               showToast('success', `Sinkronisasi selesai: ${res.importedPackages} paket (${res.importedQuestions} soal)`);
+            } finally {
+              setIsSyncingBank(false);
+            }
+          }}
+          onSyncSingleBundledPackage={async (pkg) => {
+            setIsSyncingBank(true);
+            try {
+              const res = await syncSinglePackageToCloud(pkg);
+              await refreshData();
+              await loadAllAdminData();
+              showToast(
+                'success',
+                res.imported
+                  ? `"${pkg.title}" (${res.questionsCount} soal) berhasil didorong ke cloud.`
+                  : `"${pkg.title}" sudah tersedia di cloud.`
+              );
             } finally {
               setIsSyncingBank(false);
             }

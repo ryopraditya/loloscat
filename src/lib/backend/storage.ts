@@ -12,7 +12,10 @@ export async function uploadImageToStorage(
         const bucket = supabaseConfig.storageBucket || 'exam-assets';
         const { data, error } = await supabase.storage
           .from(bucket)
-          .upload(sanitizedName, fileOrBlob, { upsert: true });
+          .upload(sanitizedName, fileOrBlob, {
+            upsert: true,
+            contentType: fileOrBlob.type || (fileName.toLowerCase().endsWith('.svg') ? 'image/svg+xml' : undefined),
+          });
 
         if (!error && data?.path) {
           const { data: pub } = supabase.storage.from(bucket).getPublicUrl(data.path);

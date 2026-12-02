@@ -22,14 +22,22 @@ export async function getQuestionPackages(): Promise<QuestionPackage[]> {
         .order('created_at', { ascending: false });
 
       if (!pkgErr && pkgs && pkgs.length > 0) {
-        const { data: qData } = await supabase
-          .from('questions')
-          .select('*')
-          .order('question_number', { ascending: true });
+        const allQ: any[] = [];
+        const pageSize = 1000;
+        for (let offset = 0; ; offset += pageSize) {
+          const { data: chunk, error: qErr } = await supabase
+            .from('questions')
+            .select('*')
+            .order('question_number', { ascending: true })
+            .range(offset, offset + pageSize - 1);
+          if (qErr || !chunk || chunk.length === 0) break;
+          allQ.push(...chunk);
+          if (chunk.length < pageSize) break;
+        }
 
         const mapped: QuestionPackage[] = pkgs.map((pkg: any) => ({
           ...pkg,
-          questions: (qData || []).filter((q: any) => q.package_id === pkg.id),
+          questions: allQ.filter((q: any) => q.package_id === pkg.id),
         }));
 
         const localPkgs = getLocal<QuestionPackage[]>(STORAGE_KEYS.PACKAGES, []);
@@ -135,7 +143,10 @@ export async function saveQuestionPackageWithQuestions(
           discussion_image_url: q.discussion_image_url || null,
           tags: q.tags || [],
         }));
-        await supabase.from('questions').insert(dbQuestions);
+        const chunkSize = 50;
+        for (let i = 0; i < dbQuestions.length; i += chunkSize) {
+          await supabase.from('questions').insert(dbQuestions.slice(i, i + chunkSize));
+        }
       }
     } catch (err) {
       console.warn('Supabase saveQuestionPackage error:', err);
