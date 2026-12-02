@@ -29,7 +29,7 @@ import {
   deleteExamResult as deleteExamResultInDb,
   deleteLeaderboardEntry as deleteLeaderboardEntryInDb,
   clearDuelStats,
-} from '../lib/insforge';
+} from '../lib/backend';
 import { calculateExamScore } from '../lib/scoring';
 import { calculateSM2, FlashcardRating } from '../lib/spacedRepetition';
 
@@ -130,8 +130,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   useEffect(() => {
+    if (!user) {
+      // Clear in-memory user state immediately on logout so no prior session data lingers
+      setPackages([]);
+      setResults([]);
+      setMistakes([]);
+      setDecks([]);
+      setActivePackage(null);
+    }
     refreshData();
-  }, [refreshData]);
+  }, [user?.id, refreshData]);
 
   const submitExam = useCallback(async (
     pkg: QuestionPackage,

@@ -132,7 +132,7 @@ describe('CAT Scoring Engine (calculateExamScore)', () => {
       package_id: 'pkg-skb',
       question_number: i + 1,
       category: 'SKB' as const,
-      subtopic: 'UU 43/2009',
+      subtopic: 'UU 16/1997 Statistik',
       text: `SKB Question ${i + 1}`,
       options: [
         { key: 'A', text: 'Option A' },
@@ -144,8 +144,8 @@ describe('CAT Scoring Engine (calculateExamScore)', () => {
 
     const skbPkg: QuestionPackage = {
       id: 'pkg-skb',
-      title: 'Drill SKB Arsiparis',
-      category: 'SKB_ARSIPARIS',
+      title: 'Drill SKB Statistisi BPS',
+      category: 'SKB',
       total_questions: 20,
       time_limit_minutes: 30,
       questions: skbQuestions,

@@ -1,0 +1,82 @@
+{
+  "exam_type": "SKB_STATISTISI",
+  "category": "SKB",
+  "sub_topic": "pengumpulan_data",
+  "questions": [
+    {
+      "id": "skb-pgm-001",
+      "question": "Pengumpulan data statistik yang dilakukan dengan cara mencacah seluruh unit populasi tanpa terkecuali, misalnya Sensus Penduduk setiap 10 tahun sekali, disebut...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Survei sampel", "score": 0 },
+        { "key": "B", "text": "Sensus", "score": 5 },
+        { "key": "C", "text": "Kompilasi produk administrasi", "score": 0 },
+        { "key": "D", "text": "Studi kasus", "score": 0 },
+        { "key": "E", "text": "Observasi partisipatif", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Menurut UU No. 16 Tahun 1997 tentang Statistik, sensus adalah cara pengumpulan data yang dilakukan melalui pencacahan semua unit populasi untuk memperoleh karakteristik suatu populasi pada saat tertentu.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-pgm-002",
+      "question": "Penggunaan perangkat tablet/smartphone dengan kuesioner elektronik yang dilengkapi validasi logika otomatis saat wawancara tatap muka dikenal dengan istilah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "PAPI (Paper and Pencil Interviewing)", "score": 0 },
+        { "key": "B", "text": "CAPI (Computer-Assisted Personal Interviewing)", "score": 5 },
+        { "key": "C", "text": "CATI (Computer-Assisted Telephone Interviewing)", "score": 0 },
+        { "key": "D", "text": "CAWI (Computer-Assisted Web Interviewing)", "score": 0 },
+        { "key": "E", "text": "OCR Scanning", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "CAPI adalah metode wawancara tatap muka berbantuan komputer/tablet yang langsung menjalankan aturan skip pattern dan validasi konsistensi saat pencacahan.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-pgm-003",
+      "question": "Kesalahan dalam pengumpulan data yang muncul bukan karena penarikan sampel, melainkan akibat responden tidak dapat ditemui (non-response), salah pemahaman pertanyaan, atau kesalahan pencacah disebut...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Sampling error", "score": 0 },
+        { "key": "B", "text": "Standard error", "score": 0 },
+        { "key": "C", "text": "Non-sampling error", "score": 5 },
+        { "key": "D", "text": "Margin of error", "score": 0 },
+        { "key": "E", "text": "Relative standard error (RSE)", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Non-sampling error terjadi baik pada sensus maupun survei karena faktor cakupan (coverage), non-response, kesalahan pengukuran, maupun kesalahan pengolahan.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-pgm-004",
+      "question": "Metode pengumpulan data statistik yang memanfaatkan catatan administrasi instansi pemerintah (seperti data registrasi kependudukan atau ekspor-impor Bea Cukai) disebut...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Sensus ekonomi", "score": 0 },
+        { "key": "B", "text": "Survei antar sensus", "score": 0 },
+        { "key": "C", "text": "Kompilasi produk administrasi", "score": 5 },
+        { "key": "D", "text": "Focus group discussion", "score": 0 },
+        { "key": "E", "text": "Quota sampling", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Kompilasi produk administrasi adalah cara pengumpulan, pengolahan, penyajian, dan analisis data statistik yang didasarkan pada catatan administrasi yang ada pada pemerintah dan/atau masyarakat.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-pgm-005",
+      "question": "Dalam pengawasan lapangan survei BPS, kegiatan melakukan kunjungan ulang pada sebagian kecil sampel rumah tangga oleh pengawas (PML) untuk memeriksa kewajaran jawaban pencacah disebut...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Imputasi nilai", "score": 0 },
+        { "key": "B", "text": "Spot check / Back-check", "score": 5 },
+        { "key": "C", "text": "Data tabulating", "score": 0 },
+        { "key": "D", "text": "Weighting adjustment", "score": 0 },
+        { "key": "E", "text": "Post-stratification", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Spot check (back-check) dilakukan pengawas lapangan dengan mendatangi kembali sebagian responden guna memastikan pencacahan benar dilakukan sesuai SOP dan data akurat.",
+      "difficulty": "medium"
+    }
+  ]
+}

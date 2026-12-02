@@ -109,9 +109,9 @@ export async function askAITutor(
   const config = getAIConfig();
   const timeoutMs = options?.timeoutMs || 30000;
 
-  let systemPrompt = `Anda adalah Tutor AI Ahli Persiapan Ujian CPNS Indonesia, spesialisasi dalam Formasi Arsiparis Ahli Pertama dan SKD (TWK, TIU, TKP).
-Gaya penyampaian Anda ramah, analitis, sistematis, to-the-point, dan berorientasi pada pemahaman konsep dan regulasi (UU No. 43/2009 & Pedoman ANRI).
-Selalu format jawaban menggunakan Markdown yang rapi dengan poin-poin yang mudah dihafal.`;
+  let systemPrompt = `Anda adalah Tutor AI Ahli Persiapan Ujian CPNS Indonesia, spesialisasi dalam SKD (TWK, TIU, TKP) dan SKB Multi-Formasi (termasuk Statistisi Ahli Pertama BPS, UU No. 16 Tahun 1997 tentang Statistik, serta formasi teknis lainnya).
+Gaya penyampaian Anda ramah, analitis, sistematis, to-the-point, dan berorientasi pada pemahaman konsep serta regulasi resmi.
+Selalu format jawaban menggunakan Markdown yang rapi dengan poin-poin dan rumus LaTeX ($...$) bila diperlukan.`;
 
   if (context) {
     systemPrompt += `\n\nKonteks Soal Saat Ini:
@@ -126,7 +126,7 @@ Selalu format jawaban menggunakan Markdown yang rapi dengan poin-poin yang mudah
   if (config.provider === 'gemini') {
     const apiKey = config.geminiApiKey || import.meta.env.VITE_GEMINI_API_KEY;
     if (!apiKey) {
-      return `⚠️ **API Key Gemini Belum Dikonfigurasi**\n\nSilakan masukkan Google Gemini API Key Anda (Free Tier) di menu **Settings** atau klik tombol pengaturan di pojok kanan atas.`;
+      return `**API Key Gemini Belum Dikonfigurasi**\n\nSilakan masukkan Google Gemini API Key Anda (Free Tier) di menu **Settings** atau klik tombol pengaturan di pojok kanan atas.`;
     }
 
     const selectedModel = config.geminiModel || config.model || 'gemini-3.7-flash';
@@ -195,25 +195,25 @@ Selalu format jawaban menggunakan Markdown yang rapi dengan poin-poin yang mudah
         }
 
         if (data.error) {
-          return `❌ **Error Gemini API (${modelName}):** ${data.error.message || 'Gagal menghasilkan tanggapan.'}`;
+          return `**Error Gemini API (${modelName}):** ${data.error.message || 'Gagal menghasilkan tanggapan.'}`;
         }
       } catch (err: any) {
         clearTimeout(timeoutId);
         if (err.name === 'AbortError') {
-          return `⏱️ **Permintaan Dibatalkan / Timeout:** Pemrosesan AI memakan waktu lebih dari ${timeoutMs / 1000} detik atau dihentikan pengguna.`;
+          return `**Permintaan Dibatalkan / Timeout:** Pemrosesan AI memakan waktu lebih dari ${timeoutMs / 1000} detik atau dihentikan pengguna.`;
         }
         console.warn(`Fetch error with model ${modelName}:`, err);
       }
     }
 
-    return `❌ **Gagal menghubungi Gemini API:** Seluruh model yang dicoba tidak merespons. Pastikan API key Anda valid dan kuota mencukupi.`;
+    return `**Gagal menghubungi Gemini API:** Seluruh model yang dicoba tidak merespons. Pastikan API key Anda valid dan kuota mencukupi.`;
   }
 
   // 2. Groq Cloud API (BYOK)
   if (config.provider === 'groq') {
     const apiKey = config.groqApiKey || import.meta.env.VITE_GROQ_API_KEY;
     if (!apiKey) {
-      return `⚠️ **API Key Groq Belum Dikonfigurasi**\n\nSilakan masukkan Groq Cloud API Key Anda di menu **Settings**.`;
+      return `**API Key Groq Belum Dikonfigurasi**\n\nSilakan masukkan Groq Cloud API Key Anda di menu **Settings**.`;
     }
 
     const selectedModel = config.groqModel || config.model || 'qwen/qwen3.6-27b';
@@ -275,18 +275,18 @@ Selalu format jawaban menggunakan Markdown yang rapi dengan poin-poin yang mudah
         }
 
         if (data.error) {
-          return `❌ **Error Groq API (${modelName}):** ${data.error.message || 'Gagal menghasilkan tanggapan.'}`;
+          return `**Error Groq API (${modelName}):** ${data.error.message || 'Gagal menghasilkan tanggapan.'}`;
         }
       } catch (err: any) {
         clearTimeout(timeoutId);
         if (err.name === 'AbortError') {
-          return `⏱️ **Permintaan Dibatalkan / Timeout:** Pemrosesan AI memakan waktu lebih dari ${timeoutMs / 1000} detik atau dihentikan pengguna.`;
+          return `**Permintaan Dibatalkan / Timeout:** Pemrosesan AI memakan waktu lebih dari ${timeoutMs / 1000} detik atau dihentikan pengguna.`;
         }
         console.warn(`Fetch error with Groq model ${modelName}:`, err);
       }
     }
 
-    return `❌ **Gagal menghubungi Groq API:** Seluruh model Groq yang dicoba tidak merespons. Pastikan API key Anda valid.`;
+    return `**Gagal menghubungi Groq API:** Seluruh model Groq yang dicoba tidak merespons. Pastikan API key Anda valid.`;
   }
 
   return 'Silakan pilih provider AI dan atur API key pada menu Pengaturan.';

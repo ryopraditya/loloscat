@@ -15,6 +15,12 @@ import {
   getAllLocalQuestions,
   getLocalBankSummary,
 } from '../lib/localQuestionBank';
+import {
+  SKB_FORMATIONS,
+  getFormationById,
+  getSelectedFormationId,
+  setSelectedFormationId,
+} from '../lib/formations';
 import { KartuPesertaCard } from '../components/tryout/KartuPesertaCard';
 import { PassingGradeCalculator } from '../components/tryout/PassingGradeCalculator';
 
@@ -22,6 +28,14 @@ export const Dashboard: React.FC = () => {
   const { packages, results, mistakes, decks, userRole, setActivePackage, importPackage } = useApp();
   const { user } = useAuth();
   const navigate = useNavigate();
+
+  const [selectedFormationId, setFormationIdState] = useState<string>(() => getSelectedFormationId());
+  const selectedFormation = useMemo(() => getFormationById(selectedFormationId), [selectedFormationId]);
+
+  const handleFormationChange = (id: string) => {
+    setSelectedFormationId(id);
+    setFormationIdState(id);
+  };
 
   const [studyIntensity, setStudyIntensity] = useState<StudyIntensity>('BALANCED');
   const [completedTaskIds, setCompletedTaskIds] = useState<string[]>(() => {
@@ -86,13 +100,16 @@ export const Dashboard: React.FC = () => {
     };
   }, [results]);
 
-  const handleStartRandomTryout = (mode: 'SKD' | 'SKB_ARSIPARIS' = 'SKD') => {
+  const handleStartRandomTryout = (mode: 'SKD' | 'SKB' = 'SKD') => {
     if (mode === 'SKD' && activePkg && activePkg.questions && activePkg.questions.length >= 100) {
       setActivePackage(activePkg);
       navigate('/simulasi-cat');
       return;
     }
-    const generated = generateRandomTryoutPackage(mode);
+    const generated = generateRandomTryoutPackage(
+      mode,
+      mode === 'SKB' ? { formationId: selectedFormationId } : undefined
+    );
     setActivePackage(generated);
     navigate('/simulasi-cat');
   };
@@ -140,7 +157,7 @@ export const Dashboard: React.FC = () => {
               <span className="text-xs text-on-surface-variant font-medium truncate">
                 {user?.name ? `Halo ${user.name.split(' ')[0]} · ` : ''}
                 {localSummary.total} soal bank lokal siap dirakit acak
-                {streakInfo.currentStreak > 0 ? ` · 🔥 ${streakInfo.currentStreak} hari streak` : ''}
+                {streakInfo.currentStreak > 0 ? ` · ${streakInfo.currentStreak} hari streak` : ''}
               </span>
             </div>
 
@@ -729,10 +746,31 @@ export const Dashboard: React.FC = () => {
                 <span className="text-lg font-extrabold text-on-surface tabular-nums">{localSummary.byCategory.SKB}</span>
               </div>
             </div>
+            <div className="space-y-1.5">
+              <label
+                htmlFor="dashboard-skb-formation"
+                className="text-[11px] font-bold text-secondary uppercase tracking-wider flex items-center justify-between"
+              >
+                <span>Formasi SKB Target</span>
+                <span className="text-sky-brand font-semibold normal-case">{selectedFormation.agency}</span>
+              </label>
+              <select
+                id="dashboard-skb-formation"
+                value={selectedFormationId}
+                onChange={(e) => handleFormationChange(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-container-lowest text-on-surface text-xs font-semibold focus:outline-none focus:border-sky-brand"
+              >
+                {SKB_FORMATIONS.map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.name} ({f.agency})
+                  </option>
+                ))}
+              </select>
+            </div>
             <div className="flex gap-2">
               <button
                 type="button"
-                onClick={() => handleStartRandomTryout('SKB_ARSIPARIS')}
+                onClick={() => handleStartRandomTryout('SKB')}
                 className="btn-secondary flex-1 py-2 text-xs"
               >
                 Try Out SKB

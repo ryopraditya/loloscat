@@ -32,7 +32,7 @@ export const AITutor: React.FC = () => {
     {
       id: 'm-01',
       sender: 'ai',
-      text: `Halo! Saya **AI Tutor LolosCAT**, spesialis persiapan CPNS Formasi **Arsiparis Ahli Pertama** dan SKD (TWK, TIU, TKP).\n\nSaya siap membantu membedah pasal UU No. 43/2009, menjelaskan logika hitungan TIU, atau menganalisis opsi nilai 5 pada soal TKP.\n\nKonteks soal aktif terpasang di atas. Anda dapat memilih template prompt atau mengetik pertanyaan spesifik!`,
+      text: `Halo! Saya **AI Tutor LolosCAT**, spesialis persiapan CPNS SKD (TWK, TIU, TKP) dan **SKB Multi-Formasi** (default: **Statistisi Ahli Pertama BPS**).\n\nSaya siap membantu membedah probabilitas & inferensia statistik, metodologi survei BPS, regulasi ASN, logika hitungan TIU, hingga analisis opsi nilai 5 pada soal TKP.\n\nKonteks soal aktif terpasang di atas. Anda dapat memilih template prompt atau mengetik pertanyaan spesifik!`,
       timestamp: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -113,7 +113,7 @@ export const AITutor: React.FC = () => {
           {
             id: 'msg-err-' + Date.now(),
             sender: 'ai',
-            text: `❌ Error: ${err.message || 'Gagal berkomunikasi dengan AI.'}`,
+            text: `Error: ${err.message || 'Gagal berkomunikasi dengan AI.'}`,
             timestamp: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
           },
         ]);
@@ -135,7 +135,7 @@ export const AITutor: React.FC = () => {
     if (template === 'explain') {
       prompt = activeContextQuestion
         ? `Tolong jelaskan konsep dasar dan pembuktian logis dari soal berikut:\n"${activeContextQuestion.text}"`
-        : `Tolong jelaskan secara mendalam konsep dan materi kearsipan/SKD agar mudah dipahami.`;
+        : `Tolong jelaskan secara mendalam konsep dan materi SKB Statistisi BPS / SKD agar mudah dipahami.`;
     } else if (template === 'tkp') {
       prompt = activeContextQuestion
         ? `Tolong bedah setiap opsi A s.d. E pada soal ini, jelaskan bobot nilai 1 sampai 5, serta alasan logis mengapa opsi nilai 5 paling ideal bagi ASN.`
@@ -145,7 +145,7 @@ export const AITutor: React.FC = () => {
         ? `Tolong buatkan analogi sederhana dalam kehidupan sehari-hari atau jembatan keledai untuk menghafal materi/rumus pada soal ini.`
         : `Tolong buatkan analogi sederhana untuk mempermudah menghafal materi CPNS.`;
     } else if (template === 'regulasi') {
-      prompt = `Tolong ringkas pasal-pasal inti UU No. 43 Tahun 2009 dan Norma ANRI terkait formasi Arsiparis Ahli Pertama beserta poin kunci yang sering diujikan di SKB.`;
+      prompt = `Tolong ringkas konsep inti SKB Statistisi Ahli Pertama BPS (UU No. 16/1997 tentang Statistik, metodologi sensus/survei, serta inferensia statistika) dan poin kunci yang sering diujikan di SKB.`;
     }
     handleSend(prompt);
   };
@@ -164,7 +164,7 @@ export const AITutor: React.FC = () => {
             </span>
           </div>
           <p className="text-xs text-secondary mt-0.5">
-            Asisten cerdas pendamping belajar formasi Arsiparis Ahli Pertama &amp; SKD CAT
+            Asisten cerdas pendamping belajar SKD CAT &amp; SKB Multi-Formasi (Statistisi BPS &amp; Umum)
           </p>
         </div>
 
@@ -258,8 +258,8 @@ export const AITutor: React.FC = () => {
           onClick={() => handleTemplateClick('regulasi')}
           className="btn-secondary py-1.5 px-3 text-xs flex items-center gap-1.5 font-medium"
         >
-          <span className="material-symbols-outlined text-[16px] text-status-success">gavel</span>
-          <span>Bedah Regulasi ANRI</span>
+          <span className="material-symbols-outlined text-[16px] text-status-success">query_stats</span>
+          <span>Bedah Materi SKB BPS</span>
         </button>
       </div>
 
@@ -330,7 +330,7 @@ export const AITutor: React.FC = () => {
             type="text"
             value={inputPrompt}
             onChange={(e) => setInputPrompt(e.target.value)}
-            placeholder="Tanyakan konsep kearsipan, rumus cepat TIU, atau pasal UU 43/2009..."
+            placeholder="Tanyakan konsep statistika BPS, rumus cepat TIU, atau materi TWK/SKB..."
             className="flex-1 px-4 py-2.5 border border-surface-border rounded-xl text-xs md:text-sm bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary shadow-sm"
           />
           {isLoading ? (

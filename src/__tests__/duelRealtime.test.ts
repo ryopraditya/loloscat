@@ -23,7 +23,7 @@ describe('Duel Realtime Multiplayer Engine', () => {
       player: {
         id: 'player-1',
         name: 'Player One',
-        avatar: '⚡',
+        avatar: 'bolt',
         mmr: 800,
         isHost: true,
         isReady: true,
@@ -58,7 +58,7 @@ describe('Duel Realtime Multiplayer Engine', () => {
       payload: { player: { name: 'Player Remote' } },
     });
 
-    // 2. Wrapped in .payload format (InsForge Socket envelope)
+    // 2. Wrapped in .payload format (Realtime Broadcast envelope)
     (manager as any).handleRealtimeSocketMessage({
       payload: {
         id: 'msg-wrapped-2',
@@ -141,7 +141,7 @@ describe('Duel Realtime Multiplayer Engine', () => {
     const player1: DuelPlayer = {
       id: 'p1',
       name: 'Alpha',
-      avatar: '⚡',
+      avatar: 'bolt',
       isBot: false,
       score: 999999, // Attempted forged score
       streak: 2,
@@ -159,7 +159,7 @@ describe('Duel Realtime Multiplayer Engine', () => {
     const player2: DuelPlayer = {
       id: 'p2',
       name: 'Beta',
-      avatar: '🎯',
+      avatar: 'track_changes',
       isBot: false,
       score: 50,
       streak: 0,
@@ -202,7 +202,7 @@ describe('Duel Realtime Multiplayer Engine', () => {
     const player1: DuelPlayer = {
       id: 'p1',
       name: 'Alpha',
-      avatar: '⚡',
+      avatar: 'bolt',
       isBot: false,
       score: 100,
       streak: 1,
@@ -219,7 +219,7 @@ describe('Duel Realtime Multiplayer Engine', () => {
     const player2: DuelPlayer = {
       id: 'p2',
       name: 'Beta',
-      avatar: '🎯',
+      avatar: 'track_changes',
       isBot: false,
       score: 100,
       streak: 1,

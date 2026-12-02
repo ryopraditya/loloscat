@@ -1,40 +1,64 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { UserProfile, InsforgeConfig } from '../types';
+import { UserProfile, BackendConfig } from '../types';
 import {
   checkActiveSession,
   authSignIn,
   authSignUp,
   authSignOut,
-  authSignInWithGoogleProfile,
+  authSignInWithGoogleOAuth,
+  authSignInAsGuest,
   mapSupabaseUserToProfile,
   setUserRole,
   getStoredConfig,
-  saveInsforgeConfig,
-} from '../lib/insforge';
+  saveBackendConfig,
+  clearAllUserSessionData,
+  STORAGE_KEYS,
+  setLocal,
+} from '../lib/backend';
 import { supabase } from '../lib/supabase';
-import { STORAGE_KEYS, setLocal, safeRemoveItem } from '../lib/insforge/storageAdapter';
 
 interface AuthContextType {
   user: UserProfile | null;
-  insforgeConfig: InsforgeConfig;
+  backendConfig: BackendConfig;
   isLoading: boolean;
+  authError: string | null;
   signIn: (email: string, pass: string) => Promise<{ error: string | null }>;
   signUp: (email: string, pass: string, name?: string) => Promise<{ error: string | null }>;
-  signInWithGoogleProfile: (payload: {
-    email: string;
-    name?: string;
-    target_score?: number;
-  }) => Promise<{ user: UserProfile | null; error: string | null }>;
+  signInWithGoogle: () => Promise<{ error: string | null }>;
+  signInAsGuest: () => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
-  updateConfig: (cfg: Partial<InsforgeConfig>) => void;
+  updateConfig: (cfg: Partial<BackendConfig>) => void;
+  clearAuthError: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+function extractOAuthErrorFromUrl(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const searchParams = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const errDesc =
+      searchParams.get('error_description') ||
+      hashParams.get('error_description') ||
+      searchParams.get('error') ||
+      hashParams.get('error');
+    if (errDesc) {
+      const cleanUrl = window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+      return decodeURIComponent(errDesc.replace(/\+/g, ' '));
+    }
+  } catch {
+    // ignore URL parse errors
+  }
+  return null;
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<UserProfile | null>(null);
-  const [insforgeConfig, setInsforgeConfig] = useState<InsforgeConfig>(getStoredConfig());
+  const [backendConfig, setBackendConfig] = useState<BackendConfig>(getStoredConfig());
   const [isLoading, setIsLoading] = useState(true);
+  const [authError, setAuthError] = useState<string | null>(() => extractOAuthErrorFromUrl());
 
   useEffect(() => {
     let mounted = true;
@@ -42,7 +66,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const active = await checkActiveSession();
       if (mounted) {
         setUser(active);
-        setInsforgeConfig(getStoredConfig());
+        setBackendConfig(getStoredConfig());
         setIsLoading(false);
       }
     };
@@ -53,14 +77,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const { data } = supabase.auth.onAuthStateChange((event, session) => {
         if (!mounted) return;
         if (event === 'SIGNED_OUT') {
-          safeRemoveItem(STORAGE_KEYS.USER);
+          clearAllUserSessionData();
           setUserRole('PESERTA');
           setUser(null);
-        } else if (session?.user && (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED')) {
+        } else if (
+          session?.user &&
+          (event === 'INITIAL_SESSION' ||
+            event === 'SIGNED_IN' ||
+            event === 'TOKEN_REFRESHED' ||
+            event === 'USER_UPDATED')
+        ) {
           const profile = mapSupabaseUserToProfile(session.user);
           setLocal(STORAGE_KEYS.USER, profile);
           setUserRole(profile.role || 'PESERTA');
           setUser(profile);
+          setAuthError(null);
         }
       });
       subscription = data.subscription;
@@ -76,6 +107,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const res = await authSignIn(email, pass);
     if (res.user) {
       setUser(res.user);
+      setAuthError(null);
       return { error: null };
     }
     return { error: res.error || 'Gagal login' };
@@ -85,22 +117,28 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const res = await authSignUp(email, pass, name);
     if (res.user) {
       setUser(res.user);
+      setAuthError(null);
       return { error: null };
     }
     return { error: res.error || 'Gagal daftar' };
   };
 
-  const signInWithGoogleProfile = async (payload: {
-    email: string;
-    name?: string;
-    target_score?: number;
-  }) => {
-    const res = await authSignInWithGoogleProfile(payload);
+  const signInWithGoogle = async () => {
+    const res = await authSignInWithGoogleOAuth();
+    if (res.error) {
+      setAuthError(res.error);
+    }
+    return res;
+  };
+
+  const signInAsGuest = async () => {
+    const res = await authSignInAsGuest();
     if (res.user) {
       setUser(res.user);
-      return { user: res.user, error: null };
+      setAuthError(null);
+      return { error: null };
     }
-    return { user: null, error: res.error || 'Gagal masuk dengan Google' };
+    return { error: res.error || 'Gagal masuk sebagai tamu' };
   };
 
   const signOut = async () => {
@@ -108,22 +146,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null);
   };
 
-  const updateConfig = (cfg: Partial<InsforgeConfig>) => {
-    const updated = saveInsforgeConfig(cfg);
-    setInsforgeConfig(updated);
+  const updateConfig = (cfg: Partial<BackendConfig>) => {
+    const updated = saveBackendConfig(cfg);
+    setBackendConfig(updated);
   };
 
   return (
     <AuthContext.Provider
       value={{
         user,
-        insforgeConfig,
+        backendConfig,
         isLoading,
+        authError,
         signIn,
         signUp,
-        signInWithGoogleProfile,
+        signInWithGoogle,
+        signInAsGuest,
         signOut,
         updateConfig,
+        clearAuthError: () => setAuthError(null),
       }}
     >
       {children}

@@ -1,4 +1,5 @@
 import { Question, QuestionCategory, QuestionPackage } from '../types';
+import { DEFAULT_FORMATION_ID, getFormationById } from './formations';
 
 export interface BlueprintQuestionItem {
   id: string;
@@ -46,7 +47,12 @@ const SUBTOPIC_LABELS: Record<string, string> = {
   numerik_deret: 'Numerik Deret',
   numerik_soal_cerita: 'Numerik Soal Cerita',
   verbal_silogisme: 'Verbal Silogisme',
-  kearsipan: 'SKB Kearsipan',
+  statistik_dasar: 'Statistika Dasar & Probabilitas',
+  persiapan_statistik: 'Persiapan Statistik & Sampling',
+  pengumpulan_data: 'Pengumpulan Data (Sensus & Survei)',
+  pengolahan_data: 'Pengolahan & Validasi Data',
+  analisis_data: 'Analisis Data & Indikator BPS',
+  diseminasi_regulasi: 'Diseminasi & UU No. 16/1997',
 };
 
 const rawModules = import.meta.glob('../data/questions/*.json', { eager: true }) as Record<
@@ -152,9 +158,6 @@ export function getLocalBankSummary(): LocalBankSummary {
   };
 }
 
-/**
- * Sample up to `limit` questions proportionally across `sub_topic` buckets for a category.
- */
 function sampleCategoryProportionally(category: QuestionCategory, limit: number): Question[] {
   const buckets = BANK_FILES.filter((f) => f.category === category).map((f) => {
     const readable = formatSubTopicLabel(f.sub_topic);
@@ -193,13 +196,14 @@ export interface RandomTryoutOptions {
   category?: QuestionCategory;
   subTopics?: string[];
   count?: number;
+  formationId?: string;
 }
 
 /**
  * Builds an immediately runnable QuestionPackage from the bundled local JSON bank.
  */
 export function generateRandomTryoutPackage(
-  mode: 'SKD' | 'SKB_ARSIPARIS' | 'DRILL',
+  mode: 'SKD' | 'SKB' | 'DRILL',
   opts: RandomTryoutOptions = {}
 ): QuestionPackage {
   const stamp = Date.now().toString(36);
@@ -229,7 +233,8 @@ export function generateRandomTryoutPackage(
     };
   }
 
-  if (mode === 'SKB_ARSIPARIS') {
+  if (mode === 'SKB') {
+    const formation = getFormationById(opts.formationId || DEFAULT_FORMATION_ID);
     const skb = sampleCategoryProportionally('SKB', opts.count || 100).map((q, idx) => ({
       ...q,
       question_number: idx + 1,
@@ -237,11 +242,12 @@ export function generateRandomTryoutPackage(
 
     return {
       id: `local-random-skb-${stamp}`,
-      title: `Drill SKB Kearsipan (${skb.length} Soal)`,
-      category: 'SKB_ARSIPARIS',
-      description: 'Paket acak SKB dari Bank Soal Lokal dengan standar CAT BKN.',
+      title: `Try Out SKB ${formation.name} (${skb.length} Soal)`,
+      category: 'SKB',
+      formation: formation.id,
+      description: `Simulasi SKB Formasi ${formation.name} (${formation.agency}) dari Bank Soal Lokal berstandar CAT BKN.`,
       total_questions: skb.length,
-      time_limit_minutes: 90,
+      time_limit_minutes: formation.defaultDurationMinutes,
       passing_grade_twk: 65,
       passing_grade_tiu: 80,
       passing_grade_tkp: 166,

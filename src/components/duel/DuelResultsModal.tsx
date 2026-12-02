@@ -36,8 +36,18 @@ export const DuelResultsModal: React.FC<DuelResultsModalProps> = ({
       >
         {/* Result Header Banner */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full text-4xl mb-1 shadow-lg bg-surface-container">
-            {isWinner ? '🏆' : isDraw ? '🤝' : '💔'}
+          <div
+            className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-1 shadow-subtle ${
+              isWinner
+                ? 'bg-tkp-soft text-tkp'
+                : isDraw
+                ? 'bg-sun-soft text-[#5A3A00]'
+                : 'bg-twk-soft text-status-danger'
+            }`}
+          >
+            <span className="material-symbols-outlined text-[34px]">
+              {isWinner ? 'emoji_events' : isDraw ? 'handshake' : 'sentiment_dissatisfied'}
+            </span>
           </div>
           <h2
             className={`font-display-lg text-2xl sm:text-3xl font-extrabold ${
@@ -64,7 +74,9 @@ export const DuelResultsModal: React.FC<DuelResultsModalProps> = ({
           {/* Player 1 Card */}
           <div className={`p-4 rounded-xl border ${isWinner ? 'border-status-success bg-green-50/50 dark:bg-green-950/20' : 'border-surface-border bg-surface-container-low'}`}>
             <div className="flex items-center gap-2.5 mb-2">
-              <span className="text-2xl">{player1.avatar}</span>
+              <span className="w-9 h-9 rounded-xl bg-tiu-soft text-sky-brand flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[20px]">{player1.avatar}</span>
+              </span>
               <div className="min-w-0">
                 <span className="font-bold text-xs text-on-surface block truncate">{player1.name} (Anda)</span>
                 <span className="text-[10px] text-secondary font-data-mono">Max Streak: {player1.maxStreak}x</span>
@@ -79,7 +91,9 @@ export const DuelResultsModal: React.FC<DuelResultsModalProps> = ({
           {/* Player 2 Card */}
           <div className={`p-4 rounded-xl border ${isLoser ? 'border-status-success bg-green-50/50 dark:bg-green-950/20' : 'border-surface-border bg-surface-container-low'}`}>
             <div className="flex items-center gap-2.5 mb-2">
-              <span className="text-2xl">{player2.avatar}</span>
+              <span className="w-9 h-9 rounded-xl bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[20px]">{player2.avatar}</span>
+              </span>
               <div className="min-w-0">
                 <span className="font-bold text-xs text-on-surface block truncate">{player2.name}</span>
                 <span className="text-[10px] text-secondary font-data-mono">Max Streak: {player2.maxStreak}x</span>
@@ -95,7 +109,9 @@ export const DuelResultsModal: React.FC<DuelResultsModalProps> = ({
         {/* MMR Rating Progress */}
         <div className="p-4 bg-surface-container-low rounded-xl border border-surface-border flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="text-2xl">{newTier.badge}</span>
+            <span className="w-10 h-10 rounded-xl bg-sun-soft text-[#5A3A00] flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[22px]">{newTier.badge}</span>
+            </span>
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-secondary">Peringkat MMR Duel</span>
               <div className="flex items-center gap-2">

@@ -1,18 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { ADMIN_EMAIL } from '../lib/insforge';
-import { GoogleAccountChooserModal } from '../components/GoogleAccountChooserModal';
+import { ADMIN_EMAIL } from '../lib/backend';
 
 interface LoginProps {
   onSuccess?: () => void;
 }
 
 export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
-  const { user, signIn, signUp, signInWithGoogleProfile } = useAuth();
+  const { user, authError, clearAuthError, signIn, signUp, signInWithGoogle, signInAsGuest } = useAuth();
   const navigate = useNavigate();
 
-  // Form Email/Pass states
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -20,10 +18,12 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Google Modal State
-  const [showGoogleModal, setShowGoogleModal] = useState(false);
+  useEffect(() => {
+    if (authError) {
+      setErrorMsg(authError);
+    }
+  }, [authError]);
 
-  // Automatically redirect if user session is active
   useEffect(() => {
     if (user) {
       if (onSuccess) onSuccess();
@@ -31,126 +31,133 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
     }
   }, [user, navigate, onSuccess]);
 
-  // Direct 1-Click Google Account Selection Handler
-  const handleSelectGoogleAccount = async (payload: {
-    email: string;
-    name?: string;
-    target_score?: number;
-  }) => {
+  const handleGoogleLogin = async () => {
     setLoading(true);
     setErrorMsg(null);
-
+    clearAuthError();
     try {
-      const res = await signInWithGoogleProfile(payload);
+      const res = await signInWithGoogle();
+      if (res.error) {
+        setErrorMsg(res.error);
+        setLoading(false);
+      }
+    } catch (err: any) {
+      setErrorMsg(err?.message || 'Gagal membuka login Google');
+      setLoading(false);
+    }
+  };
+
+  const handleGuestLogin = async () => {
+    setLoading(true);
+    setErrorMsg(null);
+    clearAuthError();
+    try {
+      const res = await signInAsGuest();
       if (res.error) {
         setErrorMsg(res.error);
       } else {
-        setShowGoogleModal(false);
         if (onSuccess) onSuccess();
         navigate('/', { replace: true });
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Gagal masuk dengan Google');
+      setErrorMsg(err?.message || 'Gagal masuk sebagai tamu');
     } finally {
       setLoading(false);
     }
   };
 
-  // Form Email/Password Handler
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setErrorMsg(null);
+    clearAuthError();
 
     try {
-      if (isRegister) {
-        const res = await signUp(email, password, name);
-        if (res.error) {
-          setErrorMsg(res.error);
-        } else {
-          if (onSuccess) onSuccess();
-          navigate('/', { replace: true });
-        }
+      const res = isRegister
+        ? await signUp(email, password, name)
+        : await signIn(email, password);
+      if (res.error) {
+        setErrorMsg(res.error);
       } else {
-        const res = await signIn(email, password);
-        if (res.error) {
-          setErrorMsg(res.error);
-        } else {
-          if (onSuccess) onSuccess();
-          navigate('/', { replace: true });
-        }
+        if (onSuccess) onSuccess();
+        navigate('/', { replace: true });
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Terjadi kesalahan saat masuk');
+      setErrorMsg(err?.message || 'Terjadi kesalahan saat masuk');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-surface flex flex-col justify-center items-center p-4 sm:p-6 selection:bg-primary selection:text-on-primary relative">
-      {/* Background Subtle Accent */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent pointer-events-none" />
-
-      <div className="w-full max-w-md space-y-6 relative z-10">
+    <div className="hero-sky-bg min-h-[calc(100vh-74px)] flex flex-col justify-center items-center p-4 sm:p-6">
+      <div className="w-full max-w-md space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary text-on-primary shadow-lg shadow-primary/20 mb-2">
-            <span className="material-symbols-outlined text-3xl">psychology</span>
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-[#5BB4FF] to-[#1F84E0] text-white shadow-ticket mb-1">
+            <span className="material-symbols-outlined text-3xl">school</span>
           </div>
-          <h1 className="font-display-lg text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">
-            LolosCAT
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">
+            Masuk ke Lolos<span className="text-sky-brand">CAT</span>
           </h1>
-          <p className="font-body-md text-secondary text-xs sm:text-sm max-w-sm mx-auto leading-relaxed">
-            Workspace Persiapan CPNS Formasi <b>Arsiparis Ahli Pertama</b> & Simulasi CAT Standar BKN
+          <p className="text-secondary text-xs sm:text-sm max-w-sm mx-auto leading-relaxed">
+            Simulasi CAT CPNS 2026 (SKD &amp; SKB Multi-Formasi termasuk Statistisi Ahli Pertama BPS).
           </p>
         </div>
 
         {/* Auth Card */}
-        <div className="card-academic p-6 sm:p-8 bg-surface-container-lowest space-y-5">
-          {/* Google Sign-In Trigger */}
-          <div className="space-y-3">
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => setShowGoogleModal(true)}
-              className="w-full py-2.5 px-4 bg-surface-container-lowest border border-surface-border rounded-md text-on-surface font-bold text-xs sm:text-sm hover:bg-surface-container-low transition-colors flex items-center justify-center gap-3 active:translate-y-0.5 disabled:opacity-60 cursor-pointer"
-            >
-              {/* Google 4-Color SVG Icon */}
-              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                <path
-                  fill="#4285F4"
-                  d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"
-                />
-                <path
-                  fill="#EA4335"
-                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.93 6.72-4.93z"
-                />
-              </svg>
-              <span>Lanjutkan dengan Google</span>
-            </button>
-          </div>
+        <div className="card-academic p-6 sm:p-7 space-y-4">
+          {/* Real Google OAuth Button */}
+          <button
+            type="button"
+            disabled={loading}
+            onClick={handleGoogleLogin}
+            className="w-full py-3 px-4 bg-surface-container-lowest border border-surface-border rounded-xl text-on-surface font-semibold text-xs sm:text-sm hover:bg-surface-container transition-colors flex items-center justify-center gap-3 disabled:opacity-60 cursor-pointer shadow-subtle"
+          >
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+              <path
+                fill="#4285F4"
+                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.93 6.72-4.93z"
+              />
+            </svg>
+            <span>Lanjutkan dengan Google</span>
+          </button>
+
+          {/* Skip / Guest Login Button */}
+          <button
+            type="button"
+            disabled={loading}
+            onClick={handleGuestLogin}
+            className="w-full py-2.5 px-4 bg-surface-container-low border border-surface-border rounded-xl text-secondary hover:text-on-surface hover:bg-surface-container font-semibold text-xs sm:text-[13px] transition-colors flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[18px] text-sky-brand">person_outline</span>
+            <span>Lewati / Masuk sebagai Tamu</span>
+          </button>
 
           {/* Divider */}
-          <div className="relative flex items-center justify-center">
+          <div className="relative flex items-center justify-center py-1">
             <div className="border-t border-surface-border w-full" />
-            <span className="bg-surface-container-lowest px-3 text-[10px] text-secondary font-label-caps uppercase tracking-wider relative font-data-mono">
+            <span className="bg-surface-container-lowest px-3 text-[10.5px] text-muted-text uppercase tracking-wider relative">
               atau dengan email
             </span>
           </div>
 
           {/* Error Notice */}
           {errorMsg && (
-            <div className="p-3 bg-rose-50 border border-rose-200 text-status-danger rounded-md text-xs flex items-center gap-2">
-              <span className="material-symbols-outlined text-[18px]">error</span>
+            <div className="p-3 bg-twk-soft border border-status-danger/25 text-status-danger rounded-xl text-xs flex items-center gap-2">
+              <span className="material-symbols-outlined text-[18px] shrink-0">error</span>
               <span>{errorMsg}</span>
             </div>
           )}
@@ -159,7 +166,7 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
           <form onSubmit={handleSubmit} className="space-y-3.5">
             {isRegister && (
               <div>
-                <label className="block text-xs font-bold text-on-surface mb-1">
+                <label className="block text-xs font-semibold text-on-surface mb-1">
                   Nama Lengkap
                 </label>
                 <input
@@ -167,14 +174,14 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Nama Peserta"
-                  className="w-full px-3 py-2 border border-surface-border rounded-md bg-surface-container-lowest text-xs text-on-surface focus:border-primary outline-none"
+                  className="w-full px-3.5 py-2.5 border border-surface-border rounded-xl bg-surface-container-lowest text-xs sm:text-sm text-on-surface focus:border-primary outline-none"
                   required={isRegister}
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-bold text-on-surface mb-1">
+              <label className="block text-xs font-semibold text-on-surface mb-1">
                 Alamat Email
               </label>
               <input
@@ -182,21 +189,21 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="nama@email.com"
-                className="w-full px-3 py-2 border border-surface-border rounded-md bg-surface-container-lowest text-xs text-on-surface focus:border-primary outline-none"
+                className="w-full px-3.5 py-2.5 border border-surface-border rounded-xl bg-surface-container-lowest text-xs sm:text-sm text-on-surface focus:border-primary outline-none"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-on-surface mb-1">
+              <label className="block text-xs font-semibold text-on-surface mb-1">
                 Kata Sandi
               </label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full px-3 py-2 border border-surface-border rounded-md bg-surface-container-lowest text-xs text-on-surface focus:border-primary outline-none"
+                placeholder="Minimal 6 karakter"
+                className="w-full px-3.5 py-2.5 border border-surface-border rounded-xl bg-surface-container-lowest text-xs sm:text-sm text-on-surface focus:border-primary outline-none"
                 required
               />
             </div>
@@ -204,7 +211,7 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full btn-primary py-2.5 text-xs font-bold flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full btn-primary py-3 text-xs sm:text-sm"
             >
               {loading ? (
                 <span>Memproses...</span>
@@ -233,7 +240,7 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
                     setIsRegister(false);
                     setErrorMsg(null);
                   }}
-                  className="text-primary font-bold hover:underline cursor-pointer"
+                  className="text-sky-brand font-bold hover:underline cursor-pointer"
                 >
                   Masuk di sini
                 </button>
@@ -247,7 +254,7 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
                     setIsRegister(true);
                     setErrorMsg(null);
                   }}
-                  className="text-primary font-bold hover:underline cursor-pointer"
+                  className="text-sky-brand font-bold hover:underline cursor-pointer"
                 >
                   Daftar Peserta Baru
                 </button>
@@ -256,19 +263,10 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
           </div>
         </div>
 
-        {/* Informative Footer */}
         <p className="text-center text-[11px] text-secondary">
-          Akun dengan email <code className="font-data-mono text-primary font-bold">{ADMIN_EMAIL}</code> mendapatkan hak akses Administrator secara otomatis.
+          Akun admin (<code className="font-data-mono text-sky-brand font-semibold">{ADMIN_EMAIL}</code>) memperoleh akses kelola bank soal.
         </p>
       </div>
-
-      {/* 1-CLICK GOOGLE ACCOUNT CHOOSER MODAL */}
-      <GoogleAccountChooserModal
-        isOpen={showGoogleModal}
-        onClose={() => setShowGoogleModal(false)}
-        onSelectAccount={handleSelectGoogleAccount}
-        loading={loading}
-      />
     </div>
   );
 };

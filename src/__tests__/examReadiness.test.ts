@@ -44,8 +44,8 @@ describe('Exam Readiness Indicator', () => {
       {
         id: 'd1',
         user_id: 'u1',
-        title: 'UU Kearsipan',
-        description: 'Deck UU Kearsipan',
+        title: 'UU Statistik BPS',
+        description: 'Deck Metodologi Statistik',
         total_cards: 20,
         mastery_percentage: 95,
         created_at: new Date().toISOString(),

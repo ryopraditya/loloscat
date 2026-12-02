@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { useApp } from '../context/AppContext';
-import { uploadImageToStorage } from '../lib/insforge';
+import { uploadImageToStorage } from '../lib/backend';
 import { compressCanvas, CompressionResult } from '../lib/imageCompression';
 
 interface LoadedImage {
@@ -151,7 +151,7 @@ export const ImageStitcher: React.FC = () => {
     renderStitchedCanvas();
   }, [renderStitchedCanvas]);
 
-  // Upload to InsForge Storage
+  // Upload to Cloud Storage
   const handleUploadToStorage = async () => {
     if (!compressionResult) return;
 
@@ -207,7 +207,7 @@ export const ImageStitcher: React.FC = () => {
       <div className="card-util p-6 bg-surface-container-lowest border border-surface-border rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="text-2xl">🖼️</span>
+            <span className="material-symbols-outlined text-2xl text-sky-brand">image</span>
             <h1 className="font-display-lg text-xl sm:text-2xl font-extrabold text-on-surface">
               Penggabung Gambar &amp; Kompresor WebP (Image Stitcher)
             </h1>
@@ -454,7 +454,7 @@ export const ImageStitcher: React.FC = () => {
               )}
             </div>
 
-            {/* Action Bar: Download & Upload to Insforge Storage */}
+            {/* Action Bar: Download & Upload to Cloud Storage */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <a
                 href={compressionResult?.dataUrl || '#'}
@@ -476,7 +476,7 @@ export const ImageStitcher: React.FC = () => {
                 <span className="material-symbols-outlined text-[18px]">
                   {isUploading ? 'sync' : 'cloud_upload'}
                 </span>
-                <span>{isUploading ? 'Mengunggah ke Storage...' : 'Simpan ke InsForge Storage'}</span>
+                <span>{isUploading ? 'Mengunggah ke Storage...' : 'Simpan ke Cloud Storage'}</span>
               </button>
             </div>
 
@@ -486,7 +486,7 @@ export const ImageStitcher: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-status-success flex items-center gap-1.5">
                     <span className="material-symbols-outlined text-[16px]">check_circle</span>
-                    <span>Tersimpan di InsForge Storage!</span>
+                    <span>Tersimpan di Cloud Storage!</span>
                   </span>
                   <button
                     type="button"

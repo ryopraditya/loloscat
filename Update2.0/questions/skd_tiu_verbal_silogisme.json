@@ -5,37 +5,37 @@
   "questions": [
     {
       "id": "tiu-sil-001",
-      "question": "Semua arsiparis ahli memahami jadwal retensi arsip.\nSebagian pegawai di ruangan A bukan arsiparis ahli.\n\nKesimpulan yang paling tepat adalah...",
+      "question": "Semua analis data ahli memahami standar kualitas data.\nSebagian pegawai di ruangan A bukan analis data ahli.\n\nKesimpulan yang paling tepat adalah...",
       "image_url": null,
       "options": [
         {
           "key": "A",
-          "text": "Semua pegawai di ruangan A memahami jadwal retensi arsip",
+          "text": "Semua pegawai di ruangan A memahami standar kualitas data",
           "score": 0
         },
         {
           "key": "B",
-          "text": "Semua pegawai di ruangan A bukan arsiparis ahli",
+          "text": "Semua pegawai di ruangan A bukan analis data ahli",
           "score": 0
         },
         {
           "key": "C",
-          "text": "Sebagian pegawai di ruangan A memahami jadwal retensi arsip",
+          "text": "Sebagian pegawai di ruangan A memahami standar kualitas data",
           "score": 5
         },
         {
           "key": "D",
-          "text": "Tidak ada pegawai di ruangan A yang memahami jadwal retensi arsip",
+          "text": "Tidak ada pegawai di ruangan A yang memahami standar kualitas data",
           "score": 0
         },
         {
           "key": "E",
-          "text": "Sebagian pegawai di ruangan A tidak mematuhi peraturan kearsipan",
+          "text": "Sebagian pegawai di ruangan A tidak mematuhi pedoman statistik",
           "score": 0
         }
       ],
       "correct_answer": "C",
-      "explanation": "Premis 1: Semua arsiparis ahli (A) -> memahami JRA (B).\nPremis 2: Sebagian pegawai ruangan A (C) adalah arsiparis ahli (A).\nKesimpulan: Sebagian pegawai di ruangan A memahami jadwal retensi arsip.",
+      "explanation": "Premis 1: Semua analis data ahli (A) -> memahami standar kualitas data (B).\nPremis 2: Sebagian pegawai ruangan A (C) adalah analis data ahli (A).\nKesimpulan: Sebagian pegawai di ruangan A memahami standar kualitas data.",
       "difficulty": "medium"
     }
   ]

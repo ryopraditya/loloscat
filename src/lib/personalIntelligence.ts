@@ -175,15 +175,15 @@ export function calculatePersonalStudyIntelligence(
   if (avgSecondsPerQ > 0) {
     if (avgSecondsPerQ < 30) {
       speedStatus = 'TOO_FAST';
-      speedLabel = 'Terlalu Terburu-buru ⚡';
+      speedLabel = 'Terlalu Terburu-buru';
       speedRecommendation = 'Rata-rata waktu pengerjaan sangat cepat (<30s). Waspadai kecerobohan membaca soal / jebakan pilihan jawaban.';
     } else if (avgSecondsPerQ > 65) {
       speedStatus = 'TOO_SLOW';
-      speedLabel = 'Pacing Lambat ⏱️';
+      speedLabel = 'Pacing Lambat';
       speedRecommendation = 'Rata-rata pengerjaan (>65s) berisiko kehabisan waktu di CAT resmi BKN (alokasi 54s/soal). Tingkatkan latihan hitung cepat TIU.';
     } else {
       speedStatus = 'OPTIMAL';
-      speedLabel = 'Pacing Optimal 🎯';
+      speedLabel = 'Pacing Optimal';
       speedRecommendation = `Rata-rata ${avgSecondsPerQ} detik per soal sejalan dengan batas waktu CAT BKN (54 detik). Pertahankan konsistensi.`;
     }
   }

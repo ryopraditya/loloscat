@@ -25,13 +25,25 @@ import {
   PlayerPowerUpPayload, 
   MatchStartPayload 
 } from '../lib/duelRealtime';
-import { safeGetItem, safeSetItem } from '../lib/insforge';
+import { safeGetItem, safeSetItem } from '../lib/backend';
+import { getAllLocalQuestions } from '../lib/localQuestionBank';
 import { DuelLobby } from '../components/duel/DuelLobby';
 import { DuelGameBoard } from '../components/duel/DuelGameBoard';
 import { DuelPowerUps } from '../components/duel/DuelPowerUps';
 import { DuelResultsModal } from '../components/duel/DuelResultsModal';
 
-const AVATAR_OPTIONS = ['⚡', '🎯', '🦁', '🚀', '🧠', '🛡️', '👑', '🔥', '🎓', '⭐'];
+const AVATAR_OPTIONS = [
+  'bolt',
+  'target',
+  'rocket_launch',
+  'psychology',
+  'shield',
+  'workspace_premium',
+  'school',
+  'star',
+  'analytics',
+  'military_tech',
+];
 
 export const DuelArena: React.FC = () => {
   const { packages } = useApp();
@@ -52,7 +64,7 @@ export const DuelArena: React.FC = () => {
   });
 
   const [playerName, setPlayerName] = useState(user?.name || 'Calon ASN Tangguh');
-  const [selectedAvatar, setSelectedAvatar] = useState('⚡');
+  const [selectedAvatar, setSelectedAvatar] = useState('bolt');
   const [gameMode, setGameMode] = useState<'BOT' | 'ROOM'>('BOT');
   const [botDifficulty, setBotDifficulty] = useState<'EASY' | 'MEDIUM' | 'HARD'>('MEDIUM');
   const [selectedCategory, setSelectedCategory] = useState<ExamCategory | 'MIX'>('MIX');
@@ -120,7 +132,7 @@ export const DuelArena: React.FC = () => {
     const rivalPlayer: DuelPlayer = {
       id: opp.id,
       name: opp.name,
-      avatar: opp.avatar,
+      avatar: opp.avatar || 'target',
       isBot: false,
       score: 0,
       streak: 0,
@@ -216,9 +228,16 @@ export const DuelArena: React.FC = () => {
 
       switch (type) {
         case 'ROOM_JOIN': {
-          if (isHost) {
+          if (isHost && payload?.player) {
             setOpponentInLobby(payload.player);
             setRoomAlert(`${payload.player.name} telah bergabung!`);
+          }
+          break;
+        }
+        case 'ROOM_SYNC': {
+          if (!isHost && payload?.hostPlayer) {
+            setOpponentInLobby(payload.hostPlayer);
+            setRoomAlert(`Terhubung dengan Host: ${payload.hostPlayer.name}`);
           }
           break;
         }
@@ -420,10 +439,26 @@ export const DuelArena: React.FC = () => {
     return () => clearTimeout(botTimer);
   }, [duelState?.currentRoundIndex, duelState?.status, hasAnswered, botDifficulty]);
 
+  const combinedPackagesPool = useMemo(() => {
+    const localQuestions = getAllLocalQuestions();
+    if (localQuestions.length === 0) return packages;
+    return [
+      ...packages,
+      {
+        id: 'local-bank-pool',
+        title: 'Bank Soal Lokal LolosCAT',
+        category: 'SKD' as ExamCategory,
+        total_questions: localQuestions.length,
+        time_limit_minutes: 100,
+        questions: localQuestions,
+      },
+    ];
+  }, [packages]);
+
   const handleStartBotDuel = useCallback(() => {
-    const questions = pickRandomQuestions(packages, questionCount, selectedCategory, selectedPackageId || undefined);
+    const questions = pickRandomQuestions(combinedPackagesPool, questionCount, selectedCategory, selectedPackageId || undefined);
     if (questions.length === 0) {
-      alert('Tidak ada soal tersedia untuk kategori ini. Silakan import soal terlebih dahulu.');
+      alert('Tidak ada soal tersedia untuk kategori ini.');
       return;
     }
 
@@ -443,7 +478,7 @@ export const DuelArena: React.FC = () => {
     setActiveClue(null);
     setEliminatedKeys([]);
     setRoundFeedback(null);
-  }, [packages, selectedCategory, questionCount, selectedPackageId, playerName, selectedAvatar, botDifficulty]);
+  }, [combinedPackagesPool, selectedCategory, questionCount, selectedPackageId, playerName, selectedAvatar, botDifficulty]);
 
   const handleCreateRoom = useCallback(async () => {
     const code = 'CAT-' + Math.floor(1000 + Math.random() * 9000);
@@ -485,19 +520,19 @@ export const DuelArena: React.FC = () => {
   }, []);
 
   const handleStartRoomMatch = useCallback(() => {
-    const questions = pickRandomQuestions(packages, questionCount, selectedCategory, selectedPackageId || undefined);
+    const questions = pickRandomQuestions(combinedPackagesPool, questionCount, selectedCategory, selectedPackageId || undefined);
     const matchPayload: MatchStartPayload = {
       packageTitle: 'Multiplayer Duel',
       category: selectedCategory,
       timePerRound: 18,
       questions,
       hostPlayer: { id: localPlayerId, name: playerName, avatar: selectedAvatar, mmr: userMMR, isHost: true, isReady: true },
-      guestPlayer: { id: opponentInLobby?.id || 'guest', name: opponentInLobby?.name || 'Lawan', avatar: opponentInLobby?.avatar || '🎯', mmr: opponentInLobby?.mmr || 750, isHost: false, isReady: true },
+      guestPlayer: { id: opponentInLobby?.id || 'guest', name: opponentInLobby?.name || 'Lawan', avatar: opponentInLobby?.avatar || 'target', mmr: opponentInLobby?.mmr || 750, isHost: false, isReady: true },
     };
 
     realtimeManagerRef.current?.publish('MATCH_START', matchPayload);
     startMatchFromPayload(matchPayload);
-  }, [packages, selectedCategory, questionCount, selectedPackageId, localPlayerId, playerName, selectedAvatar, opponentInLobby, startMatchFromPayload]);
+  }, [combinedPackagesPool, selectedCategory, questionCount, selectedPackageId, localPlayerId, playerName, selectedAvatar, userMMR, opponentInLobby, startMatchFromPayload]);
 
   const handleToggleReady = useCallback(() => {
     const nextReady = !isLocalReady;

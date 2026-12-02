@@ -1,0 +1,82 @@
+{
+  "exam_type": "SKB_STATISTISI",
+  "category": "SKB",
+  "sub_topic": "analisis_data",
+  "questions": [
+    {
+      "id": "skb-anl-001",
+      "question": "Jika nilai rata-rata dari 5 data adalah 12 dan simpangan bakunya adalah $s = 2$, maka varians ($s^2$) dari data tersebut adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "2", "score": 0 },
+        { "key": "B", "text": "4", "score": 5 },
+        { "key": "C", "text": "6", "score": 0 },
+        { "key": "D", "text": "12", "score": 0 },
+        { "key": "E", "text": "144", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Varians adalah kuadrat dari simpangan baku. Karena $s = 2$, maka $s^2 = 2^2 = 4$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-anl-002",
+      "question": "Dalam uji hipotesis dengan taraf signifikansi $\\alpha = 0.05$, diperoleh nilai $p\\text{-value} = 0.018$. Keputusan statistik yang tepat adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Gagal menolak $H_0$ karena $p\\text{-value} < \\alpha$", "score": 0 },
+        { "key": "B", "text": "Tolak $H_0$ karena $p\\text{-value} < \\alpha$", "score": 5 },
+        { "key": "C", "text": "Menerima $H_0$ secara mutlak", "score": 0 },
+        { "key": "D", "text": "Menambah ukuran sampel karena hasil tidak signifikan", "score": 0 },
+        { "key": "E", "text": "Mengganti uji menjadi non-parametrik", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Aturan keputusan uji hipotesis: jika $p\\text{-value} \\le \\alpha$ ($0.018 \\le 0.05$), maka $H_0$ ditolak pada taraf signifikansi 5%.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-anl-003",
+      "question": "Persamaan regresi linear sederhana antara biaya promosi $X$ (juta rupiah) dan penjualan $Y$ (juta rupiah) adalah $\\hat{Y} = 15 + 2.5X$ dengan koefisien determinasi $R^2 = 0.81$. Interpretasi nilai $R^2$ tersebut adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Setiap kenaikan 1 juta promosi menaikkan penjualan sebesar 0.81 juta", "score": 0 },
+        { "key": "B", "text": "81% keragaman penjualan $Y$ dapat dijelaskan oleh biaya promosi $X$ dalam model", "score": 5 },
+        { "key": "C", "text": "Korelasi antara $X$ dan $Y$ bernilai negatif 0.81", "score": 0 },
+        { "key": "D", "text": "Peluang model melakukan kesalahan prediksi sebesar 81%", "score": 0 },
+        { "key": "E", "text": "Rata-rata penjualan saat promosi nol adalah 81 juta", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Koefisien determinasi $R^2$ mengukur proporsi variasi variabel dependen ($Y$) yang mampu dijelaskan oleh variabel independen ($X$) dalam model regresi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-anl-004",
+      "question": "Indeks Harga Konsumen (IHK) suatu kota pada bulan Maret adalah $110.00$ dan pada bulan April meningkat menjadi $112.20$. Laju inflasi bulanan (month-to-month) pada bulan April sebesar...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$1.80\\%$", "score": 0 },
+        { "key": "B", "text": "$2.00\\%$", "score": 5 },
+        { "key": "C", "text": "$2.20\\%$", "score": 0 },
+        { "key": "D", "text": "$2.40\\%$", "score": 0 },
+        { "key": "E", "text": "$12.20\\%$", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Inflasi bulanan dihitung dengan $\\frac{\\text{IHK}_t - \\text{IHK}_{t-1}}{\\text{IHK}_{t-1}} \\times 100\\% = \\frac{112.20 - 110.00}{110.00} \\times 100\\% = \\frac{2.20}{110} \\times 100\\% = 2.00\\%$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-anl-005",
+      "question": "Indikator ketenagakerjaan BPS yang mengukur persentase jumlah penganggur terhadap total angkatan kerja disebut...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "TPAK (Tingkat Partisipasi Angkatan Kerja)", "score": 0 },
+        { "key": "B", "text": "TPT (Tingkat Pengangguran Terbuka)", "score": 5 },
+        { "key": "C", "text": "Rasio Ketergantungan (Dependency Ratio)", "score": 0 },
+        { "key": "D", "text": "Indeks Pembangunan Manusia (IPM)", "score": 0 },
+        { "key": "E", "text": "Rasio Gini", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Tingkat Pengangguran Terbuka (TPT) dirumuskan sebagai $\\text{TPT} = \\frac{\\text{Jumlah Pengangguran Terbuka}}{\\text{Jumlah Angkatan Kerja}} \\times 100\\%$.",
+      "difficulty": "easy"
+    }
+  ]
+}

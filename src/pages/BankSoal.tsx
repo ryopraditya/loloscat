@@ -6,6 +6,7 @@ import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { auditQuestionPackageQuality, validateLatexSyntax } from '../lib/questionQuality';
 import { rankRecommendedPackages } from '../lib/contentDiscovery';
 import { generateRandomTryoutPackage, getLocalBankSummary } from '../lib/localQuestionBank';
+import { getSelectedFormationId } from '../lib/formations';
 
 export const BankSoal: React.FC = () => {
   const { 
@@ -28,17 +29,23 @@ export const BankSoal: React.FC = () => {
   const localSummary = useMemo(() => getLocalBankSummary(), []);
   const [isImportingLocal, setIsImportingLocal] = useState(false);
 
-  const handleLaunchLocalRandom = (mode: 'SKD' | 'SKB_ARSIPARIS') => {
-    const generated = generateRandomTryoutPackage(mode);
+  const handleLaunchLocalRandom = (mode: 'SKD' | 'SKB') => {
+    const generated = generateRandomTryoutPackage(
+      mode,
+      mode === 'SKB' ? { formationId: getSelectedFormationId() } : undefined
+    );
     setActivePackage(generated);
     navigate('/simulasi-cat');
   };
 
-  const handleSaveLocalToPackages = async (mode: 'SKD' | 'SKB_ARSIPARIS') => {
+  const handleSaveLocalToPackages = async (mode: 'SKD' | 'SKB') => {
     if (isImportingLocal) return;
     setIsImportingLocal(true);
     try {
-      const generated = generateRandomTryoutPackage(mode);
+      const generated = generateRandomTryoutPackage(
+        mode,
+        mode === 'SKB' ? { formationId: getSelectedFormationId() } : undefined
+      );
       const { id: _id, questions: qs = [], ...meta } = generated;
       const saved = await importPackage(meta, qs);
       setSelectedPkgId(saved.id);
@@ -190,7 +197,7 @@ export const BankSoal: React.FC = () => {
             Bank Soal & Paket
           </h2>
           <p className="font-body-md text-secondary text-xs sm:text-sm">
-            Tinjau dan kelola seluruh butir soal simulasi CAT serta regulasi kearsipan
+            Tinjau dan kelola seluruh butir soal simulasi CAT SKD &amp; SKB Multi-Formasi (Statistisi BPS &amp; Umum)
           </p>
         </div>
 
@@ -254,7 +261,7 @@ export const BankSoal: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={() => handleLaunchLocalRandom('SKB_ARSIPARIS')}
+            onClick={() => handleLaunchLocalRandom('SKB')}
             className="btn-secondary py-2 px-3.5 text-xs"
           >
             <span>Drill SKB ({localSummary.byCategory.SKB})</span>
@@ -357,7 +364,7 @@ export const BankSoal: React.FC = () => {
                       : 'bg-surface-container-low text-secondary hover:bg-surface-container border border-surface-border'
                   }`}
                 >
-                  {cat === 'ALL' ? 'Semua Paket' : cat === 'SKB' ? 'SKB Arsiparis' : cat}
+                  {cat === 'ALL' ? 'Semua Paket' : cat === 'SKB' ? 'SKB Multi-Formasi' : cat}
                 </button>
               ))}
             </div>
@@ -679,7 +686,7 @@ export const BankSoal: React.FC = () => {
                     className="w-full px-3 py-2 border border-surface-border rounded bg-surface-bright text-on-surface"
                   >
                     <option value="SKD">SKD (Standar CAT BKN)</option>
-                    <option value="SKB_ARSIPARIS">SKB Arsiparis Ahli Pertama</option>
+                    <option value="SKB">SKB Multi-Formasi (Statistisi BPS / Umum)</option>
                     <option value="DRILL">Drill Sub-bab</option>
                   </select>
                 </div>

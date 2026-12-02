@@ -181,7 +181,7 @@ export function extractJSONMetadata(rawData: any): JSONFileMetadata | null {
     typeof rawData.category === 'string' && rawData.category.trim()
       ? rawData.category.trim().toUpperCase()
       : allCategories.includes('SKB')
-      ? 'SKB_ARSIPARIS'
+      ? 'SKB'
       : 'SKD';
 
   return {

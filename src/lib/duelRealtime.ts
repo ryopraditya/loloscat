@@ -1,13 +1,12 @@
-import { getClient, safeGetItem, safeSetItem, STORAGE_KEYS, ensureInsforgeRealtimeToken } from './insforge';
-import { 
-  Question, 
-  DuelPlayer, 
-  DuelPowerUpType, 
-  ExamCategory, 
-  DuelState, 
-  DuelRound 
+import { RealtimeChannel } from '@supabase/supabase-js';
+import { supabase } from './supabase';
+import {
+  Question,
+  DuelPlayer,
+  DuelPowerUpType,
+  ExamCategory,
+  DuelRound,
 } from '../types';
-import { calculateDuelScore, DEFAULT_POWER_UPS, getMMRTier } from './duelEngine';
 
 export interface DuelRoomPlayer {
   id: string;
@@ -29,7 +28,7 @@ export interface DuelRoomState {
   status: 'WAITING' | 'READY' | 'STARTING' | 'IN_GAME' | 'FINISHED';
 }
 
-export type DuelRealtimeEventType = 
+export type DuelRealtimeEventType =
   | 'ROOM_JOIN'
   | 'ROOM_SYNC'
   | 'PLAYER_READY'
@@ -85,16 +84,15 @@ export class DuelRealtimeManager {
   private processedMessageIds = new Set<string>();
   private broadcastChannel: BroadcastChannel | null = null;
   private inProcessListener: ((msg: DuelRealtimeMessage) => void) | null = null;
-  private isSubscribed = false;
+  private supabaseChannel: RealtimeChannel | null = null;
   private connectionState: 'connected' | 'connecting' | 'disconnected' = 'disconnected';
+  private storageEventListener: ((evt: StorageEvent) => void) | null = null;
+  private dbPollTimer: any = null;
+  private isHost: boolean = false;
 
   constructor(localPlayerId: string) {
     this.localPlayerId = localPlayerId;
   }
-
-  private storageEventListener: ((evt: StorageEvent) => void) | null = null;
-  private dbPollTimer: any = null;
-  private isHost: boolean = false;
 
   public getConnectionState() {
     return this.connectionState;
@@ -104,19 +102,22 @@ export class DuelRealtimeManager {
     this.onConnectionStateChangeCallbacks.push(cb);
     cb(this.connectionState);
     return () => {
-      this.onConnectionStateChangeCallbacks = this.onConnectionStateChangeCallbacks.filter(c => c !== cb);
+      this.onConnectionStateChangeCallbacks = this.onConnectionStateChangeCallbacks.filter((c) => c !== cb);
     };
   }
 
   private setConnectionState(state: 'connected' | 'connecting' | 'disconnected') {
     this.connectionState = state;
     for (const cb of this.onConnectionStateChangeCallbacks) {
-      try { cb(state); } catch {}
+      try {
+        cb(state);
+      } catch {}
     }
   }
 
   /**
-   * Subscribe to room channel via InsForge Realtime, PostgreSQL Database, & BroadcastChannel fallback
+   * Subscribe to room channel via Supabase Realtime Broadcast, Postgres duel_rooms polling,
+   * BroadcastChannel, and in-process bus fallback.
    */
   public async joinRoomChannel(roomCode: string, isHost = false): Promise<boolean> {
     this.roomCode = roomCode.toUpperCase().trim();
@@ -124,7 +125,7 @@ export class DuelRealtimeManager {
     this.channelName = `duel:${this.roomCode}`;
     this.setConnectionState('connecting');
 
-    // 0. Register in-process memory bus for same-process/test isolation
+    // 0. Register in-process memory bus
     if (!inProcessBuses.has(this.roomCode)) {
       inProcessBuses.set(this.roomCode, new Set());
     }
@@ -136,7 +137,7 @@ export class DuelRealtimeManager {
     };
     bus.add(this.inProcessListener);
 
-    // 1. Setup local tab BroadcastChannel for instantaneous multi-tab sync
+    // 1. Setup local tab BroadcastChannel
     try {
       if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
         if (this.broadcastChannel) {
@@ -153,7 +154,7 @@ export class DuelRealtimeManager {
       console.warn('BroadcastChannel setup note:', e);
     }
 
-    // 2. Setup Storage Event Bus for reliable cross-tab sync in same browser
+    // 2. Setup Storage Event Bus for cross-tab sync
     try {
       if (typeof window !== 'undefined') {
         if (this.storageEventListener) {
@@ -175,40 +176,34 @@ export class DuelRealtimeManager {
       console.warn('Storage event bus setup note:', e);
     }
 
-    // 3. Setup InsForge Realtime Socket
-    const client = getClient();
-    if (client && client.realtime) {
+    // 3. Setup Supabase Realtime Broadcast Channel
+    if (supabase) {
       try {
-        await ensureInsforgeRealtimeToken().catch(() => {});
-
-        if (!client.realtime.isConnected) {
-          await client.realtime.connect().catch((err: any) => console.warn('Realtime connect warning:', err));
+        if (this.supabaseChannel) {
+          supabase.removeChannel(this.supabaseChannel);
         }
-
-        const res = await client.realtime.subscribe(this.channelName);
-        if (res && res.ok) {
-          this.isSubscribed = true;
-          this.setConnectionState('connected');
-        } else {
-          // Fallback to connected via local transport
-          this.setConnectionState('connected');
-        }
-
-        // Attach listeners for all possible broadcast event formats
-        client.realtime.on(this.channelName, this.handleRealtimeSocketMessage);
-        client.realtime.on('duel_event', this.handleRealtimeSocketMessage);
-        client.realtime.on('message', this.handleRealtimeSocketMessage);
-        client.realtime.on('broadcast', this.handleRealtimeSocketMessage);
-        client.realtime.on('realtime:broadcast', this.handleRealtimeSocketMessage);
+        const channel = supabase.channel(this.channelName, {
+          config: { broadcast: { self: false } },
+        });
+        channel.on('broadcast', { event: 'duel_event' }, ({ payload }) => {
+          this.handleRealtimeSocketMessage(payload);
+        });
+        channel.subscribe((status) => {
+          if (status === 'SUBSCRIBED') {
+            this.setConnectionState('connected');
+          }
+        });
+        this.supabaseChannel = channel;
+        this.setConnectionState('connected');
       } catch (err) {
-        console.warn('Insforge Realtime subscription error, active on local broadcast:', err);
+        console.warn('Supabase Realtime subscription warning, local transport active:', err);
         this.setConnectionState('connected');
       }
     } else {
       this.setConnectionState('connected');
     }
 
-    // 4. Start PostgreSQL Database Room Polling for 100% Reliable Cross-Device Sync
+    // 4. Start Supabase Postgres Room Polling when authenticated
     this.startDbPolling();
 
     return true;
@@ -218,14 +213,15 @@ export class DuelRealtimeManager {
     if (this.dbPollTimer) {
       clearInterval(this.dbPollTimer);
     }
+    if (!supabase) return;
 
     const poll = async () => {
-      if (!this.roomCode) return;
-      const client = getClient();
-      if (!client || !client.database) return;
-
+      if (!this.roomCode || !supabase) return;
       try {
-        const { data, error } = await client.database
+        const { data: sessionData } = await supabase.auth.getSession();
+        if (!sessionData?.session?.user) return;
+
+        const { data, error } = await supabase
           .from('duel_rooms')
           .select('*')
           .eq('room_code', this.roomCode)
@@ -233,7 +229,6 @@ export class DuelRealtimeManager {
 
         if (error || !data) return;
 
-        // 1. If Guest is in room, Host detects Guest
         if (this.isHost && data.guest_player) {
           this.handleIncomingMessage({
             id: `msg-db-guest-${data.guest_player.id || 'guest'}`,
@@ -245,7 +240,6 @@ export class DuelRealtimeManager {
           });
         }
 
-        // 2. If Host is in room, Guest detects Host
         if (!this.isHost && data.host_player) {
           this.handleIncomingMessage({
             id: `msg-db-host-${data.host_player.id || 'host'}`,
@@ -262,7 +256,6 @@ export class DuelRealtimeManager {
           });
         }
 
-        // 3. Match start trigger for Guest
         if (!this.isHost && data.status === 'IN_GAME' && data.match_payload) {
           this.handleIncomingMessage({
             id: `msg-db-match-start-${this.roomCode}`,
@@ -274,7 +267,6 @@ export class DuelRealtimeManager {
           });
         }
 
-        // 4. Any game events in events array
         if (Array.isArray(data.events)) {
           for (const ev of data.events) {
             if (ev && ev.id && ev.senderId !== this.localPlayerId) {
@@ -288,7 +280,7 @@ export class DuelRealtimeManager {
     };
 
     poll();
-    this.dbPollTimer = setInterval(poll, 750);
+    this.dbPollTimer = setInterval(poll, 1200);
   }
 
   private handleRealtimeSocketMessage = (msg: any) => {
@@ -317,10 +309,9 @@ export class DuelRealtimeManager {
     }
     this.processedMessageIds.add(msg.id);
 
-    // Keep set bounded
     if (this.processedMessageIds.size > 200) {
       const oldest = Array.from(this.processedMessageIds).slice(0, 100);
-      oldest.forEach(id => this.processedMessageIds.delete(id));
+      oldest.forEach((id) => this.processedMessageIds.delete(id));
     }
 
     for (const cb of this.onMessageCallbacks) {
@@ -335,13 +326,10 @@ export class DuelRealtimeManager {
   public onMessage(cb: (msg: DuelRealtimeMessage) => void) {
     this.onMessageCallbacks.push(cb);
     return () => {
-      this.onMessageCallbacks = this.onMessageCallbacks.filter(c => c !== cb);
+      this.onMessageCallbacks = this.onMessageCallbacks.filter((c) => c !== cb);
     };
   }
 
-  /**
-   * Broadcast an event to the room
-   */
   public async publish<T = any>(type: DuelRealtimeEventType, payload: T): Promise<void> {
     if (!this.roomCode || !this.channelName) return;
 
@@ -380,64 +368,75 @@ export class DuelRealtimeManager {
       }
     } catch {}
 
-    // 3. Publish to InsForge Realtime Server
-    const client = getClient();
-    if (client && client.realtime && client.realtime.isConnected) {
+    // 3. Publish via Supabase Realtime Broadcast
+    if (this.supabaseChannel) {
       try {
-        await client.realtime.publish(this.channelName, this.channelName, message);
-        await client.realtime.publish(this.channelName, 'duel_event', message);
-        await client.realtime.publish(this.channelName, 'message', message);
+        await this.supabaseChannel.send({
+          type: 'broadcast',
+          event: 'duel_event',
+          payload: message,
+        });
       } catch (err) {
-        console.warn('Realtime publish error:', err);
+        console.warn('Supabase Realtime publish error:', err);
       }
     }
 
-    // 4. Publish to Database duel_rooms table for 100% reliable cross-device sync
-    if (client && client.database) {
+    // 4. Persist to Supabase Postgres duel_rooms when authenticated
+    if (supabase) {
       try {
+        const { data: sessionData } = await supabase.auth.getSession();
+        if (!sessionData?.session?.user) return;
+
         if (type === 'ROOM_SYNC' && this.isHost) {
           const syncPayload = payload as any;
-          await client.database.from('duel_rooms').upsert([
-            {
-              room_code: this.roomCode,
-              category: syncPayload.category || 'MIX',
-              package_title: syncPayload.packageTitle || 'Acak Campuran',
-              question_count: syncPayload.questionCount || 5,
-              time_per_round: 18,
-              status: 'WAITING',
-              host_player: syncPayload.hostPlayer,
-              updated_at: new Date().toISOString(),
-            },
-          ], { onConflict: 'room_code' });
+          await supabase.from('duel_rooms').upsert(
+            [
+              {
+                room_code: this.roomCode,
+                category: syncPayload.category || 'MIX',
+                package_title: syncPayload.packageTitle || 'Acak Campuran',
+                question_count: syncPayload.questionCount || 5,
+                time_per_round: 18,
+                status: 'WAITING',
+                host_player: syncPayload.hostPlayer,
+                updated_at: new Date().toISOString(),
+              },
+            ],
+            { onConflict: 'room_code' }
+          );
         } else if (type === 'ROOM_JOIN' && !this.isHost) {
           const joinPayload = payload as any;
-          await client.database.from('duel_rooms').update({
-            guest_player: joinPayload.player,
-            status: 'READY',
-            updated_at: new Date().toISOString(),
-          }).eq('room_code', this.roomCode);
+          await supabase
+            .from('duel_rooms')
+            .update({
+              guest_player: joinPayload.player,
+              status: 'READY',
+              updated_at: new Date().toISOString(),
+            })
+            .eq('room_code', this.roomCode);
         } else if (type === 'MATCH_START' && this.isHost) {
-          await client.database.from('duel_rooms').update({
-            status: 'IN_GAME',
-            match_payload: payload,
-            updated_at: new Date().toISOString(),
-          }).eq('room_code', this.roomCode);
+          await supabase
+            .from('duel_rooms')
+            .update({
+              status: 'IN_GAME',
+              match_payload: payload,
+              updated_at: new Date().toISOString(),
+            })
+            .eq('room_code', this.roomCode);
         } else if (type === 'PLAYER_LEAVE') {
           if (this.isHost) {
-            await client.database.from('duel_rooms').update({
-              status: 'ABANDONED',
-              updated_at: new Date().toISOString(),
-            }).eq('room_code', this.roomCode);
+            await supabase
+              .from('duel_rooms')
+              .update({ status: 'ABANDONED', updated_at: new Date().toISOString() })
+              .eq('room_code', this.roomCode);
           } else {
-            await client.database.from('duel_rooms').update({
-              guest_player: null,
-              status: 'WAITING',
-              updated_at: new Date().toISOString(),
-            }).eq('room_code', this.roomCode);
+            await supabase
+              .from('duel_rooms')
+              .update({ guest_player: null, status: 'WAITING', updated_at: new Date().toISOString() })
+              .eq('room_code', this.roomCode);
           }
         } else {
-          // Append in-game event (PLAYER_ANSWER, PLAYER_POWERUP, etc.)
-          const { data: currentRoom } = await client.database
+          const { data: currentRoom } = await supabase
             .from('duel_rooms')
             .select('events')
             .eq('room_code', this.roomCode)
@@ -445,7 +444,7 @@ export class DuelRealtimeManager {
 
           const existingEvents = Array.isArray(currentRoom?.events) ? currentRoom.events : [];
           const updatedEvents = [...existingEvents.slice(-20), message];
-          await client.database
+          await supabase
             .from('duel_rooms')
             .update({ events: updatedEvents, updated_at: new Date().toISOString() })
             .eq('room_code', this.roomCode);
@@ -456,9 +455,6 @@ export class DuelRealtimeManager {
     }
   }
 
-  /**
-   * Leave room and cleanup listeners
-   */
   public leaveRoom(): void {
     if (this.dbPollTimer) {
       clearInterval(this.dbPollTimer);
@@ -467,17 +463,13 @@ export class DuelRealtimeManager {
 
     if (this.channelName) {
       this.publish('PLAYER_LEAVE', { playerId: this.localPlayerId }).catch(() => {});
-      const client = getClient();
-      if (client && client.realtime && this.isSubscribed) {
-        try {
-          client.realtime.off(this.channelName, this.handleRealtimeSocketMessage);
-          client.realtime.off('duel_event', this.handleRealtimeSocketMessage);
-          client.realtime.off('message', this.handleRealtimeSocketMessage);
-          client.realtime.off('broadcast', this.handleRealtimeSocketMessage);
-          client.realtime.off('realtime:broadcast', this.handleRealtimeSocketMessage);
-          client.realtime.unsubscribe(this.channelName);
-        } catch {}
-      }
+    }
+
+    if (this.supabaseChannel && supabase) {
+      try {
+        supabase.removeChannel(this.supabaseChannel);
+      } catch {}
+      this.supabaseChannel = null;
     }
 
     if (this.roomCode && this.inProcessListener) {
@@ -505,7 +497,6 @@ export class DuelRealtimeManager {
       this.storageEventListener = null;
     }
 
-    this.isSubscribed = false;
     this.roomCode = null;
     this.channelName = null;
     this.onMessageCallbacks = [];
@@ -514,7 +505,7 @@ export class DuelRealtimeManager {
 
   public async createRoom(roomCode: string, player: DuelRoomPlayer | any): Promise<boolean> {
     const ok = await this.joinRoomChannel(roomCode, true);
-    await this.publish('ROOM_JOIN', { player });
+    await this.publish('ROOM_SYNC', { hostPlayer: player });
     return ok;
   }
 
@@ -525,9 +516,6 @@ export class DuelRealtimeManager {
   }
 }
 
-/**
- * Server-side / Authoritative Validation of final match result
- */
 export function validateDuelMatchResult(params: {
   rounds: DuelRound[];
   player1: DuelPlayer;
@@ -552,27 +540,26 @@ export function validateDuelMatchResult(params: {
     if (p1Ans) {
       let isCorrect = p1Ans.selected === q.correct_answer;
       if (q.category === 'TKP') {
-        const opt = q.options.find(o => o.key === p1Ans.selected);
+        const opt = q.options.find((o) => o.key === p1Ans.selected);
         isCorrect = (opt?.score || 0) >= 4;
       }
       if (isCorrect || q.category === 'TKP') {
-        verifiedP1Score += Math.max(0, p1Ans.points);
+        verifiedP1Score += Math.max(0, p1Ans.points || 0);
       }
     }
 
     if (p2Ans) {
       let isCorrect = p2Ans.selected === q.correct_answer;
       if (q.category === 'TKP') {
-        const opt = q.options.find(o => o.key === p2Ans.selected);
+        const opt = q.options.find((o) => o.key === p2Ans.selected);
         isCorrect = (opt?.score || 0) >= 4;
       }
       if (isCorrect || q.category === 'TKP') {
-        verifiedP2Score += Math.max(0, p2Ans.points);
+        verifiedP2Score += Math.max(0, p2Ans.points || 0);
       }
     }
   });
 
-  // Use the verified scores
   let winner: 'player1' | 'player2' | 'draw' = 'draw';
   let mmrDelta = 10;
 

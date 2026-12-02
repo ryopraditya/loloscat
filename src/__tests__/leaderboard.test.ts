@@ -6,7 +6,7 @@ import {
   clearLeaderboardAndExamResults, 
   saveExamResult,
   getExamResults
-} from '../lib/insforge';
+} from '../lib/backend';
 import { INITIAL_MISTAKES, INITIAL_EXAM_RESULTS, INITIAL_PACKAGES, INITIAL_FLASHCARD_DECKS, BENCHMARK_LEADERBOARD_ENTRIES } from '../lib/mockData';
 
 describe('Clean Database & Admin Data Cleanup Verification', () => {

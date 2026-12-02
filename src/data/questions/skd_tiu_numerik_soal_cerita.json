@@ -5,7 +5,7 @@
   "questions": [
     {
       "id": "tiu-cer-001",
-      "question": "Sebuah tim penataan arsip terdiri dari 6 orang arsiparis dan dapat menyelesaikan pengolahan 1.200 berkas arsip dalam waktu 8 hari. Jika ditargetkan selesai dalam 4 hari dengan jumlah berkas yang sama, berapa tambahan arsiparis yang dibutuhkan dengan kecepatan kerja yang sama?",
+      "question": "Sebuah tim pengolahan data sensus terdiri dari 6 orang petugas statistik dan dapat menyelesaikan pengolahan 1.200 dokumen survei dalam waktu 8 hari. Jika ditargetkan selesai dalam 4 hari dengan jumlah dokumen yang sama, berapa tambahan petugas statistik yang dibutuhkan dengan kecepatan kerja yang sama?",
       "image_url": null,
       "options": [
         {
@@ -35,7 +35,7 @@
         }
       ],
       "correct_answer": "B",
-      "explanation": "Gunakan konsep perbandingan berbalik nilai:\nOrang1 × Hari1 = Orang2 × Hari2\n6 × 8 = X × 4\n48 = 4X => X = 12 orang total.\nTambahan arsiparis yang dibutuhkan = 12 - 6 = 6 orang.",
+      "explanation": "Gunakan konsep perbandingan berbalik nilai:\nOrang1 × Hari1 = Orang2 × Hari2\n6 × 8 = X × 4\n48 = 4X => X = 12 orang total.\nTambahan petugas statistik yang dibutuhkan = 12 - 6 = 6 orang.",
       "difficulty": "medium"
     }
   ]

@@ -1,0 +1,82 @@
+{
+  "exam_type": "SKB_STATISTISI",
+  "category": "SKB",
+  "sub_topic": "statistik_dasar",
+  "questions": [
+    {
+      "id": "skb-std-001",
+      "question": "Skala pengukuran data yang memiliki titik nol mutlak (absolut) sehingga memungkinkan operasi perbandingan rasio secara bermakna, seperti pendapatan rumah tangga atau jumlah penduduk, adalah skala...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Nominal", "score": 0 },
+        { "key": "B", "text": "Ordinal", "score": 0 },
+        { "key": "C", "text": "Interval", "score": 0 },
+        { "key": "D", "text": "Rasio", "score": 5 },
+        { "key": "E", "text": "Kategorik", "score": 0 }
+      ],
+      "correct_answer": "D",
+      "explanation": "Skala rasio memiliki seluruh sifat skala nominal, ordinal, dan interval ditambah titik nol mutlak (0 berarti ketiadaan nilai), sehingga perbandingan perkalian/rasio bermakna.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-std-002",
+      "question": "Diketahui data pengeluaran harian (dalam ribuan rupiah) dari 5 responden adalah: $12, 15, 18, 20, 25$. Nilai median dan mean dari data tersebut berturut-turut adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Median = $18$, Mean = $18$", "score": 5 },
+        { "key": "B", "text": "Median = $15$, Mean = $18$", "score": 0 },
+        { "key": "C", "text": "Median = $18$, Mean = $19$", "score": 0 },
+        { "key": "D", "text": "Median = $20$, Mean = $18$", "score": 0 },
+        { "key": "E", "text": "Median = $18$, Mean = $17$", "score": 0 }
+      ],
+      "correct_answer": "A",
+      "explanation": "Data terurut berjumlah $n=5$, sehingga median berada pada posisi ke-3 yaitu $18$. Mean adalah $\\bar{x} = \\frac{12 + 15 + 18 + 20 + 25}{5} = \\frac{90}{5} = 18$.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-std-003",
+      "question": "Sebuah distribusi probabilitas diskret yang memodelkan jumlah kejadian langka dalam interval waktu atau ruang tertentu dengan rata-rata kejadian $\\lambda$ adalah distribusi...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Normal", "score": 0 },
+        { "key": "B", "text": "Poisson", "score": 5 },
+        { "key": "C", "text": "Student-$t$", "score": 0 },
+        { "key": "D", "text": "Chi-Square", "score": 0 },
+        { "key": "E", "text": "Uniform Kontinu", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Distribusi Poisson memodelkan banyaknya kejadian dalam suatu interval tetap dengan fungsi peluang $P(X=k) = \\frac{e^{-\\lambda}\\lambda^k}{k!}$ dan karakteristik mean = varians = $\\lambda$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-std-004",
+      "question": "Jika peubah acak $X \\sim N(\\mu = 50, \\sigma^2 = 16)$, maka nilai skor baku $Z$ untuk pengamatan $x = 58$ adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$0.5$", "score": 0 },
+        { "key": "B", "text": "$1.5$", "score": 0 },
+        { "key": "C", "text": "$2.0$", "score": 5 },
+        { "key": "D", "text": "$4.0$", "score": 0 },
+        { "key": "E", "text": "$8.0$", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Diketahui $\\sigma = \\sqrt{16} = 4$. Maka $Z = \\frac{x - \\mu}{\\sigma} = \\frac{58 - 50}{4} = \\frac{8}{4} = 2.0$.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-std-005",
+      "question": "Ketika suatu distribusi data memiliki kemencengan positif (positively skewed / menceng ke kanan), hubungan ukuran pemusatan yang umumnya berlaku adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "$\\text{Mean} < \\text{Median} < \\text{Modus}$", "score": 0 },
+        { "key": "B", "text": "$\\text{Mean} = \\text{Median} = \\text{Modus}$", "score": 0 },
+        { "key": "C", "text": "$\\text{Modus} < \\text{Median} < \\text{Mean}$", "score": 5 },
+        { "key": "D", "text": "$\\text{Median} < \\text{Modus} < \\text{Mean}$", "score": 0 },
+        { "key": "E", "text": "$\\text{Mean} < \\text{Modus} < \\text{Median}$", "score": 0 }
+      ],
+      "correct_answer": "C",
+      "explanation": "Pada distribusi menceng kanan (seperti distribusi pendapatan), nilai ekstrem besar di ekor kanan menarik rata-rata ke kanan, sehingga $\\text{Modus} < \\text{Median} < \\text{Mean}$.",
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -4,16 +4,17 @@ import {
   ADMIN_EMAIL,
   authSignUp,
   authSignIn,
-  authSignInWithGoogleProfile,
+  authSignInAsGuest,
   authSignOut,
   checkActiveSession,
   getUserRole,
-  setUserRole,
   safeClearStorage,
-  getSavedGoogleAccounts
-} from '../lib/insforge';
+  safeSetItem,
+  safeGetItem,
+  STORAGE_KEYS,
+} from '../lib/backend';
 
-describe('Auth & Role Management (insforge.ts)', () => {
+describe('Auth & Role Management (backend/auth.ts)', () => {
   beforeEach(() => {
     safeClearStorage();
   });
@@ -37,30 +38,53 @@ describe('Auth & Role Management (insforge.ts)', () => {
     expect(active?.email).toBe('calon.asn@gmail.com');
   });
 
-  it('authenticates admin with Google profile payload and grants ADMIN role', async () => {
-    const res = await authSignInWithGoogleProfile({
-      email: ADMIN_EMAIL,
-      name: 'Ryo Praditya',
-      target_score: 550,
-    });
-
+  it('grants ADMIN role when signing in with ADMIN_EMAIL', async () => {
+    const res = await authSignIn(ADMIN_EMAIL, 'password123');
     expect(res.error).toBeNull();
     expect(res.user?.role).toBe('ADMIN');
     expect(getUserRole()).toBe('ADMIN');
   });
 
-  it('provides instant 1-click Google accounts list and supports account management', () => {
-    const defaultAccounts = getSavedGoogleAccounts();
-    expect(defaultAccounts.length).toBeGreaterThanOrEqual(1);
-    expect(defaultAccounts.some((a) => a.email === ADMIN_EMAIL && a.role === 'ADMIN')).toBe(true);
+  it('allows bypassing login via guest mode with PESERTA role', async () => {
+    const res = await authSignInAsGuest();
+    expect(res.error).toBeNull();
+    expect(res.user).toBeDefined();
+    expect(res.user?.email).toBe('tamu@loloscat.local');
+    expect(res.user?.name).toBe('Tamu');
+    expect(res.user?.role).toBe('PESERTA');
   });
 
-  it('clears session on signOut and resets role to PESERTA', async () => {
+  it('wipes all user history and session data on signOut while preserving UI theme', async () => {
     await authSignUp('test@example.com', 'pass');
     expect(await checkActiveSession()).not.toBeNull();
 
+    safeSetItem(STORAGE_KEYS.RESULTS, JSON.stringify([{ id: 'res-1', total_score: 400 }]));
+    safeSetItem(STORAGE_KEYS.MISTAKES, JSON.stringify([{ id: 'mis-1' }]));
+    safeSetItem(STORAGE_KEYS.DECKS, JSON.stringify([{ id: 'deck-1' }]));
+    safeSetItem(STORAGE_KEYS.PACKAGES, JSON.stringify([{ id: 'pkg-1' }]));
+    safeSetItem('loloscat_duel_mmr', '1450');
+    safeSetItem('loloscat_completed_plan_tasks', JSON.stringify(['t1']));
+    safeSetItem('loloscat_duel_bus_ROOM1', JSON.stringify({ event: 'test' }));
+    safeSetItem('loloscat_theme_mode', 'dark');
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      window.sessionStorage.setItem('loloscat_duel_pid', 'pid-123');
+    }
+
     await authSignOut();
+
     expect(await checkActiveSession()).toBeNull();
     expect(getUserRole()).toBe('PESERTA');
+    expect(safeGetItem(STORAGE_KEYS.USER)).toBeNull();
+    expect(safeGetItem(STORAGE_KEYS.RESULTS)).toBeNull();
+    expect(safeGetItem(STORAGE_KEYS.MISTAKES)).toBeNull();
+    expect(safeGetItem(STORAGE_KEYS.DECKS)).toBeNull();
+    expect(safeGetItem(STORAGE_KEYS.PACKAGES)).toBeNull();
+    expect(safeGetItem('loloscat_duel_mmr')).toBeNull();
+    expect(safeGetItem('loloscat_completed_plan_tasks')).toBeNull();
+    expect(safeGetItem('loloscat_duel_bus_ROOM1')).toBeNull();
+    expect(safeGetItem('loloscat_theme_mode')).toBe('dark');
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      expect(window.sessionStorage.getItem('loloscat_duel_pid')).toBeNull();
+    }
   });
 });

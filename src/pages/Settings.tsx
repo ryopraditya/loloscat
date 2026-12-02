@@ -6,24 +6,18 @@ import { getAIConfig, saveAIConfig, clearAIConfig, GEMINI_MODELS, GROQ_MODELS } 
 import { generateBackupData, validateBackupPayload } from '../lib/backup';
 
 export const Settings: React.FC = () => {
-  const { insforgeConfig, updateConfig, user } = useAuth();
-  const { 
-    packages, 
-    results, 
-    mistakes, 
-    decks, 
-    refreshData, 
-    userRole, 
-    clearAllResultsAndLeaderboard, 
-    clearDuelHistory 
+  const { backendConfig, user } = useAuth();
+  const {
+    packages,
+    results,
+    mistakes,
+    decks,
+    refreshData,
+    userRole,
+    clearAllResultsAndLeaderboard,
+    clearDuelHistory,
   } = useApp();
   const { theme, resolvedTheme, setTheme } = useTheme();
-
-  // Insforge config state
-  const [baseUrl, setBaseUrl] = useState(insforgeConfig.baseUrl);
-  const [anonKey, setAnonKey] = useState(insforgeConfig.anonKey);
-  const [bucketName, setBucketName] = useState(insforgeConfig.bucketName);
-  const [saveSuccess, setSaveSuccess] = useState(false);
 
   // AI config state
   const currentAI = getAIConfig();
@@ -33,17 +27,6 @@ export const Settings: React.FC = () => {
   const [geminiKey, setGeminiKey] = useState(currentAI.geminiApiKey);
   const [groqKey, setGroqKey] = useState(currentAI.groqApiKey);
   const [aiSaveSuccess, setAiSaveSuccess] = useState(false);
-
-  const handleSaveInsforge = (e: React.FormEvent) => {
-    e.preventDefault();
-    updateConfig({
-      baseUrl,
-      anonKey,
-      bucketName,
-    });
-    setSaveSuccess(true);
-    setTimeout(() => setSaveSuccess(false), 2500);
-  };
 
   const handleSaveAI = (e: React.FormEvent) => {
     e.preventDefault();
@@ -117,7 +100,7 @@ export const Settings: React.FC = () => {
           Pengaturan & Integrasi Cloud
         </h2>
         <p className="font-body-md text-secondary text-sm">
-          Konfigurasi kenyamanan tema, koneksi backend Insforge, dan API Key AI Tutor
+          Konfigurasi kenyamanan tema, koneksi Supabase Cloud, dan API Key AI Tutor
         </p>
       </div>
 
@@ -138,8 +121,11 @@ export const Settings: React.FC = () => {
             </div>
           </div>
 
-          <span className="text-xs font-bold text-secondary font-label-caps uppercase px-2.5 py-1 bg-surface-container border border-surface-border rounded">
-            Aktif: {resolvedTheme === 'dark' ? 'Mode Malam 🌙' : 'Mode Terang ☀️'}
+          <span className="text-xs font-bold text-secondary uppercase px-2.5 py-1 bg-surface-container border border-surface-border rounded-lg inline-flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[15px]">
+              {resolvedTheme === 'dark' ? 'dark_mode' : 'light_mode'}
+            </span>
+            <span>Aktif: {resolvedTheme === 'dark' ? 'Mode Malam' : 'Mode Terang'}</span>
           </span>
         </div>
 
@@ -203,19 +189,19 @@ export const Settings: React.FC = () => {
         </div>
       </div>
 
-      {/* SECTION 1: INSFORGE BACKEND CONFIG */}
+      {/* SECTION 1: SUPABASE BACKEND STATUS */}
       <div className="card-academic p-6 bg-surface-container-lowest space-y-4">
         <div className="flex items-center justify-between border-b border-surface-border pb-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-md bg-surface-container text-primary flex items-center justify-center border border-surface-border">
+            <div className="w-10 h-10 rounded-xl bg-surface-container text-primary flex items-center justify-center border border-surface-border">
               <span className="material-symbols-outlined text-[22px]">database</span>
             </div>
             <div>
-              <h3 className="font-headline-md text-base font-bold text-on-surface">
-                Insforge Cloud (Auth, Database, &amp; Storage)
+              <h3 className="text-base font-bold text-on-surface">
+                Supabase Cloud (Auth, Postgres, Realtime &amp; Storage)
               </h3>
               <p className="text-xs text-secondary">
-                Backend-as-a-Service untuk sinkronisasi soal, nilai, dan aset gambar
+                Sinkronisasi akun Google, riwayat simulasi CAT, mistake bank, dan duel realtime
               </p>
             </div>
           </div>
@@ -223,86 +209,27 @@ export const Settings: React.FC = () => {
           <div className="flex items-center gap-2">
             <div
               className={`w-2.5 h-2.5 rounded-full ${
-                insforgeConfig.isConnected ? 'bg-status-success animate-pulse' : 'bg-status-warning'
+                backendConfig.isConnected ? 'bg-tkp animate-pulse' : 'bg-sun'
               }`}
             />
             <span className="font-data-mono text-xs font-bold text-on-surface">
-              {insforgeConfig.isConnected ? 'Connected' : 'Offline Mode'}
+              {backendConfig.isConnected ? 'Connected' : 'Offline Mode'}
             </span>
           </div>
         </div>
 
-        {saveSuccess && (
-          <div className="p-3 bg-emerald-50 text-status-success rounded-md text-xs border border-emerald-200 flex items-center gap-2">
-            <span className="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>Konfigurasi Insforge berhasil disimpan!</span>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div className="p-3.5 rounded-xl bg-surface-container-low border border-surface-border space-y-1">
+            <span className="text-muted-text font-semibold block">Project Endpoint</span>
+            <code className="font-data-mono text-on-surface break-all">{backendConfig.baseUrl}</code>
           </div>
-        )}
-
-        <form onSubmit={handleSaveInsforge} className="space-y-4">
-          <div>
-            <label className="block text-xs font-bold text-on-surface mb-1">
-              Insforge Base URL (Project URL)
-            </label>
-            <input
-              type="url"
-              value={baseUrl}
-              onChange={(e) => setBaseUrl(e.target.value)}
-              placeholder="https://your-project.insforge.app"
-              className="w-full px-3 py-2 border border-surface-border rounded-md text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary font-data-mono"
-            />
-            <span className="text-[11px] text-secondary mt-0.5 block">
-              Dapat diperoleh dari dashboard project Insforge Anda.
-            </span>
+          <div className="p-3.5 rounded-xl bg-surface-container-low border border-surface-border space-y-1">
+            <span className="text-muted-text font-semibold block">Storage Bucket &amp; Mode</span>
+            <code className="font-data-mono text-on-surface">
+              {backendConfig.bucketName} · {backendConfig.provider.toUpperCase()}
+            </code>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-bold text-on-surface mb-1">
-                Insforge Anon / Public API Key
-              </label>
-              <input
-                type="password"
-                value={anonKey}
-                onChange={(e) => setAnonKey(e.target.value)}
-                placeholder="eyJh..."
-                className="w-full px-3 py-2 border border-surface-border rounded-md text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary font-data-mono"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-on-surface mb-1">
-                Storage Bucket Name
-              </label>
-              <input
-                type="text"
-                value={bucketName}
-                onChange={(e) => setBucketName(e.target.value)}
-                placeholder="exam-assets"
-                className="w-full px-3 py-2 border border-surface-border rounded-md text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary font-data-mono"
-              />
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between pt-2">
-            <a
-              href="file:///d:/DEVELOPMENT/LolosCAT/insforge_schema.sql"
-              target="_blank"
-              rel="noreferrer"
-              className="text-xs text-accent font-bold hover:underline flex items-center gap-1"
-            >
-              <span className="material-symbols-outlined text-[16px]">description</span>
-              <span>Buka Skrip DDL Database (insforge_schema.sql)</span>
-            </a>
-
-            <button
-              type="submit"
-              className="btn-primary py-2 px-4 text-xs font-bold"
-            >
-              Simpan Konfigurasi Insforge
-            </button>
-          </div>
-        </form>
+        </div>
       </div>
 
       {/* SECTION 2: BYOK AI ASSISTANT CONFIG */}

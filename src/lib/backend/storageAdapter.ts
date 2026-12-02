@@ -1,6 +1,6 @@
 // Local storage keys
 export const STORAGE_KEYS = {
-  CONFIG: 'loloscat_insforge_config',
+  CONFIG: 'loloscat_backend_config',
   PACKAGES: 'loloscat_packages',
   QUESTIONS: 'loloscat_questions',
   RESULTS: 'loloscat_results',
@@ -12,7 +12,22 @@ export const STORAGE_KEYS = {
   DUEL_STATS: 'loloscat_duel_stats',
 };
 
-// Resilient memory-fallback storage adapter
+const USER_SESSION_KEYS = [
+  STORAGE_KEYS.USER,
+  STORAGE_KEYS.RESULTS,
+  STORAGE_KEYS.MISTAKES,
+  STORAGE_KEYS.DECKS,
+  STORAGE_KEYS.PACKAGES,
+  STORAGE_KEYS.QUESTIONS,
+  STORAGE_KEYS.FLASHCARDS,
+  STORAGE_KEYS.LEADERBOARD,
+  STORAGE_KEYS.DUEL_STATS,
+  'loloscat_duel_mmr',
+  'loloscat_completed_plan_tasks',
+  'loloscat_registered_users',
+  'loloscat_selected_formation',
+];
+
 const memoryStore = new Map<string, string>();
 
 export function safeGetItem(key: string): string | null {
@@ -50,6 +65,42 @@ export function safeClearStorage(): void {
     }
   } catch {}
   memoryStore.clear();
+}
+
+/**
+ * Completely wipes all user session data, exam history, mistakes, flashcards,
+ * duel MMR/bus state, and cached packages on logout (keeping only UI theme mode).
+ */
+export function clearAllUserSessionData(): void {
+  for (const key of USER_SESSION_KEYS) {
+    safeRemoveItem(key);
+  }
+
+  // Clear dynamic duel room bus keys in localStorage and memoryStore
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      const keysToRemove: string[] = [];
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const k = window.localStorage.key(i);
+        if (k && (k.startsWith('loloscat_duel_bus_') || k.startsWith('sb-'))) {
+          keysToRemove.push(k);
+        }
+      }
+      keysToRemove.forEach((k) => window.localStorage.removeItem(k));
+    }
+  } catch {}
+
+  for (const k of Array.from(memoryStore.keys())) {
+    if (k.startsWith('loloscat_duel_bus_')) {
+      memoryStore.delete(k);
+    }
+  }
+
+  try {
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      window.sessionStorage.removeItem('loloscat_duel_pid');
+    }
+  } catch {}
 }
 
 export function getLocal<T>(key: string, fallback: T): T {

@@ -8,9 +8,9 @@ describe('JSON Question Validator (validateQuestionsJSON)', () => {
         question_number: 1,
         category: 'TWK',
         subtopic: 'Pancasila',
-        text: 'Apa dasar hukum kearsipan?',
+        text: 'Apa dasar hukum penyelenggaraan statistik di Indonesia?',
         options: [
-          { key: 'A', text: 'UU No. 43 Tahun 2009' },
+          { key: 'A', text: 'UU No. 16 Tahun 1997' },
           { key: 'B', text: 'UU No. 20 Tahun 2003' },
         ],
         correct_answer: 'A',

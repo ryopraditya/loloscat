@@ -1,0 +1,82 @@
+{
+  "exam_type": "SKB_STATISTISI",
+  "category": "SKB",
+  "sub_topic": "diseminasi_regulasi",
+  "questions": [
+    {
+      "id": "skb-dis-001",
+      "question": "Berdasarkan UU No. 16 Tahun 1997 tentang Statistik, kegiatan statistik yang pemanfaatannya ditujukan untuk keperluan yang bersifat luas, baik bagi pemerintah maupun masyarakat, dan diselenggarakan oleh BPS disebut...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Statistik Sektoral", "score": 0 },
+        { "key": "B", "text": "Statistik Dasar", "score": 5 },
+        { "key": "C", "text": "Statistik Khusus", "score": 0 },
+        { "key": "D", "text": "Statistik Administratif", "score": 0 },
+        { "key": "E", "text": "Statistik Komersial", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pasal 1 dan Pasal 11 UU No. 16 Tahun 1997 membagi statistik menjadi Statistik Dasar (diselenggarakan BPS), Statistik Sektoral (instansi pemerintah), dan Statistik Khusus (masyarakat/swasta).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-dis-002",
+      "question": "Sesuai ketentuan UU No. 16 Tahun 1997, penyelenggara kegiatan statistik wajib menjamin kerahasiaan keterangan yang diperoleh dari responden secara individu. Prinsip tata kelola data ini dikenal sebagai...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Transparansi mikro", "score": 0 },
+        { "key": "B", "text": "Kerahasiaan statistik (Statistical Confidentiality)", "score": 5 },
+        { "key": "C", "text": "Diseminasi terbuka tanpa agregasi", "score": 0 },
+        { "key": "D", "text": "Hak publikasi individu", "score": 0 },
+        { "key": "E", "text": "Kompilasi terbuka", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pasal 21 UU No. 16 Tahun 1997 mewajibkan penyelenggara statistik menjamin kerahasiaan keterangan yang diperoleh dari responden (data mikro tidak boleh membuka identitas responden).",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-dis-003",
+      "question": "Instansi pemerintah yang akan menyelenggarakan survei statistik sektoral berskala nasional atau lintas wilayah wajib terlebih dahulu memberitahukan rancangannya kepada BPS untuk mendapatkan...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Izin komersialisasi data", "score": 0 },
+        { "key": "B", "text": "Rekomendasi kegiatan statistik", "score": 5 },
+        { "key": "C", "text": "Persetujuan anggaran APBN", "score": 0 },
+        { "key": "D", "text": "Penunjukan responden wajib", "score": 0 },
+        { "key": "E", "text": "Sertifikat akreditasi responden", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Berdasarkan UU No. 16 Tahun 1997 dan PP No. 51 Tahun 1999 serta Perpres Satu Data Indonesia, instansi penyelenggara statistik sektoral wajib mengajukan rekomendasi kegiatan statistik kepada BPS guna mencegah duplikasi survei dan menjaga standar metodologi.",
+      "difficulty": "medium"
+    },
+    {
+      "id": "skb-dis-004",
+      "question": "Informasi terstruktur yang menjelaskan definisi konsep, metodologi, cakupan, satuan, serta sumber data dari suatu tabel statistik agar pengguna tidak salah menafsirkan angka disebut...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Data mikro", "score": 0 },
+        { "key": "B", "text": "Metadata statistik", "score": 5 },
+        { "key": "C", "text": "Sampling frame", "score": 0 },
+        { "key": "D", "text": "Raw dataset", "score": 0 },
+        { "key": "E", "text": "Indeks komposit", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Metadata statistik ('data tentang data') menyediakan keterangan mengenai konsep, definisi, klasifikasi, metodologi pengumpulan/pengolahan, dan kualitas data yang disajikan.",
+      "difficulty": "easy"
+    },
+    {
+      "id": "skb-dis-005",
+      "question": "Untuk membandingkan komposisi persentase pengeluaran rumah tangga antargolongan pendapatan dengan hanya 4–5 kategori utama, jenis grafik diseminasi yang paling mudah dibaca dibandingkan pie chart bertumpuk adalah...",
+      "image_url": null,
+      "options": [
+        { "key": "A", "text": "Scatter plot 3D", "score": 0 },
+        { "key": "B", "text": "Stacked bar chart (diagram batang bertumpuk 100%)", "score": 5 },
+        { "key": "C", "text": "Histogram frekuensi tanpa label", "score": 0 },
+        { "key": "D", "text": "Diagram pencar waktu acak", "score": 0 },
+        { "key": "E", "text": "Radar chart bervariabel 20 sumbu", "score": 0 }
+      ],
+      "correct_answer": "B",
+      "explanation": "Diagram batang bertumpuk 100% (100% stacked bar chart) memungkinkan pembaca membandingkan proporsi kategori antar-kelompok secara presisi sepanjang sumbu linear yang sejajar.",
+      "difficulty": "medium"
+    }
+  ]
+}

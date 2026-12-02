@@ -12,7 +12,6 @@ const CAT_COLOUR: Record<string, string> = {
   TWK: 'bg-blue-100 text-blue-700 border-blue-200',
   TIU: 'bg-purple-100 text-purple-700 border-purple-200',
   TKP: 'bg-emerald-100 text-emerald-700 border-emerald-200',
-  SKB_ARSIPARIS: 'bg-amber-100 text-amber-700 border-amber-200',
   SKB: 'bg-amber-100 text-amber-700 border-amber-200',
 };
 const getCatColour = (cat: string) =>
@@ -45,7 +44,7 @@ export const ImportQuestions: React.FC = () => {
       : 'Sang Tutor — II.B.1 Kemampuan Numerik: Deret Bilangan'
   );
   const [category, setCategory] = useState<ExamCategory>(
-    prefillFromState ? (prefillFromState.category === 'SKB' ? 'SKB_ARSIPARIS' : 'SKD') : 'SKD'
+    prefillFromState ? (prefillFromState.category === 'SKB' ? 'SKB' : 'SKD') : 'SKD'
   );
   const [description, setDescription] = useState(
     prefillFromState?.description || 'Paket latihan soal dan pembahasan hasil digitasi buku cetak Sang Tutor.'
@@ -76,7 +75,7 @@ export const ImportQuestions: React.FC = () => {
       setPackageTitle(meta.packageTitle);
       setDescription(meta.description);
       setTimeLimit(meta.timeLimitMinutes);
-      if (meta.allCategories.includes('SKB')) setCategory('SKB_ARSIPARIS');
+      if (meta.allCategories.includes('SKB')) setCategory('SKB');
       else if (meta.topLevelCategory === 'DRILL') setCategory('DRILL');
       else setCategory('SKD');
     }
@@ -108,7 +107,7 @@ export const ImportQuestions: React.FC = () => {
 
     if (res.validQuestions.length > 0) {
       const topCat = res.validQuestions[0].category;
-      if (topCat === 'SKB') setCategory('SKB_ARSIPARIS');
+      if (topCat === 'SKB') setCategory('SKB');
       else setCategory('SKD');
       setPackageTitle((prev) => (filename ? `Import CSV — ${filename.replace(/\.csv$/i, '')}` : prev));
     }
@@ -168,7 +167,7 @@ export const ImportQuestions: React.FC = () => {
     const sub = allSubChapters.find((s) => s.id === subId);
     if (sub) {
       setPackageTitle(`Sang Tutor — ${sub.code} ${sub.name}${sub.pageStart ? ` (Hal. ${sub.pageStart})` : ''}`);
-      setCategory(sub.category === 'SKB' ? 'SKB_ARSIPARIS' : 'SKD');
+      setCategory(sub.category === 'SKB' ? 'SKB' : 'SKD');
       setDescription(sub.description);
     }
   };
@@ -227,7 +226,7 @@ export const ImportQuestions: React.FC = () => {
       );
       setImportSuccess(true);
     } catch (err: any) {
-      setValidationErrors([`Gagal mengimpor paket ke Insforge: ${err.message}`]);
+      setValidationErrors([`Gagal mengimpor paket ke database: ${err.message}`]);
     } finally {
       setIsImporting(false);
     }
@@ -359,7 +358,7 @@ export const ImportQuestions: React.FC = () => {
             <div>
               <p className="font-bold text-sm">Import Berhasil!</p>
               <p className="text-xs">
-                Paket <b>{packageTitle}</b> ({parsedQuestions.length} soal) berhasil disimpan ke Insforge Database.
+                Paket <b>{packageTitle}</b> ({parsedQuestions.length} soal) berhasil disimpan ke database.
               </p>
             </div>
           </div>
@@ -499,7 +498,7 @@ export const ImportQuestions: React.FC = () => {
                   className="w-full px-3 py-2 border border-surface-border rounded-lg text-xs bg-surface-bright text-on-surface"
                 >
                   <option value="SKD">SKD (Standar CAT BKN)</option>
-                  <option value="SKB_ARSIPARIS">SKB Formasi Arsiparis Ahli Pertama</option>
+                  <option value="SKB">SKB Multi-Formasi (Statistisi BPS / Umum)</option>
                   <option value="DRILL">Drill Soal Per Sub-bab</option>
                 </select>
               </div>
@@ -634,7 +633,7 @@ export const ImportQuestions: React.FC = () => {
               ) : (
                 <>
                   <span className="material-symbols-outlined text-[16px]">cloud_upload</span>
-                  <span>Simpan ke Insforge DB</span>
+                  <span>Simpan ke Bank Soal</span>
                 </>
               )}
             </button>

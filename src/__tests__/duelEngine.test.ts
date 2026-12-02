@@ -155,7 +155,7 @@ describe('Duel Arena Engine', () => {
   it('correctly categorizes MMR tier ranks', () => {
     expect(getMMRTier(100).name).toBe('Calon Praja');
     expect(getMMRTier(500).name).toBe('Praja Muda');
-    expect(getMMRTier(1500).name).toBe('Arsiparis Ahli Pertama');
+    expect(getMMRTier(1500).name).toBe('Statistisi Ahli Pertama');
     expect(getMMRTier(3000).name).toBe('Grandmaster ASN');
   });
 });

@@ -105,7 +105,7 @@ export function calculateExamScore(input: ScoringInput): CalculatedExamScore {
         wrongQuestions.push({ question: q, userAnswer: userAns || '-' });
       }
     } else {
-      // SKB (e.g. SKB Arsiparis Ahli Pertama) or other technical categories
+      // SKB (e.g. SKB Statistisi Ahli Pertama BPS or other technical formations)
       skbTotal += 1;
       if (isCorrect) {
         scoreSkb += 5;
@@ -129,7 +129,7 @@ export function calculateExamScore(input: ScoringInput): CalculatedExamScore {
     const minTiu = pkg.passing_grade_tiu !== undefined ? pkg.passing_grade_tiu : 80;
     const minTkp = pkg.passing_grade_tkp !== undefined ? pkg.passing_grade_tkp : 166;
     isPassed = scoreTwk >= minTwk && scoreTiu >= minTiu && scoreTkp >= minTkp;
-  } else if (pkg.category === 'SKB_ARSIPARIS' || (pkg.category as any) === 'SKB' || skbTotal > 0) {
+  } else if (pkg.category === 'SKB' || (pkg.category as string).startsWith('SKB') || skbTotal > 0) {
     // SKB: Passing is evaluated based on SKB threshold or 65% accuracy
     const minSkbScore = (skbTotal * 5) * 0.65;
     isPassed = scoreSkb >= minSkbScore;

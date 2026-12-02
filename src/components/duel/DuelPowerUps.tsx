@@ -22,7 +22,9 @@ export const DuelPowerUps: React.FC<DuelPowerUpsProps> = ({
       {activeClue && (
         <div className="p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-xl flex items-start justify-between gap-3 animate-in fade-in zoom-in-95 duration-150">
           <div className="flex items-start gap-2.5">
-            <span className="text-xl">💡</span>
+            <span className="material-symbols-outlined text-[20px] text-amber-600 dark:text-amber-400 shrink-0 mt-0.5">
+              lightbulb
+            </span>
             <div>
               <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 block uppercase tracking-wider">
                 Petunjuk Aktif
@@ -63,7 +65,7 @@ export const DuelPowerUps: React.FC<DuelPowerUpsProps> = ({
                   : 'border-surface-border bg-surface-container-low opacity-60 cursor-not-allowed'
               }`}
             >
-              <span className="text-xl mb-1">{p.icon}</span>
+              <span className="material-symbols-outlined text-[22px] mb-1 text-sky-brand">{p.icon}</span>
               <span className="text-[10px] font-bold text-on-surface truncate w-full">
                 {p.name}
               </span>

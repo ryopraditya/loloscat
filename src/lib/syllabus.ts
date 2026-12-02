@@ -1,4 +1,4 @@
-// Definisi Silabus & Struktur Bab/Sub-bab Buku Sang Tutor CPNS & SKB Arsiparis
+// Definisi Silabus & Struktur Bab/Sub-bab SKD & SKB Statistisi Ahli Pertama (BPS)
 
 export interface SubChapter {
   id: string;
@@ -251,41 +251,57 @@ export const SANG_TUTOR_SYLLABUS: Chapter[] = [
   {
     id: 'skb-part',
     part: 'BAGIAN KHUSUS',
-    title: 'Materi & Soal SKB Arsiparis Ahli Pertama',
+    title: 'Materi & Soal SKB Statistisi Ahli Pertama (BPS) & Multi-Formasi',
     category: 'SKB',
-    description: 'Penguasaan regulasi hukum kearsipan UU No. 43/2009, Norma ANRI, Daur Hidup Arsip, dan SPBE Kearsipan.',
+    description: '6 Klaster SKB Statistisi Ahli Pertama BPS (Statistika Dasar, Sampling, Pengumpulan, Pengolahan, Analisis Data & Makro BPS, Diseminasi & UU No. 16/1997).',
     subChapters: [
       {
-        id: 'skb-uu-43-2009',
+        id: 'skb-statistik-dasar',
         code: 'IV.A',
-        name: 'UU No. 43 Tahun 2009 & PP No. 28 Tahun 2012',
+        name: 'Statistika Dasar & Probabilitas',
         category: 'SKB',
-        description: 'Ketentuan umum, azas, tujuan, hak kewajiban, kelembagaan (ANRI, LKD, LKPT), dan sanksi pidana.',
-        sampleQuestionPrompt: 'Buatkan contoh soal SKB Arsiparis tentang sanksi pidana perusakan arsip UU 43/2009.',
+        description: 'Jenis data, skala pengukuran, ukuran pemusatan & penyebaran, peluang, serta distribusi probabilitas (Normal, Binomial, Poisson).',
+        sampleQuestionPrompt: 'Buatkan contoh soal SKB Statistisi BPS tentang distribusi probabilitas dan perhitungan skor Z.',
       },
       {
-        id: 'skb-arsip-dinamis',
+        id: 'skb-persiapan-statistik',
         code: 'IV.B',
-        name: 'Pengelolaan Arsip Dinamis & 4 Instrumen Utama',
+        name: 'Persiapan Statistik & Teknik Sampling',
         category: 'SKB',
-        description: 'Tata Naskah Dinas (TND), Skema Klasifikasi Arsip (SKA), Jadwal Retensi Arsip (JRA), dan SKKAD.',
-        sampleQuestionPrompt: 'Buatkan contoh soal SKB Arsiparis tentang 4 instrumen pengelolaan arsip dinamis.',
+        description: 'Desain survei, kerangka sampel, SRS, Stratified, Cluster, Systematic, PPS, dan design effect (deff).',
+        sampleQuestionPrompt: 'Buatkan contoh soal SKB Statistisi BPS tentang Stratified vs Cluster Sampling dan interval sistematis.',
       },
       {
-        id: 'skb-arsip-statis',
+        id: 'skb-pengumpulan-data',
         code: 'IV.C',
-        name: 'Pengelolaan Arsip Statis & Preservasi',
+        name: 'Pengumpulan Data (Sensus & Survei)',
         category: 'SKB',
-        description: 'Akuisisi, pengolahan guide/inventaris/daftar arsip statis, preservasi preventif & kuratif, dan akses publik.',
-        sampleQuestionPrompt: 'Buatkan contoh soal SKB Arsiparis tentang sarana temu balik arsip statis (guide, inventaris).',
+        description: 'Sensus vs Survei vs Kompilasi Produk Administrasi, CAPI/PAPI, non-sampling error, dan pengawasan lapangan (spot check).',
+        sampleQuestionPrompt: 'Buatkan contoh soal SKB Statistisi BPS tentang perbedaan sampling error dan non-sampling error.',
       },
       {
-        id: 'skb-srikandi-spbe',
+        id: 'skb-pengolahan-data',
         code: 'IV.D',
-        name: 'Aplikasi SRIKANDI & Arsip Elektronik',
+        name: 'Pengolahan & Validasi Data',
         category: 'SKB',
-        description: 'Sistem Informasi Kearsipan Dinamis Terintegrasi (SRIKANDI), tanda tangan elektronik, dan autentikasi arsip digital.',
-        sampleQuestionPrompt: 'Buatkan contoh soal SKB Arsiparis tentang implementasi SRIKANDI dan SPBE.',
+        description: 'Editing, coding (KBLI/KBJI), data entry, consistency check, imputasi data, dan penimbang (design weight).',
+        sampleQuestionPrompt: 'Buatkan contoh soal SKB Statistisi BPS tentang imputasi data dan penghitungan design weight.',
+      },
+      {
+        id: 'skb-analisis-data',
+        code: 'IV.E',
+        name: 'Analisis Data & Indikator Makro BPS',
+        category: 'SKB',
+        description: 'Uji hipotesis, regresi & korelasi, ANOVA, Chi-Square, IHK/inflasi, PDRB, kemiskinan, dan ketenagakerjaan (TPT/TPAK).',
+        sampleQuestionPrompt: 'Buatkan contoh soal SKB Statistisi BPS tentang interpretasi p-value, regresi, atau laju inflasi IHK.',
+      },
+      {
+        id: 'skb-diseminasi-regulasi',
+        code: 'IV.F',
+        name: 'Diseminasi & UU No. 16 Tahun 1997',
+        category: 'SKB',
+        description: 'Penyajian tabel/grafik, metadata statistik, Sistem Statistik Nasional (SSN), rekomendasi kegiatan statistik, dan kerahasiaan responden.',
+        sampleQuestionPrompt: 'Buatkan contoh soal SKB Statistisi BPS tentang pembagian statistik dasar, sektoral, dan khusus dalam UU No. 16/1997.',
       },
     ],
   },
@@ -372,23 +388,23 @@ export function getSubChapterTemplateData(sub?: SubChapter) {
       },
     ];
   } else {
-    // SKB Arsiparis
+    // SKB Statistisi Ahli Pertama (BPS) / Multi-Formasi
     return [
       {
         question_number: 1,
         category: 'SKB',
         subtopic: subName,
-        text: `Contoh soal latihan ${subName} (${subCode}) dari buku Sang Tutor:\n\nMenurut UU No. 43 Tahun 2009 tentang Kearsipan, kegiatan memindahkan arsip inaktif dari unit pengolah ke unit kearsipan disebut...`,
+        text: `Contoh soal latihan ${subName} (${subCode}):\n\nBerdasarkan UU No. 16 Tahun 1997 tentang Statistik, jenis statistik yang diselenggarakan oleh Badan Pusat Statistik (BPS) dan pemanfaatannya bersifat luas bagi pemerintah serta masyarakat adalah...`,
         options: [
-          { key: 'A', text: 'Penyusutan Arsip', score: 5 },
-          { key: 'B', text: 'Pemusnahan Arsip', score: 0 },
-          { key: 'C', text: 'Penyerahan Arsip', score: 0 },
-          { key: 'D', text: 'Akuisisi Arsip', score: 0 },
-          { key: 'E', text: 'Retensi Arsip', score: 0 },
+          { key: 'A', text: 'Statistik Dasar', score: 5 },
+          { key: 'B', text: 'Statistik Sektoral', score: 0 },
+          { key: 'C', text: 'Statistik Khusus', score: 0 },
+          { key: 'D', text: 'Statistik Administratif', score: 0 },
+          { key: 'E', text: 'Statistik Komersial', score: 0 },
         ],
         correct_answer: 'A',
-        discussion_text: `Pembahasan ${subName}:\nPasal 1 angka 23 UU No. 43 Tahun 2009 menyatakan bahwa penyusutan arsip adalah kegiatan pengurangan jumlah arsip melalui pemindahan arsip inaktif, pemusnahan arsip yang tidak bernilai guna, dan penyerahan arsip statis ke lembaga kearsipan.`,
-        tags: ['Sang Tutor', 'SKB Arsiparis', subName, subCode],
+        discussion_text: `Pembahasan ${subName}:\nUU No. 16 Tahun 1997 membagi statistik menjadi Statistik Dasar (diselenggarakan BPS), Statistik Sektoral (instansi pemerintah), dan Statistik Khusus (lembaga/perorangan masyarakat).`,
+        tags: ['SKB Statistisi BPS', subName, subCode],
         image_url: null,
         discussion_image_url: null,
       },

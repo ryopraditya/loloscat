@@ -530,7 +530,7 @@
     },
     {
       "id": "tkp-jej-016",
-      "question": "Terjadi perbedaan pendapat yang cukup sengit antara Unit Kearsipan dan Unit Keuangan mengenai penentuan jangka simpan (retensi) berkas bukti transaksi anggaran sebelum dimusnahkan. Selaku arsiparis penilai, sikap Anda adalah...",
+      "question": "Terjadi perbedaan pendapat yang cukup sengit antara Unit Pengolahan Data dan Unit Keuangan mengenai penentuan jangka simpan (retensi) berkas bukti transaksi anggaran sebelum dimusnahkan. Selaku analis data, sikap Anda adalah...",
       "image_url": null,
       "options": [
         {
@@ -540,7 +540,7 @@
         },
         {
           "key": "B",
-          "text": "Memfasilitasi forum diskusi bersama dengan merujuk pada pedoman JRA Keuangan dan peraturan BPK/Kemenkeu sebagai acuan objektif penetapan retensi.",
+          "text": "Memfasilitasi forum diskusi bersama dengan merujuk pada pedoman retensi bukti keuangan dan peraturan BPK/Kemenkeu sebagai acuan objektif penetapan retensi.",
           "score": 5
         },
         {
@@ -550,7 +550,7 @@
         },
         {
           "key": "D",
-          "text": "Memaksakan kehendak Unit Kearsipan tanpa mempertimbangkan kebutuhan audit keuangan.",
+          "text": "Memaksakan kehendak Unit Pengolahan Data tanpa mempertimbangkan kebutuhan audit keuangan.",
           "score": 3
         },
         {

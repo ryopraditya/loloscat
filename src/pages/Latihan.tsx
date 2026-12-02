@@ -274,7 +274,7 @@ export const Latihan: React.FC = () => {
             { id: 'TWK', label: 'Bagian I: TWK' },
             { id: 'TIU', label: 'Bagian II: TIU' },
             { id: 'TKP', label: 'Bagian III: TKP' },
-            { id: 'SKB', label: 'SKB Arsiparis' },
+            { id: 'SKB', label: 'SKB Statistisi BPS' },
           ].map((tab) => (
             <button
               key={tab.id}

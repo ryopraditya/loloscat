@@ -1,6 +1,6 @@
 // TypeScript definitions for LolosCAT
 
-export type ExamCategory = 'SKD' | 'SKB_ARSIPARIS' | 'DRILL' | 'CUSTOM' | 'TRYOUT' | 'TWK' | 'TIU' | 'TKP';
+export type ExamCategory = 'SKD' | 'SKB' | 'DRILL' | 'CUSTOM' | 'TRYOUT' | 'TWK' | 'TIU' | 'TKP';
 export type QuestionCategory = 'TWK' | 'TIU' | 'TKP' | 'SKB';
 
 export interface QuestionOption {
@@ -39,6 +39,7 @@ export interface QuestionPackage {
   user_id?: string;
   title: string;
   category: ExamCategory;
+  formation?: string;
   description?: string;
   total_questions: number;
   time_limit_minutes: number; // default 110
@@ -148,11 +149,12 @@ export interface UserProfile {
   created_at?: string;
 }
 
-export interface InsforgeConfig {
+export interface BackendConfig {
   baseUrl: string;
-  anonKey: string;
+  publishableKey: string;
   bucketName: string;
   isConnected: boolean;
+  provider: 'supabase' | 'local';
 }
 
 export interface AIConfig {

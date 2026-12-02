@@ -6,6 +6,7 @@ import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { PostExamDebrief } from '../components/PostExamDebrief';
 import { KartuPesertaCard } from '../components/tryout/KartuPesertaCard';
 import { generateRandomTryoutPackage } from '../lib/localQuestionBank';
+import { getSelectedFormationId } from '../lib/formations';
 
 export const SimulasiCAT: React.FC = () => {
   const { packages, results, activePackage, setActivePackage, submitExam } = useApp();
@@ -75,8 +76,11 @@ export const SimulasiCAT: React.FC = () => {
 
   const currentQuestion: Question | undefined = activeQuestionsList[currentIndex];
 
-  const handleLoadQuickMode = (mode: 'SKD' | 'SKB_ARSIPARIS') => {
-    const pkg = generateRandomTryoutPackage(mode);
+  const handleLoadQuickMode = (mode: 'SKD' | 'SKB') => {
+    const pkg = generateRandomTryoutPackage(
+      mode,
+      mode === 'SKB' ? { formationId: getSelectedFormationId() } : undefined
+    );
     setFallbackPkg(pkg);
     setActivePackage(pkg);
   };
@@ -304,7 +308,7 @@ export const SimulasiCAT: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => handleLoadQuickMode('SKB_ARSIPARIS')}
+                onClick={() => handleLoadQuickMode('SKB')}
                 className="btn-secondary text-xs py-2 px-3.5"
               >
                 <span className="material-symbols-outlined text-[16px] text-tkp">menu_book</span>
@@ -345,7 +349,7 @@ export const SimulasiCAT: React.FC = () => {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="material-symbols-outlined text-[18px] text-sun shrink-0 mt-0.5">flag</span>
-                  <span>Gunakan tombol <b>Ragu</b> atau <b>Tandai Sulit (⭐)</b> serta shortcut keyboard untuk navigasi cepat.</span>
+                  <span>Gunakan tombol <b>Ragu</b> atau <b>Tandai Sulit</b> serta shortcut keyboard untuk navigasi cepat.</span>
                 </li>
               </ul>
 
@@ -464,11 +468,12 @@ export const SimulasiCAT: React.FC = () => {
 
         <div className="flex items-center gap-3 sm:gap-4 tabular-nums">
           <div
-            className={`md:hidden px-2.5 py-1 rounded-lg font-bold ${
+            className={`md:hidden px-2.5 py-1 rounded-lg font-bold inline-flex items-center gap-1 ${
               isTimerWarning ? 'bg-twk-soft text-status-danger animate-pulse' : 'bg-surface-container text-sky-brand-dark'
             }`}
           >
-            ⏱ {formatTimer(timeLeft)}
+            <span className="material-symbols-outlined text-[14px]">timer</span>
+            <span>{formatTimer(timeLeft)}</span>
           </div>
           <span className="hidden sm:inline">Dijawab: <b className="text-tkp">{answeredCount}</b></span>
           <span className="hidden sm:inline">Ragu: <b className="text-sun">{uncertainCount}</b></span>
@@ -592,7 +597,7 @@ export const SimulasiCAT: React.FC = () => {
                 isTimerWarning ? 'text-status-danger' : 'text-white/85'
               }`}
             >
-              {isTimerWarning ? '⚠️ WAKTU HAMPIR HABIS' : 'SISA WAKTU UJIAN'}
+              {isTimerWarning ? 'WAKTU HAMPIR HABIS' : 'SISA WAKTU UJIAN'}
             </span>
             <div className="text-3xl font-extrabold tracking-wider tabular-nums font-data-mono">
               {formatTimer(timeLeft)}
@@ -782,8 +787,9 @@ export const SimulasiCAT: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="hidden xl:inline-flex items-center text-[11px] text-muted-text bg-surface-container-low px-3 py-1.5 rounded-xl border border-surface-border">
-            ⌨️ [A–E] Jawab · [←/→] Geser · [R] Ragu
+          <span className="hidden xl:inline-flex items-center gap-1.5 text-[11px] text-muted-text bg-surface-container-low px-3 py-1.5 rounded-xl border border-surface-border">
+            <span className="material-symbols-outlined text-[15px]">keyboard</span>
+            <span>[A–E] Jawab · [←/→] Geser · [R] Ragu</span>
           </span>
           <button
             type="button"

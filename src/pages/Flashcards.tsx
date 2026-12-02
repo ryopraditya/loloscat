@@ -19,13 +19,13 @@ export const Flashcards: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-surface-border pb-4">
         <div>
           <h2 className="font-display-lg text-2xl md:text-3xl font-bold text-on-surface flex items-center gap-2">
-            Flashcards SKB Arsiparis
+            Flashcards SKB &amp; Regulasi ASN
             <span className="text-xs px-2.5 py-0.5 bg-yellow-100 text-yellow-800 rounded-sm font-data-mono font-bold">
               {totalDue} Jatuh Tempo
             </span>
           </h2>
           <p className="font-body-md text-secondary text-sm">
-            Hafalan Spaced Repetition untuk regulasi kearsipan (UU No. 43/2009 & Norma ANRI)
+            Hafalan Spaced Repetition untuk konsep Statistisi BPS, rumus cepat TIU, &amp; materi SKB
           </p>
         </div>
       </div>
@@ -76,7 +76,7 @@ export const Flashcards: React.FC = () => {
               <div>
                 <div className="flex justify-between items-start mb-2">
                   <span className="font-label-caps text-[10px] font-bold text-secondary uppercase bg-surface-container px-2 py-0.5 rounded border border-surface-border text-on-surface">
-                    {deck.regulation_ref || 'Regulasi Kearsipan'}
+                    {deck.regulation_ref || 'Materi SKB & Regulasi'}
                   </span>
                   <span className="font-data-mono text-xs font-bold text-on-surface">
                     {deck.mastery_percentage}% Penguasaan

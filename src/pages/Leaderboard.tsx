@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 import { LeaderboardEntry, ExamCategory } from '../types';
-import { getLeaderboardData } from '../lib/insforge';
+import { getLeaderboardData } from '../lib/backend';
 
 export const Leaderboard: React.FC = () => {
   const { packages, setActivePackage, userRole, clearAllResultsAndLeaderboard, deleteLeaderboardItem } = useApp();
@@ -110,7 +110,7 @@ export const Leaderboard: React.FC = () => {
             Leaderboard Simulasi CAT
           </h2>
           <p className="font-body-md text-secondary text-sm">
-            Peringkat perolehan nilai peserta simulasi CAT CPNS &amp; SKB Arsiparis se-Indonesia
+            Peringkat perolehan nilai peserta simulasi CAT CPNS SKD &amp; SKB Multi-Formasi se-Indonesia
           </p>
         </div>
 
@@ -188,7 +188,7 @@ export const Leaderboard: React.FC = () => {
           {/* Rank 2 - Silver */}
           <div className="card-academic p-5 bg-surface-container-lowest border-t-2 border-t-slate-400 flex flex-col justify-between order-2 md:order-1 relative overflow-hidden">
             <div className="flex justify-between items-start mb-3">
-              <span className="text-xl">🥈</span>
+              <span className="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 border border-slate-300 flex items-center justify-center font-extrabold text-sm">2</span>
               <span className="font-data-mono font-bold text-xs px-2 py-0.2 rounded bg-slate-100 text-slate-700 border border-slate-300">
                 Peringkat #2
               </span>
@@ -212,7 +212,9 @@ export const Leaderboard: React.FC = () => {
           {/* Rank 1 - Gold (Center, prominent) */}
           <div className="card-academic p-5 bg-surface-container-lowest border-t-2 border-t-amber-500 flex flex-col justify-between order-1 md:order-2 relative overflow-hidden">
             <div className="flex justify-between items-start mb-3">
-              <span className="text-2xl">🥇</span>
+              <span className="w-9 h-9 rounded-xl bg-sun-soft text-[#5A3A00] border border-sun/40 flex items-center justify-center">
+                <span className="material-symbols-outlined text-[20px]">emoji_events</span>
+              </span>
               <span className="font-data-mono font-bold text-xs px-2.5 py-0.2 rounded bg-amber-50 text-amber-800 border border-amber-300">
                 Peringkat #1
               </span>
@@ -236,7 +238,7 @@ export const Leaderboard: React.FC = () => {
           {/* Rank 3 - Bronze */}
           <div className="card-academic p-5 bg-surface-container-lowest border-t-2 border-t-amber-700 flex flex-col justify-between order-3 md:order-3 relative overflow-hidden">
             <div className="flex justify-between items-start mb-3">
-              <span className="text-xl">🥉</span>
+              <span className="w-8 h-8 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 flex items-center justify-center font-extrabold text-sm">3</span>
               <span className="font-data-mono font-bold text-xs px-2 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300">
                 Peringkat #3
               </span>
@@ -285,14 +287,14 @@ export const Leaderboard: React.FC = () => {
               SKD CPNS
             </button>
             <button
-              onClick={() => setSelectedCategory('SKB_ARSIPARIS')}
+              onClick={() => setSelectedCategory('SKB')}
               className={`px-3 py-1.5 rounded text-xs font-bold transition-all ${
-                selectedCategory === 'SKB_ARSIPARIS'
+                selectedCategory === 'SKB'
                   ? 'bg-primary text-on-primary shadow-sm'
                   : 'bg-surface-container text-secondary hover:text-on-surface'
               }`}
             >
-              SKB Arsiparis
+              SKB Multi-Formasi
             </button>
             <button
               onClick={() => setSelectedCategory('DRILL')}
@@ -380,9 +382,9 @@ export const Leaderboard: React.FC = () => {
                       }`}
                     >
                       <td className="text-center">
-                        {isGold && <span className="text-lg">🥇</span>}
-                        {isSilver && <span className="text-lg">🥈</span>}
-                        {isBronze && <span className="text-lg">🥉</span>}
+                        {isGold && <span className="inline-flex w-6 h-6 rounded-full bg-sun-soft text-[#5A3A00] font-bold text-xs items-center justify-center">1</span>}
+                        {isSilver && <span className="inline-flex w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold text-xs items-center justify-center">2</span>}
+                        {isBronze && <span className="inline-flex w-6 h-6 rounded-full bg-amber-100 text-amber-900 font-bold text-xs items-center justify-center">3</span>}
                         {!isGold && !isSilver && !isBronze && (
                           <span className="font-data-mono font-bold text-secondary">
                             #{rankNum}

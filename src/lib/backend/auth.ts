@@ -1,6 +1,6 @@
 import { User as SupabaseUser } from '@supabase/supabase-js';
 import { UserProfile, UserRole } from '../../types';
-import { STORAGE_KEYS, safeRemoveItem, getLocal, setLocal } from './storageAdapter';
+import { STORAGE_KEYS, clearAllUserSessionData, safeGetItem, setLocal } from './storageAdapter';
 import { supabase } from '../supabase';
 
 export const ADMIN_EMAIL = 'ryopraditya1001@gmail.com';
@@ -21,7 +21,8 @@ export function resolveUserRole(email?: string): UserRole {
 }
 
 export function mapSupabaseUserToProfile(sbUser: SupabaseUser): UserProfile {
-  const email = sbUser.email || (sbUser.is_anonymous ? 'tamu@loloscat.local' : '');
+  const isAnon = Boolean(sbUser.is_anonymous);
+  const email = sbUser.email || (isAnon ? 'tamu@loloscat.local' : '');
   const role = resolveUserRole(email);
   const metaName =
     (sbUser.user_metadata?.full_name as string | undefined) ||
@@ -29,7 +30,7 @@ export function mapSupabaseUserToProfile(sbUser: SupabaseUser): UserProfile {
   return {
     id: sbUser.id,
     email,
-    name: metaName || (sbUser.is_anonymous ? 'Tamu' : email.split('@')[0] || 'Peserta'),
+    name: metaName || (isAnon ? 'Tamu' : email.split('@')[0] || 'Peserta'),
     role,
     target_score: 550,
     created_at: sbUser.created_at || new Date().toISOString(),
@@ -48,7 +49,9 @@ export async function authSignUp(email: string, password: string, name?: string)
           data: { full_name: displayName },
         },
       });
-      if (error) throw error;
+      if (error) {
+        return { user: null, error: error.message };
+      }
       if (data?.user) {
         const profile: UserProfile = {
           id: data.user.id,
@@ -63,11 +66,11 @@ export async function authSignUp(email: string, password: string, name?: string)
         return { user: profile, error: null };
       }
     } catch (err: any) {
-      console.warn('Supabase authSignUp error, falling back to local auth:', err?.message || err);
+      return { user: null, error: err?.message || 'Gagal mendaftar ke Supabase Auth' };
     }
   }
 
-  // Fallback Local Auth
+  // Fallback Local Auth (test / offline mode)
   const localUser: UserProfile = {
     id: 'usr-local-' + Math.random().toString(36).substring(2, 9),
     email,
@@ -89,7 +92,9 @@ export async function authSignIn(email: string, password: string) {
         email,
         password,
       });
-      if (error) throw error;
+      if (error) {
+        return { user: null, error: error.message };
+      }
       if (data?.user) {
         const profile = mapSupabaseUserToProfile(data.user);
         setLocal(STORAGE_KEYS.USER, profile);
@@ -97,11 +102,11 @@ export async function authSignIn(email: string, password: string) {
         return { user: profile, error: null };
       }
     } catch (err: any) {
-      console.warn('Supabase authSignIn error, falling back to local auth:', err?.message || err);
+      return { user: null, error: err?.message || 'Gagal login dengan email & kata sandi' };
     }
   }
 
-  // Fallback Local Auth
+  // Fallback Local Auth (test / offline mode)
   const localUser: UserProfile = {
     id: 'usr-local-' + Math.random().toString(36).substring(2, 9),
     email,
@@ -117,7 +122,7 @@ export async function authSignIn(email: string, password: string) {
 
 export async function authSignInWithGoogleOAuth(): Promise<{ error: string | null }> {
   if (!supabase) {
-    return { error: 'Supabase belum terhubung.' };
+    return { error: 'Layanan autentikasi cloud belum aktif di environment ini.' };
   }
   const redirectTo = typeof window !== 'undefined' ? window.location.origin : undefined;
   const { error } = await supabase.auth.signInWithOAuth({
@@ -158,81 +163,16 @@ export async function authSignInAsGuest(): Promise<{ user: UserProfile | null; e
   return { user: guestProfile, error: null };
 }
 
-export const DEFAULT_GOOGLE_ACCOUNTS: UserProfile[] = [
-  {
-    id: 'usr-admin-ryo',
-    email: ADMIN_EMAIL,
-    name: 'Ryo Praditya',
-    role: 'ADMIN',
-    target_score: 550,
-  },
-];
-
-export function getSavedGoogleAccounts(): UserProfile[] {
-  const registered = getLocal<UserProfile[]>('loloscat_registered_users', []);
-  const merged = [...DEFAULT_GOOGLE_ACCOUNTS];
-  for (const reg of registered) {
-    if (!merged.some((m) => m.email.toLowerCase() === reg.email.toLowerCase())) {
-      merged.push(reg);
-    }
+function readStoredUser(): UserProfile | null {
+  const raw = safeGetItem(STORAGE_KEYS.USER);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as UserProfile | null;
+    if (!parsed || !parsed.email) return null;
+    return parsed;
+  } catch {
+    return null;
   }
-  return merged;
-}
-
-export function removeSavedGoogleAccount(email: string): UserProfile[] {
-  const clean = email.trim().toLowerCase();
-  const registered = getLocal<UserProfile[]>('loloscat_registered_users', []);
-  const filtered = registered.filter((u) => u.email.toLowerCase() !== clean);
-  setLocal('loloscat_registered_users', filtered);
-  return getSavedGoogleAccounts();
-}
-
-export function findRegisteredUser(email: string): UserProfile | null {
-  const cleanEmail = email.trim().toLowerCase();
-  if (cleanEmail === ADMIN_EMAIL.toLowerCase()) {
-    return {
-      id: 'usr-admin-ryo',
-      email: ADMIN_EMAIL,
-      name: 'Ryo Praditya (Administrator)',
-      role: 'ADMIN',
-      target_score: 550,
-    };
-  }
-  const allAccounts = getSavedGoogleAccounts();
-  const found = allAccounts.find((u) => u.email.toLowerCase() === cleanEmail);
-  return found || null;
-}
-
-export async function authSignInWithGoogleProfile(payload: {
-  email: string;
-  name?: string;
-  target_score?: number;
-}): Promise<{ user: UserProfile | null; error: string | null }> {
-  const cleanEmail = payload.email.trim().toLowerCase();
-  const role = resolveUserRole(cleanEmail);
-
-  const profile: UserProfile = {
-    id: cleanEmail === ADMIN_EMAIL.toLowerCase() ? 'usr-admin-ryo' : 'usr-google-' + Math.random().toString(36).substring(2, 9),
-    email: cleanEmail,
-    name: payload.name?.trim() || (cleanEmail === ADMIN_EMAIL.toLowerCase() ? 'Ryo Praditya (Administrator)' : cleanEmail.split('@')[0]),
-    role,
-    target_score: payload.target_score || 550,
-    created_at: new Date().toISOString(),
-  };
-
-  const registeredUsers = getLocal<UserProfile[]>('loloscat_registered_users', []);
-  const existingIdx = registeredUsers.findIndex((u) => u.email.toLowerCase() === cleanEmail);
-  if (existingIdx >= 0) {
-    registeredUsers[existingIdx] = { ...registeredUsers[existingIdx], ...profile };
-  } else {
-    registeredUsers.push(profile);
-  }
-  setLocal('loloscat_registered_users', registeredUsers);
-
-  setLocal(STORAGE_KEYS.USER, profile);
-  setUserRole(role);
-
-  return { user: profile, error: null };
 }
 
 export async function checkActiveSession(): Promise<UserProfile | null> {
@@ -250,8 +190,8 @@ export async function checkActiveSession(): Promise<UserProfile | null> {
     }
   }
 
-  const stored = getLocal<UserProfile | null>(STORAGE_KEYS.USER, null as unknown as UserProfile);
-  if (stored && stored.email) {
+  const stored = readStoredUser();
+  if (stored) {
     const role = resolveUserRole(stored.email);
     setUserRole(role);
     return {
@@ -262,7 +202,7 @@ export async function checkActiveSession(): Promise<UserProfile | null> {
   return null;
 }
 
-export async function authSignOut() {
+export async function authSignOut(): Promise<void> {
   if (supabase) {
     try {
       await Promise.race([
@@ -270,15 +210,15 @@ export async function authSignOut() {
         new Promise((resolve) => setTimeout(resolve, 1000)),
       ]);
     } catch {
-      // ignore signOut errors
+      // ignore signOut network errors
     }
   }
-  safeRemoveItem(STORAGE_KEYS.USER);
+  clearAllUserSessionData();
   setUserRole('PESERTA');
 }
 
 export function getCurrentUser(): UserProfile | null {
-  const stored = getLocal<UserProfile | null>(STORAGE_KEYS.USER, null as unknown as UserProfile);
+  const stored = readStoredUser();
   if (!stored) return null;
   const role = resolveUserRole(stored.email);
   return {

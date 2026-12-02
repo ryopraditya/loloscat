@@ -72,8 +72,8 @@ export interface BotProfile {
 
 export const BOT_PROFILES: BotProfile[] = [
   {
-    name: 'Randi (Arsiparis Pemula)',
-    avatar: '👨‍🎓',
+    name: 'Randi (Pejuang SKD)',
+    avatar: 'school',
     difficulty: 'EASY',
     accuracy: 0.65,
     minResponseTime: 6,
@@ -82,7 +82,7 @@ export const BOT_PROFILES: BotProfile[] = [
   },
   {
     name: 'Siti (Master CAT BKN)',
-    avatar: '👩‍💼',
+    avatar: 'workspace_premium',
     difficulty: 'MEDIUM',
     accuracy: 0.85,
     minResponseTime: 4,
@@ -90,13 +90,13 @@ export const BOT_PROFILES: BotProfile[] = [
     title: 'Ranking 1 Tryout Regional',
   },
   {
-    name: 'Dr. Hendra (Pakar Kearsipan)',
-    avatar: '👨‍🏫',
+    name: 'Dr. Hendra (Pakar Statistika)',
+    avatar: 'psychology',
     difficulty: 'HARD',
     accuracy: 0.95,
     minResponseTime: 2,
     maxResponseTime: 6,
-    title: 'Arsiparis Utama Instansi Pusat',
+    title: 'Statistisi Ahli Madya BPS',
   },
 ];
 
@@ -124,11 +124,14 @@ export function pickRandomQuestions(
     }
   } else {
     for (const pkg of packages) {
-      if (categoryFilter && categoryFilter !== 'MIX' && pkg.category !== categoryFilter) {
-        continue;
-      }
-      if (pkg.questions && pkg.questions.length > 0) {
+      if (!pkg.questions || pkg.questions.length === 0) continue;
+      if (!categoryFilter || categoryFilter === 'MIX' || pkg.category === categoryFilter) {
         pool.push(...pkg.questions);
+      } else {
+        const matchingQs = pkg.questions.filter((q) => q.category === categoryFilter);
+        if (matchingQs.length > 0) {
+          pool.push(...matchingQs);
+        }
       }
     }
   }
@@ -206,7 +209,7 @@ export function generateClueForQuestion(q: Question): string {
   if (q.category === 'TKP') {
     return `Petunjuk TKP: Pilihlah opsi yang paling solutif, bertanggung jawab secara institusi, dan mencerminkan pelayanan publik profesional nilai 5.`;
   }
-  return `Petunjuk SKB: Merujuk pada norma kearsipan dinamis & regulasi ANRI tentang ${q.subtopic || 'Kearsipan'}.`;
+  return `Petunjuk SKB: Rujuk konsep inti dan regulasi resmi formasi pada sub-materi ${q.subtopic || 'SKB'}.`;
 }
 
 export function generateEliminatedOptions(q: Question): string[] {
@@ -246,7 +249,7 @@ export function createDuelSession(
   let packageTitle = 'Simulasi Duel';
   let questions: Question[] = [];
   let playerName = 'Peserta (Anda)';
-  let playerAvatar = '⚡';
+  let playerAvatar = 'bolt';
   let timePerRound = 18;
 
   if (typeof paramsOrMode === 'object') {
@@ -256,12 +259,12 @@ export function createDuelSession(
     packageTitle = paramsOrMode.packageTitle;
     questions = paramsOrMode.questions;
     playerName = paramsOrMode.playerName || 'Peserta (Anda)';
-    playerAvatar = paramsOrMode.playerAvatar || '⚡';
+    playerAvatar = paramsOrMode.playerAvatar || 'bolt';
     timePerRound = paramsOrMode.timePerRound || 18;
   } else {
     mode = paramsOrMode;
     playerName = playerNameParam || 'Peserta (Anda)';
-    playerAvatar = playerAvatarParam || '⚡';
+    playerAvatar = playerAvatarParam || 'bolt';
     botDifficulty = botDifficultyParam || 'MEDIUM';
     questions = questionsParam || [];
     category = categoryParam || 'MIX';
@@ -274,7 +277,7 @@ export function createDuelSession(
   const player1: DuelPlayer = {
     id: 'p1-' + Math.random().toString(36).substring(2, 7),
     name: playerName || 'Peserta (Anda)',
-    avatar: playerAvatar || '⚡',
+    avatar: playerAvatar || 'bolt',
     isBot: false,
     score: 0,
     streak: 0,
@@ -289,7 +292,7 @@ export function createDuelSession(
   const player2: DuelPlayer = {
     id: mode === 'BOT' ? 'bot-' + botProfile.difficulty.toLowerCase() : 'p2-' + Math.random().toString(36).substring(2, 7),
     name: mode === 'BOT' ? botProfile.name : 'Rival Matchmaker',
-    avatar: mode === 'BOT' ? botProfile.avatar : '🎯',
+    avatar: mode === 'BOT' ? botProfile.avatar : 'target',
     isBot: mode === 'BOT',
     difficulty: botDifficulty,
     score: 0,
@@ -401,12 +404,12 @@ export interface MMRTier {
 }
 
 export const MMR_TIERS: MMRTier[] = [
-  { name: 'Calon Praja', badge: '🌱', minMMR: 0, color: 'text-slate-600 bg-slate-100 border-slate-300' },
-  { name: 'Praja Muda', badge: '🥉', minMMR: 300, color: 'text-amber-800 bg-amber-100 border-amber-300' },
-  { name: 'Arsiparis Terampil', badge: '🥈', minMMR: 700, color: 'text-slate-700 bg-slate-200 border-slate-400' },
-  { name: 'Arsiparis Ahli Pertama', badge: '🥇', minMMR: 1200, color: 'text-yellow-800 bg-yellow-100 border-yellow-400' },
-  { name: 'Master CAT BKN', badge: '💎', minMMR: 1800, color: 'text-cyan-800 bg-cyan-100 border-cyan-400' },
-  { name: 'Grandmaster ASN', badge: '👑', minMMR: 2500, color: 'text-purple-800 bg-purple-100 border-purple-400' },
+  { name: 'Calon Praja', badge: 'eco', minMMR: 0, color: 'text-slate-600 bg-slate-100 border-slate-300' },
+  { name: 'Praja Muda', badge: 'military_tech', minMMR: 300, color: 'text-amber-800 bg-amber-100 border-amber-300' },
+  { name: 'Analis Terampil', badge: 'workspace_premium', minMMR: 700, color: 'text-sky-800 bg-tiu-soft border-sky-300' },
+  { name: 'Statistisi Ahli Pertama', badge: 'stars', minMMR: 1200, color: 'text-yellow-800 bg-yellow-100 border-yellow-400' },
+  { name: 'Master CAT BKN', badge: 'diamond', minMMR: 1800, color: 'text-cyan-800 bg-cyan-100 border-cyan-400' },
+  { name: 'Grandmaster ASN', badge: 'emoji_events', minMMR: 2500, color: 'text-purple-800 bg-purple-100 border-purple-400' },
 ];
 
 export function getMMRTier(mmr: number): MMRTier {

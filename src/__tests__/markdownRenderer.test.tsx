@@ -5,26 +5,26 @@ import { MarkdownRenderer, renderLatexSafely } from '../components/MarkdownRende
 
 describe('Markdown Renderer (MarkdownRenderer.tsx)', () => {
   it('renders headings and bold text cleanly', () => {
-    const content = '## Topik Kearsipan\n### Subtopik UU 43/2009\n**Poin Kunci:** Arsip statis wajib diserahkan ke ANRI.';
+    const content = '## Topik Statistika BPS\n### Subtopik UU 16/1997\n**Poin Kunci:** Data sensus nasional dikelola oleh BPS.';
     const { container } = render(React.createElement(MarkdownRenderer, { content }));
-    expect(container.querySelector('h2')?.textContent).toContain('Topik Kearsipan');
-    expect(container.querySelector('h3')?.textContent).toContain('Subtopik UU 43/2009');
+    expect(container.querySelector('h2')?.textContent).toContain('Topik Statistika BPS');
+    expect(container.querySelector('h3')?.textContent).toContain('Subtopik UU 16/1997');
     expect(container.querySelector('strong')?.textContent).toBe('Poin Kunci:');
   });
 
   it('renders bullet lists and inline code tags', () => {
-    const content = '- Definisi `arsip dinamis`\n- Penilaian retensi pada `JRA`';
+    const content = '- Definisi `sensus penduduk`\n- Estimasi parameter pada `sampel acak`';
     const { container } = render(React.createElement(MarkdownRenderer, { content }));
     const listItems = container.querySelectorAll('li');
     expect(listItems.length).toBe(2);
 
     const codeTags = container.querySelectorAll('code');
     expect(codeTags.length).toBe(2);
-    expect(codeTags[0].textContent).toBe('arsip dinamis');
+    expect(codeTags[0].textContent).toBe('sensus penduduk');
   });
 
   it('converts LaTeX arrows to unicode symbols', () => {
-    const content = 'Alur: Unit Pengolah $\\rightarrow$ Unit Kearsipan $\\rightarrow$ Lembaga Kearsipan';
+    const content = 'Alur: Populasi $\\rightarrow$ Sampel $\\rightarrow$ Estimasi Parameter';
     const { container } = render(React.createElement(MarkdownRenderer, { content }));
     expect(container.textContent).toContain('→');
   });

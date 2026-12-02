@@ -1,21 +1,41 @@
 {
-  "generated_at": "2026-12-01T17:22:33.162Z",
-  "sources": [
-    "ref_json/soal_twk_lengkap.json",
-    "ref_json/soal_tkp_lengkap.json",
-    "ref_json/drill_1.json",
-    "seed_insforge.sql"
-  ],
-  "total_raw": 254,
-  "duplicates_removed": 2,
-  "total_exported": 252,
+  "generated_at": "2026-12-02T04:58:39.460Z",
+  "total_exported": 266,
   "files": [
     {
-      "file": "skb_arsiparis.json",
-      "exam_type": "SKB_ARSIPARIS",
+      "file": "skb_analisis_data.json",
+      "exam_type": "SKB_STATISTISI",
       "category": "SKB",
-      "sub_topic": "kearsipan",
-      "count": 11
+      "sub_topic": "analisis_data",
+      "count": 5
+    },
+    {
+      "file": "skb_diseminasi_regulasi.json",
+      "exam_type": "SKB_STATISTISI",
+      "category": "SKB",
+      "sub_topic": "diseminasi_regulasi",
+      "count": 5
+    },
+    {
+      "file": "skb_pengolahan_data.json",
+      "exam_type": "SKB_STATISTISI",
+      "category": "SKB",
+      "sub_topic": "pengolahan_data",
+      "count": 5
+    },
+    {
+      "file": "skb_pengumpulan_data.json",
+      "exam_type": "SKB_STATISTISI",
+      "category": "SKB",
+      "sub_topic": "pengumpulan_data",
+      "count": 5
+    },
+    {
+      "file": "skb_statistik_dasar.json",
+      "exam_type": "SKB_STATISTISI",
+      "category": "SKB",
+      "sub_topic": "statistik_dasar",
+      "count": 5
     },
     {
       "file": "skd_tiu_numerik_deret.json",

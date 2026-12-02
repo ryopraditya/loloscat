@@ -47,16 +47,16 @@ export const DuelGameBoard: React.FC<DuelGameBoardProps> = ({
         {/* Player 1 (You) */}
         <div className="col-span-5 flex items-center gap-3">
           <div className="relative">
-            <div className="w-12 h-12 rounded-2xl bg-primary/10 border-2 border-primary text-2xl flex items-center justify-center shadow-xs">
-              {player1.avatar}
+            <div className="w-12 h-12 rounded-2xl bg-tiu-soft border-2 border-primary text-sky-brand flex items-center justify-center shadow-xs">
+              <span className="material-symbols-outlined text-[24px]">{player1.avatar}</span>
             </div>
             {player1.shieldActive && (
-              <span className="absolute -top-1.5 -right-1.5 bg-blue-500 text-white p-0.5 rounded-full text-[10px]" title="Perisai Aktif">
-                🛡️
+              <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-sky-brand text-white rounded-full flex items-center justify-center" title="Perisai Aktif">
+                <span className="material-symbols-outlined text-[12px]">shield</span>
               </span>
             )}
             {player1.doubleScoreActive && (
-              <span className="absolute -bottom-1.5 -right-1.5 bg-amber-500 text-white px-1 rounded-full text-[9px] font-bold" title="2x Poin">
+              <span className="absolute -bottom-1.5 -right-1.5 bg-sun text-[#5A3A00] px-1 rounded-full text-[9px] font-bold" title="2x Poin">
                 2x
               </span>
             )}
@@ -71,12 +71,13 @@ export const DuelGameBoard: React.FC<DuelGameBoardProps> = ({
               </span>
             </div>
             <div className="flex items-center gap-2 mt-0.5">
-              <span className="font-data-mono text-sm sm:text-base font-extrabold text-primary">
+              <span className="font-data-mono text-sm sm:text-base font-extrabold text-primary tabular-nums">
                 {player1.score} pts
               </span>
               {player1.streak >= 2 && (
-                <span className="text-[11px] font-bold text-amber-500 flex items-center">
-                  🔥 {player1.streak}x
+                <span className="text-[11px] font-bold text-sun inline-flex items-center gap-0.5">
+                  <span className="material-symbols-outlined text-[14px]">local_fire_department</span>
+                  {player1.streak}x
                 </span>
               )}
             </div>
@@ -89,7 +90,7 @@ export const DuelGameBoard: React.FC<DuelGameBoardProps> = ({
             Ronde {currentRoundIndex + 1}/{totalRounds}
           </span>
           <div
-            className={`font-data-mono font-black text-xl sm:text-2xl mt-0.5 transition-all ${
+            className={`font-data-mono font-black text-xl sm:text-2xl mt-0.5 transition-all tabular-nums ${
               isTimeCritical ? 'text-status-danger animate-pulse scale-110' : 'text-on-surface'
             }`}
           >
@@ -112,27 +113,28 @@ export const DuelGameBoard: React.FC<DuelGameBoardProps> = ({
             </div>
             <div className="flex items-center justify-end gap-2 mt-0.5">
               {player2.streak >= 2 && (
-                <span className="text-[11px] font-bold text-amber-500 flex items-center">
-                  🔥 {player2.streak}x
+                <span className="text-[11px] font-bold text-sun inline-flex items-center gap-0.5">
+                  <span className="material-symbols-outlined text-[14px]">local_fire_department</span>
+                  {player2.streak}x
                 </span>
               )}
-              <span className="font-data-mono text-sm sm:text-base font-extrabold text-secondary">
+              <span className="font-data-mono text-sm sm:text-base font-extrabold text-secondary tabular-nums">
                 {player2.score} pts
               </span>
             </div>
           </div>
           <div className="relative">
-            <div className="w-12 h-12 rounded-2xl bg-secondary/10 border-2 border-secondary text-2xl flex items-center justify-center shadow-xs">
-              {player2.avatar}
+            <div className="w-12 h-12 rounded-2xl bg-surface-container border-2 border-surface-border text-on-surface-variant flex items-center justify-center shadow-xs">
+              <span className="material-symbols-outlined text-[24px]">{player2.avatar}</span>
             </div>
             {player2.shieldActive && (
-              <span className="absolute -top-1.5 -left-1.5 bg-blue-500 text-white p-0.5 rounded-full text-[10px]" title="Perisai Lawan Aktif">
-                🛡️
+              <span className="absolute -top-1.5 -left-1.5 w-5 h-5 bg-sky-brand text-white rounded-full flex items-center justify-center" title="Perisai Lawan Aktif">
+                <span className="material-symbols-outlined text-[12px]">shield</span>
               </span>
             )}
             {player2.isFrozen && (
-              <span className="absolute -bottom-1.5 -left-1.5 bg-cyan-400 text-white p-0.5 rounded-full text-[10px] animate-spin" title="Lawan Terbekukan">
-                ❄️
+              <span className="absolute -bottom-1.5 -left-1.5 w-5 h-5 bg-cyan-500 text-white rounded-full flex items-center justify-center animate-spin" title="Lawan Terbekukan">
+                <span className="material-symbols-outlined text-[12px]">ac_unit</span>
               </span>
             )}
           </div>

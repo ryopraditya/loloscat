@@ -106,8 +106,8 @@ describe('Personal Study Intelligence & Mistake Intelligence', () => {
   const mockDecks: FlashcardDeck[] = [
     {
       id: 'd1',
-      title: 'UU No. 43/2009',
-      category: 'SKB_ARSIPARIS',
+      title: 'Statistisi Ahli Pertama BPS',
+      category: 'SKB',
       card_count: 20,
       mastery_percentage: 85,
     },

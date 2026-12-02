@@ -169,19 +169,19 @@ export function analyzeLongitudinalPerformance(results: ExamResult[]): Longitudi
 
     if (recentStdDev > 35 && Math.abs(recentDelta) <= 10) {
       trajectory = 'VOLATILE';
-      trajectoryLabel = 'Fluktuatif (Volatile) ⚠️';
+      trajectoryLabel = 'Fluktuatif (Volatile)';
       trajectoryDescription = `Skor mengalami deviasi tinggi (±${Math.round(recentStdDev)} poin). Stabilitas penguasaan materi antar paket soal belum merata.`;
     } else if (recentDelta > 10 || (overallScoreDelta >= 30 && recentDelta >= 0)) {
       trajectory = 'IMPROVING';
-      trajectoryLabel = 'Meningkat (Improving) 📈';
+      trajectoryLabel = 'Meningkat (Improving)';
       trajectoryDescription = `Tren skor meningkat (+${overallScoreDelta} poin keseluruhan). Terus pertahankan pola belajar saat ini.`;
     } else if (recentDelta < -10) {
       trajectory = 'DECLINING';
-      trajectoryLabel = 'Menurun (Declining) 📉';
+      trajectoryLabel = 'Menurun (Declining)';
       trajectoryDescription = `Skor mengalami penurunan (${recentDelta} poin pada sesi terakhir). Segera evaluasi kelemahan di Mistake Bank.`;
     } else {
       trajectory = 'PLATEAU';
-      trajectoryLabel = 'Stabil (Plateau) ⏸️';
+      trajectoryLabel = 'Stabil (Plateau)';
       trajectoryDescription = 'Performa berada pada tingkat stabil. Perlukan variasi paket soal dengan tingkat kesulitan lebih tinggi (HOTS).';
     }
   }

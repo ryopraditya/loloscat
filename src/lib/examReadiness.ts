@@ -67,17 +67,17 @@ export function calculateExamReadiness(
 
   if (compositeScore >= 90) {
     level = 'SANGAT_MATANG';
-    label = 'Sangat Matang 🔥';
+    label = 'Sangat Matang';
     badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-300';
     description = 'Performa sangat konsisten di atas passing grade BKN. Siap meraih peringkat 1!';
   } else if (compositeScore >= 75) {
     level = 'SIAP_TEMPUR';
-    label = 'Siap Tempur ⚡';
+    label = 'Siap Tempur';
     badgeClass = 'bg-green-100 text-status-success border-green-300';
     description = 'Memenuhi passing grade dengan stabilitas baik. Pertahankan ritme harian.';
   } else if (compositeScore >= 50) {
     level = 'CUKUP_SIAP';
-    label = 'Cukup Siap 📈';
+    label = 'Cukup Siap';
     badgeClass = 'bg-amber-100 text-amber-800 border-amber-300';
     description = 'Sudah memahami pola dasar, namun butuh penajaman di beberapa subtopik lemah.';
   }
@@ -91,7 +91,7 @@ export function calculateExamReadiness(
     recommendations.push(`Selesaikan ${mistakes.filter((m) => !m.is_resolved).length} butir soal di Mistake Bank.`);
   }
   if (flashcardMastery < 70 && decks.length > 0) {
-    recommendations.push('Review hafalan UU No. 43/2009 dan regulasi ANRI via Flashcards Spaced Repetition.');
+    recommendations.push('Review materi SKB formasi dan regulasi via Flashcards Spaced Repetition.');
   }
   if (recommendations.length === 0) {
     recommendations.push('Lakukan 1 sesi Duel Arena setiap hari untuk menjaga ketajaman refleks.');

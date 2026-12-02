@@ -191,7 +191,7 @@ export const FlashcardStudy: React.FC = () => {
         {/* Card Category / Tag */}
         <div className="flex justify-between items-center text-xs text-secondary border-b border-surface-border pb-3">
           <span className="font-label-caps uppercase font-bold text-[10px] bg-surface-container-low px-2.5 py-0.5 rounded-sm border border-surface-border text-on-surface">
-            {currentCard.category || 'Regulasi Kearsipan'}
+            {currentCard.category || 'Materi SKB & Regulasi'}
           </span>
           <span className="font-data-mono text-[11px]">
             Tingkat Penguasaan: <b className="text-on-surface">{currentCard.mastery_level}/5</b>

@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { GoogleAccountChooserModal } from './GoogleAccountChooserModal';
 
 interface AuthModalProps {
   onClose: () => void;
 }
 
 export const AuthModal: React.FC<AuthModalProps> = ({ onClose }) => {
-  const { signIn, signUp, signInWithGoogleProfile, insforgeConfig } = useAuth();
+  const { signIn, signUp, signInWithGoogle, signInAsGuest, backendConfig } = useAuth();
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -15,26 +14,34 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose }) => {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
-  const [showGoogleModal, setShowGoogleModal] = useState(false);
 
-  const handleSelectGoogleAccount = async (payload: {
-    email: string;
-    name?: string;
-    target_score?: number;
-  }) => {
+  const handleGoogleLogin = async () => {
     setLoading(true);
     setErrorMsg(null);
     try {
-      const res = await signInWithGoogleProfile(payload);
+      const res = await signInWithGoogle();
+      if (res.error) {
+        setErrorMsg(res.error);
+        setLoading(false);
+      }
+    } catch (err: any) {
+      setErrorMsg(err?.message || 'Gagal masuk dengan Google');
+      setLoading(false);
+    }
+  };
+
+  const handleGuestLogin = async () => {
+    setLoading(true);
+    setErrorMsg(null);
+    try {
+      const res = await signInAsGuest();
       if (res.error) {
         setErrorMsg(res.error);
       } else {
-        setSuccessMsg('Berhasil masuk dengan Google!');
-        setShowGoogleModal(false);
-        setTimeout(onClose, 600);
+        onClose();
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Gagal login dengan Google');
+      setErrorMsg(err?.message || 'Gagal masuk sebagai tamu');
     } finally {
       setLoading(false);
     }
@@ -53,7 +60,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose }) => {
           setErrorMsg(res.error);
         } else {
           setSuccessMsg('Pendaftaran berhasil! Anda telah masuk.');
-          setTimeout(onClose, 1200);
+          setTimeout(onClose, 800);
         }
       } else {
         const res = await signIn(email, password);
@@ -61,46 +68,46 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose }) => {
           setErrorMsg(res.error);
         } else {
           setSuccessMsg('Berhasil masuk!');
-          setTimeout(onClose, 1000);
+          setTimeout(onClose, 600);
         }
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Terjadi kesalahan');
+      setErrorMsg(err?.message || 'Terjadi kesalahan');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="bg-surface-container-lowest border border-surface-border rounded-DEFAULT w-full max-w-md p-6 shadow-xl relative animate-in fade-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#12304D]/55 backdrop-blur-xs p-4">
+      <div className="bg-surface-container-lowest border border-surface-border rounded-3xl w-full max-w-md p-6 shadow-ticket relative">
         <button
+          type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 text-secondary hover:text-on-surface"
+          className="absolute right-4 top-4 text-secondary hover:text-on-surface cursor-pointer"
         >
           <span className="material-symbols-outlined">close</span>
         </button>
 
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-DEFAULT bg-primary flex items-center justify-center text-on-primary">
-            <span className="material-symbols-outlined text-[24px]">key</span>
+        <div className="flex items-center gap-3 mb-5">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#5BB4FF] to-[#1F84E0] flex items-center justify-center text-white">
+            <span className="material-symbols-outlined text-[22px]">key</span>
           </div>
           <div>
-            <h3 className="font-display-lg text-lg font-bold text-on-surface">
+            <h3 className="text-lg font-bold text-on-surface">
               {isRegister ? 'Daftar Akun LolosCAT' : 'Masuk ke LolosCAT'}
             </h3>
             <p className="text-xs text-secondary">
-              Sinkronisasi data latihan & simulasi CAT
+              Sinkronisasi data latihan &amp; riwayat simulasi CAT
             </p>
           </div>
         </div>
 
-        {/* Google One-Click Button */}
         <button
           type="button"
-          onClick={() => setShowGoogleModal(true)}
+          onClick={handleGoogleLogin}
           disabled={loading}
-          className="w-full mb-3 py-2.5 px-4 bg-white border border-surface-border rounded text-on-surface font-bold text-xs hover:bg-slate-50 transition-all flex items-center justify-center gap-2.5 shadow-sm"
+          className="w-full mb-2.5 py-2.5 px-4 bg-surface-container-lowest border border-surface-border rounded-xl text-on-surface font-semibold text-xs hover:bg-surface-container transition-all flex items-center justify-center gap-2.5 shadow-subtle cursor-pointer"
         >
           <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z" />
@@ -111,39 +118,48 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose }) => {
           <span>Lanjutkan dengan Google</span>
         </button>
 
+        <button
+          type="button"
+          onClick={handleGuestLogin}
+          disabled={loading}
+          className="w-full mb-3 py-2 px-4 bg-surface-container-low border border-surface-border rounded-xl text-secondary hover:text-on-surface font-semibold text-xs hover:bg-surface-container transition-all flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span className="material-symbols-outlined text-[16px] text-sky-brand">person_outline</span>
+          <span>Lewati / Masuk sebagai Tamu</span>
+        </button>
+
         <div className="relative flex items-center justify-center my-3">
           <div className="border-t border-surface-border w-full" />
-          <span className="bg-surface-container-lowest px-2 text-[10px] text-secondary font-label-caps uppercase">
+          <span className="bg-surface-container-lowest px-2 text-[10px] text-muted-text uppercase">
             atau email
           </span>
         </div>
 
-        {/* Insforge Connection Banner */}
-        <div className="mb-4 p-2.5 rounded-sm bg-surface-container-low border border-surface-border text-xs flex items-center justify-between">
+        <div className="mb-4 p-2.5 rounded-xl bg-surface-container-low border border-surface-border text-xs flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div
               className={`w-2 h-2 rounded-full ${
-                insforgeConfig.isConnected ? 'bg-status-success' : 'bg-status-warning'
+                backendConfig.isConnected ? 'bg-tkp' : 'bg-sun'
               }`}
             />
-            <span className="text-on-surface">
-              {insforgeConfig.isConnected ? 'Insforge Cloud Aktif' : 'Mode Offline / Local Storage'}
+            <span className="text-on-surface font-medium">
+              {backendConfig.isConnected ? 'Supabase Cloud Aktif' : 'Mode Offline / Lokal'}
             </span>
           </div>
           <span className="text-secondary text-[11px]">
-            {insforgeConfig.isConnected ? 'PostgreSQL' : 'Browser Storage'}
+            {backendConfig.isConnected ? 'PostgreSQL' : 'Browser Storage'}
           </span>
         </div>
 
         {errorMsg && (
-          <div className="mb-4 p-3 bg-error-container text-on-error-container text-xs rounded border border-error/20 flex items-center gap-2">
+          <div className="mb-4 p-3 bg-twk-soft text-status-danger text-xs rounded-xl border border-status-danger/25 flex items-center gap-2">
             <span className="material-symbols-outlined text-[18px]">error</span>
             <span>{errorMsg}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="mb-4 p-3 bg-green-50 text-status-success text-xs rounded border border-green-200 flex items-center gap-2">
+          <div className="mb-4 p-3 bg-tkp-soft text-tkp text-xs rounded-xl border border-tkp/25 flex items-center gap-2">
             <span className="material-symbols-outlined text-[18px]">check_circle</span>
             <span>{successMsg}</span>
           </div>
@@ -159,44 +175,40 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose }) => {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Contoh: Guru Matematika"
-                className="w-full px-3 py-2 border border-surface-border rounded text-sm focus:outline-none focus:border-primary bg-surface-bright text-on-surface"
+                placeholder="Nama Peserta"
+                className="w-full px-3.5 py-2 border border-surface-border rounded-xl text-sm focus:outline-none focus:border-primary bg-surface-container-lowest text-on-surface"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-on-surface mb-1">
-              Email
-            </label>
+            <label className="block text-xs font-semibold text-on-surface mb-1">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="nama@email.com"
-              className="w-full px-3 py-2 border border-surface-border rounded text-sm focus:outline-none focus:border-primary bg-surface-bright text-on-surface"
+              className="w-full px-3.5 py-2 border border-surface-border rounded-xl text-sm focus:outline-none focus:border-primary bg-surface-container-lowest text-on-surface"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-on-surface mb-1">
-              Password
-            </label>
+            <label className="block text-xs font-semibold text-on-surface mb-1">Password</label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimal 6 karakter"
-              className="w-full px-3 py-2 border border-surface-border rounded text-sm focus:outline-none focus:border-primary bg-surface-bright text-on-surface"
+              className="w-full px-3.5 py-2 border border-surface-border rounded-xl text-sm focus:outline-none focus:border-primary bg-surface-container-lowest text-on-surface"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 bg-primary text-on-primary font-bold text-sm rounded hover:bg-surface-tint transition-colors flex items-center justify-center gap-2 mt-2 disabled:opacity-50"
+            className="w-full btn-primary py-2.5 text-sm mt-2"
           >
             {loading ? (
               <span className="material-symbols-outlined animate-spin text-[20px]">
@@ -220,7 +232,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose }) => {
               <button
                 type="button"
                 onClick={() => setIsRegister(false)}
-                className="text-primary font-bold hover:underline"
+                className="text-sky-brand font-bold hover:underline cursor-pointer"
               >
                 Masuk di sini
               </button>
@@ -231,21 +243,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose }) => {
               <button
                 type="button"
                 onClick={() => setIsRegister(true)}
-                className="text-primary font-bold hover:underline"
+                className="text-sky-brand font-bold hover:underline cursor-pointer"
               >
                 Daftar baru
               </button>
             </p>
           )}
         </div>
-
-        {/* 1-CLICK GOOGLE ACCOUNT CHOOSER MODAL */}
-        <GoogleAccountChooserModal
-          isOpen={showGoogleModal}
-          onClose={() => setShowGoogleModal(false)}
-          onSelectAccount={handleSelectGoogleAccount}
-          loading={loading}
-        />
       </div>
     </div>
   );

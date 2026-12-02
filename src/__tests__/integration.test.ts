@@ -16,7 +16,7 @@ import {
   updateFlashcardRating,
   initializeLocalData,
   safeClearStorage
-} from '../lib/insforge';
+} from '../lib/backend';
 import { calculateExamScore } from '../lib/scoring';
 import { calculateSM2 } from '../lib/spacedRepetition';
 import { 
@@ -227,16 +227,16 @@ describe('End-to-End User Journey Integration Suite', () => {
     // 1. Create a flashcard deck
     const createdDeck = await createFlashcardDeck(
       {
-        title: 'SKB Kearsipan — Norma & Standar ANRI',
-        category: 'SKB_ARSIPARIS',
-        description: 'Flashcard uji hafalan retensi arsip',
+        title: 'SKB Statistisi BPS — Metodologi Survei',
+        category: 'SKB',
+        description: 'Flashcard uji hafalan statistik dan regulasi BPS',
         total_cards: 1,
         mastery_percentage: 0,
       },
       [
         {
-          front_text: 'Berapa tahun jangka waktu simpan arsip keuangan sebelum dinilai kembali?',
-          back_text: 'Minimal 10 tahun berdasarkan Peraturan ANRI.',
+          front_text: 'Setiap berapa tahun Sensus Penduduk dilaksanakan sesuai UU No. 16 Tahun 1997?',
+          back_text: 'Minimal 10 tahun sekali pada tahun yang berakhiran angka nol.',
         } as any
       ]
     );
@@ -285,7 +285,7 @@ describe('End-to-End User Journey Integration Suite', () => {
     const duelSession = createDuelSession({
       mode: 'BOT',
       playerName: 'Peserta Tangguh',
-      playerAvatar: '⚡',
+      playerAvatar: 'bolt',
       botDifficulty: 'MEDIUM',
       questions: mockQuestions,
       category: 'TWK',

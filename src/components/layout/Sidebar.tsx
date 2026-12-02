@@ -10,7 +10,7 @@ interface SidebarProps {
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => {
   const { mistakes, decks, userRole } = useApp();
-  const { insforgeConfig } = useAuth();
+  const { backendConfig } = useAuth();
 
   const unresolvedMistakes = mistakes.filter((m) => !m.is_resolved).length;
   const dueFlashcards = decks.reduce(
@@ -265,15 +265,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
             <div className="flex items-center gap-2.5">
               <div
                 className={`w-2.5 h-2.5 rounded-full ${
-                  insforgeConfig.isConnected ? 'bg-tkp' : 'bg-sun'
+                  backendConfig.isConnected ? 'bg-tkp' : 'bg-sun'
                 }`}
               />
               <div className="text-[11px] leading-tight">
                 <span className="font-semibold block text-on-surface">
-                  {insforgeConfig.isConnected ? 'Tersinkron Cloud' : 'Penyimpanan Lokal'}
+                  {backendConfig.isConnected ? 'Supabase Cloud' : 'Penyimpanan Lokal'}
                 </span>
                 <span className="text-muted-text text-[10px]">
-                  {insforgeConfig.isConnected ? 'Data Aman Terenkripsi' : 'Bank Soal Offline Siap'}
+                  {backendConfig.isConnected ? 'Sinkronisasi Aktif' : 'Bank Soal Offline Siap'}
                 </span>
               </div>
             </div>

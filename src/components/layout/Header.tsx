@@ -99,7 +99,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
       to: '/settings',
       icon: 'settings',
       label: 'Koneksi & Tema',
-      desc: 'Cloud InsForge & preferensi',
+      desc: 'Status Supabase & preferensi',
     },
     ...(userRole === 'ADMIN'
       ? [

@@ -11,7 +11,6 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@insforge/sdk": "^1.5.2",
     "@supabase/supabase-js": "^2.120.0",
     "@types/katex": "^0.16.8",
     "clsx": "^2.1.1",
@@ -23,7 +22,6 @@
     "tailwind-merge": "^3.0.1"
   },
   "devDependencies": {
-    "@insforge/cli": "^0.2.8",
     "@testing-library/react": "^16.3.2",
     "@types/node": "^22.13.4",
     "@types/react": "^18.3.18",

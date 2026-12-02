@@ -133,11 +133,14 @@ export const DuelLobby: React.FC<DuelLobbyProps> = ({
           <div className="grid grid-cols-2 gap-4 my-6">
             {/* Player 1 (You) */}
             <div className="p-4 rounded-xl border-2 border-primary bg-surface-container-low/60 space-y-3">
-              <div className="text-4xl">{selectedAvatar}</div>
+              <div className="w-14 h-14 mx-auto rounded-2xl bg-tiu-soft text-sky-brand flex items-center justify-center">
+                <span className="material-symbols-outlined text-[30px]">{selectedAvatar}</span>
+              </div>
               <div>
                 <span className="font-bold text-xs sm:text-sm text-on-surface block truncate">{playerName}</span>
-                <span className="text-[10px] text-primary font-bold">
-                  {isHost ? '👑 HOST RUANG' : 'PESERTA'}
+                <span className="text-[10px] text-primary font-bold inline-flex items-center gap-1">
+                  {isHost && <span className="material-symbols-outlined text-[13px]">workspace_premium</span>}
+                  <span>{isHost ? 'HOST RUANG' : 'PESERTA'}</span>
                 </span>
               </div>
               <div>
@@ -151,17 +154,20 @@ export const DuelLobby: React.FC<DuelLobbyProps> = ({
 
             {/* Player 2 (Opponent) */}
             <div className={`p-4 rounded-xl border-2 ${
-              opponentInLobby ? 'border-secondary bg-surface-container-low/60' : 'border-dashed border-outline-variant bg-surface-container-lowest'
+              opponentInLobby ? 'border-secondary bg-surface-container-low/60' : 'border-dashed border-surface-border bg-surface-container-lowest'
             } space-y-3 flex flex-col justify-center items-center`}>
               {opponentInLobby ? (
                 <>
-                  <div className="text-4xl">{opponentInLobby.avatar || '🎯'}</div>
+                  <div className="w-14 h-14 mx-auto rounded-2xl bg-surface-container text-on-surface-variant flex items-center justify-center">
+                    <span className="material-symbols-outlined text-[30px]">{opponentInLobby.avatar || 'target'}</span>
+                  </div>
                   <div>
                     <span className="font-bold text-xs sm:text-sm text-on-surface block truncate">
                       {opponentInLobby.name}
                     </span>
-                    <span className="text-[10px] text-secondary font-bold">
-                      {opponentInLobby.isHost ? '👑 HOST RUANG' : 'LAWAN'}
+                    <span className="text-[10px] text-secondary font-bold inline-flex items-center gap-1">
+                      {opponentInLobby.isHost && <span className="material-symbols-outlined text-[13px]">workspace_premium</span>}
+                      <span>{opponentInLobby.isHost ? 'HOST RUANG' : 'LAWAN'}</span>
                     </span>
                   </div>
                   <div>
@@ -222,52 +228,58 @@ export const DuelLobby: React.FC<DuelLobbyProps> = ({
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Header Banner */}
-      <div className="card-util p-6 bg-surface-container-lowest border border-surface-border rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+      <div className="card-academic p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="text-2xl">⚔️</span>
-            <h1 className="font-display-lg text-xl sm:text-2xl font-extrabold text-on-surface">
+          <div className="flex items-center gap-2.5">
+            <span className="w-9 h-9 rounded-xl bg-tiu-soft text-sky-brand flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[22px]">sports_esports</span>
+            </span>
+            <h1 className="text-xl sm:text-2xl font-extrabold text-on-surface">
               Arena Duel CAT 1 vs 1
             </h1>
           </div>
           <p className="text-xs text-secondary leading-relaxed max-w-lg">
-            Uji refleks dan ketepatan pemahaman regulasi Kearsipan & SKD dalam duel adu cepat real-time!
+            Uji refleks dan ketepatan materi SKD serta SKB formasi dalam duel adu cepat real-time!
           </p>
         </div>
 
         {/* MMR Badge */}
         <div className="flex items-center gap-3 bg-surface-container-low px-4 py-2.5 rounded-xl border border-surface-border shrink-0">
-          <span className="text-2xl">{mmrTier.badge}</span>
+          <span className="w-9 h-9 rounded-xl bg-sun-soft text-[#5A3A00] flex items-center justify-center shrink-0">
+            <span className="material-symbols-outlined text-[20px]">{mmrTier.badge}</span>
+          </span>
           <div>
             <span className="text-[10px] font-bold text-secondary uppercase tracking-wider block">
               Peringkat MMR
             </span>
             <div className="flex items-center gap-1.5">
               <span className="font-bold text-xs text-on-surface">{mmrTier.name}</span>
-              <span className="font-data-mono text-xs font-black text-primary">({userMMR} pts)</span>
+              <span className="font-data-mono text-xs font-extrabold text-primary tabular-nums">({userMMR} pts)</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Main Duel Setup Card */}
-      <div className="card-util p-6 sm:p-8 bg-surface-container-lowest border border-surface-border rounded-2xl space-y-6 shadow-sm">
+      <div className="card-academic p-6 sm:p-8 space-y-6">
         {/* Game Mode Selector */}
         <div>
-          <label className="block text-xs font-bold text-on-surface mb-2 uppercase tracking-wider font-label-caps">
+          <label className="block text-xs font-bold text-on-surface mb-2 uppercase tracking-wider">
             Pilih Mode Duel
           </label>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => setGameMode('BOT')}
-              className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-all ${
+              className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-all cursor-pointer ${
                 gameMode === 'BOT'
-                  ? 'border-primary bg-primary/5 ring-2 ring-primary'
+                  ? 'border-primary bg-tiu-soft/60 ring-2 ring-primary/30'
                   : 'border-surface-border bg-surface-container-low hover:bg-surface-container'
               }`}
             >
-              <span className="text-3xl shrink-0">🤖</span>
+              <span className="w-10 h-10 rounded-xl bg-surface-container-lowest border border-surface-border text-sky-brand flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[22px]">smart_toy</span>
+              </span>
               <div>
                 <span className="font-bold text-xs sm:text-sm text-on-surface block">Lawan Bot Simulasi</span>
                 <span className="text-[11px] text-secondary leading-tight mt-0.5 block">
@@ -279,13 +291,15 @@ export const DuelLobby: React.FC<DuelLobbyProps> = ({
             <button
               type="button"
               onClick={() => setGameMode('ROOM')}
-              className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-all ${
+              className={`p-4 rounded-xl border text-left flex items-start gap-3 transition-all cursor-pointer ${
                 gameMode === 'ROOM'
-                  ? 'border-primary bg-primary/5 ring-2 ring-primary'
+                  ? 'border-primary bg-tiu-soft/60 ring-2 ring-primary/30'
                   : 'border-surface-border bg-surface-container-low hover:bg-surface-container'
               }`}
             >
-              <span className="text-3xl shrink-0">🌐</span>
+              <span className="w-10 h-10 rounded-xl bg-surface-container-lowest border border-surface-border text-tkp flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-[22px]">public</span>
+              </span>
               <div>
                 <span className="font-bold text-xs sm:text-sm text-on-surface block">Multiplayer Realtime</span>
                 <span className="text-[11px] text-secondary leading-tight mt-0.5 block">
@@ -307,13 +321,13 @@ export const DuelLobby: React.FC<DuelLobbyProps> = ({
               value={playerName}
               onChange={(e) => setPlayerName(e.target.value)}
               placeholder="Masukkan nama alias..."
-              className="w-full px-3.5 py-2.5 border border-surface-border rounded-xl text-xs bg-surface-bright text-on-surface focus:outline-none focus:border-primary font-medium"
+              className="w-full px-3.5 py-2.5 border border-surface-border rounded-xl text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary font-medium"
             />
           </div>
 
           <div>
             <label className="block text-xs font-bold text-on-surface mb-1.5">
-              Pilih Avatar Karakter
+              Pilih Ikon Avatar
             </label>
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
               {avatarOptions.map((av) => (
@@ -321,13 +335,13 @@ export const DuelLobby: React.FC<DuelLobbyProps> = ({
                   key={av}
                   type="button"
                   onClick={() => setSelectedAvatar(av)}
-                  className={`w-9 h-9 rounded-xl text-lg flex items-center justify-center border transition-all shrink-0 ${
+                  className={`w-9 h-9 rounded-xl flex items-center justify-center border transition-all shrink-0 cursor-pointer ${
                     selectedAvatar === av
-                      ? 'border-primary bg-primary/10 ring-2 ring-primary scale-110 shadow-xs'
-                      : 'border-surface-border bg-surface-container-low hover:bg-surface-container'
+                      ? 'border-primary bg-tiu-soft text-sky-brand ring-2 ring-primary/30 scale-105'
+                      : 'border-surface-border bg-surface-container-low text-secondary hover:bg-surface-container'
                   }`}
                 >
-                  {av}
+                  <span className="material-symbols-outlined text-[19px]">{av}</span>
                 </button>
               ))}
             </div>
@@ -338,26 +352,28 @@ export const DuelLobby: React.FC<DuelLobbyProps> = ({
         {gameMode === 'BOT' && (
           <div className="space-y-4 border-t border-surface-border pt-5">
             <div>
-              <label className="block text-xs font-bold text-on-surface mb-2 uppercase tracking-wider font-label-caps">
+              <label className="block text-xs font-bold text-on-surface mb-2 uppercase tracking-wider">
                 Tingkat Kesulitan Bot
               </label>
-              <div className="grid grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {(['EASY', 'MEDIUM', 'HARD'] as const).map((diff) => {
-                  const botInfo = BOT_PROFILES[diff];
+                  const botInfo = BOT_PROFILES.find((b) => b.difficulty === diff) || BOT_PROFILES[1];
                   return (
                     <button
                       key={diff}
                       type="button"
                       onClick={() => setBotDifficulty(diff)}
-                      className={`p-3 rounded-xl border text-left transition-all ${
+                      className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                         botDifficulty === diff
-                          ? 'border-primary bg-primary/5 ring-2 ring-primary'
+                          ? 'border-primary bg-tiu-soft/60 ring-2 ring-primary/30'
                           : 'border-surface-border bg-surface-container-low hover:bg-surface-container'
                       }`}
                     >
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xl">{botInfo.avatar}</span>
-                        <span className="font-bold text-xs text-on-surface">{botInfo.name}</span>
+                        <span className="w-7 h-7 rounded-lg bg-surface-container-lowest border border-surface-border text-sky-brand flex items-center justify-center shrink-0">
+                          <span className="material-symbols-outlined text-[16px]">{botInfo.avatar}</span>
+                        </span>
+                        <span className="font-bold text-xs text-on-surface truncate">{botInfo.name}</span>
                       </div>
                       <span className="text-[10px] text-secondary block font-data-mono">
                         Akurasi: {Math.round(botInfo.accuracy * 100)}%
@@ -377,13 +393,13 @@ export const DuelLobby: React.FC<DuelLobbyProps> = ({
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value as any)}
-                  className="w-full px-3.5 py-2.5 border border-surface-border rounded-xl text-xs bg-surface-bright text-on-surface focus:outline-none focus:border-primary font-medium"
+                  className="w-full px-3.5 py-2.5 border border-surface-border rounded-xl text-xs bg-surface-container-lowest text-on-surface focus:outline-none focus:border-primary font-medium"
                 >
                   <option value="MIX">Acak Campuran (Semua Materi)</option>
                   <option value="TWK">Tes Wawasan Kebangsaan (TWK)</option>
                   <option value="TIU">Tes Inteligensia Umum (TIU)</option>
                   <option value="TKP">Tes Karakteristik Pribadi (TKP)</option>
-                  <option value="SKB_ARSIPARIS">SKB Arsiparis Ahli Pertama</option>
+                  <option value="SKB">SKB Formasi (Statistisi BPS &amp; Umum)</option>
                 </select>
               </div>
 

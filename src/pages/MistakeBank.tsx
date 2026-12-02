@@ -971,12 +971,12 @@ export const MistakeBank: React.FC = () => {
 
             <div className="space-y-3">
               <p className="text-xs text-secondary">
-                Tuliskan rumus, pasal regulasi kearsipan, atau poin penting agar tidak mengulangi kesalahan yang sama:
+                Tuliskan rumus, konsep statistika, atau poin regulasi penting agar tidak mengulangi kesalahan yang sama:
               </p>
               <textarea
                 value={noteDraft}
                 onChange={(e) => setNoteDraft(e.target.value)}
-                placeholder="Contoh: Ingat Pasal 21 UU 43/2009 tentang retensi arsip inaktif..."
+                placeholder="Contoh: Ingat rumus Bayes P(A|B) dan pasal UU 16/1997 tentang Statistik..."
                 rows={4}
                 className="w-full p-3 border border-surface-border rounded-xl text-xs bg-surface-bright text-on-surface focus:outline-none focus:border-primary"
               />
