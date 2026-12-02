@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "lolos-cat",
     "public": "dist",
     "ignore": [
       "firebase.json",
