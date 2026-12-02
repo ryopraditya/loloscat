@@ -16,7 +16,6 @@ export const BankSoal: React.FC = () => {
     activePackage, 
     setActivePackage, 
     userRole, 
-    setUserRole,
     importPackage,
     updatePackage,
     deletePackage,

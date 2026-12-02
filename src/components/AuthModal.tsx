@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { usePlatform } from '../context/PlatformContext';
 
 interface AuthModalProps {
   onClose: () => void;
@@ -7,6 +8,7 @@ interface AuthModalProps {
 
 export const AuthModal: React.FC<AuthModalProps> = ({ onClose }) => {
   const { signIn, signUp, signInWithGoogle, signInAsGuest, backendConfig } = useAuth();
+  const { appSettings } = usePlatform();
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -118,15 +120,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose }) => {
           <span>Lanjutkan dengan Google</span>
         </button>
 
-        <button
-          type="button"
-          onClick={handleGuestLogin}
-          disabled={loading}
-          className="w-full mb-3 py-2 px-4 bg-surface-container-low border border-surface-border rounded-xl text-secondary hover:text-on-surface font-semibold text-xs hover:bg-surface-container transition-all flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span className="material-symbols-outlined text-[16px] text-sky-brand">person_outline</span>
-          <span>Lewati / Masuk sebagai Tamu</span>
-        </button>
+        {appSettings.feature_flags.guest_mode && (
+          <button
+            type="button"
+            onClick={handleGuestLogin}
+            disabled={loading}
+            className="w-full mb-3 py-2 px-4 bg-surface-container-low border border-surface-border rounded-xl text-secondary hover:text-on-surface font-semibold text-xs hover:bg-surface-container transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[16px] text-sky-brand">person_outline</span>
+            <span>Lewati / Masuk sebagai Tamu</span>
+          </button>
+        )}
 
         <div className="relative flex items-center justify-center my-3">
           <div className="border-t border-surface-border w-full" />
@@ -225,31 +229,33 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose }) => {
           </button>
         </form>
 
-        <div className="mt-4 pt-3 border-t border-surface-border text-center text-xs text-secondary">
-          {isRegister ? (
-            <p>
-              Sudah punya akun?{' '}
-              <button
-                type="button"
-                onClick={() => setIsRegister(false)}
-                className="text-sky-brand font-bold hover:underline cursor-pointer"
-              >
-                Masuk di sini
-              </button>
-            </p>
-          ) : (
-            <p>
-              Belum punya akun?{' '}
-              <button
-                type="button"
-                onClick={() => setIsRegister(true)}
-                className="text-sky-brand font-bold hover:underline cursor-pointer"
-              >
-                Daftar baru
-              </button>
-            </p>
-          )}
-        </div>
+        {appSettings.feature_flags.registration && (
+          <div className="mt-4 pt-3 border-t border-surface-border text-center text-xs text-secondary">
+            {isRegister ? (
+              <p>
+                Sudah punya akun?{' '}
+                <button
+                  type="button"
+                  onClick={() => setIsRegister(false)}
+                  className="text-sky-brand font-bold hover:underline cursor-pointer"
+                >
+                  Masuk di sini
+                </button>
+              </p>
+            ) : (
+              <p>
+                Belum punya akun?{' '}
+                <button
+                  type="button"
+                  onClick={() => setIsRegister(true)}
+                  className="text-sky-brand font-bold hover:underline cursor-pointer"
+                >
+                  Daftar baru
+                </button>
+              </p>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

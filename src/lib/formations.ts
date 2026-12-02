@@ -73,16 +73,32 @@ export const SKB_FORMATIONS: SKBFormation[] = [
   },
 ];
 
+export function getAvailableFormations(): SKBFormation[] {
+  const cached = safeGetItem('loloscat_dynamic_formations');
+  if (cached) {
+    try {
+      const parsed = JSON.parse(cached);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.filter((f: any) => f.isActive !== false);
+      }
+    } catch {}
+  }
+  return SKB_FORMATIONS;
+}
+
 export function getFormationById(id?: string): SKBFormation {
-  return SKB_FORMATIONS.find((f) => f.id === id) || SKB_FORMATIONS[0];
+  const list = getAvailableFormations();
+  return list.find((f) => f.id === id) || list[0] || SKB_FORMATIONS[0];
 }
 
 export function getSelectedFormationId(): string {
+  const list = getAvailableFormations();
   const saved = safeGetItem(FORMATION_STORAGE_KEY);
-  if (saved && SKB_FORMATIONS.some((f) => f.id === saved)) {
+  if (saved && list.some((f) => f.id === saved)) {
     return saved;
   }
-  return DEFAULT_FORMATION_ID;
+  const defaultItem = list.find((f: any) => f.isDefault);
+  return defaultItem?.id || DEFAULT_FORMATION_ID;
 }
 
 export function setSelectedFormationId(formationId: string): SKBFormation {

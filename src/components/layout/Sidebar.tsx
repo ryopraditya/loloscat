@@ -241,19 +241,34 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
               </NavLink>
 
               {userRole === 'ADMIN' && (
-                <NavLink to="/import" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
-                  {({ isActive }) => (
-                    <>
-                      <div className="flex items-center gap-3">
-                        <span className={getIconClass(isActive)}>upload_file</span>
-                        <span>Import Soal</span>
-                      </div>
-                      <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-primary text-on-primary">
-                        ADMIN
-                      </span>
-                    </>
-                  )}
-                </NavLink>
+                <>
+                  <NavLink to="/admin" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
+                    {({ isActive }) => (
+                      <>
+                        <div className="flex items-center gap-3">
+                          <span className={getIconClass(isActive)}>admin_panel_settings</span>
+                          <span>Admin Panel</span>
+                        </div>
+                        <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-primary text-on-primary">
+                          ADMIN
+                        </span>
+                      </>
+                    )}
+                  </NavLink>
+                  <NavLink to="/import" className={({ isActive }) => getNavLinkClass(isActive)} onClick={onClose}>
+                    {({ isActive }) => (
+                      <>
+                        <div className="flex items-center gap-3">
+                          <span className={getIconClass(isActive)}>upload_file</span>
+                          <span>Import Soal</span>
+                        </div>
+                        <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-primary text-on-primary">
+                          ADMIN
+                        </span>
+                      </>
+                    )}
+                  </NavLink>
+                </>
               )}
             </div>
           </div>

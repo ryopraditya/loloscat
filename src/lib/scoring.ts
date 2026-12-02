@@ -122,16 +122,32 @@ export function calculateExamScore(input: ScoringInput): CalculatedExamScore {
   const totalScore = scoreTwk + scoreTiu + scoreTkp + scoreSkb;
 
   // Passing Grade Decision Strategy
+  let defaultTwk = 65;
+  let defaultTiu = 80;
+  let defaultTkp = 166;
+  let defaultSkbPct = 65;
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const rawSettings = localStorage.getItem('loloscat_app_settings');
+      if (rawSettings) {
+        const parsed = JSON.parse(rawSettings);
+        if (typeof parsed.passing_grade_twk === 'number') defaultTwk = parsed.passing_grade_twk;
+        if (typeof parsed.passing_grade_tiu === 'number') defaultTiu = parsed.passing_grade_tiu;
+        if (typeof parsed.passing_grade_tkp === 'number') defaultTkp = parsed.passing_grade_tkp;
+        if (typeof parsed.passing_grade_skb_pct === 'number') defaultSkbPct = parsed.passing_grade_skb_pct;
+      }
+    }
+  } catch {}
+
   let isPassed = false;
   if (pkg.category === 'SKD' || (!pkg.category && tkpTotal > 0 && tiuTotal > 0 && twkTotal > 0)) {
-    // Official SKD BKN Passing Grades: TWK >= 65, TIU >= 80, TKP >= 166
-    const minTwk = pkg.passing_grade_twk !== undefined ? pkg.passing_grade_twk : 65;
-    const minTiu = pkg.passing_grade_tiu !== undefined ? pkg.passing_grade_tiu : 80;
-    const minTkp = pkg.passing_grade_tkp !== undefined ? pkg.passing_grade_tkp : 166;
+    const minTwk = pkg.passing_grade_twk !== undefined ? pkg.passing_grade_twk : defaultTwk;
+    const minTiu = pkg.passing_grade_tiu !== undefined ? pkg.passing_grade_tiu : defaultTiu;
+    const minTkp = pkg.passing_grade_tkp !== undefined ? pkg.passing_grade_tkp : defaultTkp;
     isPassed = scoreTwk >= minTwk && scoreTiu >= minTiu && scoreTkp >= minTkp;
   } else if (pkg.category === 'SKB' || (pkg.category as string).startsWith('SKB') || skbTotal > 0) {
-    // SKB: Passing is evaluated based on SKB threshold or 65% accuracy
-    const minSkbScore = (skbTotal * 5) * 0.65;
+    // SKB: Passing evaluated based on SKB percentage threshold (default 65%)
+    const minSkbScore = (skbTotal * 5) * (defaultSkbPct / 100);
     isPassed = scoreSkb >= minSkbScore;
   } else {
     // Generic / Drill: Overall accuracy >= 65%

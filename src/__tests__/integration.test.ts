@@ -3,7 +3,6 @@ import {
   authSignIn, 
   authSignUp, 
   getUserRole, 
-  setUserRole, 
   getQuestionPackages, 
   saveQuestionPackageWithQuestions,
   saveExamResult,
@@ -38,8 +37,6 @@ describe('End-to-End User Journey Integration Suite', () => {
     expect(authRes.user).toBeDefined();
     expect(authRes.user.email).toBe('calon.asn@example.com');
     expect(authRes.user.role).toBe('PESERTA');
-
-    setUserRole('PESERTA');
     expect(getUserRole()).toBe('PESERTA');
   });
 

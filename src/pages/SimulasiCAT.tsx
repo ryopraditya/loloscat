@@ -1,15 +1,18 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { Question, ExamResult, QuestionPackage } from '../types';
+import { useAuth } from '../context/AuthContext';
+import { Question, ExamResult, QuestionPackage, QuestionReportReason } from '../types';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { PostExamDebrief } from '../components/PostExamDebrief';
 import { KartuPesertaCard } from '../components/tryout/KartuPesertaCard';
 import { generateRandomTryoutPackage } from '../lib/localQuestionBank';
 import { getSelectedFormationId } from '../lib/formations';
+import { submitQuestionReport } from '../lib/backend';
 
 export const SimulasiCAT: React.FC = () => {
   const { packages, results, activePackage, setActivePackage, submitExam } = useApp();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   // Ensure there is always a runnable package (fallback to local random SKD bank)
@@ -40,8 +43,29 @@ export const SimulasiCAT: React.FC = () => {
   const [isFinished, setIsFinished] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [showReportModal, setShowReportModal] = useState(false);
+  const [reportReason, setReportReason] = useState<QuestionReportReason>('KUNCI_SALAH');
+  const [reportDetails, setReportDetails] = useState('');
+  const [reportSentToast, setReportSentToast] = useState(false);
   const [showMobileNavigator, setShowMobileNavigator] = useState(false);
   const [examResult, setExamResult] = useState<ExamResult | null>(null);
+
+  const handleSubmitQuestionReport = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!currentQuestion) return;
+    await submitQuestionReport({
+      question_id: currentQuestion.id,
+      package_id: currentPkg?.id || null,
+      question_preview: currentQuestion.text,
+      reason: reportReason,
+      details: reportDetails,
+      reporter: user,
+    });
+    setShowReportModal(false);
+    setReportDetails('');
+    setReportSentToast(true);
+    setTimeout(() => setReportSentToast(false), 3000);
+  };
 
   const activeQuestionsList = sessionQuestions.length > 0 ? sessionQuestions : questions;
 
@@ -519,12 +543,23 @@ export const SimulasiCAT: React.FC = () => {
                   )}
                 </div>
 
-                <span className={`px-3 py-1 rounded-full border text-[11px] font-bold ${categoryChipClass}`}>
-                  {currentQuestion.category === 'TWK' && 'Tes Wawasan Kebangsaan'}
-                  {currentQuestion.category === 'TIU' && 'Tes Inteligensia Umum'}
-                  {currentQuestion.category === 'TKP' && 'Tes Karakteristik Pribadi'}
-                  {currentQuestion.category === 'SKB' && 'Seleksi Kompetensi Bidang'}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className={`px-3 py-1 rounded-full border text-[11px] font-bold ${categoryChipClass}`}>
+                    {currentQuestion.category === 'TWK' && 'Tes Wawasan Kebangsaan'}
+                    {currentQuestion.category === 'TIU' && 'Tes Inteligensia Umum'}
+                    {currentQuestion.category === 'TKP' && 'Tes Karakteristik Pribadi'}
+                    {currentQuestion.category === 'SKB' && 'Seleksi Kompetensi Bidang'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowReportModal(true)}
+                    className="px-2.5 py-1 rounded-full border border-surface-border text-[11px] font-semibold text-secondary hover:text-status-danger hover:border-status-danger/40 inline-flex items-center gap-1 transition-colors cursor-pointer"
+                    title="Laporkan kesalahan pada butir soal ini"
+                  >
+                    <span className="material-symbols-outlined text-[14px]">flag</span>
+                    <span>Laporkan Soal</span>
+                  </button>
+                </div>
               </div>
 
               {currentQuestion.image_url && (
@@ -861,6 +896,73 @@ export const SimulasiCAT: React.FC = () => {
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {reportSentToast && (
+        <div className="fixed bottom-20 right-4 z-50 px-4 py-2.5 rounded-xl bg-tkp text-white text-xs font-bold shadow-ticket flex items-center gap-2">
+          <span className="material-symbols-outlined text-[16px]">check_circle</span>
+          <span>Laporan soal terkirim ke Admin. Terima kasih!</span>
+        </div>
+      )}
+
+      {/* REPORT QUESTION MODAL */}
+      {showReportModal && currentQuestion && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#12304D]/60 backdrop-blur-xs p-4">
+          <form onSubmit={handleSubmitQuestionReport} className="card-academic max-w-md w-full p-6 space-y-4 shadow-ticket">
+            <div className="flex items-center justify-between border-b border-surface-border pb-3">
+              <h3 className="text-base font-bold text-on-surface flex items-center gap-2">
+                <span className="material-symbols-outlined text-status-danger text-[20px]">flag</span>
+                <span>Laporkan Soal #{currentIndex + 1}</span>
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowReportModal(false)}
+                className="text-secondary hover:text-on-surface cursor-pointer"
+              >
+                <span className="material-symbols-outlined">close</span>
+              </button>
+            </div>
+
+            <div className="space-y-2 text-xs">
+              <label className="font-bold text-secondary block">Jenis Kendala</label>
+              <select
+                value={reportReason}
+                onChange={(e) => setReportReason(e.target.value as QuestionReportReason)}
+                className="w-full px-3 py-2 rounded-lg border border-surface-border bg-surface-container-lowest text-on-surface"
+              >
+                <option value="KUNCI_SALAH">Kunci Jawaban / Pembahasan Keliru</option>
+                <option value="TYPO">Salah Ketik / Kalimat Tidak Jelas</option>
+                <option value="RUMUS_RUSAK">Rumus Matematika / LaTeX Error</option>
+                <option value="GAMBAR_ERROR">Gambar Tidak Muncul</option>
+                <option value="LAINNYA">Kendala Lainnya</option>
+              </select>
+            </div>
+
+            <div className="space-y-2 text-xs">
+              <label className="font-bold text-secondary block">Detail Tambahan (Opsional)</label>
+              <textarea
+                rows={3}
+                value={reportDetails}
+                onChange={(e) => setReportDetails(e.target.value)}
+                placeholder="Jelaskan bagian soal atau opsi mana yang perlu diperbaiki..."
+                className="w-full p-3 rounded-lg border border-surface-border bg-surface-container-lowest text-on-surface"
+              />
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowReportModal(false)}
+                className="btn-secondary py-2 px-4 text-xs"
+              >
+                Batal
+              </button>
+              <button type="submit" className="btn-primary py-2 px-4 text-xs">
+                Kirim Laporan
+              </button>
+            </div>
+          </form>
         </div>
       )}
 

@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
+import { usePlatform } from '../context/PlatformContext';
 import { calculateExamReadiness } from '../lib/examReadiness';
 import {
   analyzeWeakSubtopics,
@@ -16,25 +17,37 @@ import {
   getLocalBankSummary,
 } from '../lib/localQuestionBank';
 import {
-  SKB_FORMATIONS,
   getFormationById,
   getSelectedFormationId,
   setSelectedFormationId,
 } from '../lib/formations';
+import { syncCurrentUserProfile } from '../lib/backend';
 import { KartuPesertaCard } from '../components/tryout/KartuPesertaCard';
 import { PassingGradeCalculator } from '../components/tryout/PassingGradeCalculator';
 
 export const Dashboard: React.FC = () => {
   const { packages, results, mistakes, decks, userRole, setActivePackage, importPackage } = useApp();
   const { user } = useAuth();
+  const { announcements, formations } = usePlatform();
   const navigate = useNavigate();
 
+  const [dismissedAnnIds, setDismissedAnnIds] = useState<string[]>([]);
+  const visibleAnnouncements = useMemo(
+    () => announcements.filter((a) => !dismissedAnnIds.includes(a.id)),
+    [announcements, dismissedAnnIds]
+  );
+
   const [selectedFormationId, setFormationIdState] = useState<string>(() => getSelectedFormationId());
-  const selectedFormation = useMemo(() => getFormationById(selectedFormationId), [selectedFormationId]);
+  const selectedFormation = useMemo(() => {
+    return formations.find((f) => f.id === selectedFormationId) || formations[0] || getFormationById(selectedFormationId);
+  }, [formations, selectedFormationId]);
 
   const handleFormationChange = (id: string) => {
     setSelectedFormationId(id);
     setFormationIdState(id);
+    if (user) {
+      void syncCurrentUserProfile(user, id);
+    }
   };
 
   const [studyIntensity, setStudyIntensity] = useState<StudyIntensity>('BALANCED');
@@ -139,6 +152,53 @@ export const Dashboard: React.FC = () => {
 
   return (
     <div className="space-y-14 pb-8">
+      {/* Global Announcements Banner */}
+      {visibleAnnouncements.length > 0 && (
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 pt-5 space-y-2.5">
+          {visibleAnnouncements.map((ann) => (
+            <div
+              key={ann.id}
+              className={`rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-subtle ${
+                ann.tone === 'warning'
+                  ? 'bg-amber-50/90 border-amber-200 text-amber-950 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-100'
+                  : ann.tone === 'success'
+                  ? 'bg-tkp-soft/80 border-tkp/30 text-on-surface'
+                  : 'bg-tiu-soft/80 border-sky-brand/25 text-on-surface'
+              }`}
+            >
+              <div className="flex items-start gap-3">
+                <span className="material-symbols-outlined text-[20px] text-sky-brand shrink-0 mt-0.5">
+                  {ann.tone === 'warning' ? 'warning' : ann.tone === 'success' ? 'campaign' : 'info'}
+                </span>
+                <div className="text-xs space-y-0.5">
+                  <div className="font-bold">{ann.title}</div>
+                  <div className="text-secondary leading-relaxed">{ann.message}</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                {ann.cta_url && (
+                  <button
+                    type="button"
+                    onClick={() => navigate(ann.cta_url!)}
+                    className="btn-primary py-1.5 px-3 text-xs"
+                  >
+                    {ann.cta_label || 'Lihat'}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setDismissedAnnIds((prev) => [...prev, ann.id])}
+                  className="p-1 rounded-lg hover:bg-surface-container text-secondary cursor-pointer"
+                  aria-label="Tutup pengumuman"
+                >
+                  <span className="material-symbols-outlined text-[16px]">close</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
       {/* ── SECTION 1: HERO SKY-BLUE (rekrutmencpns.id/tryout style) ── */}
       <section className="hero-sky-bg relative overflow-hidden pt-8 sm:pt-12 pb-16 sm:pb-20 border-b border-surface-border">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -760,7 +820,7 @@ export const Dashboard: React.FC = () => {
                 onChange={(e) => handleFormationChange(e.target.value)}
                 className="w-full px-3 py-2 rounded-xl border border-surface-border bg-surface-container-lowest text-on-surface text-xs font-semibold focus:outline-none focus:border-sky-brand"
               >
-                {SKB_FORMATIONS.map((f) => (
+                {formations.map((f) => (
                   <option key={f.id} value={f.id}>
                     {f.name} ({f.agency})
                   </option>
@@ -796,7 +856,10 @@ export const Dashboard: React.FC = () => {
               { icon: 'auto_awesome', color: 'text-sky-brand', title: 'AI Bedah Soal (BYOK)', desc: 'Pembahasan soal & konsep cepat', path: '/ai-tutor' },
               { icon: 'sports_esports', color: 'text-tkp', title: 'Duel Arena 1v1', desc: 'Tanding cepat lawan bot / teman', path: '/duel' },
               ...(userRole === 'ADMIN'
-                ? [{ icon: 'upload_file', color: 'text-sky-brand', title: 'Import Soal (Admin)', desc: 'Upload JSON/CSV bank soal', path: '/import' }]
+                ? [
+                    { icon: 'admin_panel_settings', color: 'text-sky-brand', title: 'Admin Command Center', desc: 'Analitik, moderasi, & pengumuman', path: '/admin' },
+                    { icon: 'upload_file', color: 'text-sky-brand', title: 'Import Soal (Admin)', desc: 'Upload JSON/CSV bank soal', path: '/import' },
+                  ]
                 : []),
             ].map((tool) => (
               <button

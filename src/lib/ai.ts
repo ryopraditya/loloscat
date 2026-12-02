@@ -36,19 +36,50 @@ export const GROQ_MODELS: ModelOption[] = [
   { id: 'meta-llama/llama-prompt-guard-2-86m', name: 'Prompt Guard 2 86M', contextWindow: '512' },
 ];
 
+function getGlobalAIConfigDefaults(): {
+  defaultProvider: 'gemini' | 'groq';
+  defaultGeminiModel: string;
+  defaultGroqModel: string;
+  systemPromptOverride: string;
+} {
+  if (typeof localStorage !== 'undefined') {
+    try {
+      const raw = localStorage.getItem('loloscat_app_settings');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.ai_global_config) {
+          return {
+            defaultProvider: parsed.ai_global_config.defaultProvider || 'gemini',
+            defaultGeminiModel: parsed.ai_global_config.defaultGeminiModel || 'gemini-3.7-flash',
+            defaultGroqModel: parsed.ai_global_config.defaultGroqModel || 'qwen/qwen3.6-27b',
+            systemPromptOverride: parsed.ai_global_config.systemPromptOverride || '',
+          };
+        }
+      }
+    } catch {}
+  }
+  return {
+    defaultProvider: 'gemini',
+    defaultGeminiModel: 'gemini-3.7-flash',
+    defaultGroqModel: 'qwen/qwen3.6-27b',
+    systemPromptOverride: '',
+  };
+}
+
 export function getAIConfig(): AIConfig {
+  const globalDefaults = getGlobalAIConfigDefaults();
   if (typeof localStorage !== 'undefined') {
     const stored = localStorage.getItem(AI_CONFIG_KEY);
     if (stored) {
       try {
         const parsed = JSON.parse(stored);
         return {
-          provider: parsed.provider || 'gemini',
+          provider: parsed.provider || globalDefaults.defaultProvider,
           geminiApiKey: parsed.geminiApiKey || (typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.VITE_GEMINI_API_KEY : '') || '',
           groqApiKey: parsed.groqApiKey || (typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.VITE_GROQ_API_KEY : '') || '',
-          geminiModel: parsed.geminiModel || parsed.model || 'gemini-3.7-flash',
-          groqModel: parsed.groqModel || 'qwen/qwen3.6-27b',
-          model: parsed.model || (parsed.provider === 'groq' ? (parsed.groqModel || 'qwen/qwen3.6-27b') : (parsed.geminiModel || 'gemini-3.7-flash')),
+          geminiModel: parsed.geminiModel || parsed.model || globalDefaults.defaultGeminiModel,
+          groqModel: parsed.groqModel || globalDefaults.defaultGroqModel,
+          model: parsed.model || (parsed.provider === 'groq' ? (parsed.groqModel || globalDefaults.defaultGroqModel) : (parsed.geminiModel || globalDefaults.defaultGeminiModel)),
         };
       } catch {
         // ignore
@@ -56,12 +87,12 @@ export function getAIConfig(): AIConfig {
     }
   }
   return {
-    provider: 'gemini',
+    provider: globalDefaults.defaultProvider,
     geminiApiKey: typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.VITE_GEMINI_API_KEY || '' : '',
     groqApiKey: typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env.VITE_GROQ_API_KEY || '' : '',
-    geminiModel: 'gemini-3.7-flash',
-    groqModel: 'qwen/qwen3.6-27b',
-    model: 'gemini-3.7-flash',
+    geminiModel: globalDefaults.defaultGeminiModel,
+    groqModel: globalDefaults.defaultGroqModel,
+    model: globalDefaults.defaultProvider === 'groq' ? globalDefaults.defaultGroqModel : globalDefaults.defaultGeminiModel,
   };
 }
 
@@ -109,9 +140,10 @@ export async function askAITutor(
   const config = getAIConfig();
   const timeoutMs = options?.timeoutMs || 30000;
 
+  const globalOverride = getGlobalAIConfigDefaults().systemPromptOverride;
   let systemPrompt = `Anda adalah Tutor AI Ahli Persiapan Ujian CPNS Indonesia, spesialisasi dalam SKD (TWK, TIU, TKP) dan SKB Multi-Formasi (termasuk Statistisi Ahli Pertama BPS, UU No. 16 Tahun 1997 tentang Statistik, serta formasi teknis lainnya).
 Gaya penyampaian Anda ramah, analitis, sistematis, to-the-point, dan berorientasi pada pemahaman konsep serta regulasi resmi.
-Selalu format jawaban menggunakan Markdown yang rapi dengan poin-poin dan rumus LaTeX ($...$) bila diperlukan.`;
+Selalu format jawaban menggunakan Markdown yang rapi dengan poin-poin dan rumus LaTeX ($...$) bila diperlukan.${globalOverride ? `\n\nInstruksi Tambahan Administrator:\n${globalOverride}` : ''}`;
 
   if (context) {
     systemPrompt += `\n\nKonteks Soal Saat Ini:

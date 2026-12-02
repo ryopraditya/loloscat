@@ -18,8 +18,7 @@ import {
   updateMistakeItem,
   updateFlashcardRating,
   saveQuestionPackageWithQuestions,
-  getUserRole,
-  setUserRole as setStoredUserRole,
+  isVerifiedAdmin,
   updateQuestionPackage as updateQuestionPackageInDb,
   deleteQuestionPackage as deleteQuestionPackageInDb,
   updateQuestion as updateQuestionInDb,
@@ -43,7 +42,6 @@ interface AppContextType {
   isLoading: boolean;
   activePackage: QuestionPackage | null;
   userRole: UserRole;
-  setUserRole: (role: UserRole) => void;
   setActivePackage: (pkg: QuestionPackage | null) => void;
   refreshData: () => Promise<void>;
   submitExam: (
@@ -83,20 +81,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [decks, setDecks] = useState<FlashcardDeck[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [activePackage, setActivePackage] = useState<QuestionPackage | null>(null);
-  const [userRole, setUserRoleState] = useState<UserRole>(user?.role || getUserRole());
-
-  useEffect(() => {
-    if (user?.role) {
-      setUserRoleState(user.role);
-    } else {
-      setUserRoleState(getUserRole());
-    }
-  }, [user]);
-
-  const setUserRole = useCallback((role: UserRole) => {
-    setUserRoleState(role);
-    setStoredUserRole(role);
-  }, []);
+  const userRole: UserRole = isVerifiedAdmin(user) ? 'ADMIN' : 'PESERTA';
 
   const refreshData = useCallback(async () => {
     setIsLoading(true);
@@ -313,7 +298,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     isLoading,
     activePackage,
     userRole,
-    setUserRole,
     setActivePackage,
     refreshData,
     submitExam,
@@ -338,7 +322,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     isLoading,
     activePackage,
     userRole,
-    setUserRole,
     setActivePackage,
     refreshData,
     submitExam,

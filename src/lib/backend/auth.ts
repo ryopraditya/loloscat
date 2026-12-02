@@ -3,7 +3,7 @@ import { UserProfile, UserRole } from '../../types';
 import { STORAGE_KEYS, clearAllUserSessionData, safeGetItem, setLocal } from './storageAdapter';
 import { supabase } from '../supabase';
 
-export const ADMIN_EMAIL = 'ryopraditya1001@gmail.com';
+export const ADMIN_EMAIL = 'ryopraditya01@gmail.com';
 
 let currentUserRole: UserRole = 'PESERTA';
 
@@ -15,15 +15,39 @@ export function setUserRole(role: UserRole): void {
   currentUserRole = role;
 }
 
-export function resolveUserRole(email?: string): UserRole {
+export function resolveUserRole(email?: string, provider?: string): UserRole {
   if (!email) return 'PESERTA';
-  return email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase() ? 'ADMIN' : 'PESERTA';
+  const normalizedEmail = email.trim().toLowerCase();
+  const normalizedProvider = (provider || '').trim().toLowerCase();
+  if (normalizedEmail === ADMIN_EMAIL.toLowerCase() && normalizedProvider === 'google') {
+    return 'ADMIN';
+  }
+  return 'PESERTA';
+}
+
+export function isVerifiedAdmin(user?: UserProfile | null): boolean {
+  if (!user) return false;
+  return (
+    (user.email || '').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase() &&
+    (user.auth_provider || '').toLowerCase() === 'google' &&
+    user.role === 'ADMIN'
+  );
 }
 
 export function mapSupabaseUserToProfile(sbUser: SupabaseUser): UserProfile {
   const isAnon = Boolean(sbUser.is_anonymous);
+  const providers = (sbUser.app_metadata?.providers as string[] | undefined) || [];
+  const primaryProvider = (sbUser.app_metadata?.provider as string | undefined) || '';
+  const hasGoogleIdentity = Boolean(sbUser.identities?.some((id) => id.provider === 'google'));
+  const isGoogle =
+    !isAnon &&
+    (primaryProvider.toLowerCase() === 'google' ||
+      providers.some((p) => p.toLowerCase() === 'google') ||
+      hasGoogleIdentity);
+
+  const authProvider = isAnon ? 'anonymous' : isGoogle ? 'google' : primaryProvider || 'email';
   const email = sbUser.email || (isAnon ? 'tamu@loloscat.local' : '');
-  const role = resolveUserRole(email);
+  const role = resolveUserRole(email, authProvider);
   const metaName =
     (sbUser.user_metadata?.full_name as string | undefined) ||
     (sbUser.user_metadata?.name as string | undefined);
@@ -32,13 +56,14 @@ export function mapSupabaseUserToProfile(sbUser: SupabaseUser): UserProfile {
     email,
     name: metaName || (isAnon ? 'Tamu' : email.split('@')[0] || 'Peserta'),
     role,
+    auth_provider: authProvider,
     target_score: 550,
     created_at: sbUser.created_at || new Date().toISOString(),
   };
 }
 
 export async function authSignUp(email: string, password: string, name?: string) {
-  const role = resolveUserRole(email);
+  const role = resolveUserRole(email, 'email');
   if (supabase) {
     try {
       const displayName = name || email.split('@')[0];
@@ -58,6 +83,7 @@ export async function authSignUp(email: string, password: string, name?: string)
           email: data.user.email || email,
           name: displayName,
           role,
+          auth_provider: 'email',
           target_score: 550,
           created_at: data.user.created_at || new Date().toISOString(),
         };
@@ -76,6 +102,7 @@ export async function authSignUp(email: string, password: string, name?: string)
     email,
     name: name || email.split('@')[0],
     role,
+    auth_provider: 'email',
     target_score: 550,
     created_at: new Date().toISOString(),
   };
@@ -85,7 +112,7 @@ export async function authSignUp(email: string, password: string, name?: string)
 }
 
 export async function authSignIn(email: string, password: string) {
-  const role = resolveUserRole(email);
+  const role = resolveUserRole(email, 'email');
   if (supabase) {
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
@@ -112,6 +139,7 @@ export async function authSignIn(email: string, password: string) {
     email,
     name: email.split('@')[0],
     role,
+    auth_provider: 'email',
     target_score: 550,
     created_at: new Date().toISOString(),
   };
@@ -155,6 +183,7 @@ export async function authSignInAsGuest(): Promise<{ user: UserProfile | null; e
     email: 'tamu@loloscat.local',
     name: 'Tamu',
     role: 'PESERTA',
+    auth_provider: 'guest',
     target_score: 550,
     created_at: new Date().toISOString(),
   };
@@ -192,10 +221,12 @@ export async function checkActiveSession(): Promise<UserProfile | null> {
 
   const stored = readStoredUser();
   if (stored) {
-    const role = resolveUserRole(stored.email);
+    // Prevent spoofed localStorage ADMIN session when Supabase Auth has no verified Google session
+    const role = supabase ? 'PESERTA' : resolveUserRole(stored.email, stored.auth_provider);
     setUserRole(role);
     return {
       ...stored,
+      auth_provider: supabase ? 'guest' : stored.auth_provider,
       role,
     };
   }
@@ -220,7 +251,7 @@ export async function authSignOut(): Promise<void> {
 export function getCurrentUser(): UserProfile | null {
   const stored = readStoredUser();
   if (!stored) return null;
-  const role = resolveUserRole(stored.email);
+  const role = resolveUserRole(stored.email, stored.auth_provider);
   return {
     ...stored,
     role,

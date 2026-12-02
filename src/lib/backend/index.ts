@@ -16,6 +16,8 @@ export * from './mistakes';
 export * from './flashcards';
 export * from './leaderboard';
 export * from './storage';
+export * from './platformConfig';
+export * from './admin';
 
 export function initializeLocalData() {
   const storedPkgs = getLocal<QuestionPackage[]>(STORAGE_KEYS.PACKAGES, []);

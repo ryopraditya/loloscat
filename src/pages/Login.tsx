@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { ADMIN_EMAIL } from '../lib/backend';
+import { usePlatform } from '../context/PlatformContext';
 
 interface LoginProps {
   onSuccess?: () => void;
@@ -9,6 +9,7 @@ interface LoginProps {
 
 export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
   const { user, authError, clearAuthError, signIn, signUp, signInWithGoogle, signInAsGuest } = useAuth();
+  const { appSettings } = usePlatform();
   const navigate = useNavigate();
 
   const [isRegister, setIsRegister] = useState(false);
@@ -136,15 +137,17 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
           </button>
 
           {/* Skip / Guest Login Button */}
-          <button
-            type="button"
-            disabled={loading}
-            onClick={handleGuestLogin}
-            className="w-full py-2.5 px-4 bg-surface-container-low border border-surface-border rounded-xl text-secondary hover:text-on-surface hover:bg-surface-container font-semibold text-xs sm:text-[13px] transition-colors flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
-          >
-            <span className="material-symbols-outlined text-[18px] text-sky-brand">person_outline</span>
-            <span>Lewati / Masuk sebagai Tamu</span>
-          </button>
+          {appSettings.feature_flags.guest_mode && (
+            <button
+              type="button"
+              disabled={loading}
+              onClick={handleGuestLogin}
+              className="w-full py-2.5 px-4 bg-surface-container-low border border-surface-border rounded-xl text-secondary hover:text-on-surface hover:bg-surface-container font-semibold text-xs sm:text-[13px] transition-colors flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-[18px] text-sky-brand">person_outline</span>
+              <span>Lewati / Masuk sebagai Tamu</span>
+            </button>
+          )}
 
           {/* Divider */}
           <div className="relative flex items-center justify-center py-1">
@@ -230,42 +233,40 @@ export const Login: React.FC<LoginProps> = ({ onSuccess }) => {
           </form>
 
           {/* Toggle Register / Login */}
-          <div className="text-center pt-2 border-t border-surface-border text-xs text-secondary">
-            {isRegister ? (
-              <p>
-                Sudah punya akun?{' '}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsRegister(false);
-                    setErrorMsg(null);
-                  }}
-                  className="text-sky-brand font-bold hover:underline cursor-pointer"
-                >
-                  Masuk di sini
-                </button>
-              </p>
-            ) : (
-              <p>
-                Belum punya akun?{' '}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsRegister(true);
-                    setErrorMsg(null);
-                  }}
-                  className="text-sky-brand font-bold hover:underline cursor-pointer"
-                >
-                  Daftar Peserta Baru
-                </button>
-              </p>
-            )}
-          </div>
+          {appSettings.feature_flags.registration && (
+            <div className="text-center pt-2 border-t border-surface-border text-xs text-secondary">
+              {isRegister ? (
+                <p>
+                  Sudah punya akun?{' '}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsRegister(false);
+                      setErrorMsg(null);
+                    }}
+                    className="text-sky-brand font-bold hover:underline cursor-pointer"
+                  >
+                    Masuk di sini
+                  </button>
+                </p>
+              ) : (
+                <p>
+                  Belum punya akun?{' '}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsRegister(true);
+                      setErrorMsg(null);
+                    }}
+                    className="text-sky-brand font-bold hover:underline cursor-pointer"
+                  >
+                    Daftar Peserta Baru
+                  </button>
+                </p>
+              )}
+            </div>
+          )}
         </div>
-
-        <p className="text-center text-[11px] text-secondary">
-          Akun admin (<code className="font-data-mono text-sky-brand font-semibold">{ADMIN_EMAIL}</code>) memperoleh akses kelola bank soal.
-        </p>
       </div>
     </div>
   );

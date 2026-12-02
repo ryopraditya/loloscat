@@ -8,17 +8,21 @@ import {
   authSignInWithGoogleOAuth,
   authSignInAsGuest,
   mapSupabaseUserToProfile,
+  isVerifiedAdmin,
   setUserRole,
   getStoredConfig,
   saveBackendConfig,
   clearAllUserSessionData,
+  syncCurrentUserProfile,
   STORAGE_KEYS,
   setLocal,
 } from '../lib/backend';
+import { getSelectedFormationId } from '../lib/formations';
 import { supabase } from '../lib/supabase';
 
 interface AuthContextType {
   user: UserProfile | null;
+  isAdmin: boolean;
   backendConfig: BackendConfig;
   isLoading: boolean;
   authError: string | null;
@@ -62,10 +66,27 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     let mounted = true;
+
+    const enrichAndSetUser = async (profile: UserProfile | null) => {
+      if (!profile) {
+        if (mounted) setUser(null);
+        return;
+      }
+      if (mounted) setUser(profile);
+      const status = await syncCurrentUserProfile(profile, getSelectedFormationId());
+      if (mounted && (status.is_suspended || status.suspended_reason)) {
+        setUser((prev) =>
+          prev && prev.id === profile.id
+            ? { ...prev, is_suspended: status.is_suspended, suspended_reason: status.suspended_reason }
+            : prev
+        );
+      }
+    };
+
     const initAuth = async () => {
       const active = await checkActiveSession();
       if (mounted) {
-        setUser(active);
+        await enrichAndSetUser(active);
         setBackendConfig(getStoredConfig());
         setIsLoading(false);
       }
@@ -90,8 +111,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const profile = mapSupabaseUserToProfile(session.user);
           setLocal(STORAGE_KEYS.USER, profile);
           setUserRole(profile.role || 'PESERTA');
-          setUser(profile);
           setAuthError(null);
+          void enrichAndSetUser(profile);
         }
       });
       subscription = data.subscription;
@@ -155,6 +176,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     <AuthContext.Provider
       value={{
         user,
+        isAdmin: isVerifiedAdmin(user),
         backendConfig,
         isLoading,
         authError,

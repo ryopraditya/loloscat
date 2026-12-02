@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useApp } from '../context/AppContext';
 import { useTheme } from '../context/ThemeContext';
@@ -14,9 +15,8 @@ export const Settings: React.FC = () => {
     decks,
     refreshData,
     userRole,
-    clearAllResultsAndLeaderboard,
-    clearDuelHistory,
   } = useApp();
+  const navigate = useNavigate();
   const { theme, resolvedTheme, setTheme } = useTheme();
 
   // AI config state
@@ -442,79 +442,36 @@ export const Settings: React.FC = () => {
         </div>
       </div>
 
-      {/* SECTION 4: ADMIN DANGER ZONE / RESET UJI COBA */}
+      {/* SECTION 4: ADMIN COMMAND CENTER SHORTCUT */}
       {userRole === 'ADMIN' && (
-        <div className="card-util p-6 bg-surface-container-lowest border-2 border-status-danger/30 space-y-4">
-          <div className="flex items-center gap-3 border-b border-status-danger/20 pb-3">
-            <div className="w-10 h-10 rounded bg-status-danger/10 text-status-danger flex items-center justify-center">
-              <span className="material-symbols-outlined text-[24px]">delete_forever</span>
+        <div className="card-util p-6 bg-surface-container-lowest border-2 border-sky-brand/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-tiu-soft text-sky-brand flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-[24px]">admin_panel_settings</span>
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-headline-md text-base font-bold text-on-surface">
-                  Pembersihan Data Uji Coba (Admin Zone)
+                  Admin Command Center &amp; Danger Zone
                 </h3>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-status-danger/10 text-status-danger font-label-caps border border-status-danger/20">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-primary text-on-primary font-label-caps">
                   KHUSUS ADMIN
                 </span>
               </div>
-              <p className="text-xs text-secondary">
-                Kosongkan seluruh data skor hasil simulasi, peringkat leaderboard, dan duel multiplayer setelah selesai tahap pengetesan.
+              <p className="text-xs text-secondary mt-0.5">
+                Fitur reset leaderboard, reset MMR duel, audit log, pengumuman, dan pengaturan global terpusat di Admin Panel.
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <div className="p-4 bg-surface-container-low rounded border border-surface-border space-y-3 flex flex-col justify-between">
-              <div>
-                <h4 className="font-bold text-xs text-on-surface flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-status-danger text-[16px]">leaderboard</span>
-                  <span>Leaderboard & Riwayat Ujian</span>
-                </h4>
-                <p className="text-[11px] text-secondary mt-1 leading-relaxed">
-                  Menghapus semua arsip pengerjaan ujian dan mengosongkan papan skor leaderboard secara permanen.
-                </p>
-              </div>
-              <button
-                onClick={async () => {
-                  if (window.confirm('Yakin ingin mereset seluruh leaderboard dan riwayat ujian? Tindakan ini tidak dapat dibatalkan.')) {
-                    await clearAllResultsAndLeaderboard();
-                    setBackupStatus({ type: 'success', message: 'Data Leaderboard dan Riwayat Ujian berhasil dibersihkan total!' });
-                    setTimeout(() => setBackupStatus(null), 3000);
-                  }
-                }}
-                className="px-3.5 py-2 bg-status-danger/10 hover:bg-status-danger text-status-danger hover:text-white border border-status-danger/30 rounded text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-[16px]">delete_sweep</span>
-                <span>Reset Leaderboard & Riwayat</span>
-              </button>
-            </div>
-
-            <div className="p-4 bg-surface-container-low rounded border border-surface-border space-y-3 flex flex-col justify-between">
-              <div>
-                <h4 className="font-bold text-xs text-on-surface flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-accent text-[16px]">swords</span>
-                  <span>Riwayat & MMR Duel Arena</span>
-                </h4>
-                <p className="text-[11px] text-secondary mt-1 leading-relaxed">
-                  Mereset rekor pertandingan PVP/Bot dan mengembalikan MMR duel arena ke tier awal (750 MMR).
-                </p>
-              </div>
-              <button
-                onClick={async () => {
-                  if (window.confirm('Yakin ingin mereset riwayat duel arena dan MMR?')) {
-                    await clearDuelHistory();
-                    setBackupStatus({ type: 'success', message: 'Riwayat Duel Arena dan MMR berhasil direset ke awal!' });
-                    setTimeout(() => setBackupStatus(null), 3000);
-                  }
-                }}
-                className="px-3.5 py-2 bg-surface-container hover:bg-surface-bright text-on-surface border border-surface-border rounded text-xs font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-[16px]">restart_alt</span>
-                <span>Reset Duel Arena & MMR</span>
-              </button>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={() => navigate('/admin')}
+            className="btn-primary py-2.5 px-4 text-xs shrink-0"
+          >
+            <span className="material-symbols-outlined text-[16px]">open_in_new</span>
+            <span>Buka Admin Panel</span>
+          </button>
         </div>
       )}
     </div>

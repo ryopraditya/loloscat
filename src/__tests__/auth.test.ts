@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import {
   resolveUserRole,
+  isVerifiedAdmin,
   ADMIN_EMAIL,
   authSignUp,
   authSignIn,
@@ -14,20 +15,56 @@ import {
   STORAGE_KEYS,
 } from '../lib/backend';
 
-describe('Auth & Role Management (backend/auth.ts)', () => {
+describe('Auth & Strict Google Admin Lock (backend/auth.ts)', () => {
   beforeEach(() => {
     safeClearStorage();
   });
 
-  it('accurately resolves ADMIN role for admin email and PESERTA for candidates', () => {
-    expect(resolveUserRole(ADMIN_EMAIL)).toBe('ADMIN');
-    expect(resolveUserRole('  ryopraditya1001@gmail.com  ')).toBe('ADMIN');
-    expect(resolveUserRole('peserta@example.com')).toBe('PESERTA');
-    expect(resolveUserRole('')).toBe('PESERTA');
-    expect(resolveUserRole(undefined)).toBe('PESERTA');
+  it('grants ADMIN role strictly to ryopraditya01@gmail.com via Google OAuth only', () => {
+    expect(ADMIN_EMAIL).toBe('ryopraditya01@gmail.com');
+    expect(resolveUserRole(ADMIN_EMAIL, 'google')).toBe('ADMIN');
+    expect(resolveUserRole('  RyoPraditya01@Gmail.com  ', 'google')).toBe('ADMIN');
+
+    // Non-Google providers or other emails must NEVER get ADMIN
+    expect(resolveUserRole(ADMIN_EMAIL, 'email')).toBe('PESERTA');
+    expect(resolveUserRole(ADMIN_EMAIL, 'anonymous')).toBe('PESERTA');
+    expect(resolveUserRole(ADMIN_EMAIL)).toBe('PESERTA');
+    expect(resolveUserRole('other@gmail.com', 'google')).toBe('PESERTA');
+    expect(resolveUserRole('ryopraditya1001@gmail.com', 'google')).toBe('PESERTA');
+    expect(resolveUserRole('', 'google')).toBe('PESERTA');
+    expect(resolveUserRole(undefined, 'google')).toBe('PESERTA');
   });
 
-  it('creates a valid candidate session with offline fallback', async () => {
+  it('verifies isVerifiedAdmin strictly requires email + google provider + ADMIN role', () => {
+    expect(
+      isVerifiedAdmin({
+        id: 'u-admin',
+        email: ADMIN_EMAIL,
+        auth_provider: 'google',
+        role: 'ADMIN',
+      })
+    ).toBe(true);
+
+    expect(
+      isVerifiedAdmin({
+        id: 'u-spoof',
+        email: ADMIN_EMAIL,
+        auth_provider: 'email',
+        role: 'ADMIN',
+      })
+    ).toBe(false);
+
+    expect(
+      isVerifiedAdmin({
+        id: 'u-other',
+        email: 'user@gmail.com',
+        auth_provider: 'google',
+        role: 'ADMIN',
+      })
+    ).toBe(false);
+  });
+
+  it('creates a valid candidate session with offline fallback and denies email-based admin escalation', async () => {
     const res = await authSignUp('calon.asn@gmail.com', 'password123', 'Budi Santoso');
     expect(res.error).toBeNull();
     expect(res.user).toBeDefined();
@@ -36,13 +73,12 @@ describe('Auth & Role Management (backend/auth.ts)', () => {
 
     const active = await checkActiveSession();
     expect(active?.email).toBe('calon.asn@gmail.com');
-  });
 
-  it('grants ADMIN role when signing in with ADMIN_EMAIL', async () => {
-    const res = await authSignIn(ADMIN_EMAIL, 'password123');
-    expect(res.error).toBeNull();
-    expect(res.user?.role).toBe('ADMIN');
-    expect(getUserRole()).toBe('ADMIN');
+    // Even signing in via email/password with ADMIN_EMAIL stays PESERTA
+    const pwAdminAttempt = await authSignIn(ADMIN_EMAIL, 'password123');
+    expect(pwAdminAttempt.error).toBeNull();
+    expect(pwAdminAttempt.user?.role).toBe('PESERTA');
+    expect(getUserRole()).toBe('PESERTA');
   });
 
   it('allows bypassing login via guest mode with PESERTA role', async () => {

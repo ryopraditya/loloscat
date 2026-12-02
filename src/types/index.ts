@@ -47,6 +47,10 @@ export interface QuestionPackage {
   passing_grade_tiu?: number; // default 80
   passing_grade_tkp?: number; // default 166
   is_public?: boolean;
+  is_featured?: boolean;
+  status?: 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
+  event_starts_at?: string | null;
+  event_ends_at?: string | null;
   created_at?: string;
   questions?: Question[];
 }
@@ -118,6 +122,7 @@ export interface FlashcardDeck {
   total_cards?: number;
   card_count?: number;
   mastery_percentage: number;
+  is_public?: boolean;
   created_at?: string;
   cards?: Flashcard[];
 }
@@ -145,6 +150,11 @@ export interface UserProfile {
   email: string;
   name?: string;
   role?: UserRole;
+  auth_provider?: string;
+  is_suspended?: boolean;
+  suspended_reason?: string | null;
+  selected_formation?: string;
+  last_seen_at?: string;
   target_score?: number;
   created_at?: string;
 }
@@ -264,4 +274,189 @@ export interface DuelState {
   rounds: DuelRound[];
   status: 'LOBBY' | 'IN_GAME' | 'ROUND_SUMMARY' | 'MATCH_OVER' | 'FINISHED';
   winner?: 'player1' | 'player2' | 'draw' | null;
+}
+
+// -------------------------------------------------------------
+// ADMIN COMMAND CENTER & PLATFORM CONFIGURATION
+// -------------------------------------------------------------
+export interface FeatureFlags {
+  guest_mode: boolean;
+  duel_arena: boolean;
+  ai_tutor: boolean;
+  public_leaderboard: boolean;
+  registration: boolean;
+}
+
+export interface AIGlobalConfig {
+  defaultProvider: 'gemini' | 'groq';
+  defaultGeminiModel: string;
+  defaultGroqModel: string;
+  systemPromptOverride: string;
+}
+
+export interface AppSettings {
+  id: string;
+  passing_grade_twk: number;
+  passing_grade_tiu: number;
+  passing_grade_tkp: number;
+  passing_grade_skb_pct: number;
+  default_skd_duration: number;
+  default_skb_duration: number;
+  maintenance_mode: boolean;
+  maintenance_message: string;
+  feature_flags: FeatureFlags;
+  ai_global_config: AIGlobalConfig;
+  active_season: string;
+  updated_at?: string;
+  updated_by?: string;
+}
+
+export type AnnouncementTone = 'info' | 'warning' | 'success';
+
+export interface Announcement {
+  id: string;
+  title: string;
+  message: string;
+  tone: AnnouncementTone;
+  cta_label?: string | null;
+  cta_url?: string | null;
+  is_active: boolean;
+  starts_at?: string | null;
+  ends_at?: string | null;
+  created_by?: string;
+  created_at: string;
+}
+
+export type QuestionReportReason = 'KUNCI_SALAH' | 'TYPO' | 'RUMUS_RUSAK' | 'GAMBAR_ERROR' | 'LAINNYA';
+export type QuestionReportStatus = 'OPEN' | 'RESOLVED' | 'DISMISSED';
+
+export interface QuestionReport {
+  id: string;
+  question_id: string;
+  package_id?: string | null;
+  question_preview?: string | null;
+  reporter_id?: string | null;
+  reporter_email?: string | null;
+  reporter_name?: string | null;
+  reason: QuestionReportReason;
+  details?: string | null;
+  status: QuestionReportStatus;
+  admin_note?: string | null;
+  resolved_at?: string | null;
+  created_at: string;
+}
+
+export interface AdminAuditLog {
+  id: string;
+  admin_email: string;
+  action: string;
+  target_type?: string | null;
+  target_id?: string | null;
+  summary: string;
+  metadata?: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface ManagedUserRecord {
+  id: string;
+  email: string;
+  full_name?: string | null;
+  auth_provider: string;
+  role: UserRole;
+  selected_formation?: string | null;
+  is_suspended: boolean;
+  suspended_reason?: string | null;
+  last_seen_at?: string | null;
+  created_at: string;
+  exam_count?: number;
+  best_score?: number;
+}
+
+export interface DuelRoomRecord {
+  id: string;
+  room_code: string;
+  category: string;
+  package_title?: string | null;
+  question_count: number;
+  time_per_round: number;
+  status: string;
+  host_player?: { id?: string; name?: string } | null;
+  guest_player?: { id?: string; name?: string } | null;
+  updated_at: string;
+  created_at: string;
+}
+
+export interface StorageAssetItem {
+  name: string;
+  path: string;
+  publicUrl: string;
+  size: number;
+  updatedAt?: string;
+  isOrphan?: boolean;
+}
+
+export interface BackendHealthStatus {
+  supabaseReady: boolean;
+  dbReachable: boolean;
+  dbLatencyMs: number | null;
+  authAuthenticated: boolean;
+  authProvider: string | null;
+  storageReachable: boolean;
+  realtimeAvailable: boolean;
+  tableCounts: {
+    user_profiles: number | null;
+    question_packages: number | null;
+    questions: number | null;
+    exam_results: number | null;
+    leaderboard_entries: number | null;
+    question_reports: number | null;
+    duel_rooms: number | null;
+  };
+  checkedAt: string;
+}
+
+export interface ItemAnalysisEntry {
+  question_id: string;
+  category: string;
+  subtopic: string;
+  question_text: string;
+  wrong_count: number;
+  unresolved_count: number;
+  has_issue: boolean;
+  issue_notes: string[];
+}
+
+export interface ItemAnalysisSummary {
+  totalQuestions: number;
+  byCategory: Record<string, number>;
+  hardestQuestions: ItemAnalysisEntry[];
+  defectiveQuestions: {
+    question_id: string;
+    package_title: string;
+    category: string;
+    preview: string;
+    issues: string[];
+  }[];
+  latexErrorCount: number;
+}
+
+export interface AdminSnapshotPayload {
+  version: string;
+  exportedAt: string;
+  exportedBy: string;
+  settings: AppSettings;
+  announcements: Announcement[];
+  formations: Array<{
+    id: string;
+    name: string;
+    agency: string;
+    examType: string;
+    description: string;
+    defaultDurationMinutes: number;
+    clusters: string[];
+    isDefault?: boolean;
+    isActive?: boolean;
+  }>;
+  packages: QuestionPackage[];
+  decks: FlashcardDeck[];
 }

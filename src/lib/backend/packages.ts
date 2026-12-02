@@ -105,13 +105,18 @@ export async function saveQuestionPackageWithQuestions(
           user_id: uid,
           title: pkg.title,
           category: pkg.category,
+          formation: pkg.formation || null,
           description: pkg.description || null,
           total_questions: questions.length,
           time_limit_minutes: pkg.time_limit_minutes || 100,
           passing_grade_twk: pkg.passing_grade_twk || 65,
           passing_grade_tiu: pkg.passing_grade_tiu || 80,
           passing_grade_tkp: pkg.passing_grade_tkp || 166,
-          is_public: pkg.is_public ?? true,
+          is_public: pkg.is_public ?? false,
+          is_featured: pkg.is_featured ?? false,
+          status: pkg.status || 'PUBLISHED',
+          event_starts_at: pkg.event_starts_at || null,
+          event_ends_at: pkg.event_ends_at || null,
         },
       ]);
 
@@ -150,17 +155,24 @@ export async function updateQuestionPackage(
   const uid = await getActiveUserId();
   if (supabase && uid) {
     try {
+      const dbPatch: Record<string, unknown> = { updated_at: new Date().toISOString() };
+      if (updates.title !== undefined) dbPatch.title = updates.title;
+      if (updates.category !== undefined) dbPatch.category = updates.category;
+      if (updates.formation !== undefined) dbPatch.formation = updates.formation;
+      if (updates.description !== undefined) dbPatch.description = updates.description;
+      if (updates.time_limit_minutes !== undefined) dbPatch.time_limit_minutes = updates.time_limit_minutes;
+      if (updates.passing_grade_twk !== undefined) dbPatch.passing_grade_twk = updates.passing_grade_twk;
+      if (updates.passing_grade_tiu !== undefined) dbPatch.passing_grade_tiu = updates.passing_grade_tiu;
+      if (updates.passing_grade_tkp !== undefined) dbPatch.passing_grade_tkp = updates.passing_grade_tkp;
+      if (updates.is_public !== undefined) dbPatch.is_public = updates.is_public;
+      if (updates.is_featured !== undefined) dbPatch.is_featured = updates.is_featured;
+      if (updates.status !== undefined) dbPatch.status = updates.status;
+      if (updates.event_starts_at !== undefined) dbPatch.event_starts_at = updates.event_starts_at;
+      if (updates.event_ends_at !== undefined) dbPatch.event_ends_at = updates.event_ends_at;
+
       await supabase
         .from('question_packages')
-        .update({
-          title: updates.title,
-          category: updates.category,
-          description: updates.description,
-          time_limit_minutes: updates.time_limit_minutes,
-          passing_grade_twk: updates.passing_grade_twk,
-          passing_grade_tiu: updates.passing_grade_tiu,
-          passing_grade_tkp: updates.passing_grade_tkp,
-        })
+        .update(dbPatch)
         .eq('id', packageId);
     } catch (err) {
       console.warn('Supabase updateQuestionPackage error:', err);

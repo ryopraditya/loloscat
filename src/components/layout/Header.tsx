@@ -104,6 +104,14 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
     ...(userRole === 'ADMIN'
       ? [
           {
+            to: '/admin',
+            icon: 'admin_panel_settings',
+            label: 'Admin Panel',
+            desc: 'Pusat kendali & moderasi platform',
+            badge: 'ADMIN',
+            badgeTone: 'bg-primary text-on-primary',
+          },
+          {
             to: '/import',
             icon: 'upload_file',
             label: 'Import Soal',
@@ -279,6 +287,17 @@ export const Header: React.FC<HeaderProps> = ({ onToggleMobileMenu }) => {
                     </div>
                     <p className="text-xs text-secondary truncate">{user.email}</p>
                   </div>
+
+                  {userRole === 'ADMIN' && (
+                    <button
+                      type="button"
+                      onClick={() => navigate('/admin')}
+                      className="w-full text-left px-4 py-2.5 text-sm font-semibold text-sky-brand hover:bg-surface-container flex items-center gap-2.5 cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+                      <span>Admin Command Center</span>
+                    </button>
+                  )}
 
                   <button
                     type="button"

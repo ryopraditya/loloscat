@@ -124,6 +124,7 @@ export async function createFlashcardDeck(
           regulation_ref: newDeck.regulation_ref || null,
           total_cards: newDeck.total_cards || 0,
           mastery_percentage: 0,
+          is_public: Boolean(newDeck.is_public),
         },
       ]);
       if (!deckErr && newDeck.cards && newDeck.cards.length > 0) {
